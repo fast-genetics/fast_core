@@ -1,0 +1,35 @@
+# Builds fast_core and runs every test (each routine against its bundled answer key) on the
+# four platforms the tools are released for. The repository is public, so these runners cost
+# no minutes. Linux x86-64 is the reference; the others must give the same bits.
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, toolchain: "1.89" }      # the oldest Rust the crates accept (rust-version)
+          - { os: ubuntu-24.04, toolchain: stable }
+          - { os: ubuntu-24.04-arm, toolchain: stable }
+          - { os: macos-14, toolchain: stable }          # Apple silicon
+          - { os: windows-2022, toolchain: stable }
+    name: ${{ matrix.os }}, Rust ${{ matrix.toolchain }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        shell: bash
+        run: |
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
+          rustup default ${{ matrix.toolchain }}
+          rustc --version
+      - name: Tests, release profile (what a tool ships)
+        run: cargo test --release --locked
+      - name: Tests, test profile
+        run: cargo test --locked
