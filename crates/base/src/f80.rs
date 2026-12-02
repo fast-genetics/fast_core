@@ -206,6 +206,12 @@ impl F80 {
         finish(false, (t << 1) | bit, bit == 1 || rem != 0, e / 2 - 2)
     }
 
+    /// An unsigned integer, exactly (64 bits fit the significand): C's `(long double)u`.
+    pub fn from_u64(v: u64) -> F80 {
+        if v == 0 { return F80::ZERO; }
+        finish(false, v as u128, false, 0)
+    }
+
     /// The value of an x87 register image: the 64-bit significand with its explicit integer
     /// bit, and the sign with the 15-bit exponent (biased by 16383). For constants that a C
     /// compiler stores as `long double` (data.table's powers of ten). A NaN keeps the top 52

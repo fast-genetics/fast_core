@@ -77,6 +77,17 @@ for operation. This file lists, per part, the files that were followed. (Taken f
   variants (`sysdeps/x86_64/fpu/multiarch`, `-mfma -mavx2`) were read from the machine code of
   Ubuntu 24.04's `libm.so.6` (package version 2.39-0ubuntu8.12).
 
+## data.table 1.14.10 and 1.18.6.1 (MPL-2.0, Matt Dowle, Arun Srinivasan and contributors)
+
+* `crates/base/src/fread.rs`: `parse_double_regular_core` of `src/fread.c` in both versions;
+  `crates/base/src/fread_tables.rs`: the constants of `src/freadLookups.h`, as GCC stores them.
+
+## susie_fast and cojo_fast (GPL-3.0-or-later, fast-genetics)
+
+* `crates/tabix`: susie_fast's `src/tabix.rs` and `src/pread.rs` (commit 824f2cb), with
+  `query_with` and `first_line` of cojo_fast's `src/tabix.rs` (commit c4f188b). The `.bgz`
+  and `.tbi` files of its key were made by htslib 1.19 (MIT/Expat).
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.

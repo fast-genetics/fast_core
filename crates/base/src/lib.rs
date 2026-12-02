@@ -4,6 +4,7 @@
 //! text form in which the answer key stores a result, tab-separated tables, and the harness
 //! that runs the bundled answer key (`tests/golden`).
 pub mod f80;
+pub mod fread;
 pub mod golden;
 pub mod table;
 pub mod value;
