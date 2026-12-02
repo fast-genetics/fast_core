@@ -13,6 +13,7 @@ mod sys {
         pub fn exp(x: f64) -> f64;
         pub fn log(x: f64) -> f64;
         pub fn log2(x: f64) -> f64;
+        pub fn log10(x: f64) -> f64;
         pub fn pow(x: f64, y: f64) -> f64;
         pub fn log1p(x: f64) -> f64;
         pub fn expm1(x: f64) -> f64;
@@ -47,7 +48,7 @@ fn same(a: f64, b: f64) -> bool { a.to_bits() == b.to_bits() }
 fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
     let one: &[(f64, f64)] = match name {
         "exp" => &[(-746.0, 710.0), (-1.0, 1.0), (-1e-3, 1e-3)],
-        "log" | "log2" => &[(0.0, 4.0), (0.9, 1.1), (0.0, 1e-300), (0.0, 1e300)],
+        "log" | "log2" | "log10" => &[(0.0, 4.0), (0.9, 1.1), (0.0, 1e-300), (0.0, 1e300)],
         "log1p" => &[(-1.0, 4.0), (-1e-3, 1e-3), (-1e-9, 1e-9), (0.0, 1e20)],
         "expm1" => &[(-40.0, 710.0), (-1.0, 1.0), (-1e-3, 1e-3), (-1e-9, 1e-9)],
         "sin" | "cos" => &[(-10.0, 10.0), (-1.0, 1.0), (-1e5, 1e5), (-1e22, 1e22), (-1e-6, 1e-6)],
@@ -63,7 +64,7 @@ fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
         let got_portable = || {
             use fast_libm::portable as p;
             match name {
-                "exp" => p::exp(x), "log" => p::log(x), "log2" => p::log2(x), "pow" => p::pow(x, y), "log1p" => p::log1p(x),
+                "exp" => p::exp(x), "log" => p::log(x), "log2" => p::log2(x), "log10" => p::log10(x), "pow" => p::pow(x, y), "log1p" => p::log1p(x),
                 "expm1" => p::expm1(x), "sin" => p::sin(x), "cos" => p::cos(x),
                 "lgamma" => p::lgamma(if x < 0.0 && x.abs() >= f64::from_bits(0x3b90_0000_0000_0000) { -x } else { x }),
                 _ => unreachable!(),
@@ -74,6 +75,7 @@ fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
                 "exp" => (fast_libm::exp(x), sys::exp(x)),
                 "log" => (fast_libm::log(x), sys::log(x)),
                 "log2" => (fast_libm::log2(x), sys::log2(x)),
+                "log10" => (fast_libm::log10(x), sys::log10(x)),
                 "pow" => (fast_libm::pow(x, y), sys::pow(x, y)),
                 "log1p" => (fast_libm::log1p(x), sys::log1p(x)),
                 "expm1" => (fast_libm::expm1(x), sys::expm1(x)),
@@ -120,7 +122,7 @@ fn main() {
     let name = a.get(1).map(|s| s.as_str()).unwrap_or("all");
     let n = (a.get(2).and_then(|s| s.parse::<f64>().ok()).unwrap_or(1.0) * 1e6) as u64;
     let mut rng = Rng(a.get(3).and_then(|s| s.parse().ok()).unwrap_or(0x9e37_79b9_7f4a_7c15));
-    let names: Vec<&str> = if name == "all" { vec!["exp", "log", "log2", "pow", "log1p", "expm1", "sin", "cos", "lgamma"] } else { vec![name] };
+    let names: Vec<&str> = if name == "all" { vec!["exp", "log", "log2", "log10", "pow", "log1p", "expm1", "sin", "cos", "lgamma"] } else { vec![name] };
     let portable = a.get(4).map(|s| s == "portable").unwrap_or(false);
     if portable { println!("the portable path (as on a processor without FMA)"); }
     let bad: u64 = names.iter().map(|f| run(f, n, &mut rng, portable)).sum();

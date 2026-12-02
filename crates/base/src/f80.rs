@@ -38,6 +38,13 @@ impl F80 {
     const NAN: F80 = F80 { kind: Kind::Nan, neg: true, exp: 0, man: 1 << 51 };
     fn inf(neg: bool) -> F80 { F80 { kind: Kind::Inf, neg, exp: 0, man: 0 } }
 
+    /// The finite value `man * 2^(exp - 63)`, for a significand with its leading bit set: a
+    /// long double from its two fields (`exp` is the exponent of the leading bit).
+    pub fn from_parts(neg: bool, man: u64, exp: i32) -> F80 {
+        assert!(man >> 63 == 1, "F80::from_parts: the leading bit of the significand must be set");
+        F80 { kind: Kind::Finite, neg, exp, man }
+    }
+
     pub fn from_f64(x: f64) -> F80 {
         let bits = x.to_bits();
         let neg = bits >> 63 == 1;

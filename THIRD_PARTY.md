@@ -32,6 +32,12 @@ for operation. This file lists, per part, the files that were followed. (Taken f
   (`La_solve`, `La_chol2inv`), `src/library/base/R/solve.R`, `diag.R`, `qr.R`, `chol.R`,
   `eigen.R`.
 
+`crates/rstats/src/text.rs` follows `src/main/format.c` (`scientific`, `formatReal`,
+`encodeReal`), `src/library/base/R/merge.R`, and R's ordering of character vectors, which R
+takes from the ICU library: the order of the printable ASCII characters in the Unicode
+collation (CLDR root) was read from R's own output (`tests/fixtures/text_names.txt`), not
+from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` returned.
+
 ## Reference BLAS and LAPACK (modified BSD; University of Tennessee, University of California Berkeley, University of Colorado Denver, NAG Ltd.)
 
 * `crates/rstats/src/linalg/blas.rs`, `lapack.rs`: of the BLAS `ddot`, `daxpy`, `dscal`,
@@ -62,8 +68,8 @@ for operation. This file lists, per part, the files that were followed. (Taken f
   of Arm).
 * `crates/libm/src/sin.rs` and `sin_tables.rs`: `sysdeps/ieee754/dbl-64/s_sin.c`, `usncs.h`,
   `sincostab.c`, `branred.c`, `branred.h` (the IBM Accurate Mathematical Library).
-* `crates/libm/src/log1p.rs`, `expm1.rs`, `lgamma.rs`: `sysdeps/ieee754/dbl-64/s_log1p.c`,
-  `s_expm1.c`, `e_lgamma_r.c`, which come from Sun's fdlibm and carry its notice:
+* `crates/libm/src/log1p.rs`, `expm1.rs`, `lgamma.rs`, `log10.rs`: `sysdeps/ieee754/dbl-64/s_log1p.c`,
+  `s_expm1.c`, `e_lgamma_r.c`, `e_log10.c`, which come from Sun's fdlibm and carry its notice:
 
   > Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
   >
