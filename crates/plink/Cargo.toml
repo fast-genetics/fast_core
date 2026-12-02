@@ -1,0 +1,8 @@
+[package]
+name = "fast_plink"
+description = "fast_core: a PLINK 1 binary fileset as PLINK 1.9 loads it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true

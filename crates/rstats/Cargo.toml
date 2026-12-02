@@ -1,0 +1,11 @@
+[package]
+name = "fast_rstats"
+description = "fast_core: R's statistics and linear algebra (reference BLAS and LAPACK) in R's order"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }
