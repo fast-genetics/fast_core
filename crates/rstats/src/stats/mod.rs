@@ -16,6 +16,7 @@ pub mod density;
 pub mod fft;
 pub mod lm;
 pub mod optim;
+pub mod optimize;
 pub mod order;
 pub mod summary;
 
@@ -23,9 +24,10 @@ pub use approx::approx;
 pub use cov::{cor, cor_matrix, cov, cov_matrix, sd, var, Use};
 pub use density::{bw_nrd0, density, density_again, Bandwidth, Density, DensityWork};
 pub use lm::{lm, lm_fit, lm_one_pass, lm_wfit, predict_lm, summary_lm, Lm, Predict, Qr, SummaryLm};
+pub use optimize::{brent_fmin, optim_brent, optimize, optimize_tol, Optimize};
 pub use optim::{optim_nelder_mead, optim_nelder_mead_wide, optimhess, Optim, OptimControl, Threads};
 pub use order::{iqr, mad, median, order, quantile7, sort};
-pub use summary::{col_means, col_sums, cumsum, max, mean, mean_na_rm, min, range, row_means, row_sums, sum, weighted_mean, which_max, which_min};
+pub use summary::{col_means, col_sums, cumsum, max, mean, mean_na_rm, min, prod, range, row_means, row_sums, sum, weighted_mean, which_max, which_min};
 
 /// A value together with the warnings R gave while computing it, in their order.
 #[derive(Clone, Debug, PartialEq)]

@@ -54,10 +54,62 @@ impl Rng {
         Rng { mt, mti: N }
     }
 
+    /// The kind code of R's default generator in `.Random.seed[1]`: Mersenne-Twister (3),
+    /// Inversion (4), Rejection (1).
+    pub const KIND_DEFAULT: i32 = 10403;
+
+    /// The generator in the state of `.Random.seed` (as R's GetRNGstate and FixupSeeds read
+    /// it): the kind code, the position and the 624 words. A position of 0 becomes 624; one of
+    /// 625 makes R reseed with 4357 at the next draw. Refused: a negative position (R then reads
+    /// outside its state), what R answers by seeding from the clock (a missing or invalid kind
+    /// code, a vector of length 1, 624 words that are all zero), and other generators.
+    pub fn from_random_seed(seed: &[i32]) -> Result<Rng, String> {
+        let code = *seed.first().ok_or("'.Random.seed' is empty: R would seed from the clock (not ported)")?;
+        if code == i32::MIN || !(0..=11000).contains(&code) {
+            return Err("'.Random.seed[1]' is not a valid integer: R would ignore it and seed from the clock (not ported)".into());
+        }
+        if code != Rng::KIND_DEFAULT {
+            return Err(format!("'.Random.seed[1]' is {code}: only R's default generator (10403: Mersenne-Twister, Inversion, Rejection) is ported"));
+        }
+        if seed.len() == 1 { return Err("'.Random.seed' has length 1: R would seed from the clock (not ported)".into()); }
+        if seed.len() < N + 2 { return Err("'.Random.seed' has wrong length".into()); }
+        let mut mt = [0u32; N];
+        for (w, &v) in mt.iter_mut().zip(&seed[2..N + 2]) { *w = v as u32; }
+        if mt.iter().all(|&w| w == 0) { return Err("'.Random.seed' holds only zeros: R would seed from the clock (not ported)".into()); }
+        // FixupSeeds sees the position as unsigned (Int32 is `unsigned int`), so only 0 is
+        // replaced; MT_genrand then reads it into a signed int, and from a negative position R
+        // reads words from before its state array: not defined, not ported
+        if seed[1] < 0 { return Err("'.Random.seed[2]' is negative: R would read outside its state (not ported)".into()); }
+        let mti = if seed[1] == 0 { N } else { seed[1] as usize };
+        Ok(Rng { mt, mti })
+    }
+
+    /// `.Random.seed` of this state: the kind code, the position and the 624 words.
+    pub fn random_seed(&self) -> Vec<i32> {
+        let mut out = Vec::with_capacity(N + 2);
+        out.push(Rng::KIND_DEFAULT);
+        out.push(self.mti as i32);
+        out.extend(self.mt.iter().map(|&w| w as i32));
+        out
+    }
+
+    /// MT_sgenrand(seed): the initialisation R falls back on when the position is 625.
+    fn sgenrand(&mut self, mut seed: u32) {
+        for i in 0..N {
+            self.mt[i] = seed & 0xffff0000;
+            seed = seed.wrapping_mul(69069).wrapping_add(1);
+            self.mt[i] |= (seed & 0xffff0000) >> 16;
+            seed = seed.wrapping_mul(69069).wrapping_add(1);
+        }
+        self.mti = N;
+    }
+
     /// MT_genrand: the next 32 bits, as a double in [0, 1).
     fn mt_genrand(&mut self) -> f64 {
         const MAG01: [u32; 2] = [0x0, MATRIX_A];
         if self.mti >= N {
+            // a position of 625 in .Random.seed: "sgenrand() has not been called"
+            if self.mti == N + 1 { self.sgenrand(4357); }
             let mt = &mut self.mt;
             let mut y;
             let mut kk = 0;

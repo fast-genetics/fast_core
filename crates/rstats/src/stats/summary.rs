@@ -8,6 +8,7 @@
 use super::Warned;
 use crate::linalg::Matrix;
 use fast_base::f80::F80;
+use fast_base::ld;
 use fast_base::{is_na, NA_REAL};
 
 /// The end of `rsum`: a long double beyond the range of doubles is an infinity, even where
@@ -19,13 +20,16 @@ fn sum_to_f64(s: F80) -> f64 {
 }
 
 /// `sum(x)` and `sum(x, na.rm = TRUE)` of doubles.
-pub fn sum(x: &[f64], na_rm: bool) -> f64 {
-    let mut s = F80::ZERO;
-    for &v in x {
-        if !na_rm || !v.is_nan() { s = s.add(F80::from_f64(v)); }
-    }
-    sum_to_f64(s)
+pub fn sum(x: &[f64], na_rm: bool) -> f64 { sum_to_f64(ld::sum(&kept(x, na_rm))) }
+
+/// The values R's loop takes: all of them, or those that are not NaN with `na.rm`.
+fn kept(x: &[f64], na_rm: bool) -> std::borrow::Cow<'_, [f64]> {
+    if na_rm && x.iter().any(|v| v.is_nan()) { std::borrow::Cow::Owned(x.iter().copied().filter(|v| !v.is_nan()).collect()) } else { std::borrow::Cow::Borrowed(x) }
 }
+
+/// `prod(x)` and `prod(x, na.rm = TRUE)` of doubles (`rprod`): the product in long double, with
+/// the range of the 80-bit format (`F80::mul_x87`), then Inf beyond the largest double.
+pub fn prod(x: &[f64], na_rm: bool) -> f64 { sum_to_f64(ld::prod(&kept(x, na_rm))) }
 
 /// `mean(x)` of doubles (`real_mean`): the sum in long double divided by n, then a second
 /// pass that adds the mean of the residuals; when the sum overflows, the terms are divided
@@ -33,8 +37,7 @@ pub fn sum(x: &[f64], na_rm: bool) -> f64 {
 pub fn mean(x: &[f64]) -> f64 {
     let n = x.len();
     let nl = F80::from_f64(n as f64);
-    let mut s = F80::ZERO;
-    for &v in x { s = s.add(F80::from_f64(v)); }
+    let mut s = ld::sum(x);
     let finite_s = s.to_f64().is_finite();
     if finite_s {
         s = s.div(nl);
@@ -44,8 +47,7 @@ pub fn mean(x: &[f64]) -> f64 {
         for &v in x { s = s.add(F80::from_f64(v / n as f64)); }
     }
     if finite_s && s.to_f64().is_finite() {
-        let mut t = F80::ZERO;
-        for &v in x { t = t.add(F80::from_f64(v).sub(s)); }
+        let t = ld::sum_minus(x, s);
         s = s.add(t.div(nl));
     } else if s.to_f64().is_finite() {
         let mut t = F80::ZERO;
@@ -64,12 +66,8 @@ pub fn mean_na_rm(x: &[f64]) -> f64 {
 /// `cumsum(x)`. From the first NaN on every element is NaN, and from the first NA on (or
 /// the first NA after a NaN) every element is NA.
 pub fn cumsum(x: &[f64]) -> Vec<f64> {
-    let mut s = F80::ZERO;
-    let mut out = Vec::with_capacity(x.len());
-    for &v in x {
-        s = s.add(F80::from_f64(v));
-        out.push(s.to_f64());
-    }
+    let mut out = vec![0.0; x.len()];
+    let s = ld::cumsum(x, &mut out);
     if s.is_nan() {
         let (mut has_na, mut has_nan) = (false, false);
         for (i, &v) in x.iter().enumerate() {

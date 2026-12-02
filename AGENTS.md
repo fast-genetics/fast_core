@@ -4,9 +4,10 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.2.0` released; `v0.3.0` adds `log10` and `fast_rstats::text` (for coloc_fast).** The crates `base`, `rlib`, `rstats`
-and the panel reader of `plink`, taken from mr_fast at commit `15666e7`, and `libm` (glibc's
-maths functions, so that every platform gives the same bits). No tool uses the library yet. The plan
+**State: `v0.3.0` released (it added `log10` and `fast_rstats::text`, for coloc_fast); `v0.4.0`
+in preparation.** The crates `base`, `rlib`, `rstats` and the panel reader of `plink`, taken
+from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every platform
+gives the same bits); `tabix`, taken from susie_fast. No tool uses the library yet. The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
@@ -41,10 +42,11 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 
 | Crate | Holds | Its answer key |
 |---|---|---|
-| `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`), x86-64's NaN results (`x86`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`) |
+| `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`) and its loops on the x87 unit (`ld`), x86-64's NaN results (`x86`), data.table's `fread` reading of numbers in two versions (`fread`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`); `tests/fixtures/fread_double.tsv`, from data.table 1.14.10 and 1.18.6.1 (`validation/fread/make_key.R`) |
 | `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `lgamma` as built for x86-64 with FMA | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`) |
 | `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
 | `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
+| `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | none of its own yet; `tests/panel.rs` compares the plain and the fast loader |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
@@ -53,6 +55,8 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
 
 * The order of floating-point operations is part of the result. Do not reorder a sum, replace
   a division by a multiplication, let the compiler fuse a multiply and an add, or link a BLAS.
+* A routine that follows another version of its original gets its own function beside the
+  first, named by the version (`fread::Version`), with its own key.
 * Nothing calls the platform's maths library: not `f64::exp`, `ln`, `ln_1p`, `exp_m1`,
   `powf`, `sin`, `cos`, `log2` or any other function of `f64` that is not exact (`sqrt`,
   `abs`, `floor` and the like are). Use `fast_libm` (`use fast_libm::Glibc;` gives
@@ -66,8 +70,11 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
 * A tool takes a routine from here only when its own whole answer key stays identical with
   it; where the tool's copy and the library's differ, the difference is found and written
   down first (issue 19).
-* **Releasing:** a tag `vX.Y.Z` on a commit that CI has tested, with a GitHub release that
-  says what was added. A new routine raises the minor version. Tools depend on the tag.
+* **Releasing:** raise the version in `Cargo.toml` and write `docs/releases/vX.Y.Z.md` (what
+  was added, and any result that changes) in the pull request. When it is merged and every
+  test has passed on `main`, CI (`release` in `ci.yml`) tags the merge commit `vX.Y.Z` and
+  publishes the release with those notes; nobody makes a tag by hand. A new routine raises the
+  minor version. Tools depend on the tag.
 
 ## What must never be written here
 

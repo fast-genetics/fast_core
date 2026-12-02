@@ -92,7 +92,9 @@ impl F80 {
     /// The NaN an operation returns when at least one operand is a NaN, by the rules of the
     /// x87 unit. A signalling NaN (R's NA is one: its quiet bit is clear) comes back quiet with
     /// its payload. Of a quiet and a signalling NaN the quiet one is returned, of two of the
-    /// same kind the one with the larger significand. This is why `sum(c(NaN, NA))` is NaN
+    /// same kind the one with the larger significand, and of two with the same significand the
+    /// positive one (so the negative default NaN of Inf - Inf, met by R's NaN, gives R's). This
+    /// is why `sum(c(NaN, NA))` is NaN
     /// and `sum(c(NA, NaN))` is NA in R on this platform.
     fn nan_of(a: F80, b: F80) -> F80 {
         const QUIET: u64 = 1 << 51;
@@ -102,8 +104,12 @@ impl F80 {
             (false, true) => quiet(b),
             _ => {
                 let (qa, qb) = (a.man & QUIET != 0, b.man & QUIET != 0);
+                let (ma, mb) = (a.man | QUIET, b.man | QUIET);
                 if qa != qb { if qa { a } else { b } }
-                else if (a.man | QUIET) >= (b.man | QUIET) { quiet(a) } else { quiet(b) }
+                else if ma != mb { if ma > mb { quiet(a) } else { quiet(b) } }
+                // the same significand: the x87 unit returns the positive one (checked on the
+                // unit itself, crates/base/tests/ld.rs)
+                else if a.neg && !b.neg { quiet(b) } else { quiet(a) }
             }
         }
     }
@@ -211,6 +217,71 @@ impl F80 {
         let rem = (wide << 2) - t * t;
         let bit = (rem > t) as u128;
         finish(false, (t << 1) | bit, bit == 1 || rem != 0, e / 2 - 2)
+    }
+
+    /// An unsigned integer, exactly (64 bits fit the significand): C's `(long double)u`.
+    pub fn from_u64(v: u64) -> F80 {
+        if v == 0 { return F80::ZERO; }
+        finish(false, v as u128, false, 0)
+    }
+
+    /// The value of an x87 register image: the 64-bit significand with its explicit integer
+    /// bit, and the sign with the 15-bit exponent (biased by 16383). For constants that a C
+    /// compiler stores as `long double` (data.table's powers of ten). A NaN keeps the top 52
+    /// bits of its fraction as the payload a double would carry.
+    pub fn from_x87(man: u64, sign_exp: u16) -> F80 {
+        let neg = sign_exp >> 15 == 1;
+        let e = (sign_exp & 0x7fff) as i32;
+        if e == 0x7fff {
+            return if man << 1 == 0 { F80::inf(neg) } else { F80 { kind: Kind::Nan, neg, exp: 0, man: (man >> 11) & 0x000F_FFFF_FFFF_FFFF } };
+        }
+        if man == 0 { return F80 { kind: Kind::Zero, neg, exp: 0, man: 0 }; }
+        // a normal number has the integer bit set; a denormal is man × 2^(1 − 16383 − 63)
+        if e == 0 || man >> 63 == 0 { return finish(neg, man as u128, false, (if e == 0 { 1 } else { e }) - 16383 - 63); }
+        F80 { kind: Kind::Finite, neg, exp: e - 16383, man }
+    }
+
+    /// The x87 register image of this value (the inverse of `from_x87`): the significand with
+    /// its integer bit, and the sign with the biased exponent. A NaN carries its double payload
+    /// in the top 52 bits of the fraction, as the x87 unit loads a double NaN.
+    pub fn to_x87(self) -> (u64, u16) {
+        let sign = (self.neg as u16) << 15;
+        match self.kind {
+            Kind::Zero => (0, sign),
+            Kind::Inf => (1 << 63, sign | 0x7fff),
+            Kind::Nan => ((1 << 63) | (self.man << 11), sign | 0x7fff),
+            Kind::Finite => {
+                let biased = self.exp + 16383;
+                if biased >= 1 { (self.man, sign | biased as u16) } else { (self.man >> (1 - biased) as u32, sign) }
+            }
+        }
+    }
+
+    /// `a * b` as the x87 unit computes it, within the range of the 80-bit format: a result
+    /// above it is infinite, one below 2^-16382 is rounded once, from the exact product, to the
+    /// format's denormals (multiples of 2^-16445) or to zero. `mul` leaves the exponent
+    /// unbounded, which sums of doubles never need; a long product of doubles (R's `prod`) can
+    /// leave the range.
+    pub fn mul_x87(self, b: F80) -> F80 {
+        let a = self;
+        if a.kind != Kind::Finite || b.kind != Kind::Finite { return a.mul(b); }
+        let neg = a.neg != b.neg;
+        let wide = a.man as u128 * b.man as u128;
+        let bit0 = a.exp + b.exp - 126;
+        let top = bit0 + (127 - wide.leading_zeros() as i32);
+        if top >= -16382 {
+            let r = finish(neg, wide, false, bit0);
+            return if r.exp > 16383 { F80::inf(neg) } else { r };
+        }
+        // denormal: keep the bits at or above 2^-16445, round to nearest even
+        let drop = -16445 - bit0;
+        if drop >= 128 { return F80 { kind: Kind::Zero, neg, exp: 0, man: 0 }; }
+        let (kept, rem, half) = if drop <= 0 { (wide << (-drop) as u32, 0u128, 1u128) }
+            else { (wide >> drop as u32, wide & ((1u128 << drop) - 1), 1u128 << (drop - 1)) };
+        let mut k = kept;
+        if drop > 0 && (rem > half || (rem == half && k & 1 == 1)) { k += 1; }
+        if k == 0 { return F80 { kind: Kind::Zero, neg, exp: 0, man: 0 }; }
+        finish(neg, k, false, -16445)
     }
 }
 

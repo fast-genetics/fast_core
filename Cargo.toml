@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink"]
+members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink", "crates/tabix"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/fast-genetics/fast_core"

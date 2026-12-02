@@ -133,3 +133,36 @@ fn sample_errors() {
     assert_eq!(rng.sample_int(f64::NAN, 1, true).unwrap_err(), "invalid first argument");
     assert_eq!(rng.sample_int(0., 0, false).unwrap(), Vec::<f64>::new());
 }
+
+/// `.Random.seed` as R 4.3.3 writes and reads it (fixtures/rng_state.tsv, made by
+/// fixtures/make_rng_state_fixtures.R): the state read from R, the 30 draws that follow and the
+/// state after them; among the states, positions 0, below 0 and 625 (R reseeds) and beyond.
+#[test]
+fn random_seed_in_and_out() {
+    let ls = lines("rng_state.tsv");
+    let mut cases = 0;
+    for c in ls.chunks(3) {
+        let ins: Vec<i32> = c[0].2.iter().map(|v| if v == "NA" { i32::MIN } else { v.parse().unwrap() }).collect();
+        let mut rng = Rng::from_random_seed(&ins).unwrap_or_else(|e| panic!("case {}: {e}", c[0].0));
+        let draws: Vec<f64> = (0..30).map(|_| rng.unif_rand()).collect();
+        assert_eq!(differ(&bits(&c[1].2), &draws), 0, "case {}: draws", c[0].0);
+        let out: Vec<i32> = c[2].2.iter().map(|v| if v == "NA" { i32::MIN } else { v.parse().unwrap() }).collect();
+        assert_eq!(rng.random_seed(), out, "case {}: .Random.seed after the draws", c[0].0);
+        cases += 1;
+    }
+    assert_eq!(cases, 24);
+    // set.seed writes the state that R writes
+    let s1: Vec<i32> = ls[0].2.iter().map(|v| v.parse().unwrap()).collect();
+    assert_eq!(Rng::set_seed(1).random_seed(), s1);
+    // what R answers by seeding from the clock, and other generators
+    let mut bad = s1.clone();
+    bad[0] = 10402;
+    assert!(Rng::from_random_seed(&bad).is_err());
+    assert!(Rng::from_random_seed(&s1[..1]).is_err());
+    assert!(Rng::from_random_seed(&s1[..300]).is_err());
+    let mut neg = s1.clone();
+    neg[1] = -3;
+    assert!(Rng::from_random_seed(&neg).is_err());
+    let zero: Vec<i32> = [10403, 624].into_iter().chain(std::iter::repeat(0).take(624)).collect();
+    assert!(Rng::from_random_seed(&zero).is_err());
+}

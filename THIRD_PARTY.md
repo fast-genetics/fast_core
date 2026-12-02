@@ -23,8 +23,8 @@ for operation. This file lists, per part, the files that were followed. (Taken f
 * `crates/rstats/src/stats/`: `src/main/summary.c`, `cum.c`, `sort.c`, `qsort-body.c`, `seq.c`;
   `src/appl/dqrdc2.f`, `dqrls.f`, `dqrsl.f`, `dqrutl.f`, `optim.c`; `src/nmath/dnorm.c`;
   `src/library/stats/src/cov.c`, `lm.c`, `massdist.c`, `fft.c`, `fourier.c`, `approx.c`,
-  `optim.c`; `src/library/stats/R/cor.R`, `sd.R`, `median.R`, `mad.R`, `quantile.R`,
-  `weighted.mean.R`, `lm.R`, `density.R`, `bandwidths.R`, `approx.R`, `optim.R`;
+  `optim.c`, `optimize.c`; `src/library/stats/R/cor.R`, `sd.R`, `median.R`, `mad.R`, `quantile.R`,
+  `weighted.mean.R`, `lm.R`, `density.R`, `bandwidths.R`, `approx.R`, `optim.R`, `optimize.R`;
   `src/library/base/R/mean.R`, `range.R`, `sort.R`. `fft.c` is R's translation of
   Singleton's mixed-radix FFT, `qsort-body.c` Singleton's CACM algorithm 347, and the
   Nelder-Mead routine is from J. C. Nash.
@@ -82,6 +82,18 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
 * The places where GCC fused a multiplication into an addition when it built glibc's FMA
   variants (`sysdeps/x86_64/fpu/multiarch`, `-mfma -mavx2`) were read from the machine code of
   Ubuntu 24.04's `libm.so.6` (package version 2.39-0ubuntu8.12).
+
+## data.table 1.14.10 and 1.18.6.1 (MPL-2.0, Matt Dowle, Arun Srinivasan and contributors)
+
+* `crates/base/src/fread.rs`: `parse_double_regular_core` of `src/fread.c` in both versions;
+  `crates/base/src/fread_tables.rs`: the constants of `src/freadLookups.h`, as GCC stores them.
+
+## susie_fast and cojo_fast (GPL-3.0-or-later, fast-genetics)
+
+* `crates/base/src/ld.rs`: the x87 loops of susie_fast's `src/ld80.rs` (commit 824f2cb).
+* `crates/tabix`: susie_fast's `src/tabix.rs` and `src/pread.rs` (commit 824f2cb), with
+  `query_with` and `first_line` of cojo_fast's `src/tabix.rs` (commit c4f188b). The `.bgz`
+  and `.tbi` files of its key were made by htslib 1.19 (MIT/Expat).
 
 ## musl (MIT)
 

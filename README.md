@@ -15,10 +15,11 @@ which order, and how each tool moves onto it is in
 
 | Crate | Directory | Holds | Answer key (bundled) |
 |---|---|---|---|
-| `fast_base` | `crates/base` | values as R holds them (with its NA), their text form with every bit, tab-separated tables, the answer-key harness (`golden`), 80-bit arithmetic in integers (`f80`), the NaN results of x86-64 on every processor (`x86`) | `f80`: 3,000 cases of 7 operations computed by the x87 unit (`validation/f80/gen.c`) |
+| `fast_base` | `crates/base` | values as R holds them (with its NA), their text form with every bit, tab-separated tables, the answer-key harness (`golden`), 80-bit arithmetic in integers (`f80`) and its loops over a vector on the x87 unit where there is one (`ld`), the NaN results of x86-64 on every processor (`x86`), data.table's `fread` reading of a decimal number in versions 1.14.10 and 1.18.6.1 (`fread`) | `f80`: 3,000 cases of 7 operations computed by the x87 unit (`validation/f80/gen.c`); `ld`: the x87 loops against `f80` on 300,000 vectors; `fread`: 8,300 numbers read by both versions of data.table (`validation/fread/make_key.R`) |
 | `fast_libm` | `crates/libm` | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos` and `lgamma` (x >= 0), as built for x86-64 with FMA, which is what R calls on the pinned platform | 41,431 results of glibc 2.39 on x86-64 with FMA (`validation/libm/gen.c`) |
-| `fast_rlib` | `crates/rlib` | R 4.3.3's generator (`set.seed`, `runif`, `rnorm`, `sample`), and of `src/nmath` the normal, t, chi-square, F, beta, gamma, binomial and Poisson functions, `gamma`, `lgamma`, `beta`, `lbeta`, R's `^`, `binom.test`, `psych::r.test` | R 4.3.3 (`tests/fixtures/make_*.R`) |
-| `fast_rstats` | `crates/rstats` | `sum`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead); `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations; and what R does with text on the way to a result (`text`): `order()` of names as ICU orders them, `as.character()` and `format()` of doubles, the rows of `merge()` and their order | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`; for `text`: 11,779 names, 41,842 numbers in three formats, 60 merges) |
+| `fast_rlib` | `crates/rlib` | R 4.3.3's generator (`set.seed`, `.Random.seed` in and out, `runif`, `rnorm`, `sample`), and of `src/nmath` the normal, t, chi-square, F, beta, gamma, binomial and Poisson functions, `gamma`, `lgamma`, `beta`, `lbeta`, R's `^`, `binom.test`, `psych::r.test` | R 4.3.3 (`tests/fixtures/make_*.R`) |
+| `fast_rstats` | `crates/rstats` | `sum`, `prod`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead and Brent), `optimize`; `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations; and what R does with text on the way to a result (`text`): `order()` of names as ICU orders them, `as.character()` and `format()` of doubles, the rows of `merge()` and their order | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`; for `text`: 11,779 names, 41,842 numbers in three formats, 60 merges) |
+| `fast_tabix` | `crates/tabix` | windows of a bgzip-compressed, tabix-indexed table: the lines `tabix` prints; a truncated table, an index of another table and a damaged block are errors | 4,000 windows of two tables as htslib 1.19 prints them (`validation/tabix/make_key.py`) |
 | `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | none of its own yet: the plain loader against the fast one (`tests/panel.rs`); against PLINK 1.9 only through mr_fast's key of clumping and of the LD matrix |
 
 Each crate's tests compare every bit of every number with the stored output of the original
@@ -26,7 +27,8 @@ Each crate's tests compare every bit of every number with the stored output of t
 NA apart from NaN). Every number in the fixtures is written with all its bits.
 
 The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) at commit
-`15666e7`, where they were written and validated; the computations are those of that commit.
+`15666e7`, where they were written and validated; `fast_tabix` and the x87 loops of `ld` from
+[susie_fast](https://github.com/fast-genetics/susie_fast) (commit `824f2cb`).
 
 ## Pinned originals
 
@@ -36,6 +38,9 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
   maths functions (as on every x86-64 processor of the last ten years); the same code that
   glibc runs on Linux arm64.
 * PLINK 1.9, v1.90b7.2 64-bit (11 Dec 2023), the Ubuntu 24.04 package `plink1.9`.
+* data.table 1.14.10 (the Ubuntu 24.04 package `r-cran-data.table`) and 1.18.6.1 (built from
+  CRAN's source), each with Ubuntu 24.04's GCC 13.
+* htslib 1.19 (the Ubuntu 24.04 package `tabix`).
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
 `container/original/Dockerfile` describes this installation.
