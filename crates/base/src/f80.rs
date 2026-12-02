@@ -85,7 +85,9 @@ impl F80 {
     /// The NaN an operation returns when at least one operand is a NaN, by the rules of the
     /// x87 unit. A signalling NaN (R's NA is one: its quiet bit is clear) comes back quiet with
     /// its payload. Of a quiet and a signalling NaN the quiet one is returned, of two of the
-    /// same kind the one with the larger significand. This is why `sum(c(NaN, NA))` is NaN
+    /// same kind the one with the larger significand, and of two with the same significand the
+    /// positive one (so the negative default NaN of Inf - Inf, met by R's NaN, gives R's). This
+    /// is why `sum(c(NaN, NA))` is NaN
     /// and `sum(c(NA, NaN))` is NA in R on this platform.
     fn nan_of(a: F80, b: F80) -> F80 {
         const QUIET: u64 = 1 << 51;
@@ -95,8 +97,12 @@ impl F80 {
             (false, true) => quiet(b),
             _ => {
                 let (qa, qb) = (a.man & QUIET != 0, b.man & QUIET != 0);
+                let (ma, mb) = (a.man | QUIET, b.man | QUIET);
                 if qa != qb { if qa { a } else { b } }
-                else if (a.man | QUIET) >= (b.man | QUIET) { quiet(a) } else { quiet(b) }
+                else if ma != mb { if ma > mb { quiet(a) } else { quiet(b) } }
+                // the same significand: the x87 unit returns the positive one (checked on the
+                // unit itself, crates/base/tests/ld.rs)
+                else if a.neg && !b.neg { quiet(b) } else { quiet(a) }
             }
         }
     }
@@ -226,6 +232,22 @@ impl F80 {
         // a normal number has the integer bit set; a denormal is man × 2^(1 − 16383 − 63)
         if e == 0 || man >> 63 == 0 { return finish(neg, man as u128, false, (if e == 0 { 1 } else { e }) - 16383 - 63); }
         F80 { kind: Kind::Finite, neg, exp: e - 16383, man }
+    }
+
+    /// The x87 register image of this value (the inverse of `from_x87`): the significand with
+    /// its integer bit, and the sign with the biased exponent. A NaN carries its double payload
+    /// in the top 52 bits of the fraction, as the x87 unit loads a double NaN.
+    pub fn to_x87(self) -> (u64, u16) {
+        let sign = (self.neg as u16) << 15;
+        match self.kind {
+            Kind::Zero => (0, sign),
+            Kind::Inf => (1 << 63, sign | 0x7fff),
+            Kind::Nan => ((1 << 63) | (self.man << 11), sign | 0x7fff),
+            Kind::Finite => {
+                let biased = self.exp + 16383;
+                if biased >= 1 { (self.man, sign | biased as u16) } else { (self.man >> (1 - biased) as u32, sign) }
+            }
+        }
     }
 
     /// `a * b` as the x87 unit computes it, within the range of the 80-bit format: a result

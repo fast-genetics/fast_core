@@ -6,6 +6,7 @@
 pub mod f80;
 pub mod fread;
 pub mod golden;
+pub mod ld;
 pub mod table;
 pub mod value;
 pub mod x86;
