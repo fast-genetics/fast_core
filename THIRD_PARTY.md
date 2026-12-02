@@ -58,7 +58,8 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `populate_id_htable`, `scan_double`, `scan_doublex`), `plink_data.c` (`load_bim`,
   `load_fam`), `plink_filter.c` (`calc_freqs_and_hwe`, for the allele PLINK counts),
   `plink_misc.c` (`calc_plink_maxsnp`), `plink.c` (the checks of the `.bed` file,
-  `calc_marker_reverse_bin`).
+  `calc_marker_reverse_bin`). The answer key of the panel (`crates/plink/tests/fixtures/panel_key`)
+  holds what PLINK 1.9 v1.90b7.2 writes for synthetic filesets.
 
 ## glibc 2.39 (LGPL-2.1 or later, the Free Software Foundation and contributors)
 

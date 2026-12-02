@@ -1,0 +1,1 @@
+Error: Line 21 of .bim file has fewer tokens than expected.

@@ -380,6 +380,8 @@ impl Panel {
     pub fn n_lines(&self) -> usize { self.n_lines }
     pub fn n_samples(&self) -> usize { self.n_samples }
     pub fn founder_ct(&self) -> usize { self.founder_ct }
+    /// Whether sample `s` (in the order of the `.fam` file) is a founder, as PLINK decides it.
+    pub fn is_founder(&self, s: usize) -> bool { self.founder[s / 64] >> (s % 64) & 1 == 1 }
     /// (males, females, samples of ambiguous sex) of the `.fam` file.
     pub fn sex_counts(&self) -> (usize, usize, usize) { self.sex }
     /// A sample without sex has a phenotype in the `.fam` file: PLINK then warns that it
