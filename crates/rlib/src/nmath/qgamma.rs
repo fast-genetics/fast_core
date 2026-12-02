@@ -8,6 +8,7 @@ use super::gamma::lgammafn;
 use super::pgamma::{dgamma, lgamma1p, pgamma, pgamma_raw};
 use super::pnorm::qnorm;
 use super::{nan_in, pow, DBL_MIN, M_LN2};
+use fast_libm::Glibc;
 
 /// qchisq_appr(p, nu, g = lgamma(nu/2), lower_tail, log_p, tol): the starting value.
 fn qchisq_appr(p: f64, nu: f64, g: f64, lower_tail: bool, log_p: bool, tol: f64) -> f64 {
@@ -25,15 +26,15 @@ fn qchisq_appr(p: f64, nu: f64, g: f64, lower_tail: bool, log_p: bool, tol: f64)
     let mut p1 = dt_log(lower_tail, log_p, p);
     if nu < (-1.24) * p1 {
         // for small chi-squared
-        let lgam1pa = if alpha < 0.5 { lgamma1p(alpha) } else { alpha.ln() + g };
-        ch = ((lgam1pa + p1) / alpha + M_LN2).exp();
+        let lgam1pa = if alpha < 0.5 { lgamma1p(alpha) } else { alpha.glibc_ln() + g };
+        ch = ((lgam1pa + p1) / alpha + M_LN2).glibc_exp();
     } else if nu > 0.32 {
         // Wilson and Hilferty estimate
         let x = qnorm(p, 0., 1., lower_tail, log_p);
         p1 = 2. / (9. * nu);
         ch = nu * pow(x * p1.sqrt() + 1. - p1, 3.);
         // approximation for p tending to 1
-        if ch > 2.2 * nu + 6. { ch = -2. * (dt_clog(lower_tail, log_p, p) - c * (0.5 * ch).ln() + g); }
+        if ch > 2.2 * nu + 6. { ch = -2. * (dt_clog(lower_tail, log_p, p) - c * (0.5 * ch).glibc_ln() + g); }
     } else {
         // nu <= 0.32, small p
         ch = 0.4;
@@ -43,7 +44,7 @@ fn qchisq_appr(p: f64, nu: f64, g: f64, lower_tail: bool, log_p: bool, tol: f64)
             p1 = 1. / (1. + ch * (C7 + ch));
             let p2 = ch * (C9 + ch * (C8 + ch));
             let t = -0.5 + (C7 + 2. * ch) * p1 - (C9 + ch * (C10 + 3. * ch)) / p2;
-            ch -= (1. - (a + 0.5 * ch).exp() * p2 * p1) / t;
+            ch -= (1. - (a + 0.5 * ch).glibc_exp() * p2 * p1) / t;
             if !((q - ch).abs() > tol * ch.abs()) { break; }
         }
     }
@@ -113,7 +114,7 @@ pub fn qgamma(p: f64, alpha: f64, scale: f64, lower_tail: bool, log_p: bool) -> 
                 max_it_newton = 27;
                 break 'phase2;
             }
-            let t = p2 * (alpha * M_LN2 + g + p1 - c * ch.ln()).exp();
+            let t = p2 * (alpha * M_LN2 + g + p1 - c * ch.glibc_ln()).glibc_exp();
             let b = t / ch;
             let a = 0.5 * t - b * c;
             let s1 = (210. + a * (140. + a * (105. + a * (84. + a * (70. + 60. * a))))) * I420;
@@ -133,7 +134,7 @@ pub fn qgamma(p: f64, alpha: f64, scale: f64, lower_tail: bool, log_p: bool) -> 
     let mut x = 0.5 * scale * ch;
     if max_it_newton != 0 {
         if !log_p {
-            p = p.ln();
+            p = p.glibc_ln();
             log_p = true;
         }
         if x == 0. {
@@ -151,7 +152,7 @@ pub fn qgamma(p: f64, alpha: f64, scale: f64, lower_tail: bool, log_p: bool) -> 
             if p1.abs() < (EPS_N * p).abs() { break; }
             g = dgamma(x, alpha, scale, log_p);
             if g == d0(log_p) { break; }
-            let mut t = if log_p { p1 * (p_ - g).exp() } else { p1 / g };
+            let mut t = if log_p { p1 * (p_ - g).glibc_exp() } else { p1 / g };
             t = if lower_tail { x - t } else { x + t };
             p_ = pgamma(t, alpha, scale, lower_tail, log_p);
             if (p_ - p).abs() > p1.abs() || (i > 1 && (p_ - p).abs() == p1.abs()) { break; }

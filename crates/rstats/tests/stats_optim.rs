@@ -6,6 +6,7 @@
 mod stats_fixture;
 use fast_rstats::stats::{self, sum, OptimControl};
 use stats_fixture::{run, Out};
+use fast_libm::Glibc;
 
 fn sq(a: f64) -> f64 { a * a }
 fn objective(name: &str, x: &[f64]) -> f64 {
@@ -22,8 +23,8 @@ fn objective(name: &str, x: &[f64]) -> f64 {
         "wall" => if x[0] < 0.0 { f64::NAN } else { sq(x[0] - 0.25) + sq(x[1] - 1.0) + x[0] * x[1] },
         "flat" => 3.5,
         "steps" => sq(x[0].floor()) + sq((x[1] * 2.0).floor()) + 1.0,
-        "expsum" => x[0].exp() + (-x[0]).exp() + (0.5 * x[1]).exp() + (-0.25 * x[1]).exp() + x[0] * x[1] * 0.1,
-        "logcos" => (1.0 + x[0] * x[0]).ln() + (1.0 - x[1].cos()) + 0.01 * x[1] * x[1],
+        "expsum" => x[0].glibc_exp() + (-x[0]).glibc_exp() + (0.5 * x[1]).glibc_exp() + (-0.25 * x[1]).glibc_exp() + x[0] * x[1] * 0.1,
+        "logcos" => (1.0 + x[0] * x[0]).glibc_ln() + (1.0 - x[1].glibc_cos()) + 0.01 * x[1] * x[1],
         "negpeak" => -1.0 / (1.0 + sq(x[0] - 0.5) + 2.0 * sq(x[1] + 0.25)),
         "tiny" => 2f64.powi(-600) * (sq(x[0] - 1.0) + sq(x[1] - 2.0)),
         "huge" => 2f64.powi(600) * (sq(x[0] - 1.0) + sq(x[1] - 2.0)) + 2f64.powi(640),

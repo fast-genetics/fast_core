@@ -5,6 +5,7 @@
 
 use super::dpq::{d0, d1, dt0, dt1, dt_civ, dt_qiv};
 use super::{ldexp, nan_in, r_forceint, DBL_EPSILON, DBL_MAX, M_1_SQRT_2PI, M_2PI, M_LN2, M_LN_SQRT_2PI, M_SQRT2, M_SQRT_32};
+use fast_libm::Glibc;
 
 /// pnorm(x, mean, sd, lower_tail, log_p).
 pub fn pnorm(x: f64, mu: f64, sigma: f64, lower_tail: bool, log_p: bool) -> f64 {
@@ -48,12 +49,12 @@ pub fn pnorm_both(x: f64, i_tail: i32, log_p: bool) -> (f64, f64) {
         let xsq = ldexp(ldexp(xx, 4).trunc(), -4);
         let del = (xx - xsq) * (xx + xsq);
         if log_p {
-            *cum = (-xsq * ldexp(xsq, -1)) - ldexp(del, -1) + temp.ln();
+            *cum = (-xsq * ldexp(xsq, -1)) - ldexp(del, -1) + temp.glibc_ln();
             if (lower && x > 0.) || (upper && x <= 0.) {
-                *ccum = (-(-xsq * ldexp(xsq, -1)).exp() * (-ldexp(del, -1)).exp() * temp).ln_1p();
+                *ccum = (-(-xsq * ldexp(xsq, -1)).glibc_exp() * (-ldexp(del, -1)).glibc_exp() * temp).glibc_ln_1p();
             }
         } else {
-            *cum = (-xsq * ldexp(xsq, -1)).exp() * (-ldexp(del, -1)).exp() * temp;
+            *cum = (-xsq * ldexp(xsq, -1)).glibc_exp() * (-ldexp(del, -1)).glibc_exp() * temp;
             *ccum = 1.0 - *cum;
         }
     };
@@ -76,8 +77,8 @@ pub fn pnorm_both(x: f64, i_tail: i32, log_p: bool) -> (f64, f64) {
         if lower { cum = 0.5 + temp; }
         if upper { ccum = 0.5 - temp; }
         if log_p {
-            if lower { cum = cum.ln(); }
-            if upper { ccum = ccum.ln(); }
+            if lower { cum = cum.glibc_ln(); }
+            if upper { ccum = ccum.glibc_ln(); }
         }
     } else if y <= M_SQRT_32 {
         // 0.674.. < |x| <= sqrt(32)
@@ -158,7 +159,7 @@ pub fn qnorm(p: f64, mu: f64, sigma: f64, lower_tail: bool, log_p: bool) -> f64 
         let lp = if log_p && ((lower_tail && q <= 0.) || (!lower_tail && q > 0.)) {
             p
         } else {
-            (if q > 0. { dt_civ(lower_tail, log_p, p) } else { p_ }).ln()
+            (if q > 0. { dt_civ(lower_tail, log_p, p) } else { p_ }).glibc_ln()
         };
         r = (-lp).sqrt();
         if r <= 5. {
@@ -194,16 +195,16 @@ pub fn qnorm(p: f64, mu: f64, sigma: f64, lower_tail: bool, log_p: bool) -> f64 
             val = r * M_SQRT2;
         } else {
             let s2 = -ldexp(lp, 1);
-            let mut x2 = s2 - (M_2PI * s2).ln();
+            let mut x2 = s2 - (M_2PI * s2).glibc_ln();
             if r < 36000. {
-                x2 = s2 - (M_2PI * x2).ln() - 2. / (2. + x2);
+                x2 = s2 - (M_2PI * x2).glibc_ln() - 2. / (2. + x2);
                 if r < 840. {
-                    x2 = s2 - (M_2PI * x2).ln() + 2. * (-(1. - 1. / (4. + x2)) / (2. + x2)).ln_1p();
+                    x2 = s2 - (M_2PI * x2).glibc_ln() + 2. * (-(1. - 1. / (4. + x2)) / (2. + x2)).glibc_ln_1p();
                     if r < 109. {
-                        x2 = s2 - (M_2PI * x2).ln() + 2. * (-(1. - (1. - 5. / (6. + x2)) / (4. + x2)) / (2. + x2)).ln_1p();
+                        x2 = s2 - (M_2PI * x2).glibc_ln() + 2. * (-(1. - (1. - 5. / (6. + x2)) / (4. + x2)) / (2. + x2)).glibc_ln_1p();
                         if r < 55. {
-                            x2 = s2 - (M_2PI * x2).ln()
-                                + 2. * (-(1. - (1. - (5. - 9. / (8. + x2)) / (6. + x2)) / (4. + x2)) / (2. + x2)).ln_1p();
+                            x2 = s2 - (M_2PI * x2).glibc_ln()
+                                + 2. * (-(1. - (1. - (5. - 9. / (8. + x2)) / (6. + x2)) / (4. + x2)) / (2. + x2)).glibc_ln_1p();
                         }
                     }
                 }
@@ -226,12 +227,12 @@ pub fn dnorm(x: f64, mu: f64, sigma: f64, give_log: bool) -> f64 {
     if !x.is_finite() { return d0(give_log); }
     x = x.abs();
     if x >= 2. * DBL_MAX.sqrt() { return d0(give_log); }
-    if give_log { return -(M_LN_SQRT_2PI + 0.5 * x * x + sigma.ln()); }
-    if x < 5. { return M_1_SQRT_2PI * (-0.5 * x * x).exp() / sigma; }
+    if give_log { return -(M_LN_SQRT_2PI + 0.5 * x * x + sigma.glibc_ln()); }
+    if x < 5. { return M_1_SQRT_2PI * (-0.5 * x * x).glibc_exp() / sigma; }
     // sqrt(-2 * M_LN2 * (DBL_MIN_EXP + 1 - DBL_MANT_DIG)): beyond it the density is zero
     if x > (-2. * M_LN2 * (-1021. + 1. - 53.)).sqrt() { return 0.; }
     // x = x1 + x2 with |x2| <= 2^-16, so that x1*x1 is exact
     let x1 = ldexp(r_forceint(ldexp(x, 16)), -16);
     let x2 = x - x1;
-    M_1_SQRT_2PI / sigma * ((-0.5 * x1 * x1).exp() * ((-0.5 * x2 - x1) * x2).exp())
+    M_1_SQRT_2PI / sigma * ((-0.5 * x1 * x1).glibc_exp() * ((-0.5 * x2 - x1) * x2).glibc_exp())
 }

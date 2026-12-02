@@ -9,6 +9,7 @@ use super::pgamma::pchisq;
 use super::pnorm::pnorm;
 use super::toms708::bratio;
 use super::{nan_in, r_forceint, r_nonint, M_LN2};
+use fast_libm::Glibc;
 
 /// pbeta_raw(x, a, b, lower_tail, log_p): no check of the arguments.
 pub fn pbeta_raw(x: f64, a: f64, b: f64, lower_tail: bool, log_p: bool) -> f64 {
@@ -44,8 +45,8 @@ pub fn pt(x: f64, n: f64, lower_tail: bool, log_p: bool) -> f64 {
     let mut val;
     if nx > 1e100 {
         // danger of underflow: Abramowitz & Stegun 26.5.4
-        let lval = -0.5 * n * (2. * x.abs().ln() - n.ln()) - lbeta(0.5 * n, 0.5) - (0.5 * n).ln();
-        val = if log_p { lval } else { lval.exp() };
+        let lval = -0.5 * n * (2. * x.abs().glibc_ln() - n.glibc_ln()) - lbeta(0.5 * n, 0.5) - (0.5 * n).glibc_ln();
+        val = if log_p { lval } else { lval.glibc_exp() };
     } else {
         val = if n > x * x {
             pbeta(x * x / (n + x * x), 0.5, n / 2., false, log_p)
@@ -56,7 +57,7 @@ pub fn pt(x: f64, n: f64, lower_tail: bool, log_p: bool) -> f64 {
     // use "1 - v" if lower_tail and x > 0 (but not both)
     let lower_tail = if x <= 0. { !lower_tail } else { lower_tail };
     if log_p {
-        if lower_tail { (-0.5 * val.exp()).ln_1p() } else { val - M_LN2 }
+        if lower_tail { (-0.5 * val.glibc_exp()).glibc_ln_1p() } else { val - M_LN2 }
     } else {
         val /= 2.;
         d_cval(lower_tail, val)

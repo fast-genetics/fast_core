@@ -6,12 +6,10 @@
 use super::bd0_scale::BD0_SCALE;
 use super::pgamma::log1pmx;
 use super::{frexp, ldexp, nan_in, sinpi, DBL_MAX, DBL_MIN, M_LN2, M_LN_SQRT_2PI, M_LN_SQRT_PID2, M_PI};
+use fast_libm::Glibc;
 
-extern "C" {
-    /// The C library's lgamma, which lbeta.c calls for arguments below 1e-306.
-    #[link_name = "lgamma"]
-    fn c_lgamma(x: f64) -> f64;
-}
+/// The C library's lgamma, which lbeta.c calls for arguments below 1e-306 (glibc's, ported).
+fn c_lgamma(x: f64) -> f64 { fast_libm::lgamma(x) }
 
 /// chebyshev_eval(x, a, n): the n-term Chebyshev series a at x.
 fn chebyshev_eval(x: f64, a: &[f64], n: usize) -> f64 {
@@ -125,7 +123,7 @@ pub fn gammafn(x: f64) -> f64 {
         } else {
             // The C code has (2*y == (int)2*y) ? stirlerr(y) : lgammacor(y), and the cast applies
             // to the 2 only: the test holds for every y, so stirlerr is always taken.
-            value = ((y - 0.5) * y.ln() - y + M_LN_SQRT_2PI + stirlerr(y)).exp();
+            value = ((y - 0.5) * y.glibc_ln() - y + M_LN_SQRT_2PI + stirlerr(y)).glibc_exp();
         }
         if x > 0. { return value; }
         let sinpiy = sinpi(y);
@@ -140,22 +138,22 @@ pub fn lgammafn(x: f64) -> f64 {
     if x.is_nan() { return x; }
     if x <= 0. && x == x.trunc() { return f64::INFINITY; }
     let y = x.abs();
-    if y < 1e-306 { return -y.ln(); }
-    if y <= 10. { return gammafn(x).abs().ln(); }
+    if y < 1e-306 { return -y.glibc_ln(); }
+    if y <= 10. { return gammafn(x).abs().glibc_ln(); }
     if y > XMAX { return f64::INFINITY; }
     if x > 0. {
         return if x > 1e17 {
-            x * (x.ln() - 1.)
+            x * (x.glibc_ln() - 1.)
         } else if x > 4934720. {
-            M_LN_SQRT_2PI + (x - 0.5) * x.ln() - x
+            M_LN_SQRT_2PI + (x - 0.5) * x.glibc_ln() - x
         } else {
-            M_LN_SQRT_2PI + (x - 0.5) * x.ln() - x + lgammacor(x)
+            M_LN_SQRT_2PI + (x - 0.5) * x.glibc_ln() - x + lgammacor(x)
         };
     }
     // x < -10
     let sinpiy = sinpi(y).abs();
     if sinpiy == 0. { return f64::NAN; }
-    M_LN_SQRT_PID2 + (x - 0.5) * y.ln() - x - sinpiy.ln() - lgammacor(y)
+    M_LN_SQRT_PID2 + (x - 0.5) * y.glibc_ln() - x - sinpiy.glibc_ln() - lgammacor(y)
 }
 
 /// stirlerr(n) = log(n!) - log(sqrt(2 pi n) (n/e)^n).
@@ -207,7 +205,7 @@ pub fn stirlerr(n: f64) -> f64 {
             if nn < 0. { return f64::NAN; }
             return SFERR_HALVES[nn as i32 as usize];
         }
-        return lgammafn(n + 1.) - (n + 0.5) * n.ln() + n - M_LN_SQRT_2PI;
+        return lgammafn(n + 1.) - (n + 0.5) * n.glibc_ln() + n - M_LN_SQRT_2PI;
     }
     nn = n * n;
     if n > 500. { return (S0 - S1 / nn) / n; }
@@ -232,7 +230,7 @@ pub fn bd0(x: f64, np: f64) -> f64 {
             if s == s_ { return s; }
         }
     }
-    x * (x / np).ln() + np - x
+    x * (x / np).glibc_ln() + np - x
 }
 
 /// ebd0(x, M): x log(x/M) + (M - x) in two parts (yh, yl).
@@ -289,15 +287,14 @@ pub fn lbeta(a: f64, b: f64) -> f64 {
     }
     if p >= 10. {
         let corr = lgammacor(p) + lgammacor(q) - lgammacor(p + q);
-        q.ln() * -0.5 + M_LN_SQRT_2PI + corr + (p - 0.5) * (p / (p + q)).ln() + q * (-p / (p + q)).ln_1p()
+        q.glibc_ln() * -0.5 + M_LN_SQRT_2PI + corr + (p - 0.5) * (p / (p + q)).glibc_ln() + q * (-p / (p + q)).glibc_ln_1p()
     } else if q >= 10. {
         let corr = lgammacor(q) - lgammacor(p + q);
-        lgammafn(p) + corr + p - p * (p + q).ln() + (q - 0.5) * (-p / (p + q)).ln_1p()
+        lgammafn(p) + corr + p - p * (p + q).glibc_ln() + (q - 0.5) * (-p / (p + q)).glibc_ln_1p()
     } else if p < 1e-306 {
-        // SAFETY: lgamma of the C library takes and returns a double and has no preconditions.
-        unsafe { c_lgamma(p) + (c_lgamma(q) - c_lgamma(p + q)) }
+        c_lgamma(p) + (c_lgamma(q) - c_lgamma(p + q))
     } else {
-        (gammafn(p) * (gammafn(q) / gammafn(p + q))).ln()
+        (gammafn(p) * (gammafn(q) / gammafn(p + q))).glibc_ln()
     }
 }
 
@@ -315,6 +312,6 @@ pub fn beta(a: f64, b: f64) -> f64 {
     if a + b < XMAX {
         (1. / gammafn(a + b)) * gammafn(a) * gammafn(b)
     } else {
-        lbeta(a, b).exp()
+        lbeta(a, b).glibc_exp()
     }
 }

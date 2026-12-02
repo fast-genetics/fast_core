@@ -6,6 +6,7 @@
 //! Fortran with computed jumps), so that every rotation is computed from the same
 //! recurrences and re-initialised at the same places. The sines and cosines are the
 //! system's.
+use fast_libm::Glibc;
 
 /// What `fft_factor` leaves behind: the factors (square factors first, then the square-free
 /// ones, then the square factors again in reverse), their number, the number of square
@@ -96,8 +97,8 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
     let ks = inc * nspan;
     let mut rad = std::f64::consts::FRAC_PI_4;           // pi/4 = 45 degrees
     let mut s72 = rad / 0.625;                           // 72 = 45 / .625 degrees
-    let c72 = s72.cos();
-    s72 = s72.sin();
+    let c72 = s72.glibc_cos();
+    s72 = s72.glibc_sin();
     let mut s120 = 0.5 * 1.732050807568877293527446341506_f64;   // sin(120) = sqrt(3)/2
     if isn <= 0 { s72 = -s72; s120 = -s120; rad = -rad; }
 
@@ -118,9 +119,9 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
         match at_label {
             L::Start => {
                 dr = (8.0 * jc as f64) / kspan as f64;
-                cd = (0.5 * dr * rad).sin();
+                cd = (0.5 * dr * rad).glibc_sin();
                 cd = 2.0 * cd * cd;
-                sd = (dr * rad).sin();
+                sd = (dr * rad).glibc_sin();
                 kk = 1;
                 i += 1;
                 if nfac[(i - 1) as usize] != 2 { at_label = L::L110; continue; }
@@ -181,8 +182,8 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
                     continue;
                 }
                 s1 = ((kk - 1) / jc) as f64 * dr * rad;
-                c1 = s1.cos();
-                s1 = s1.sin();
+                c1 = s1.glibc_cos();
+                s1 = s1.glibc_sin();
                 mm = (k1 / 2).min(mm + klim);
             }
             // transform for factor of 3 (optional code)
@@ -299,8 +300,8 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
             }
             L::L200 => {
                 s1 = ((kk - 1) / jc) as f64 * dr * rad;
-                c1 = s1.cos();
-                s1 = s1.sin();
+                c1 = s1.glibc_cos();
+                s1 = s1.glibc_sin();
                 mm = kspan.min(mm + klim);
                 at_label = L::L140;
             }
@@ -359,8 +360,8 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
                 if k == jf { at_label = L::L250; continue; }
                 jf = k;
                 s1 = rad / (k as f64 / 8.0);
-                c1 = s1.cos();
-                s1 = s1.sin();
+                c1 = s1.glibc_cos();
+                s1 = s1.glibc_sin();
                 ck[jf as usize] = 1.0;
                 sk[jf as usize] = 0.0;
                 j = 1;
@@ -474,8 +475,8 @@ fn fftmx(z: &mut [f64], n: i64, isn: i64, f: &mut Factors) {
                         break;
                     }
                     s1 = ((kk - 1) / jc) as f64 * dr * rad;
-                    c2 = s1.cos();
-                    s1 = s1.sin();
+                    c2 = s1.glibc_cos();
+                    s1 = s1.glibc_sin();
                     mm = kspan.min(mm + klim);
                 }
             }
@@ -709,9 +710,9 @@ impl Plan4 {
             match at_label {
                 L::Start => {
                     dr = (8.0 * jc as f64) / kspan as f64;
-                    cd = (0.5 * dr * rad).sin();
+                    cd = (0.5 * dr * rad).glibc_sin();
                     cd = 2.0 * cd * cd;
-                    sd = (dr * rad).sin();
+                    sd = (dr * rad).glibc_sin();
                     kk = 1;
                     i += 1;
                     // L110: every factor is 4
@@ -758,8 +759,8 @@ impl Plan4 {
                 }
                 L::L200 => {
                     s1 = ((kk - 1) / jc) as f64 * dr * rad;
-                    c1 = s1.cos();
-                    s1 = s1.sin();
+                    c1 = s1.glibc_cos();
+                    s1 = s1.glibc_sin();
                     mm = kspan.min(mm + klim);
                     at_label = L::L140;
                 }

@@ -7,6 +7,7 @@
 //! and r34).
 
 use super::{dbinom, pbinom, pnorm};
+use fast_libm::Glibc;
 
 /// What of `binom.test(x, n, p)` is reproduced.
 #[derive(Clone, Debug, PartialEq)]
@@ -71,17 +72,17 @@ pub fn binom_test(x: f64, n: f64, p: f64) -> Result<BinomTest, String> {
 }
 
 /// psych::fisherz(rho) = 0.5 * log((1 + rho)/(1 - rho)).
-pub fn fisherz(rho: f64) -> f64 { 0.5 * ((1. + rho) / (1. - rho)).ln() }
+pub fn fisherz(rho: f64) -> f64 { 0.5 * ((1. + rho) / (1. - rho)).glibc_ln() }
 
 /// psych::fisherz2r(z) = (exp(2z) - 1)/(1 + exp(2z)).
-pub fn fisherz2r(z: f64) -> f64 { ((2. * z).exp() - 1.) / (1. + (2. * z).exp()) }
+pub fn fisherz2r(z: f64) -> f64 { ((2. * z).glibc_exp() - 1.) / (1. + (2. * z).glibc_exp()) }
 
 /// `psych::r.test(n, r12, r34, n2 = n2)`: the test of the difference between two independent
 /// correlations. Returns (`$z`, `$p`); `n2 = None` stands for the default (n2 = n), and
 /// `twotailed` is R's default TRUE when true.
 pub fn r_test_independent(n: f64, r12: f64, r34: f64, n2: Option<f64>, twotailed: bool) -> (f64, f64) {
-    let xy_z = 0.5 * ((1. + r12) / (1. - r12)).ln();
-    let xz_z = 0.5 * ((1. + r34) / (1. - r34)).ln();
+    let xy_z = 0.5 * ((1. + r12) / (1. - r12)).glibc_ln();
+    let xz_z = 0.5 * ((1. + r34) / (1. - r34)).glibc_ln();
     let n2 = n2.unwrap_or(n);
     let se_diff_r = (1. / (n - 3.) + 1. / (n2 - 3.)).sqrt();
     let diff = xy_z - xz_z;

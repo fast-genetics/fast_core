@@ -11,6 +11,7 @@
 //! prints about precision or convergence (for example from `qbeta`) are not reproduced.
 //!
 //! Also here: R's `^` (`r_pow`, `r_pow_di` of src/main/arithmetic.c), `fmax2`, `fmin2`.
+use fast_libm::Glibc;
 
 mod bd0_scale;
 mod dbinom;
@@ -51,6 +52,7 @@ pub(crate) const DBL_EPSILON: f64 = f64::EPSILON;
 /// The macros of dpq.h. `lower` is lower_tail, `lg` is log_p (give_log for densities).
 pub(crate) mod dpq {
     use super::M_LN2;
+    use fast_libm::Glibc;
     pub fn d0(lg: bool) -> f64 { if lg { f64::NEG_INFINITY } else { 0. } }
     pub fn d1(lg: bool) -> f64 { if lg { 0. } else { 1. } }
     pub fn dt0(lower: bool, lg: bool) -> f64 { if lower { d0(lg) } else { d1(lg) } }
@@ -58,16 +60,16 @@ pub(crate) mod dpq {
     pub fn d_half(lg: bool) -> f64 { if lg { -M_LN2 } else { 0.5 } }
     pub fn d_lval(lower: bool, p: f64) -> f64 { if lower { p } else { 0.5 - p + 0.5 } }
     pub fn d_cval(lower: bool, p: f64) -> f64 { if lower { 0.5 - p + 0.5 } else { p } }
-    pub fn d_exp(lg: bool, x: f64) -> f64 { if lg { x } else { x.exp() } }
-    pub fn d_log(lg: bool, p: f64) -> f64 { if lg { p } else { p.ln() } }
+    pub fn d_exp(lg: bool, x: f64) -> f64 { if lg { x } else { x.glibc_exp() } }
+    pub fn d_log(lg: bool, p: f64) -> f64 { if lg { p } else { p.glibc_ln() } }
     /// log(1 - exp(x)) for x <= 0.
-    pub fn log1_exp(x: f64) -> f64 { if x > -M_LN2 { (-x.exp_m1()).ln() } else { (-x.exp()).ln_1p() } }
-    pub fn d_lexp(lg: bool, x: f64) -> f64 { if lg { log1_exp(x) } else { (-x).ln_1p() } }
+    pub fn log1_exp(x: f64) -> f64 { if x > -M_LN2 { (-x.glibc_exp_m1()).glibc_ln() } else { (-x.glibc_exp()).glibc_ln_1p() } }
+    pub fn d_lexp(lg: bool, x: f64) -> f64 { if lg { log1_exp(x) } else { (-x).glibc_ln_1p() } }
     pub fn dt_qiv(lower: bool, lg: bool, p: f64) -> f64 {
-        if lg { if lower { p.exp() } else { -p.exp_m1() } } else { d_lval(lower, p) }
+        if lg { if lower { p.glibc_exp() } else { -p.glibc_exp_m1() } } else { d_lval(lower, p) }
     }
     pub fn dt_civ(lower: bool, lg: bool, p: f64) -> f64 {
-        if lg { if lower { -p.exp_m1() } else { p.exp() } } else { d_cval(lower, p) }
+        if lg { if lower { -p.glibc_exp_m1() } else { p.glibc_exp() } } else { d_cval(lower, p) }
     }
     pub fn dt_log(lower: bool, lg: bool, p: f64) -> f64 { if lower { d_log(lg, p) } else { d_lexp(lg, p) } }
     pub fn dt_clog(lower: bool, lg: bool, p: f64) -> f64 { if lower { d_lexp(lg, p) } else { d_log(lg, p) } }
@@ -103,7 +105,7 @@ pub fn fmin2(x: f64, y: f64) -> f64 {
 /// The C library's pow(x, y), called with both arguments hidden from the optimiser: a compiler
 /// may replace pow with a constant argument by another function (pow(10, y) by exp10(y), say),
 /// which the C compiler that built R did not do.
-pub(crate) fn pow(x: f64, y: f64) -> f64 { std::hint::black_box(x).powf(std::hint::black_box(y)) }
+pub(crate) fn pow(x: f64, y: f64) -> f64 { std::hint::black_box(x).glibc_powf(std::hint::black_box(y)) }
 
 /// R_pow of src/main/arithmetic.c: what R's `x ^ y` computes for doubles.
 pub fn r_pow(x: f64, y: f64) -> f64 {
@@ -206,5 +208,5 @@ pub(crate) fn sinpi(x: f64) -> f64 {
     if x == 0. || x == 1. { return 0.; }
     if x == 0.5 { return 1.; }
     if x == -0.5 { return -1.; }
-    (M_PI * x).sin()
+    (M_PI * x).glibc_sin()
 }

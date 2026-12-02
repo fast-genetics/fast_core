@@ -6,6 +6,7 @@
 use super::dpq::{d0, d1, d_exp};
 use super::gamma::{bd0, ebd0, lgammafn, stirlerr};
 use super::{nan_in, r_forceint, r_nonint, DBL_MIN, M_2PI, M_LN_2PI};
+use fast_libm::Glibc;
 
 /// dbinom_raw(x, n, p, q, give_log), q = 1 - p.
 pub fn dbinom_raw(x: f64, n: f64, p: f64, q: f64, give_log: bool) -> f64 {
@@ -14,16 +15,16 @@ pub fn dbinom_raw(x: f64, n: f64, p: f64, q: f64, give_log: bool) -> f64 {
     let lc;
     if x == 0. {
         if n == 0. { return d1(give_log); }
-        lc = if p < 0.1 { -bd0(n, n * q) - n * p } else { n * q.ln() };
+        lc = if p < 0.1 { -bd0(n, n * q) - n * p } else { n * q.glibc_ln() };
         return d_exp(give_log, lc);
     }
     if x == n {
-        lc = if q < 0.1 { -bd0(n, n * p) - n * q } else { n * p.ln() };
+        lc = if q < 0.1 { -bd0(n, n * p) - n * q } else { n * p.glibc_ln() };
         return d_exp(give_log, lc);
     }
     if x < 0. || x > n { return d0(give_log); }
     lc = stirlerr(n) - stirlerr(x) - stirlerr(n - x) - bd0(x, n * p) - bd0(n - x, n * q);
-    let lf = M_LN_2PI + x.ln() + (-x / n).ln_1p();
+    let lf = M_LN_2PI + x.glibc_ln() + (-x / n).glibc_ln_1p();
     d_exp(give_log, lc - 0.5 * lf)
 }
 
@@ -48,16 +49,16 @@ pub fn dpois_raw(x: f64, lambda: f64, give_log: bool) -> f64 {
     if x <= lambda * DBL_MIN { return d_exp(give_log, -lambda); }
     if lambda < x * DBL_MIN {
         if !x.is_finite() { return d0(give_log); }
-        return d_exp(give_log, -lambda + x * lambda.ln() - lgammafn(x + 1.));
+        return d_exp(give_log, -lambda + x * lambda.glibc_ln() - lgammafn(x + 1.));
     }
     let (yh, mut yl) = ebd0(x, lambda);
     yl += stirlerr(x);
     let lrg_x = x >= X_LRG;
     let r = if lrg_x { M_SQRT_2PI * x.sqrt() } else { M_2PI * x };
     if give_log {
-        -yl - yh - if lrg_x { r.ln() } else { 0.5 * r.ln() }
+        -yl - yh - if lrg_x { r.glibc_ln() } else { 0.5 * r.glibc_ln() }
     } else {
-        (-yl).exp() * (-yh).exp() / if lrg_x { r } else { r.sqrt() }
+        (-yl).glibc_exp() * (-yh).glibc_exp() / if lrg_x { r } else { r.sqrt() }
     }
 }
 
