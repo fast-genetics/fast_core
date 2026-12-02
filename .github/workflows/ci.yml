@@ -17,7 +17,7 @@ jobs:
           - { os: ubuntu-24.04, toolchain: "1.89" }      # the oldest Rust the crates accept (rust-version)
           - { os: ubuntu-24.04, toolchain: stable }
           - { os: ubuntu-24.04-arm, toolchain: stable }
-          - { os: macos-14, toolchain: stable }          # Apple silicon
+          - { os: macos-latest, toolchain: stable }      # Apple silicon
           - { os: windows-2022, toolchain: stable }
     name: ${{ matrix.os }}, Rust ${{ matrix.toolchain }}
     runs-on: ${{ matrix.os }}
@@ -30,6 +30,6 @@ jobs:
           rustup default ${{ matrix.toolchain }}
           rustc --version
       - name: Tests, release profile (what a tool ships)
-        run: cargo test --release --locked
+        run: cargo test --release --locked --no-fail-fast
       - name: Tests, test profile
-        run: cargo test --locked
+        run: cargo test --locked --no-fail-fast
