@@ -42,3 +42,23 @@ jobs:
         run: |
           cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }}
           cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }} portable
+  release:
+    # A version in Cargo.toml without its tag: once every test has passed on main, the merge
+    # commit is tagged vX.Y.Z and released with the notes of docs/releases/vX.Y.Z.md. So a pull
+    # request that raises the version and adds its notes is released by merging it.
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag and release a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+          notes="docs/releases/v$v.md"
+          if gh release view "v$v" > /dev/null 2>&1; then echo "v$v is released already: nothing to do"; exit 0; fi
+          if [ ! -f "$notes" ]; then echo "::error::version $v has no release notes ($notes)"; exit 1; fi
+          gh release create "v$v" --target "$GITHUB_SHA" --title "fast_core $v" --notes-file "$notes"

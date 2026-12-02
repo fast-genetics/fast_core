@@ -70,8 +70,11 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
 * A tool takes a routine from here only when its own whole answer key stays identical with
   it; where the tool's copy and the library's differ, the difference is found and written
   down first (issue 19).
-* **Releasing:** a tag `vX.Y.Z` on a commit that CI has tested, with a GitHub release that
-  says what was added. A new routine raises the minor version. Tools depend on the tag.
+* **Releasing:** raise the version in `Cargo.toml` and write `docs/releases/vX.Y.Z.md` (what
+  was added, and any result that changes) in the pull request. When it is merged and every
+  test has passed on `main`, CI (`release` in `ci.yml`) tags the merge commit `vX.Y.Z` and
+  publishes the release with those notes; nobody makes a tag by hand. A new routine raises the
+  minor version. Tools depend on the tag.
 
 ## What must never be written here
 
