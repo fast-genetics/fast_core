@@ -7,6 +7,7 @@
 use super::blas::{dgemm_nn, dgemm_tn, dgemv_n, dgemv_t, dsyrk_ut};
 use super::lapack::{dgecon_one, dgesv, dlange_one};
 use super::Matrix;
+use fast_base::x86;
 
 /// R's quick test for a NaN or an infinity before it trusts the BLAS: the sums of
 /// consecutive pairs are tested, so two large finite numbers whose sum overflows also count.
@@ -24,7 +25,8 @@ fn may_have_nan_or_inf(x: &[f64]) -> bool {
 /// `x %*% y` of two matrices (a vector operand is made a matrix by the caller, as R does:
 /// see `Matrix::row_vector` and `Matrix::col_vector`). With the default `options(matprod)`
 /// R uses a plain double loop when an operand may hold NaN or Inf, and otherwise the BLAS:
-/// dgemv when the result is a vector, dgemm when it is not.
+/// dgemv when the result is a vector, dgemm when it is not. The plain loop takes the NaN of
+/// x86-64 where NA and NaN meet (`fast_base::x86`), so that arm64 gives the same.
 pub fn matprod(x: &Matrix, y: &Matrix) -> Result<Matrix, String> {
     if x.ncol != y.nrow { return Err("non-conformable arguments".to_string()); }
     let (nrx, ncx, nry, ncy) = (x.nrow, x.ncol, y.nrow, y.ncol);
@@ -34,7 +36,7 @@ pub fn matprod(x: &Matrix, y: &Matrix) -> Result<Matrix, String> {
         for i in 0..nrx {
             for k in 0..ncy {
                 let mut sum = 0.0f64;
-                for j in 0..ncx { sum += x.data[i + j * nrx] * y.data[j + k * nry]; }
+                for j in 0..ncx { sum = x86::add(sum, x86::mul(x.data[i + j * nrx], y.data[j + k * nry])); }
                 z.data[i + k * nrx] = sum;
             }
         }
@@ -64,7 +66,7 @@ pub fn crossprod(x: &Matrix, y: Option<&Matrix>) -> Result<Matrix, String> {
         for i in 0..ncx {
             for k in 0..ncy {
                 let mut sum = 0.0f64;
-                for j in 0..nrx { sum += x.data[j + i * nrx] * y.data[j + k * nry]; }
+                for j in 0..nrx { sum = x86::add(sum, x86::mul(x.data[j + i * nrx], y.data[j + k * nry])); }
                 z.data[i + k * ncx] = sum;
             }
         }

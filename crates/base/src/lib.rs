@@ -7,5 +7,6 @@ pub mod f80;
 pub mod golden;
 pub mod table;
 pub mod value;
+pub mod x86;
 pub use table::Table;
 pub use value::{hex, is_na, Frame, Outcome, Value, NA_REAL};
