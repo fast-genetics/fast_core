@@ -2,9 +2,10 @@
 
 The shared foundations of the [fast-genetics](https://github.com/fast-genetics) tools: the
 parts of R's runtime that the originals' results rest on, reproduced bit for bit (random
-numbers, distribution functions, statistics, linear algebra in R's order), 80-bit arithmetic
-without x86-only code, the reader for PLINK panels, and the harness that compares a port with
-its answer key.
+numbers, distribution functions, statistics, linear algebra in R's order), the C maths
+library those rest on, 80-bit arithmetic without x86-only code, the reader for PLINK panels,
+and the harness that compares a port with its answer key. Every routine gives the same bits
+on Linux x86-64 and arm64, macOS and Windows.
 
 This is a library for the tools of the organisation, not a tool to run. What goes here, in
 which order, and how each tool moves onto it is in
@@ -14,14 +15,15 @@ which order, and how each tool moves onto it is in
 
 | Crate | Directory | Holds | Answer key (bundled) |
 |---|---|---|---|
-| `fast_base` | `crates/base` | values as R holds them (with its NA), their text form with every bit, tab-separated tables, the answer-key harness (`golden`), 80-bit arithmetic in integers (`f80`) | `f80`: 3,000 cases of 7 operations computed by the x87 unit (`validation/f80/gen.c`) |
+| `fast_base` | `crates/base` | values as R holds them (with its NA), their text form with every bit, tab-separated tables, the answer-key harness (`golden`), 80-bit arithmetic in integers (`f80`), the NaN results of x86-64 on every processor (`x86`) | `f80`: 3,000 cases of 7 operations computed by the x87 unit (`validation/f80/gen.c`) |
+| `fast_libm` | `crates/libm` | glibc 2.39's `exp`, `log`, `log2`, `pow`, `log1p`, `expm1`, `sin`, `cos` and `lgamma` (x >= 0), as built for x86-64 with FMA, which is what R calls on the pinned platform | 38,343 results of glibc 2.39 on x86-64 with FMA (`validation/libm/gen.c`) |
 | `fast_rlib` | `crates/rlib` | R 4.3.3's generator (`set.seed`, `runif`, `rnorm`, `sample`), and of `src/nmath` the normal, t, chi-square, F, beta, gamma, binomial and Poisson functions, `gamma`, `lgamma`, `beta`, `lbeta`, R's `^`, `binom.test`, `psych::r.test` | R 4.3.3 (`tests/fixtures/make_*.R`) |
 | `fast_rstats` | `crates/rstats` | `sum`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead); `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`) |
 | `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | none of its own yet: the plain loader against the fast one (`tests/panel.rs`); against PLINK 1.9 only through mr_fast's key of clumping and of the LD matrix |
 
 Each crate's tests compare every bit of every number with the stored output of the original
-(the sign and payload of a NaN excepted, which R does not show). Every number in the
-fixtures is written with all its bits.
+(R's own fixtures leave out the sign and payload of a NaN, which R does not show, but keep
+NA apart from NaN). Every number in the fixtures is written with all its bits.
 
 The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) at commit
 `15666e7`, where they were written and validated; the computations are those of that commit.
@@ -29,8 +31,10 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
 ## Pinned originals
 
 * R 4.3.3 of Ubuntu 24.04 (`r-base-core`), x86-64, glibc 2.39, the reference BLAS and LAPACK
-  3.12.0 (no OpenBLAS), the R package psych 2.4.1 for `r.test`. Also the platform of the
-  fixtures: some of R's results go through the C library's `exp`, `log`, `pow`.
+  3.12.0 (no OpenBLAS), the R package psych 2.4.1 for `r.test`.
+* glibc 2.39 on a processor with FMA and AVX2, where glibc chooses its FMA variants of the
+  maths functions (as on every x86-64 processor of the last ten years); the same code that
+  glibc runs on Linux arm64.
 * PLINK 1.9, v1.90b7.2 64-bit (11 Dec 2023), the Ubuntu 24.04 package `plink1.9`.
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
@@ -52,28 +56,31 @@ The answer-key harness (`fast_base::golden`) reads the key of the tool that runs
 * Every routine has its own bundled answer key against a pinned original.
 * A released routine never changes a bit. A routine that must follow another version of R is
   added beside the old one, not in its place.
-* No x86-only code. CI runs every test on Linux x86-64 and arm64, macOS on Apple silicon and
-  Windows x86-64.
+* No x86-only code, and the same bits on every platform (see below).
 
-## Other platforms
+## Every platform gives the same bits
 
-The keys are pinned to Linux x86-64 with glibc 2.39, and only there is every bit promised
-(CI fails on a difference there). On the other platforms everything builds and runs, and CI
-reports, without failing, what differs (`v0.1.0`):
+The answer keys come from Linux x86-64 with glibc 2.39, and CI runs every test on Linux x86-64
+and arm64, macOS on Apple silicon and Windows x86-64: all must give every bit. Two things
+would otherwise differ between them, and both are reproduced here:
 
-* **Linux arm64:** 2 of 143 cases of `%*%` give NaN where R on x86-64 gives NA (arm64
-  propagates the payload of a NaN otherwise). Everything else is identical.
-* **Windows x86-64:** the functions of `src/nmath` (up to about 5 % of the values of a
-  function; of the differences shown in the log, half are one unit in the last place and the
-  largest is 1e-13 relative) and `density` (183 of 208 calls, about 1e-14 relative), because
-  they call the C library's `exp`, `log` and `pow`, and Windows' are not glibc's. The generator, `sample`, `lm`, `optim`, the summaries,
-  the linear algebra, the 80-bit arithmetic and the panel are identical.
-* **macOS (Apple silicon):** the same 2 cases of `%*%` as on Linux arm64; the functions of
-  `src/nmath` (up to about 1 % of the values of a function) and `density` (20 of 208 calls),
-  for the same reason as on Windows (Apple's C library). Everything else is identical.
+* **The C maths library.** R's distribution functions and `density` call `exp`, `log`, `pow`,
+  `log1p`, `expm1`, `sin`, `cos` and `lgamma`, which macOS and Windows compute differently
+  from glibc in the last bits. `fast_libm` is glibc 2.39's code in Rust, operation for
+  operation, with the multiply-adds that GCC fused when it built glibc's FMA variants (read
+  from the disassembly of Ubuntu 24.04's libm). It was compared with glibc on 9 billion
+  inputs on the FMA path and 9 billion on the portable path, without a difference. On x86-64
+  it chooses at run time between a copy built with the FMA instruction and the portable path
+  (where `f64::mul_add` calls the C library's `fma`); both give the same bits, and the copy
+  with FMA is as fast as glibc.
+* **NA and NaN.** R's NA is a NaN. Where an operation meets NA and another NaN, x86-64 returns
+  its first operand and arm64 the signalling one, so R on the two can print NA in one place
+  and NaN in the other. `fast_base::x86` gives x86-64's result on every processor; the plain
+  loop of `%*%` and `crossprod` uses it.
 
-What the library should promise there (a portable copy of glibc's functions, a tolerance, or
-nothing) is open in [issue 19](https://github.com/fast-genetics/skills/issues/19).
+One consequence to know: on an x86-64 processor without FMA (from before 2013), glibc itself
+takes its non-FMA variants, which can differ in the last bit; R there can therefore differ
+from the answer keys, and the library still gives the keys' bits.
 
 ## Build and test
 
