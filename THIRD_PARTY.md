@@ -1,0 +1,59 @@
+# Third-party work this library is built on
+
+fast_core is distributed under the GNU General Public License, version 3 or (at your option)
+any later version (see `LICENSE`). Its routines follow the code of other projects operation
+for operation. This file lists, per part, the files that were followed. (Taken from mr_fast's
+`THIRD_PARTY.md` at commit 15666e7, for the parts that are here.)
+
+## R 4.3.3 (GPL-2 or later, the R Core Team and contributors)
+
+* `crates/rlib/src/rng.rs`: `src/main/RNG.c`, `src/main/random.c` (`do_sample`),
+  `src/main/unique.c` (`do_sample2`), `src/library/base/R/sample.R`,
+  `src/library/stats/src/random.c`, `src/nmath/snorm.c`, `rnorm.c`, `runif.c`.
+* `crates/rlib/src/nmath/`: `src/main/arithmetic.c` (`R_pow`, `R_pow_di`) and, of `src/nmath`,
+  `pnorm.c`, `qnorm.c`, `dnorm.c`, `pt.c`, `pbeta.c`, `toms708.c`, `pf.c`, `pbinom.c`,
+  `dbinom.c`, `dpois.c`, `bd0.c`, `stirlerr.c`, `gamma.c`, `lgamma.c`, `lgammacor.c`,
+  `chebyshev.c`, `lbeta.c`, `beta.c`, `cospi.c`, `pgamma.c`, `pchisq.c`, `dgamma.c`, `qgamma.c`,
+  `qchisq.c`, `qbeta.c`, `qf.c`, `fmax2.c`, `fmin2.c`, `dpq.h`, `nmath.h`;
+  `src/library/stats/R/binom.test.R`. Several of these carry notices of their own:
+  `toms708.c` is ACM TOMS 708 (Didonato and Morris); `pgamma.c` and `bd0.c` are in part
+  copyright Morten Welinder; `bd0.c`, `dbinom.c`, `dpois.c` and `stirlerr.c` Catherine Loader;
+  `qnorm.c` is algorithm AS 241 (Wichura); `pnorm.c` follows Cody; `qgamma.c` AS 91 and
+  AS 239; `qbeta.c` AS 109.
+* `crates/rstats/src/stats/`: `src/main/summary.c`, `cum.c`, `sort.c`, `qsort-body.c`, `seq.c`;
+  `src/appl/dqrdc2.f`, `dqrls.f`, `dqrsl.f`, `dqrutl.f`, `optim.c`; `src/nmath/dnorm.c`;
+  `src/library/stats/src/cov.c`, `lm.c`, `massdist.c`, `fft.c`, `fourier.c`, `approx.c`,
+  `optim.c`; `src/library/stats/R/cor.R`, `sd.R`, `median.R`, `mad.R`, `quantile.R`,
+  `weighted.mean.R`, `lm.R`, `density.R`, `bandwidths.R`, `approx.R`, `optim.R`;
+  `src/library/base/R/mean.R`, `range.R`, `sort.R`. `fft.c` is R's translation of
+  Singleton's mixed-radix FFT, `qsort-body.c` Singleton's CACM algorithm 347, and the
+  Nelder-Mead routine is from J. C. Nash.
+* `crates/rstats/src/linalg/`: `src/main/array.c` (`matprod`), `src/modules/lapack/Lapack.c`
+  (`La_solve`, `La_chol2inv`), `src/library/base/R/solve.R`, `diag.R`, `qr.R`, `chol.R`,
+  `eigen.R`.
+
+## Reference BLAS and LAPACK (modified BSD; University of Tennessee, University of California Berkeley, University of Colorado Denver, NAG Ltd.)
+
+* `crates/rstats/src/linalg/blas.rs`, `lapack.rs`: of the BLAS `ddot`, `daxpy`, `dscal`,
+  `dnrm2`, `dasum`, `idamax`, `dgemv`, `dgemm`, `dsyrk`, `dtrsm`, `dtrsv`, `dtrmv`; of LAPACK
+  `dgesv`, `dgetrf`, `dgetrf2`, `dgetrs`, `dlaswp`, `dlange`, `dgecon`, `dlacn2`, `dlatrs`,
+  `drscl`, `dlabad`, `dpotri`, `dtrtri`, `dtrti2`, `dlauum`, `dlauu2`, `dlamch`. Read in R's
+  bundled copy (LAPACK 3.11.0) and checked against the installed 3.12.0.
+
+## psych 2.4.1 (GPL-2 or later, William Revelle)
+
+* `crates/rlib/src/nmath/tests_stat.rs`: `R/r.test.R` (the branch for two independent
+  correlations), `fisherz`, `fisherz2r`.
+
+## PLINK 1.9, v1.90b7.2 (GPL-3, Shaun Purcell and Christopher Chang)
+
+* `crates/plink/src/` (`panel.rs`, `numfmt.rs`, `wrap.rs`): `plink_common.c` and `.h`
+  (`dtoa_g` and its relatives, `wordwrap`, `get_chrom_code_raw`, `chrom_error`, `eval_affection`,
+  `populate_id_htable`, `scan_double`, `scan_doublex`), `plink_data.c` (`load_bim`,
+  `load_fam`), `plink_filter.c` (`calc_freqs_and_hwe`, for the allele PLINK counts),
+  `plink_misc.c` (`calc_plink_maxsnp`), `plink.c` (the checks of the `.bed` file,
+  `calc_marker_reverse_bin`).
+
+## musl (MIT)
+
+* `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.

@@ -4,7 +4,9 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: empty.** The plan and its state are in
+**State: first release `v0.1.0`.** The crates `base`, `rlib`, `rstats` and the panel reader
+of `plink`, taken from mr_fast at commit `15666e7`. No tool uses the library yet. The plan
+and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
 
@@ -15,6 +17,44 @@ Rules of the library, decided in that issue:
 * A released routine never changes a bit. A routine that must follow another version of R
   is added beside the old one, not in its place.
 * No x86-only code.
+
+## Build and test
+
+```bash
+cargo test --release      # under a minute; also `cargo test` (the test profile)
+```
+
+CI (`.github/workflows/ci.yml`) runs both on every push and pull request. Linux x86-64
+(stable Rust and 1.89, the `rust-version`) is the reference: every bit, or CI fails. Linux
+arm64, macOS on Apple silicon and Windows x86-64 run the same tests and report what differs
+without failing (the README says what and why). The repository is public, so these runners
+cost no minutes.
+
+## Which crate holds what
+
+| Crate | Holds | Its answer key |
+|---|---|---|
+| `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`) |
+| `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
+| `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
+| `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | none of its own yet; `tests/panel.rs` compares the plain and the fast loader |
+
+The pinned originals are in the README; `container/original/Dockerfile` installs them.
+
+## Rules for a change
+
+* The order of floating-point operations is part of the result. Do not reorder a sum, replace
+  a division by a multiplication, let the compiler fuse a multiply and an add, or link a BLAS.
+* A released routine is never changed. A fix or another version of the original is a new
+  routine beside the old one, with its own key, in a new release.
+* **Adding a routine:** with its answer key: the script that makes it against the pinned
+  original, committed next to the fixture, and a test that compares every bit. Only
+  synthetic or public data.
+* A tool takes a routine from here only when its own whole answer key stays identical with
+  it; where the tool's copy and the library's differ, the difference is found and written
+  down first (issue 19).
+* **Releasing:** a tag `vX.Y.Z` on a commit that CI has tested, with a GitHub release that
+  says what was added. A new routine raises the minor version. Tools depend on the tag.
 
 ## What must never be written here
 
