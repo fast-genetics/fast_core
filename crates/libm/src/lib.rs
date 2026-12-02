@@ -3,7 +3,7 @@
 //! The maths functions that R's results rest on, as glibc 2.39 computes them on x86-64 with
 //! FMA (the variants glibc chooses on a processor with FMA and AVX2, and the code it runs on
 //! Linux arm64), written in Rust so that every platform gives the same bits: `exp`, `log`,
-//! `log2`, `pow`, `log1p`, `expm1`, `sin`, `cos`, and `lgamma` of non-negative arguments.
+//! `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, and `lgamma` of non-negative arguments.
 //!
 //! Each follows glibc's C source operation for operation. Where GCC fused a product into an
 //! addition when it built the FMA variant (glibc is compiled with -ffp-contract=fast), the
@@ -21,6 +21,7 @@ mod exp;
 mod expm1;
 mod lgamma;
 mod log;
+mod log10;
 mod log1p;
 mod log2;
 mod pow;
@@ -61,6 +62,8 @@ public!(/// The natural logarithm.
     log = log::log; (x));
 public!(/// The logarithm to base 2.
     log2 = log2::log2; (x));
+public!(/// The logarithm to base 10.
+    log10 = log10::log10; (x));
 public!(/// x to the power y.
     pow = pow::pow; (x, y));
 public!(/// log(1 + x).
@@ -102,6 +105,7 @@ pub trait Glibc {
     fn glibc_exp(self) -> f64;
     fn glibc_ln(self) -> f64;
     fn glibc_log2(self) -> f64;
+    fn glibc_log10(self) -> f64;
     fn glibc_powf(self, y: f64) -> f64;
     fn glibc_ln_1p(self) -> f64;
     fn glibc_exp_m1(self) -> f64;
@@ -112,6 +116,7 @@ impl Glibc for f64 {
     #[inline(always)] fn glibc_exp(self) -> f64 { exp(self) }
     #[inline(always)] fn glibc_ln(self) -> f64 { log(self) }
     #[inline(always)] fn glibc_log2(self) -> f64 { log2(self) }
+    #[inline(always)] fn glibc_log10(self) -> f64 { log10(self) }
     #[inline(always)] fn glibc_powf(self, y: f64) -> f64 { pow(self, y) }
     #[inline(always)] fn glibc_ln_1p(self) -> f64 { log1p(self) }
     #[inline(always)] fn glibc_exp_m1(self) -> f64 { expm1(self) }
@@ -127,6 +132,7 @@ pub mod portable {
     pub use crate::expm1::expm1;
     pub use crate::lgamma::lgamma;
     pub use crate::log::log;
+    pub use crate::log10::log10;
     pub use crate::log1p::log1p;
     pub use crate::log2::log2;
     pub use crate::pow::pow;

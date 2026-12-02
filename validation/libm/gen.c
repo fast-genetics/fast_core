@@ -92,5 +92,18 @@ int main(int argc, char **argv) {
     double y = (rnd() % 4 == 0) ? (double)((int)(rnd() % 41) - 20) * 0.5 : draw(ylo, yhi);
     printf("pow\t%016llx\t%016llx\t%016llx\n", (unsigned long long)bits(x), (unsigned long long)bits(y), (unsigned long long)bits(pow(x, y)));
   }
+  /* log10, added in 0.3.0 after everything else so that the lines above stay as they were */
+  {
+    const double lo[3] = {0, 0.9, 0}, hi[3] = {4, 1.1, 1e-300};
+    for (size_t i = 0; i < ns; i++)
+      for (int sign = 0; sign < 2; sign++) {
+        double y = sign ? -from(special[i]) : from(special[i]);
+        printf("log10\t%016llx\t%016llx\n", (unsigned long long)bits(y), (unsigned long long)bits(log10(y)));
+      }
+    for (int i = 0; i < n; i++) {
+      double x = draw(lo, hi);
+      printf("log10\t%016llx\t%016llx\n", (unsigned long long)bits(x), (unsigned long long)bits(log10(x)));
+    }
+  }
   return 0;
 }
