@@ -1,0 +1,1 @@
+Error: Invalid bp coordinate on line 10 of .bim file.

@@ -1,0 +1,2 @@
+Error: .bim file has a split chromosome.  Use --make-bed by itself to
+remedy this.

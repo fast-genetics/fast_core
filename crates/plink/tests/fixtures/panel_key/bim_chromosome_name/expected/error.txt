@@ -1,0 +1,2 @@
+Error: Invalid chromosome code 'GL000191.1' on line 21 of .bim file.
+(Use --allow-extra-chr to force it to be accepted.)

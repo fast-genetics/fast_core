@@ -1,0 +1,1 @@
+Error: Unsupported column order specified on line 1 of .bim file.

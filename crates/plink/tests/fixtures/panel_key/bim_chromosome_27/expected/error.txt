@@ -1,0 +1,3 @@
+Error: Invalid chromosome code '27' on line 21 of .bim file.
+(This is disallowed for humans.  Check if the problem is with your data, or if
+you forgot to define a different chromosome set with e.g. --chr-set.)
