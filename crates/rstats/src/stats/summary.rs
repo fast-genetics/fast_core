@@ -27,6 +27,16 @@ pub fn sum(x: &[f64], na_rm: bool) -> f64 {
     sum_to_f64(s)
 }
 
+/// `prod(x)` and `prod(x, na.rm = TRUE)` of doubles (`rprod`): the product in long double, with
+/// the range of the 80-bit format (`F80::mul_x87`), then Inf beyond the largest double.
+pub fn prod(x: &[f64], na_rm: bool) -> f64 {
+    let mut s = F80::from_f64(1.0);
+    for &v in x {
+        if !na_rm || !v.is_nan() { s = s.mul_x87(F80::from_f64(v)); }
+    }
+    sum_to_f64(s)
+}
+
 /// `mean(x)` of doubles (`real_mean`): the sum in long double divided by n, then a second
 /// pass that adds the mean of the residuals; when the sum overflows, the terms are divided
 /// by n first.

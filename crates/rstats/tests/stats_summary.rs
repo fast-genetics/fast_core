@@ -72,3 +72,14 @@ fn summaries_match_r() {
         true
     }); }
 }
+
+/// prod against R 4.3.3 (fixtures/stats_prod.txt, made by fixtures/stats_gen_prod.R), with long
+/// products that leave the range of the 80-bit format and come back.
+#[test]
+fn prod_matches_r() {
+    run("stats_prod", &|c, out| {
+        if c.func != "prod" { return false; }
+        out.num("value", stats::prod(c.vec("x"), c.flag("na.rm")));
+        true
+    });
+}
