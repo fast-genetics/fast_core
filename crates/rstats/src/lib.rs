@@ -2,4 +2,6 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! R's statistics and linear algebra routines, reproduced operation for operation.
 pub mod linalg;
+mod pow10l;
 pub mod stats;
+pub mod text;

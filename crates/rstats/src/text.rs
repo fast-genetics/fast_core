@@ -1,0 +1,219 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
+//! What R does with text on the way to a result: the order `order()` gives to character
+//! vectors, numbers written as text (`as.character()`, `format()`), and, built on both, the
+//! rows that `merge()` of two data frames returns and their order. The order of the rows
+//! decides the order of every sum taken over them afterwards, so it is part of the result.
+//!
+//! R 4.3.3 in a UTF-8 locale orders text with the ICU library, by the Unicode collation
+//! (CLDR root): first by the characters without regard to case, punctuation before digits
+//! before letters, then lower case before upper case. This module has that order for names
+//! of printable ASCII characters and the white space characters; `collatable` says whether a
+//! name qualifies. (In the C locale R orders by byte; that is `str::cmp`.)
+use fast_base::f80::F80;
+use std::cmp::Ordering;
+use std::collections::HashMap;
+
+/// The 95 printable ASCII characters in the order R gives them (`sort()` of the single
+/// characters, tests/fixtures/text_names.txt). A letter and its capital share a place.
+const ORDER: &str = " _-,;:!?.'\"()[]{}@*/\\&#%`^+<=>|~$0123456789aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ";
+
+fn weights() -> &'static [(u8, u8); 128] {
+    static W: std::sync::OnceLock<[(u8, u8); 128]> = std::sync::OnceLock::new();
+    W.get_or_init(|| {
+        let mut w = [(0u8, 0u8); 128];
+        let mut rank = 10u8;
+        for c in ORDER.bytes() {
+            if c.is_ascii_uppercase() { w[c as usize] = (w[c.to_ascii_lowercase() as usize].0, 1); }
+            else { rank += 1; w[c as usize] = (rank, 0); }
+        }
+        // white space other than the blank sorts before it, in the order of the code points
+        for (i, c) in [9u8, 10, 11, 12, 13].iter().enumerate() { w[*c as usize] = (1 + i as u8, 0); }
+        w
+    })
+}
+
+/// Whether `collate` and `sort_key` know every character of the name.
+pub fn collatable(s: &str) -> bool { s.bytes().all(|c| c < 128 && weights()[c as usize].0 != 0) }
+
+/// The order of two names as R's `order()` gives it. For names of which `collatable` is true.
+pub fn collate(a: &str, b: &str) -> Ordering {
+    let w = weights();
+    let (x, y) = (a.as_bytes(), b.as_bytes());
+    for (p, q) in x.iter().zip(y) {
+        let o = w[(*p & 127) as usize].0.cmp(&w[(*q & 127) as usize].0);
+        if o != Ordering::Equal { return o; }
+    }
+    if x.len() != y.len() { return x.len().cmp(&y.len()); }
+    for (p, q) in x.iter().zip(y) {
+        let o = w[(*p & 127) as usize].1.cmp(&w[(*q & 127) as usize].1);
+        if o != Ordering::Equal { return o; }
+    }
+    Ordering::Equal
+}
+
+/// A key whose order as bytes is the order `collate` gives to the names: the first-level
+/// weights, a zero, then the case marks. Sorting many names by such keys is quicker than
+/// comparing them pair by pair.
+pub fn sort_key(s: &str) -> Vec<u8> {
+    let w = weights();
+    let mut k = Vec::with_capacity(2 * s.len() + 1);
+    k.extend(s.bytes().map(|c| w[(c & 127) as usize].0));
+    k.push(0);
+    k.extend(s.bytes().map(|c| w[(c & 127) as usize].1));
+    k
+}
+
+/// `order(x)` of a character vector without missing values (indices from 0). Names that are
+/// equal keep their order, as in R. An error names the first name with a character that is
+/// not covered.
+pub fn order_chr<S: AsRef<str>>(x: &[S]) -> Result<Vec<usize>, String> {
+    if let Some(bad) = x.iter().find(|s| !collatable(s.as_ref())) {
+        return Err(format!("the name '{}' has a character outside printable ASCII: the order R gives to such names is not ported", bad.as_ref()));
+    }
+    let keys: Vec<Vec<u8>> = x.iter().map(|s| sort_key(s.as_ref())).collect();
+    let mut o: Vec<usize> = (0..x.len()).collect();
+    o.sort_by(|&a, &b| keys[a].cmp(&keys[b]));
+    Ok(o)
+}
+
+/// R's table `tbl` of the powers of ten from 10^0 to 10^27. Its entries are written as double
+/// constants in R's source, so those above 10^22 are the doubles nearest to the powers, not
+/// the powers themselves, although a long double could hold them.
+fn tbl(k: i32) -> F80 {
+    const T: [f64; 28] = [1e0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22, 1e23, 1e24, 1e25, 1e26, 1e27];
+    F80::from_f64(T[k as usize])
+}
+/// glibc's `powl(10, k)`, which R divides by when the power is beyond its table.
+fn pow10l(k: i32) -> F80 {
+    let (man, exp) = crate::pow10l::POW10L[(k - crate::pow10l::POW10L_FIRST) as usize];
+    F80::from_parts(false, man, exp)
+}
+/// `nearbyintl(x)` for 0 <= x < 2^53, to nearest and to even at a half, as a double.
+fn nearbyintl(x: F80) -> f64 {
+    let mut fl = x.to_f64().floor();
+    if F80::from_f64(fl).gt(x) { fl -= 1.0; }
+    let frac = x.sub(F80::from_f64(fl));
+    let half = F80::from_f64(0.5);
+    if frac.gt(half) || (!frac.lt(half) && fl % 2.0 != 0.0) { fl + 1.0 } else { fl }
+}
+/// `scientific()` of R's src/main/format.c for a finite x other than 0 and `digits` from 1 to
+/// 15: the power of ten, the number of significant digits that are needed (at most `digits`),
+/// and whether rounding to them makes the number one digit wider than it is in fixed notation.
+fn scientific(r: f64, digits: i32) -> (i32, i32, bool) {
+    let mut kp = fast_libm::log10(r).floor() as i32 - digits + 1;
+    let mut r_prec = F80::from_f64(r);
+    if kp.abs() <= 27 {
+        if kp > 0 { r_prec = r_prec.div(tbl(kp)); } else if kp < 0 { r_prec = r_prec.mul(tbl(-kp)); }
+    } else {
+        r_prec = r_prec.div(pow10l(kp));
+    }
+    if r_prec.lt(tbl(digits - 1)) { r_prec = r_prec.mul(F80::from_f64(10.0)); kp -= 1; }
+    let mut alpha = nearbyintl(r_prec);
+    let mut nsig = digits;
+    for _ in 1..=digits {
+        alpha /= 10.0;
+        if alpha == alpha.floor() { nsig -= 1; } else { break; }
+    }
+    if nsig == 0 && digits > 0 { nsig = 1; kp += 1; }
+    let kpower = kp + digits - 1;
+    let rgt = (digits - kpower).clamp(0, 27);
+    let fuzz = 0.5 / tbl(rgt).to_f64();
+    let widens = kpower > 0 && kpower <= 27 && F80::from_f64(r).lt(tbl(kpower).sub(F80::from_f64(fuzz)));
+    (kpower, nsig, widens)
+}
+
+/// A finite or non-finite double as R writes a single number with at most `digits`
+/// significant digits (`formatReal` and `encodeReal` of src/main/format.c, operation for
+/// operation): fixed notation unless the scientific one is narrower. `format(x, digits = d)`
+/// of one number is `format_real(x, d)`; for `as.character(x)` see `as_character`.
+/// `digits` from 1 to 15.
+pub fn format_real(x: f64, digits: usize) -> String {
+    if x.is_nan() { return if fast_base::is_na(x) { "NA".into() } else { "NaN".into() }; }
+    if x.is_infinite() { return if x > 0.0 { "Inf".into() } else { "-Inf".into() }; }
+    assert!((1..=15).contains(&digits), "format_real: digits from 1 to 15");
+    let neg = (x < 0.0) as i32;
+    let (kpower, nsig, widens) = if x == 0.0 { (0, 1, false) } else { scientific(x.abs(), digits as i32) };
+    let mut left = kpower + 1;
+    if widens { left -= 1; }
+    let mut mxsl = neg + if left <= 0 { 1 } else { left };
+    if left < 0 { mxsl = 1 + neg; }
+    let rgt = (nsig - left).max(0);
+    let w_fixed = mxsl + rgt + (rgt != 0) as i32;
+    let e = if left > 100 || left <= -99 { 2 } else { 1 };
+    let d = nsig - 1;
+    let w_sci = neg + (d > 0) as i32 + d + 4 + e;
+    if w_fixed <= w_sci {
+        format!("{:.*}", rgt as usize, x)
+    } else {
+        // "%#.*e": the exponent with its sign and at least two digits
+        let s = format!("{:.*e}", d as usize, x);
+        let (m, ex) = s.split_once('e').unwrap();
+        let ex: i32 = ex.parse().unwrap();
+        format!("{m}e{}{:02}", if ex < 0 { "-" } else { "+" }, ex.abs())
+    }
+}
+/// `as.character(x)` of a double: fifteen significant digits, and zeros at the end of the
+/// decimals dropped (`dropTrailing0`), which matters where the last of the fifteen digits
+/// is a zero that R's count of the digits needed did not see.
+pub fn as_character(x: f64) -> String {
+    let s = format_real(x, 15);
+    let Some(dot) = s.find('.') else { return s };
+    let end = s.find('e').unwrap_or(s.len());
+    let mut keep = end;
+    while keep > dot + 1 && s.as_bytes()[keep - 1] == b'0' { keep -= 1; }
+    if keep == dot + 1 { keep = dot; }
+    format!("{}{}", &s[..keep], &s[end..])
+}
+
+/// A column that two data frames are joined on.
+#[derive(Clone, Copy, Debug)]
+pub enum Key<'a> {
+    Chr(&'a [String]),
+    Int(&'a [i32]),
+    Dbl(&'a [f64]),
+}
+impl Key<'_> {
+    fn len(&self) -> usize { match self { Key::Chr(v) => v.len(), Key::Int(v) => v.len(), Key::Dbl(v) => v.len() } }
+    /// The values as text. `merge()` binds the columns of the two tables before it makes its
+    /// keys, so an integer column is written as doubles are when the other table's is double.
+    fn text(&self, other_is_double: bool) -> Vec<String> {
+        match self {
+            Key::Chr(v) => v.to_vec(),
+            Key::Int(v) => v.iter().map(|&i| if other_is_double { as_character(i as f64) } else { i.to_string() }).collect(),
+            Key::Dbl(v) => v.iter().map(|&x| as_character(x)).collect(),
+        }
+    }
+}
+
+/// `merge(x, y)` by the key columns given (the first a character column, none with missing
+/// values, and the combination of keys unique within each table): the rows of x and of y
+/// that the result holds (from 0), in the order of the result. With one key column that is
+/// the order of `order()` of the key; with several, of the keys pasted with a carriage return
+/// between them, as `merge()` makes them. `sort = false` is `merge(sort = FALSE)`: the order of x.
+pub fn merge_rows(x: &[Key], y: &[Key], sort: bool) -> Result<(Vec<usize>, Vec<usize>), String> {
+    if x.is_empty() || x.len() != y.len() { return Err("merge_rows: the two tables need the same key columns, at least one".into()); }
+    let keys = |a: &[Key], b: &[Key]| -> Vec<String> {
+        let parts: Vec<Vec<String>> = a.iter().zip(b).map(|(k, o)| k.text(matches!(o, Key::Dbl(_)))).collect();
+        (0..a[0].len()).map(|i| parts.iter().map(|p| p[i].as_str()).collect::<Vec<_>>().join("\r")).collect()
+    };
+    let (kx, ky) = (keys(x, y), keys(y, x));
+    let mut at: HashMap<&str, usize> = HashMap::with_capacity(ky.len());
+    for (j, k) in ky.iter().enumerate() { if at.insert(k.as_str(), j).is_some() { return Err(format!("merge_rows: the key '{}' occurs twice in the second table", k.replace('\r', " "))); } }
+    let mut seen: HashMap<&str, ()> = HashMap::with_capacity(kx.len());
+    let mut rows: Vec<(usize, usize)> = Vec::new();
+    for (i, k) in kx.iter().enumerate() {
+        if seen.insert(k.as_str(), ()).is_some() { return Err(format!("merge_rows: the key '{}' occurs twice in the first table", k.replace('\r', " "))); }
+        if let Some(&j) = at.get(k.as_str()) { rows.push((i, j)); }
+    }
+    if sort {
+        if let Some(&(i, _)) = rows.iter().find(|r| !collatable(&kx[r.0])) {
+            return Err(format!("the name '{}' has a character outside printable ASCII: the order R gives to such names is not ported", kx[i].replace('\r', " ")));
+        }
+        let sk: Vec<Vec<u8>> = rows.iter().map(|r| sort_key(&kx[r.0])).collect();
+        let mut o: Vec<usize> = (0..rows.len()).collect();
+        o.sort_unstable_by(|&a, &b| sk[a].cmp(&sk[b]));
+        rows = o.into_iter().map(|k| rows[k]).collect();
+    }
+    Ok(rows.into_iter().unzip())
+}
