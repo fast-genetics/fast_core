@@ -1,0 +1,2521 @@
+THIN 48 61
+CASE 1
+IN z HEX 0x0p+0
+CALL optimize obj=parab lower=-0x1.d7ebc507afd79p-1 upper=0x1.482b84569057p-1 maximum=FALSE
+OUT x 0x1.3333333333337p-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=parab lower=-0x1.d7ebc507afd79p-1 upper=0x1.482b84569057p-1 maximum=TRUE
+OUT x -0x1.d7e390857c267p-1
+OUT objective 0x1.3f088c9bbe2fap+1
+OUT calls 0x1.6p+4
+CALL optimize obj=parab lower=-0x1.d7ebc507afd79p-1 upper=0x1.482b84569057p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.333332987465ep-2
+OUT objective 0x1p+0
+OUT calls 0x1.7p+4
+CALL optimize obj=parab lower=-0x1.d7e9b7cfafd37p-1 upper=0x1.cedd5bdf9dbacp-1 maximum=FALSE
+OUT x 0x1.3333333333331p-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=parab lower=-0x1.d7e9b7cfafd37p-1 upper=0x1.cedd5bdf9dbacp-1 maximum=TRUE
+OUT x -0x1.d7dff0e2efa84p-1
+OUT objective 0x1.3f0655fd095bp+1
+OUT calls 0x1.6p+4
+CALL optimize obj=parab lower=-0x1.d7e9b7cfafd37p-1 upper=0x1.cedd5bdf9dbacp-1 maximum=FALSE tol=0x1p-40
+OUT x 0x1.3333329996eeep-2
+OUT objective 0x1p+0
+OUT calls 0x1.8p+4
+CALL optimize obj=parab lower=-0x1.d7e7aa97afcf5p-1 upper=-0x1.aa70cc9754e1ap-1 maximum=FALSE
+OUT x -0x1.aa79454e799dcp-1
+OUT objective 0x1.244cb06df639ap+1
+OUT calls 0x1p+4
+CALL optimize obj=parab lower=-0x1.d7e7aa97afcf5p-1 upper=-0x1.aa70cc9754e1ap-1 maximum=TRUE
+OUT x -0x1.d7df31ebe1e37p-1
+OUT objective 0x1.3f05e158267d2p+1
+OUT calls 0x1p+4
+CALL optimize obj=parab lower=-0x1.d7e7aa97afcf5p-1 upper=-0x1.aa70cc9754e1ap-1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.c68a03c35f83ap-1
+OUT objective 0x1.3495260dc0ee4p+1
+OUT calls 0x1p+1
+CALL optimize obj=parab lower=-0x1.d7e59d5fafcb4p-1 upper=-0x1.23bef50e477dep-1 maximum=FALSE
+OUT x -0x1.23c6899e8d04cp-1
+OUT objective 0x1.c1b5d7a2e94ep+0
+OUT calls 0x1.3p+4
+CALL optimize obj=parab lower=-0x1.d7e59d5fafcb4p-1 upper=-0x1.23bef50e477dep-1 maximum=TRUE
+OUT x -0x1.d7de08fc6d796p-1
+OUT objective 0x1.3f052bf923a8fp+1
+OUT calls 0x1.3p+4
+CALL optimize obj=parab lower=-0x1.d7e59d5fafcb4p-1 upper=-0x1.23bef50e477dep-1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.23ebc8de0da89p-1
+OUT objective 0x1.c1d63f74dc6bep+0
+OUT calls 0x1.ep+3
+CALL optimize obj=parab lower=-0x1.d7e39027afc72p+1 upper=-0x1.3a1a3b0a74348p+0 maximum=FALSE
+OUT x -0x1.3a1e260fe31c2p+0
+OUT objective 0x1.aa7859cca4e8ap+1
+OUT calls 0x1.7p+4
+CALL optimize obj=parab lower=-0x1.d7e39027afc72p+1 upper=-0x1.3a1a3b0a74348p+0 maximum=TRUE
+OUT x -0x1.d7e19af3ac4a8p+1
+OUT objective 0x1.0e48be68e9494p+4
+OUT calls 0x1.7p+4
+CALL optimize obj=parab lower=-0x1.d7e39027afc72p+1 upper=-0x1.3a1a3b0a74348p+0 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.3a1a3b7f59f51p+0
+OUT objective 0x1.aa725ee3ffe4cp+1
+OUT calls 0x1.38p+5
+CALL optimize obj=parab lower=-0x1.d7e182efafc3p+1 upper=-0x1.65b45fc2cb69p-3 maximum=FALSE
+OUT x -0x1.65cd8837ea141p-3
+OUT objective 0x1.39b0699a2c928p+0
+OUT calls 0x1.8p+4
+CALL optimize obj=parab lower=-0x1.d7e182efafc3p+1 upper=-0x1.65b45fc2cb69p-3 maximum=TRUE
+OUT x -0x1.d7dff0d8bdf3ap+1
+OUT objective 0x1.0e4715bcda46ap+4
+OUT calls 0x1.8p+4
+CALL optimize obj=parab lower=-0x1.d7e182efafc3p+1 upper=-0x1.65b45fc2cb69p-3 maximum=FALSE tol=0x1p-40
+OUT x -0x1.65b46032c8503p-3
+OUT objective 0x1.39ad6d5ba0afap+0
+OUT calls 0x1.6p+5
+CALL optimize obj=parab lower=-0x1.d7df75b7afbefp+1 upper=0x1.c15a463382b48p-1 maximum=FALSE
+OUT x 0x1.333333333333ap-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=parab lower=-0x1.d7df75b7afbefp+1 upper=0x1.c15a463382b48p-1 maximum=TRUE
+OUT x -0x1.d7dd203912e2p+1
+OUT objective 0x1.0e44478cc9605p+4
+OUT calls 0x1.8p+4
+CALL optimize obj=parab lower=-0x1.d7df75b7afbefp+1 upper=0x1.c15a463382b48p-1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.333333333333ap-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=parab lower=-0x1.d7dd687fafbadp+1 upper=0x1.ee10d22bdc21cp+0 maximum=FALSE
+OUT x 0x1.3333333333335p-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=parab lower=-0x1.d7dd687fafbadp+1 upper=0x1.ee10d22bdc21cp+0 maximum=TRUE
+OUT x -0x1.d7dbdf0c980aap+1
+OUT objective 0x1.0e43077783fb2p+4
+OUT calls 0x1.9p+4
+CALL optimize obj=parab lower=-0x1.d7dd687fafbadp+1 upper=0x1.ee10d22bdc21cp+0 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.3333333333335p-2
+OUT objective 0x1p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=quartic lower=-0x1.d7db5b47afb6bp-1 upper=0x1.7dba409efb748p-1 maximum=FALSE
+OUT x -0x1.d7d26dc14eea7p-1
+OUT objective 0x1.ba22f60bfc068p-1
+OUT calls 0x1.6p+4
+CALL optimize obj=quartic lower=-0x1.d7db5b47afb6bp-1 upper=0x1.7dba409efb748p-1 maximum=TRUE
+OUT x 0x1.007e287392607p-4
+OUT objective 0x1.0100404059fbdp+2
+OUT calls 0x1.2p+3
+CALL optimize obj=quartic lower=-0x1.d7db5b47afb6bp-1 upper=0x1.7dba409efb748p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.d7db5ab4d4127p-1
+OUT objective 0x1.b9f8a324887d4p-1
+OUT calls 0x1.38p+5
+CALL optimize obj=quartic lower=-0x1.fb93e7d7f727dp-1 upper=-0x1.d7d94e0fafb2ap-1 maximum=FALSE
+OUT x -0x1.fb8e640da3bc4p-1
+OUT objective 0x1.1412a57d599d2p-1
+OUT calls 0x1p+4
+CALL optimize obj=quartic lower=-0x1.fb93e7d7f727dp-1 upper=-0x1.d7d94e0fafb2ap-1 maximum=TRUE
+OUT x -0x1.d7ded1e2ec57dp-1
+OUT objective 0x1.b9e8345b53e94p-1
+OUT calls 0x1p+4
+CALL optimize obj=quartic lower=-0x1.fb93e7d7f727dp-1 upper=-0x1.d7d94e0fafb2ap-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.fb93e714ac76cp-1
+OUT objective 0x1.13f9a8437b4f2p-1
+OUT calls 0x1p+5
+CALL optimize obj=quartic lower=-0x1.d7d740d7afae8p-1 upper=-0x1.74e2104ee9c42p-1 maximum=FALSE
+OUT x -0x1.d7d11c1fada65p-1
+OUT objective 0x1.ba293712ff238p-1
+OUT calls 0x1.2p+4
+CALL optimize obj=quartic lower=-0x1.d7d740d7afae8p-1 upper=-0x1.74e2104ee9c42p-1 maximum=TRUE
+OUT x -0x1.74e8351fa35b3p-1
+OUT objective 0x1.cb9c09da38af9p+0
+OUT calls 0x1.2p+4
+CALL optimize obj=quartic lower=-0x1.d7d740d7afae8p-1 upper=-0x1.74e2104ee9c42p-1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.b20ad5fe59a27p-1
+OUT objective 0x1.37cc30e5355b5p+0
+OUT calls 0x1p+1
+CALL optimize obj=quartic lower=-0x1.d7d5339fafaa6p-1 upper=-0x1.dc60718bb8c0ep-2 maximum=FALSE
+OUT x -0x1.d7cad98cee59p-1
+OUT objective 0x1.ba46e67afb242p-1
+OUT calls 0x1.3p+4
+CALL optimize obj=quartic lower=-0x1.d7d5339fafaa6p-1 upper=-0x1.dc60718bb8c0ep-2 maximum=TRUE
+OUT x -0x1.dc7525b13b638p-2
+OUT objective 0x1.79600a8aba6cap+1
+OUT calls 0x1.3p+4
+CALL optimize obj=quartic lower=-0x1.d7d5339fafaa6p-1 upper=-0x1.dc60718bb8c0ep-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.d78e3fc05cd35p-1
+OUT objective 0x1.bb664d9aaf91ap-1
+OUT calls 0x1.ep+3
+CALL optimize obj=quartic lower=-0x1.d7d32667afa65p+1 upper=-0x1.9df984f33bf3p-1 maximum=FALSE
+OUT x -0x1.71caef413f35fp+0
+OUT objective -0x1.6df437c6a2905p-1
+OUT calls 0x1.6p+3
+CALL optimize obj=quartic lower=-0x1.d7d32667afa65p+1 upper=-0x1.9df984f33bf3p-1 maximum=TRUE
+OUT x -0x1.d7d0c4e1bc14dp+1
+OUT objective 0x1.08d51744081bep+7
+OUT calls 0x1.7p+4
+CALL optimize obj=quartic lower=-0x1.d7d32667afa65p+1 upper=-0x1.9df984f33bf3p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.71c9bfdcb8256p+0
+OUT objective -0x1.6df437de92572p-1
+OUT calls 0x1.ap+3
+CALL optimize obj=quartic lower=-0x1.d7d1192fafa23p+1 upper=0x1.f33764c3e66ep-3 maximum=FALSE
+OUT x -0x1.71c8e97ae0721p+0
+OUT objective -0x1.6df437d2a06d8p-1
+OUT calls 0x1.ap+3
+CALL optimize obj=quartic lower=-0x1.d7d1192fafa23p+1 upper=0x1.f33764c3e66ep-3 maximum=TRUE
+OUT x -0x1.d7cf2e9307acfp+1
+OUT objective 0x1.08d0dddd78db3p+7
+OUT calls 0x1.8p+4
+CALL optimize obj=quartic lower=-0x1.d7d1192fafa23p+1 upper=0x1.f33764c3e66ep-3 maximum=FALSE tol=0x1p-40
+OUT x -0x1.71c9bfa9cc304p+0
+OUT objective -0x1.6df437de9256bp-1
+OUT calls 0x1.ep+3
+CALL optimize obj=quartic lower=-0x1.d7cf0bf7af9e2p+1 upper=0x1.4bca9baa97954p+0 maximum=FALSE
+OUT x -0x1.71c9d474ff3b9p+0
+OUT objective -0x1.6df437de76045p-1
+OUT calls 0x1.ap+3
+CALL optimize obj=quartic lower=-0x1.d7cf0bf7af9e2p+1 upper=0x1.4bca9baa97954p+0 maximum=TRUE
+OUT x 0x1.007fc2a29934cp-4
+OUT objective 0x1.010040405fb52p+2
+OUT calls 0x1.4p+3
+CALL optimize obj=quartic lower=-0x1.d7cf0bf7af9e2p+1 upper=0x1.4bca9baa97954p+0 maximum=FALSE tol=0x1p-1
+OUT x -0x1.6c3cb25161212p+0
+OUT objective -0x1.6beee5ae09145p-1
+OUT calls 0x1.cp+2
+CALL optimize obj=quartic lower=-0x1.d7ccfebfaf9ap+1 upper=0x1.2c97255e592e4p+1 maximum=FALSE
+OUT x -0x1.71c973cb9860cp+0
+OUT objective -0x1.6df437dd11949p-1
+OUT calls 0x1.cp+3
+CALL optimize obj=quartic lower=-0x1.d7ccfebfaf9ap+1 upper=0x1.2c97255e592e4p+1 maximum=TRUE
+OUT x 0x1.0080299d002e1p-4
+OUT objective 0x1.010040406057dp+2
+OUT calls 0x1.2p+3
+CALL optimize obj=quartic lower=-0x1.d7ccfebfaf9ap+1 upper=0x1.2c97255e592e4p+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.71d1562b347dap+0
+OUT objective -0x1.6df43409a636ep-1
+OUT calls 0x1.ap+3
+CALL optimize obj=cosx lower=-0x1.d7caf187af95ep-1 upper=0x1.b348fce76692p-1 maximum=FALSE
+OUT x -0x1.d7c174c5ea2e7p-1
+OUT objective 0x1.066f44f52dcdap-1
+OUT calls 0x1.6p+4
+CALL optimize obj=cosx lower=-0x1.d7caf187af95ep-1 upper=0x1.b348fce76692p-1 maximum=TRUE
+OUT x 0x1.9a479dcb486fap-4
+OUT objective 0x1.0147f43219bdcp+0
+OUT calls 0x1.2p+3
+CALL optimize obj=cosx lower=-0x1.d7caf187af95ep-1 upper=0x1.b348fce76692p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.d7caf0e4329f1p-1
+OUT objective 0x1.0666c4393e5c3p-1
+OUT calls 0x1.38p+5
+CALL optimize obj=cosx lower=-0x1.d7c8e44faf91cp-1 upper=-0x1.c6052b8f8c0a6p-1 maximum=FALSE
+OUT x -0x1.d7c029bd086dcp-1
+OUT objective 0x1.06706db647476p-1
+OUT calls 0x1.cp+3
+CALL optimize obj=cosx lower=-0x1.d7c8e44faf91cp-1 upper=-0x1.c6052b8f8c0a6p-1 maximum=TRUE
+OUT x -0x1.c60de622332e6p-1
+OUT objective 0x1.161d7d46ff6c6p-1
+OUT calls 0x1.cp+3
+CALL optimize obj=cosx lower=-0x1.d7c8e44faf91cp-1 upper=-0x1.c6052b8f8c0a6p-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.d7c8e3c26fadep-1
+OUT objective 0x1.06689aff52a58p-1
+OUT calls 0x1.fp+4
+CALL optimize obj=cosx lower=-0x1.d7c6d717af8dbp-1 upper=-0x1.3f5354067ea6ap-1 maximum=FALSE
+OUT x -0x1.d7c13f0f17aa2p-1
+OUT objective 0x1.066f751c10a2p-1
+OUT calls 0x1.3p+4
+CALL optimize obj=cosx lower=-0x1.d7c6d717af8dbp-1 upper=-0x1.3f5354067ea6ap-1 maximum=TRUE
+OUT x -0x1.3f58ec352df4p-1
+OUT objective 0x1.7fa8ef92749dfp-1
+OUT calls 0x1.3p+4
+CALL optimize obj=cosx lower=-0x1.d7c6d717af8dbp-1 upper=-0x1.3f5354067ea6ap-1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.9d8ba83953c14p-1
+OUT objective 0x1.3884b381a72f1p-1
+OUT calls 0x1p+1
+CALL optimize obj=cosx lower=-0x1.d7c4c9dfaf899p-1 upper=-0x1.7142f8fae286p-2 maximum=FALSE
+OUT x -0x1.d7bd66da9fd59p-1
+OUT objective 0x1.0672e7636067bp-1
+OUT calls 0x1.4p+4
+CALL optimize obj=cosx lower=-0x1.d7c4c9dfaf899p-1 upper=-0x1.7142f8fae286p-2 maximum=TRUE
+OUT x -0x1.7151bf9486dbfp-2
+OUT objective 0x1.cc97ec1ee07e7p-1
+OUT calls 0x1.4p+4
+CALL optimize obj=cosx lower=-0x1.d7c4c9dfaf899p-1 upper=-0x1.7142f8fae286p-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.d76d975712818p-1
+OUT objective 0x1.06ba6f06c3131p-1
+OUT calls 0x1.ep+3
+CALL optimize obj=cosx lower=-0x1.d7c2bca7af858p+1 upper=-0x1.8f7d27a31efa8p-2 maximum=FALSE
+OUT x -0x1.9ef1fa054a93bp+1
+OUT objective -0x1.51b4b20c8e867p+0
+OUT calls 0x1.6p+3
+CALL optimize obj=cosx lower=-0x1.d7c2bca7af858p+1 upper=-0x1.8f7d27a31efa8p-2 maximum=TRUE
+OUT x -0x1.8f884cf1bbc7ep-2
+OUT objective 0x1.c58b45ce73364p-1
+OUT calls 0x1.8p+4
+CALL optimize obj=cosx lower=-0x1.d7c2bca7af858p+1 upper=-0x1.8f7d27a31efa8p-2 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.9ef1fe89c75ecp+1
+OUT objective -0x1.51b4b20c8eae5p+0
+OUT calls 0x1.8p+3
+CALL optimize obj=cosx lower=-0x1.d7c0af6faf816p+1 upper=0x1.5308ca52a6118p-1 maximum=FALSE
+OUT x -0x1.9ef1efcb0184fp+1
+OUT objective -0x1.51b4b20c8d001p+0
+OUT calls 0x1.6p+3
+CALL optimize obj=cosx lower=-0x1.d7c0af6faf816p+1 upper=0x1.5308ca52a6118p-1 maximum=TRUE
+OUT x 0x1.9a44be742877bp-4
+OUT objective 0x1.0147f432113e1p+0
+OUT calls 0x1.4p+3
+CALL optimize obj=cosx lower=-0x1.d7c0af6faf816p+1 upper=0x1.5308ca52a6118p-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.9ef1fe792571cp+1
+OUT objective -0x1.51b4b20c8eae5p+0
+OUT calls 0x1.8p+3
+CALL optimize obj=cosx lower=-0x1.d7bea237af7d4p+1 upper=0x1.b6e8143b6dd04p+0 maximum=FALSE
+OUT x -0x1.9ef1f82a6a539p+1
+OUT objective -0x1.51b4b20c8e5e9p+0
+OUT calls 0x1.8p+3
+CALL optimize obj=cosx lower=-0x1.d7bea237af7d4p+1 upper=0x1.b6e8143b6dd04p+0 maximum=TRUE
+OUT x 0x1.9a48b0e418185p-4
+OUT objective 0x1.0147f4321acf8p+0
+OUT calls 0x1.4p+3
+CALL optimize obj=cosx lower=-0x1.d7bea237af7d4p+1 upper=0x1.b6e8143b6dd04p+0 maximum=FALSE tol=0x1p-1
+OUT x -0x1.a14e6338f1a53p+1
+OUT objective -0x1.51a99c59860e6p+0
+OUT calls 0x1p+3
+CALL optimize obj=cosx lower=-0x1.d7bc94ffaf793p+1 upper=0x1.6225e1a6c44bcp+1 maximum=FALSE
+OUT x -0x1.9ef1fafa729b6p+1
+OUT objective -0x1.51b4b20c8e95ap+0
+OUT calls 0x1.6p+3
+CALL optimize obj=cosx lower=-0x1.d7bc94ffaf793p+1 upper=0x1.6225e1a6c44bcp+1 maximum=TRUE
+OUT x 0x1.9a3fb015ba22bp-4
+OUT objective 0x1.0147f431ee56ep+0
+OUT calls 0x1.2p+3
+CALL optimize obj=cosx lower=-0x1.d7bc94ffaf793p+1 upper=0x1.6225e1a6c44bcp+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.9ef4712ed6973p+1
+OUT objective -0x1.51b4b200a1d34p+0
+OUT calls 0x1.4p+3
+CALL optimize obj=absx lower=-0x1.d7ba87c7af751p-1 upper=0x1.e8d7b92fd1af8p-1 maximum=FALSE
+OUT x 0x1.e8cdad32a7accp-1
+OUT objective 0x1.08b2df0d011f4p+0
+OUT calls 0x1.6p+4
+CALL optimize obj=absx lower=-0x1.d7ba87c7af751p-1 upper=0x1.e8d7b92fd1af8p-1 maximum=TRUE
+OUT x -0x1.d7b07bca85725p-1
+OUT objective 0x1.38711735f9057p+1
+OUT calls 0x1.6p+4
+CALL optimize obj=absx lower=-0x1.d7ba87c7af751p-1 upper=0x1.e8d7b92fd1af8p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.e8d7b87ffab29p-1
+OUT objective 0x1.08af1ad001fdp+0
+OUT calls 0x1.38p+5
+CALL optimize obj=absx lower=-0x1.d7b87a8faf70fp-1 upper=-0x1.90766f4720ecep-1 maximum=FALSE
+OUT x -0x1.907e79473e27cp-1
+OUT objective 0x1.2b17b6bd5ba77p+1
+OUT calls 0x1.1p+4
+CALL optimize obj=absx lower=-0x1.d7b87a8faf70fp-1 upper=-0x1.90766f4720ecep-1 maximum=TRUE
+OUT x -0x1.d7b070a15c091p-1
+OUT objective 0x1.3871151e4141bp+1
+OUT calls 0x1.1p+4
+CALL optimize obj=absx lower=-0x1.d7b87a8faf70fp-1 upper=-0x1.90766f4720ecep-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.90766fd873cf6p-1
+OUT objective 0x1.2b1634f895b6fp+1
+OUT calls 0x1.1p+5
+CALL optimize obj=absx lower=-0x1.d7b66d57af6cep-1 upper=-0x1.09c497be13893p-1 maximum=FALSE
+OUT x -0x1.09cdb7a2b205ep-1
+OUT objective 0x1.11d6926e81612p+1
+OUT calls 0x1.3p+4
+CALL optimize obj=absx lower=-0x1.d7b66d57af6cep-1 upper=-0x1.09c497be13893p-1 maximum=TRUE
+OUT x -0x1.d7ad4d7310f03p-1
+OUT objective 0x1.38707e85932d1p+1
+OUT calls 0x1.3p+4
+CALL optimize obj=absx lower=-0x1.d7b66d57af6cep-1 upper=-0x1.09c497be13893p-1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.890c7a744de01p-1
+OUT objective 0x1.29b256f5ce9ap+1
+OUT calls 0x1p+1
+CALL optimize obj=absx lower=-0x1.d7b4601faf68cp-1 upper=-0x1.0625806a0c4bp-2 maximum=FALSE
+OUT x -0x1.06382807abcfdp-2
+OUT objective 0x1.f12a87817036fp+0
+OUT calls 0x1.4p+4
+CALL optimize obj=absx lower=-0x1.d7b4601faf68cp-1 upper=-0x1.0625806a0c4bp-2 maximum=TRUE
+OUT x -0x1.d7ab0c50dfa65p-1
+OUT objective 0x1.3870124f29ef3p+1
+OUT calls 0x1.4p+4
+CALL optimize obj=absx lower=-0x1.d7b4601faf68cp-1 upper=-0x1.0625806a0c4bp-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.069d00ed0df12p-2
+OUT objective 0x1.f13d702c729d3p+0
+OUT calls 0x1p+4
+CALL optimize obj=absx lower=-0x1.d7b252e7af64ap+1 upper=0x1.cf8baa039f1p-6 maximum=FALSE
+OUT x 0x1.cead0c760c4bep-6
+OUT objective 0x1.ba93f8da9ddb2p+0
+OUT calls 0x1.8p+4
+CALL optimize obj=absx lower=-0x1.d7b252e7af64ap+1 upper=0x1.cf8baa039f1p-6 maximum=TRUE
+OUT x -0x1.d7b09621990e1p+1
+OUT objective 0x1.56ce5dd4ffa8cp+2
+OUT calls 0x1.8p+4
+CALL optimize obj=absx lower=-0x1.d7b252e7af64ap+1 upper=0x1.cf8baa039f1p-6 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.cf8ba90b08299p-6
+OUT objective 0x1.ba915d04dee78p+0
+OUT calls 0x1.78p+5
+CALL optimize obj=absx lower=-0x1.d7b045afaf609p+1 upper=0x1.14a1ddba2943cp+0 maximum=FALSE
+OUT x 0x1.149cfdfa4d3bfp+0
+OUT objective 0x1.e11483088c262p-1
+OUT calls 0x1.8p+4
+CALL optimize obj=absx lower=-0x1.d7b045afaf609p+1 upper=0x1.14a1ddba2943cp+0 maximum=TRUE
+OUT x -0x1.d7add5cfc15cap+1
+OUT objective 0x1.56cca5a1d8d9ep+2
+OUT calls 0x1.8p+4
+CALL optimize obj=absx lower=-0x1.d7b045afaf609p+1 upper=0x1.14a1ddba2943cp+0 maximum=FALSE tol=0x1p-40
+OUT x 0x1.14a1dd6e96a01p+0
+OUT objective 0x1.e10d33da1e0fep-1
+OUT calls 0x1.48p+5
+CALL optimize obj=absx lower=-0x1.d7ae3877af5c7p+1 upper=0x1.1102c66622058p+1 maximum=FALSE
+OUT x 0x1.3ffec8c3e8638p+0
+OUT objective 0x1.a001d2da236acp-1
+OUT calls 0x1.6p+4
+CALL optimize obj=absx lower=-0x1.d7ae3877af5c7p+1 upper=0x1.1102c66622058p+1 maximum=TRUE
+OUT x -0x1.d7ac94a33ab2bp+1
+OUT objective 0x1.56cbdce604afbp+2
+OUT calls 0x1.9p+4
+CALL optimize obj=absx lower=-0x1.d7ae3877af5c7p+1 upper=0x1.1102c66622058p+1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.48b941d683becp+0
+OUT objective 0x1.b5cf2498495cep-1
+OUT calls 0x1.cp+2
+CALL optimize obj=absx lower=-0x1.d7ac2b3faf585p+1 upper=0x1.97b49def2f694p+1 maximum=FALSE
+OUT x 0x1.3fffe132c14e8p+0
+OUT objective 0x1.a0002e33de0a4p-1
+OUT calls 0x1.5p+4
+CALL optimize obj=absx lower=-0x1.d7ac2b3faf585p+1 upper=0x1.97b49def2f694p+1 maximum=TRUE
+OUT x -0x1.d7a9ff67dbe81p+1
+OUT objective 0x1.56ca3fa0e971p+2
+OUT calls 0x1.9p+4
+CALL optimize obj=absx lower=-0x1.d7ac2b3faf585p+1 upper=0x1.97b49def2f694p+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.3ffa0d15f0965p+0
+OUT objective 0x1.a008ec5f171e8p-1
+OUT calls 0x1.1p+4
+CALL optimize obj=flat lower=-0x1.e1998a87c3331p-1 upper=-0x1.d7aa1e07af544p-1 maximum=FALSE
+OUT x -0x1.d7b190187aa03p-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.ap+3
+CALL optimize obj=flat lower=-0x1.e1998a87c3331p-1 upper=-0x1.d7aa1e07af544p-1 maximum=TRUE
+OUT x -0x1.d7b190187aa03p-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.ap+3
+CALL optimize obj=flat lower=-0x1.e1998a87c3331p-1 upper=-0x1.d7aa1e07af544p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.d7aa1ef23d6a5p-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.dp+4
+CALL optimize obj=flat lower=-0x1.d7a810cfaf502p-1 upper=-0x1.5ae7b2feb5cf6p-1 maximum=FALSE
+OUT x -0x1.5af0a477e061cp-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.2p+4
+CALL optimize obj=flat lower=-0x1.d7a810cfaf502p-1 upper=-0x1.5ae7b2feb5cf6p-1 maximum=TRUE
+OUT x -0x1.5af0a477e061cp-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.2p+4
+CALL optimize obj=flat lower=-0x1.d7a810cfaf502p-1 upper=-0x1.5ae7b2feb5cf6p-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.5ae7b3a2d6dep-1
+OUT objective 0x1.cp+2
+OUT calls 0x1.18p+5
+CALL optimize obj=flat lower=-0x1.d7a60397af4cp-1 upper=-0x1.a86bb6eb50d76p-2 maximum=FALSE
+OUT x -0x1.a878091ae5f1cp-2
+OUT objective 0x1.cp+2
+OUT calls 0x1.4p+4
+CALL optimize obj=flat lower=-0x1.d7a60397af4cp-1 upper=-0x1.a86bb6eb50d76p-2 maximum=TRUE
+OUT x -0x1.a878091ae5f1cp-2
+OUT objective 0x1.cp+2
+OUT calls 0x1.4p+4
+CALL optimize obj=flat lower=-0x1.d7a60397af4cp-1 upper=-0x1.a86bb6eb50d76p-2 maximum=FALSE tol=0x1p-1
+OUT x -0x1.748d4caf47fedp-1
+OUT objective 0x1.cp+2
+OUT calls 0x1p+1
+CALL optimize obj=flat lower=-0x1.d7a3f65faf47fp-1 upper=-0x1.36100fb26c2p-3 maximum=FALSE
+OUT x -0x1.3625e53cb3b4cp-3
+OUT objective 0x1.cp+2
+OUT calls 0x1.5p+4
+CALL optimize obj=flat lower=-0x1.d7a3f65faf47fp-1 upper=-0x1.36100fb26c2p-3 maximum=TRUE
+OUT x -0x1.3625e53cb3b4cp-3
+OUT objective 0x1.cp+2
+OUT calls 0x1.5p+4
+CALL optimize obj=flat lower=-0x1.d7a3f65faf47fp-1 upper=-0x1.36100fb26c2p-3 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.3737f19651ddap-3
+OUT objective 0x1.cp+2
+OUT calls 0x1p+4
+CALL optimize obj=flat lower=-0x1.d7a1e927af43dp+1 upper=0x1.c96e9ce392ddp-2 maximum=FALSE
+OUT x 0x1.c95def4846cdep-2
+OUT objective 0x1.cp+2
+OUT calls 0x1.8p+4
+CALL optimize obj=flat lower=-0x1.d7a1e927af43dp+1 upper=0x1.c96e9ce392ddp-2 maximum=TRUE
+OUT x 0x1.c95def4846cdep-2
+OUT objective 0x1.cp+2
+OUT calls 0x1.8p+4
+CALL optimize obj=flat lower=-0x1.d7a1e927af43dp+1 upper=0x1.c96e9ce392ddp-2 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.c96e9c23e02f2p-2
+OUT objective 0x1.cp+2
+OUT calls 0x1.5p+5
+CALL optimize obj=flat lower=-0x1.d79fdbefaf3fcp+1 upper=0x1.7fbf564aff7ecp+0 maximum=FALSE
+OUT x 0x1.7fba091fbe2afp+0
+OUT objective 0x1.cp+2
+OUT calls 0x1.8p+4
+CALL optimize obj=flat lower=-0x1.d79fdbefaf3fcp+1 upper=0x1.7fbf564aff7ecp+0 maximum=TRUE
+OUT x 0x1.7fba091fbe2afp+0
+OUT objective 0x1.cp+2
+OUT calls 0x1.8p+4
+CALL optimize obj=flat lower=-0x1.d79fdbefaf3fcp+1 upper=0x1.7fbf564aff7ecp+0 maximum=FALSE tol=0x1p-40
+OUT x 0x1.7fbf55ad92e2fp+0
+OUT objective 0x1.cp+2
+OUT calls 0x1.4p+5
+CALL optimize obj=flat lower=-0x1.d79dceb7af3bap+1 upper=0x1.469182ae8d23p+1 maximum=FALSE
+OUT x 0x1.468fa8001e983p+1
+OUT objective 0x1.cp+2
+OUT calls 0x1.9p+4
+CALL optimize obj=flat lower=-0x1.d79dceb7af3bap+1 upper=0x1.469182ae8d23p+1 maximum=TRUE
+OUT x 0x1.468fa8001e983p+1
+OUT objective 0x1.cp+2
+OUT calls 0x1.9p+4
+CALL optimize obj=flat lower=-0x1.d79dceb7af3bap+1 upper=0x1.469182ae8d23p+1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.2f6ba0bdc063dp+1
+OUT objective 0x1.cp+2
+OUT calls 0x1p+3
+CALL optimize obj=flat lower=-0x1.d79bc17faf378p+1 upper=0x1.cd435a379a86cp+1 maximum=FALSE
+OUT x 0x1.cd410c8fc7c73p+1
+OUT objective 0x1.cp+2
+OUT calls 0x1.9p+4
+CALL optimize obj=flat lower=-0x1.d79bc17faf378p+1 upper=0x1.cd435a379a86cp+1 maximum=TRUE
+OUT x 0x1.cd410c8fc7c73p+1
+OUT objective 0x1.cp+2
+OUT calls 0x1.9p+4
+CALL optimize obj=flat lower=-0x1.d79bc17faf378p+1 upper=0x1.cd435a379a86cp+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.cd34bb7d6773ap+1
+OUT objective 0x1.cp+2
+OUT calls 0x1.5p+4
+CALL optimize obj=steps lower=-0x1.d799b447af336p-1 upper=-0x1.ac0ace3f5815ap-1 maximum=FALSE
+OUT x -0x1.ac12b2c6ab904p-1
+OUT objective 0x1p+4
+OUT calls 0x1p+4
+CALL optimize obj=steps lower=-0x1.d799b447af336p-1 upper=-0x1.ac0ace3f5815ap-1 maximum=TRUE
+OUT x -0x1.ac12b2c6ab904p-1
+OUT objective 0x1p+4
+OUT calls 0x1p+4
+CALL optimize obj=steps lower=-0x1.d799b447af336p-1 upper=-0x1.ac0ace3f5815ap-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.ac0acec6ce0b1p-1
+OUT objective 0x1p+4
+OUT calls 0x1.08p+5
+CALL optimize obj=steps lower=-0x1.d797a70faf2f5p-1 upper=-0x1.2558f6b64ab1fp-1 maximum=FALSE
+OUT x -0x1.6963ff8afd1b6p-1
+OUT objective 0x1.2p+3
+OUT calls 0x1.1p+4
+CALL optimize obj=steps lower=-0x1.d797a70faf2f5p-1 upper=-0x1.2558f6b64ab1fp-1 maximum=TRUE
+OUT x -0x1.ad795ed489162p-1
+OUT objective 0x1p+4
+OUT calls 0x1.1p+4
+CALL optimize obj=steps lower=-0x1.d797a70faf2f5p-1 upper=-0x1.2558f6b64ab1fp-1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.696e559c7a69bp-1
+OUT objective 0x1.2p+3
+OUT calls 0x1.18p+5
+CALL optimize obj=steps lower=-0x1.d79599d7af2b3p-1 upper=-0x1.3d4e3e5a7a9c8p-2 maximum=FALSE
+OUT x -0x1.d10184168f959p-2
+OUT objective 0x1p+2
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.d79599d7af2b3p-1 upper=-0x1.3d4e3e5a7a9c8p-2 maximum=TRUE
+OUT x -0x1.60083d1696b71p-1
+OUT objective 0x1.2p+3
+OUT calls 0x1.4p+4
+CALL optimize obj=steps lower=-0x1.d79599d7af2b3p-1 upper=-0x1.3d4e3e5a7a9c8p-2 maximum=FALSE tol=0x1p-1
+OUT x -0x1.0ab8c93ce9409p-1
+OUT objective 0x1.2p+3
+OUT calls 0x1.8p+1
+CALL optimize obj=steps lower=-0x1.d7938c9faf272p-1 upper=-0x1.7f547a42fea9p-5 maximum=FALSE
+OUT x -0x1.85c9e761f3d34p-2
+OUT objective 0x1p+2
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.d7938c9faf272p-1 upper=-0x1.7f547a42fea9p-5 maximum=TRUE
+OUT x -0x1.6dde8a424809fp-1
+OUT objective 0x1.2p+3
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.d7938c9faf272p-1 upper=-0x1.7f547a42fea9p-5 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.85592d3c2ba4ep-2
+OUT objective 0x1p+2
+OUT calls 0x1.ep+3
+CALL optimize obj=steps lower=-0x1.d7917f67af23p+1 upper=0x1.baf23f9375e48p-1 maximum=FALSE
+OUT x 0x1.d82ec37ef92bep-6
+OUT objective 0x0p+0
+OUT calls 0x1.8p+4
+CALL optimize obj=steps lower=-0x1.d7917f67af23p+1 upper=0x1.baf23f9375e48p-1 maximum=TRUE
+OUT x -0x1.b71c65d2d3819p+1
+OUT objective 0x1.88p+7
+OUT calls 0x1.7p+4
+CALL optimize obj=steps lower=-0x1.d7917f67af23p+1 upper=0x1.baf23f9375e48p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.da992d74c0b0dp-6
+OUT objective 0x0p+0
+OUT calls 0x1.8p+5
+CALL optimize obj=steps lower=-0x1.d78f722faf1eep+1 upper=0x1.eadccedbd5b98p+0 maximum=FALSE
+OUT x 0x1.a65454c48084cp-5
+OUT objective 0x0p+0
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.d78f722faf1eep+1 upper=0x1.eadccedbd5b98p+0 maximum=TRUE
+OUT x -0x1.bedb54e224771p+1
+OUT objective 0x1.88p+7
+OUT calls 0x1.7p+4
+CALL optimize obj=steps lower=-0x1.d78f722faf1eep+1 upper=0x1.eadccedbd5b98p+0 maximum=FALSE tol=0x1p-40
+OUT x 0x1.a5e82cb95fef3p-5
+OUT objective 0x0p+0
+OUT calls 0x1.48p+5
+CALL optimize obj=steps lower=-0x1.d78d64f7af1adp+1 upper=0x1.7c203ef6f8408p+1 maximum=FALSE
+OUT x 0x1.6ee01f416cf3ap-3
+OUT objective 0x0p+0
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.d78d64f7af1adp+1 upper=0x1.7c203ef6f8408p+1 maximum=TRUE
+OUT x -0x1.ba36a1ba339a2p+1
+OUT objective 0x1.88p+7
+OUT calls 0x1.8p+4
+CALL optimize obj=steps lower=-0x1.d78d64f7af1adp+1 upper=0x1.7c203ef6f8408p+1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.06a7943baea48p-3
+OUT objective 0x0p+0
+OUT calls 0x1.8p+2
+CALL optimize obj=steps lower=-0x1.fd2de97ffa5bdp+1 upper=-0x1.d78b57bfaf16bp+1 maximum=FALSE
+OUT x -0x1.dd06d3238c362p+1
+OUT objective 0x1.c2p+7
+OUT calls 0x1.1p+4
+CALL optimize obj=steps lower=-0x1.fd2de97ffa5bdp+1 upper=-0x1.d78b57bfaf16bp+1 maximum=TRUE
+OUT x -0x1.e5ea0ed75c855p+1
+OUT objective 0x1p+8
+OUT calls 0x1.3p+4
+CALL optimize obj=steps lower=-0x1.fd2de97ffa5bdp+1 upper=-0x1.d78b57bfaf16bp+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.dcfbb9a1fe25ap+1
+OUT objective 0x1.c2p+7
+OUT calls 0x1.ap+3
+CALL optimize obj=expq lower=-0x1.d7894a87af129p-1 upper=-0x1.767c11f6ecf82p-1 maximum=FALSE
+OUT x -0x1.7681fe2d35d68p-1
+OUT objective 0x1.5679a45859b76p+1
+OUT calls 0x1.2p+4
+CALL optimize obj=expq lower=-0x1.d7894a87af129p-1 upper=-0x1.767c11f6ecf82p-1 maximum=TRUE
+OUT x -0x1.d7835e69a3e16p-1
+OUT objective 0x1.949922d6152cap+1
+OUT calls 0x1.2p+4
+CALL optimize obj=expq lower=-0x1.d7894a87af129p-1 upper=-0x1.767c11f6ecf82p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.767c12679e4afp-1
+OUT objective 0x1.5675e9deaed8dp+1
+OUT calls 0x1.18p+5
+CALL optimize obj=expq lower=-0x1.d7873d4faf0e8p-1 upper=-0x1.df9474dbbf28ep-2 maximum=FALSE
+OUT x -0x1.dfa8fdc3d9f1bp-2
+OUT objective 0x1.03ffde8ecdc1ap+1
+OUT calls 0x1.3p+4
+CALL optimize obj=expq lower=-0x1.d7873d4faf0e8p-1 upper=-0x1.df9474dbbf28ep-2 maximum=TRUE
+OUT x -0x1.d77cf8dba1aa1p-1
+OUT objective 0x1.9494f9ac34a7ap+1
+OUT calls 0x1.3p+4
+CALL optimize obj=expq lower=-0x1.d7873d4faf0e8p-1 upper=-0x1.df9474dbbf28ep-2 maximum=FALSE tol=0x1p-40
+OUT x -0x1.df9475c4a8bf5p-2
+OUT objective 0x1.03f9c6d9f88dep+1
+OUT calls 0x1.28p+5
+CALL optimize obj=expq lower=-0x1.d7853017af0a6p-1 upper=-0x1.a4618b9348c3p-3 maximum=FALSE
+OUT x -0x1.a489ae0e394b3p-3
+OUT objective 0x1.6e2e2b248c834p+0
+OUT calls 0x1.4p+4
+CALL optimize obj=expq lower=-0x1.d7853017af0a6p-1 upper=-0x1.a4618b9348c3p-3 maximum=TRUE
+OUT x -0x1.d77b2778f2e86p-1
+OUT objective 0x1.9493caf5a61adp+1
+OUT calls 0x1.4p+4
+CALL optimize obj=expq lower=-0x1.d7853017af0a6p-1 upper=-0x1.a4618b9348c3p-3 maximum=FALSE tol=0x1p-1
+OUT x -0x1.ea1d43ae89fd8p-2
+OUT objective 0x1.071b1f1c35343p+1
+OUT calls 0x1.8p+1
+CALL optimize obj=expq lower=-0x1.d78322dfaf064p-1 upper=0x1.d9974a43b32ep-5 maximum=FALSE
+OUT x 0x1.d91113cb23162p-5
+OUT objective 0x1.c5bcae3bcc316p-1
+OUT calls 0x1.5p+4
+CALL optimize obj=expq lower=-0x1.d78322dfaf064p-1 upper=0x1.d9974a43b32ep-5 maximum=TRUE
+OUT x -0x1.d77abfe6a0705p-1
+OUT objective 0x1.94938797408f5p+1
+OUT calls 0x1.5p+4
+CALL optimize obj=expq lower=-0x1.d78322dfaf064p-1 upper=0x1.d9974a43b32ep-5 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.d67189ec15dfdp-5
+OUT objective 0x1.c60e228d0752cp-1
+OUT calls 0x1.1p+4
+CALL optimize obj=expq lower=-0x1.d78115a7af023p+1 upper=0x1.4896985a912d4p+0 maximum=FALSE
+OUT x 0x1.193f1b8acbf46p+0
+OUT objective -0x1.2eefdc008796p-2
+OUT calls 0x1.ap+3
+CALL optimize obj=expq lower=-0x1.d78115a7af023p+1 upper=0x1.4896985a912d4p+0 maximum=TRUE
+OUT x -0x1.d77e8b666fd75p+1
+OUT objective 0x1.626ccd8c4dcdbp+3
+OUT calls 0x1.8p+4
+CALL optimize obj=expq lower=-0x1.d78115a7af023p+1 upper=0x1.4896985a912d4p+0 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.193ea7ee67eb2p+0
+OUT objective -0x1.2eefdc01c2478p-2
+OUT calls 0x1.ep+3
+CALL optimize obj=expq lower=-0x1.d77f086faefe1p+1 upper=0x1.2afd23b655fa4p+1 maximum=FALSE
+OUT x 0x1.193eb1d6dafc3p+0
+OUT objective -0x1.2eefdc01bfdbp-2
+OUT calls 0x1.ap+3
+CALL optimize obj=expq lower=-0x1.d77f086faefe1p+1 upper=0x1.2afd23b655fa4p+1 maximum=TRUE
+OUT x -0x1.d77d4a39dd5abp+1
+OUT objective 0x1.626bdeaf82736p+3
+OUT calls 0x1.9p+4
+CALL optimize obj=expq lower=-0x1.d77f086faefe1p+1 upper=0x1.2afd23b655fa4p+1 maximum=FALSE tol=0x1p-40
+OUT x 0x1.193ea7df52eefp+0
+OUT objective -0x1.2eefdc01c2478p-2
+OUT calls 0x1.ep+3
+CALL optimize obj=expq lower=-0x1.d77cfb37aef9fp+1 upper=0x1.b1aefb3f635ep+1 maximum=FALSE
+OUT x 0x1.193ec1457c534p+0
+OUT objective -0x1.2eefdc01b2ea8p-2
+OUT calls 0x1.8p+3
+CALL optimize obj=expq lower=-0x1.d77cfb37aef9fp+1 upper=0x1.b1aefb3f635ep+1 maximum=TRUE
+OUT x -0x1.d77abf1214002p+1
+OUT objective 0x1.6269fa692ac71p+3
+OUT calls 0x1.9p+4
+CALL optimize obj=expq lower=-0x1.d77cfb37aef9fp+1 upper=0x1.b1aefb3f635ep+1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.1ca646ce7d1c7p+0
+OUT objective -0x1.2ea9fec43504p-2
+OUT calls 0x1.cp+2
+CALL optimize obj=expq lower=-0x1.d77aedffaef5ep+1 upper=-0x1.c79f2d378f3e6p+1 maximum=FALSE
+OUT x -0x1.c7a0d162d8b6dp+1
+OUT objective 0x1.56a1adb881386p+3
+OUT calls 0x1.1p+4
+CALL optimize obj=expq lower=-0x1.d77aedffaef5ep+1 upper=-0x1.c79f2d378f3e6p+1 maximum=TRUE
+OUT x -0x1.d77949d85af0bp+1
+OUT objective 0x1.6268e4d64f61bp+3
+OUT calls 0x1.1p+4
+CALL optimize obj=expq lower=-0x1.d77aedffaef5ep+1 upper=-0x1.c79f2d378f3e6p+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.c7b393ae9ac0cp+1
+OUT objective 0x1.56af9d4bb3a09p+3
+OUT calls 0x1.8p+3
+CALL optimize obj=logq lower=0x1.460c0e006d5fcp-1 upper=0x1.dc9799199a76ep-1 maximum=FALSE
+OUT x 0x1.dc92240d8d25fp-1
+OUT objective 0x1.130001e2a5c0ep+0
+OUT calls 0x1.3p+4
+CALL optimize obj=logq lower=0x1.460c0e006d5fcp-1 upper=0x1.dc9799199a76ep-1 maximum=TRUE
+OUT x 0x1.46118332182ep-1
+OUT objective 0x1.8a0eb9fea1ac8p+0
+OUT calls 0x1.3p+4
+CALL optimize obj=logq lower=0x1.460c0e006d5fcp-1 upper=0x1.dc9799199a76ep-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.dc97985389f15p-1
+OUT objective 0x1.12fcdffb0ede3p+0
+OUT calls 0x1.18p+5
+CALL optimize obj=logq lower=0x1.7eb46ceebff84p-2 upper=0x1.dc958be19a72cp-1 maximum=FALSE
+OUT x 0x1.dc8e3e7c72e17p-1
+OUT objective 0x1.13023ed8c6589p+0
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.7eb46ceebff84p-2 upper=0x1.dc958be19a72cp-1 maximum=TRUE
+OUT x 0x1.7ec30847a0224p-2
+OUT objective 0x1.2bc3a87c4a05ep+1
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.7eb46ceebff84p-2 upper=0x1.dc958be19a72cp-1 maximum=FALSE tol=0x1p-40
+OUT x 0x1.dc958af9ad433p-1
+OUT objective 0x1.12fe0db0f6c34p+0
+OUT calls 0x1.2p+5
+CALL optimize obj=logq lower=0x1.c542f77294c37p-4 upper=0x1.dc937ea99a6ebp-1 maximum=FALSE
+OUT x 0x1.dc8d54dada76p-1
+OUT objective 0x1.1302c50a37e9cp+0
+OUT calls 0x1.5p+4
+CALL optimize obj=logq lower=0x1.c542f77294c37p-4 upper=0x1.dc937ea99a6ebp-1 maximum=TRUE
+OUT x 0x1.c57449303cca5p-4
+OUT objective 0x1.20cbfbf3d5a33p+2
+OUT calls 0x1.5p+4
+CALL optimize obj=logq lower=0x1.c542f77294c37p-4 upper=0x1.dc937ea99a6ebp-1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.3c2e7bb221e06p-1
+OUT objective 0x1.94e0fd9325234p+0
+OUT calls 0x1.8p+1
+CALL optimize obj=logq lower=0x1.611ba4fa4756p-3 upper=0x1.dc9171719a6a9p-1 maximum=FALSE
+OUT x 0x1.dc86cf8b124f9p-1
+OUT objective 0x1.130683e9fc8ffp+0
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.611ba4fa4756p-3 upper=0x1.dc9171719a6a9p-1 maximum=TRUE
+OUT x 0x1.61462c9467c1cp-3
+OUT objective 0x1.d7f7b19aea18cp+1
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.611ba4fa4756p-3 upper=0x1.dc9171719a6a9p-1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.dc489142959d7p-1
+OUT objective 0x1.132a4999195fbp+0
+OUT calls 0x1p+4
+CALL optimize obj=logq lower=0x1.b6436d145d2adp+0 upper=0x1.d8b859fc29c2ap+1 maximum=FALSE
+OUT x 0x1.00000591a9041p+1
+OUT objective 0x1.3a37a020b9002p-1
+OUT calls 0x1.4p+3
+CALL optimize obj=logq lower=0x1.b6436d145d2adp+0 upper=0x1.d8b859fc29c2ap+1 maximum=TRUE
+OUT x 0x1.d8b5b2fc81008p+1
+OUT objective 0x1.148435cae9f64p+0
+OUT calls 0x1.6p+4
+CALL optimize obj=logq lower=0x1.b6436d145d2adp+0 upper=0x1.d8b859fc29c2ap+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.ffffffa49e8bfp+0
+OUT objective 0x1.3a37a020b8c22p-1
+OUT calls 0x1.8p+3
+CALL optimize obj=logq lower=0x1.61d38e133bf9p+1 upper=0x1.d8b64cc429be8p+1 maximum=FALSE
+OUT x 0x1.61d579c767bd3p+1
+OUT objective 0x1.76229760cfeap-1
+OUT calls 0x1.5p+4
+CALL optimize obj=logq lower=0x1.61d38e133bf9p+1 upper=0x1.d8b64cc429be8p+1 maximum=TRUE
+OUT x 0x1.d8b4612db5095p+1
+OUT objective 0x1.148300107d5e8p+0
+OUT calls 0x1.5p+4
+CALL optimize obj=logq lower=0x1.61d38e133bf9p+1 upper=0x1.d8b64cc429be8p+1 maximum=FALSE tol=0x1p-40
+OUT x 0x1.61d38eafa56c2p+1
+OUT objective 0x1.762078404a304p-1
+OUT calls 0x1.18p+5
+CALL optimize obj=logq lower=0x1.d8b43f8c29ba6p+1 upper=0x1.e885659c495cap+1 maximum=FALSE
+OUT x 0x1.d8b5e1b5ac203p+1
+OUT objective 0x1.148460a1ea496p+0
+OUT calls 0x1.1p+4
+CALL optimize obj=logq lower=0x1.d8b43f8c29ba6p+1 upper=0x1.e885659c495cap+1 maximum=TRUE
+OUT x 0x1.e883c376b9c46p+1
+OUT objective 0x1.2349a565e2d98p+0
+OUT calls 0x1.1p+4
+CALL optimize obj=logq lower=0x1.d8b43f8c29ba6p+1 upper=0x1.e885659c495cap+1 maximum=FALSE tol=0x1p-1
+OUT x 0x1.debee2a9d7603p+1
+OUT objective 0x1.1a178f567205ap+0
+OUT calls 0x1p+1
+CALL optimize obj=logq lower=0x1.93581f039f022p+1 upper=0x1.d8b2325429b64p+1 maximum=FALSE
+OUT x 0x1.9359dbe61722ep+1
+OUT objective 0x1.b6149aaabe8e4p-1
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.93581f039f022p+1 upper=0x1.d8b2325429b64p+1 maximum=TRUE
+OUT x 0x1.d8b075830691p+1
+OUT objective 0x1.147f67d955a2ep+0
+OUT calls 0x1.4p+4
+CALL optimize obj=logq lower=0x1.93581f039f022p+1 upper=0x1.d8b2325429b64p+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.936d2e883d79ap+1
+OUT objective 0x1.b630d8334ddfcp-1
+OUT calls 0x1.ep+3
+CALL optimize obj=nanwall lower=-0x1.d7687707aed0fp-1 upper=-0x1.0b5e996616bd3p-1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.0b67a3ac014cfp-1
+OUT objective NaN
+OUT calls 0x1.3p+4
+CALL optimize obj=nanwall lower=-0x1.d7687707aed0fp-1 upper=-0x1.0b5e996616bd3p-1 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.0b67a3ac014cfp-1
+OUT objective NaN
+OUT calls 0x1.3p+4
+CALL optimize obj=nanwall lower=-0x1.d7687707aed0fp-1 upper=-0x1.0b5e996616bd3p-1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.0b5e99c8ddfa5p-1
+OUT objective NaN
+OUT calls 0x1.28p+5
+CALL optimize obj=nanwall lower=-0x1.d76669cfaeccdp-1 upper=-0x1.095983ba12b3p-2 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.096c109e6d5ebp-2
+OUT objective NaN
+OUT calls 0x1.4p+4
+CALL optimize obj=nanwall lower=-0x1.d76669cfaeccdp-1 upper=-0x1.095983ba12b3p-2 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.096c109e6d5ebp-2
+OUT objective NaN
+OUT calls 0x1.4p+4
+CALL optimize obj=nanwall lower=-0x1.d76669cfaeccdp-1 upper=-0x1.095983ba12b3p-2 maximum=FALSE tol=0x1p-40
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.0959843c1c2edp-2
+OUT objective NaN
+OUT calls 0x1.38p+5
+CALL optimize obj=nanwall lower=-0x1.d7645c97aec8cp-1 upper=0x1.028ad602051p-8 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.fd746a24ed9a9p-9
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d7645c97aec8cp-1 upper=0x1.028ad602051p-8 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.fd746a24ed9a9p-9
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d7645c97aec8cp-1 upper=0x1.028ad602051p-8 maximum=FALSE tol=0x1p-1
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.75e56f39c50bep-3
+OUT objective NaN
+OUT calls 0x1p+2
+CALL optimize obj=nanwall lower=-0x1.d7624f5faec4ap-1 upper=0x1.116dda6a22dbcp-2 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.1159456117273p-2
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d7624f5faec4ap-1 upper=0x1.116dda6a22dbcp-2 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.1159456117273p-2
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d7624f5faec4ap-1 upper=0x1.116dda6a22dbcp-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.10e0f9ce05b1bp-2
+OUT objective NaN
+OUT calls 0x1.1p+4
+CALL optimize obj=nanwall lower=-0x1.d7604227aec08p+1 upper=0x1.0f68c4be1ed18p+1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.8p-1
+OUT objective 0x0p+0
+OUT calls 0x1.4p+3
+CALL optimize obj=nanwall lower=-0x1.d7604227aec08p+1 upper=0x1.0f68c4be1ed18p+1 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.0f6722aaa9235p+1
+OUT objective 0x1.e0b8abc8f510ap+0
+OUT calls 0x1.ap+4
+CALL optimize obj=nanwall lower=-0x1.d7604227aec08p+1 upper=0x1.0f68c4be1ed18p+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.7fffffffffffdp-1
+OUT objective 0x1.2p-103
+OUT calls 0x1.4p+3
+CALL optimize obj=nanwall lower=-0x1.d75e34efaebc7p+1 upper=0x1.961a9c472c354p+1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.80000000b48d5p-1
+OUT objective 0x1.fd5c1a04e4p-68
+OUT calls 0x1.2p+3
+CALL optimize obj=nanwall lower=-0x1.d75e34efaebc7p+1 upper=0x1.961a9c472c354p+1 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.000504950675bp-1
+OUT objective 0x1.ffd7dc213b8c8p-5
+OUT calls 0x1.7p+4
+CALL optimize obj=nanwall lower=-0x1.d75e34efaebc7p+1 upper=0x1.961a9c472c354p+1 maximum=FALSE tol=0x1p-40
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.80000000ffb67p-1
+OUT objective 0x1.fed9ea46e2p-67
+OUT calls 0x1.4p+3
+CALL optimize obj=nanwall lower=-0x1.e3338c2fc6672p+1 upper=-0x1.d75c27b7aeb85p+1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.d75e60a8ad77p+1
+OUT objective NaN
+OUT calls 0x1p+4
+CALL optimize obj=nanwall lower=-0x1.e3338c2fc6672p+1 upper=-0x1.d75c27b7aeb85p+1 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.d75e60a8ad77p+1
+OUT objective NaN
+OUT calls 0x1p+4
+CALL optimize obj=nanwall lower=-0x1.e3338c2fc6672p+1 upper=-0x1.d75c27b7aeb85p+1 maximum=FALSE tol=0x1p-1
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.deada8a1c62afp+1
+OUT objective NaN
+OUT calls 0x1p+1
+CALL optimize obj=nanwall lower=-0x1.d75a1a7faeb43p+1 upper=-0x1.5c81b4a6b9036p+1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.5c83bc1de0a3dp+1
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d75a1a7faeb43p+1 upper=-0x1.5c81b4a6b9036p+1 maximum=TRUE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.5c83bc1de0a3dp+1
+OUT objective NaN
+OUT calls 0x1.5p+4
+CALL optimize obj=nanwall lower=-0x1.d75a1a7faeb43p+1 upper=-0x1.5c81b4a6b9036p+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.5c8dd6718f4cfp+1
+OUT objective NaN
+OUT calls 0x1.1p+4
+CALL optimize obj=infwall lower=-0x1.d7580d47aeb02p-1 upper=-0x1.ab9fba3b573f8p-2 maximum=FALSE
+OUT x -0x1.ababe12cb78ap-2
+OUT objective 0x1.d6b42b1552f46p+1
+OUT calls 0x1.4p+4
+CALL optimize obj=infwall lower=-0x1.d7580d47aeb02p-1 upper=-0x1.ab9fba3b573f8p-2 maximum=TRUE
+OUT x -0x1.d751fa0f5ae26p-1
+OUT objective 0x1.76faa9cc0d3b6p+2
+OUT calls 0x1.4p+4
+CALL optimize obj=infwall lower=-0x1.d7580d47aeb02p-1 upper=-0x1.ab9fba3b573f8p-2 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.ab9fbad2b2efp-2
+OUT objective 0x1.d6ae57f626f17p+1
+OUT calls 0x1.3p+5
+CALL optimize obj=infwall lower=-0x1.d756000faeacp-1 upper=-0x1.3c78165278f04p-3 maximum=FALSE
+OUT x -0x1.3c8db6689cde9p-3
+OUT objective 0x1.5e696e8526d2bp+1
+OUT calls 0x1.5p+4
+CALL optimize obj=infwall lower=-0x1.d756000faeacp-1 upper=-0x1.3c78165278f04p-3 maximum=TRUE
+OUT x -0x1.d750986c2e505p-1
+OUT objective 0x1.76f9d3cc6c6aap+2
+OUT calls 0x1.5p+4
+CALL optimize obj=infwall lower=-0x1.d756000faeacp-1 upper=-0x1.3c78165278f04p-3 maximum=FALSE tol=0x1p-40
+OUT x -0x1.3c7816bd76a7ap-3
+OUT objective 0x1.5e64f5a478609p+1
+OUT calls 0x1.48p+5
+CALL optimize obj=infwall lower=-0x1.d753f2d7aea7ep-1 upper=0x1.bc9e8fa3793dp-4 maximum=FALSE
+OUT x 0x1.bc5739949f329p-4
+OUT objective 0x1.efb2e3e195deap+0
+OUT calls 0x1.5p+4
+CALL optimize obj=infwall lower=-0x1.d753f2d7aea7ep-1 upper=0x1.bc9e8fa3793dp-4 maximum=TRUE
+OUT x -0x1.d74b0815d366ap-1
+OUT objective 0x1.76f675e410155p+2
+OUT calls 0x1.5p+4
+CALL optimize obj=infwall lower=-0x1.d753f2d7aea7ep-1 upper=0x1.bc9e8fa3793dp-4 maximum=FALSE tol=0x1p-1
+OUT x -0x1.e2cb1c9a9f1fp-4
+OUT objective 0x1.4f0a4b6aed3abp+1
+OUT calls 0x1p+2
+CALL optimize obj=infwall lower=-0x1.d751e59faea3dp-1 upper=0x1.7c8b52faf916cp-2 maximum=FALSE
+OUT x 0x1.7c7f997988276p-2
+OUT objective 0x1.45f8fdd880cf3p+0
+OUT calls 0x1.6p+4
+CALL optimize obj=infwall lower=-0x1.d751e59faea3dp-1 upper=0x1.7c8b52faf916cp-2 maximum=TRUE
+OUT x -0x1.d74c0925393b3p-1
+OUT objective 0x1.76f71171bbe69p+2
+OUT calls 0x1.6p+4
+CALL optimize obj=infwall lower=-0x1.d751e59faea3dp-1 upper=0x1.7c8b52faf916cp-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.7bf1d78a56b45p-2
+OUT objective 0x1.4648fde2f1438p+0
+OUT calls 0x1.1p+4
+CALL optimize obj=infwall lower=-0x1.d74fd867ae9fbp+1 upper=0x1.44f7810689efp+1 maximum=FALSE
+OUT x 0x1.8000000000001p+0
+OUT objective 0x1p-104
+OUT calls 0x1.cp+2
+CALL optimize obj=infwall lower=-0x1.d74fd867ae9fbp+1 upper=0x1.44f7810689efp+1 maximum=TRUE
+OUT x -0x1.d74dffd08002cp+1
+OUT objective 0x1.ada946b376871p+4
+OUT calls 0x1.9p+4
+CALL optimize obj=infwall lower=-0x1.d74fd867ae9fbp+1 upper=0x1.44f7810689efp+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.8000000000001p+0
+OUT objective 0x1p-104
+OUT calls 0x1.cp+2
+CALL optimize obj=infwall lower=-0x1.d74dcb2fae9b9p+1 upper=0x1.cba9588f9752cp+1 maximum=FALSE
+OUT x 0x1.8p+0
+OUT objective 0x0p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=infwall lower=-0x1.d74dcb2fae9b9p+1 upper=0x1.cba9588f9752cp+1 maximum=TRUE
+OUT x -0x1.d74b7ebc4c182p+1
+OUT objective 0x1.ada6082db4cdep+4
+OUT calls 0x1.9p+4
+CALL optimize obj=infwall lower=-0x1.d74dcb2fae9b9p+1 upper=0x1.cba9588f9752cp+1 maximum=FALSE tol=0x1p-40
+OUT x 0x1.8p+0
+OUT objective 0x0p+0
+OUT calls 0x1.cp+2
+CALL optimize obj=infwall lower=-0x1.d74bbdf7ae978p+1 upper=-0x1.ada4cfe75b49ap+1 maximum=FALSE
+OUT x -0x1.ada6768fb1b13p+1
+OUT objective 0x1.796441dcc7565p+4
+OUT calls 0x1.3p+4
+CALL optimize obj=infwall lower=-0x1.d74bbdf7ae978p+1 upper=-0x1.ada4cfe75b49ap+1 maximum=TRUE
+OUT x -0x1.d74a1759c06d4p+1
+OUT objective 0x1.ada43699192eap+4
+OUT calls 0x1.3p+4
+CALL optimize obj=infwall lower=-0x1.d74bbdf7ae978p+1 upper=-0x1.ada4cfe75b49ap+1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.c762dd80a9134p+1
+OUT objective 0x1.99493873ab321p+4
+OUT calls 0x1p+1
+CALL optimize obj=infwall lower=-0x1.d749b0bfae936p+1 upper=-0x1.26f2f85e4de5fp+1 maximum=FALSE
+OUT x -0x1.26f49eb6e968cp+1
+OUT objective 0x1.cf22da2eb6a68p+3
+OUT calls 0x1.6p+4
+CALL optimize obj=infwall lower=-0x1.d749b0bfae936p+1 upper=-0x1.26f2f85e4de5fp+1 maximum=TRUE
+OUT x -0x1.d7480a932740ap+1
+OUT objective 0x1.ada18ec30a21bp+4
+OUT calls 0x1.6p+4
+CALL optimize obj=infwall lower=-0x1.d749b0bfae936p+1 upper=-0x1.26f2f85e4de5fp+1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.27076cadf6c23p+1
+OUT objective 0x1.cf469fda803ecp+3
+OUT calls 0x1.1p+4
+CALL optimize obj=neginf lower=-0x1.d747a387ae8f4p-1 upper=-0x1.408241aa81048p-2 maximum=FALSE
+OUT x -0x1.40932631caf67p-2
+OUT objective 0x1.917034115e4ap-4
+OUT calls 0x1.4p+4
+CALL optimize obj=neginf lower=-0x1.d747a387ae8f4p-1 upper=-0x1.408241aa81048p-2 maximum=TRUE
+OUT x -0x1.d73f3191c453p-1
+OUT objective 0x1.b1bccbffe7e09p-1
+OUT calls 0x1.4p+4
+CALL optimize obj=neginf lower=-0x1.d747a387ae8f4p-1 upper=-0x1.408241aa81048p-2 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.4082421b0097ep-2
+OUT objective 0x1.9145e78ab5fa4p-4
+OUT calls 0x1.38p+5
+CALL optimize obj=neginf lower=-0x1.d745964fae8b3p-1 upper=-0x1.98f494c331e9p-5 maximum=FALSE
+OUT x -0x1.996285b9a9741p-5
+OUT objective 0x1.4755fa9af3ba8p-9
+OUT calls 0x1.5p+4
+CALL optimize obj=neginf lower=-0x1.d745964fae8b3p-1 upper=-0x1.98f494c331e9p-5 maximum=TRUE
+OUT x -0x1.d73eb7afae8b8p-1
+OUT objective 0x1.b1bbeba2f8954p-1
+OUT calls 0x1.5p+4
+CALL optimize obj=neginf lower=-0x1.d745964fae8b3p-1 upper=-0x1.98f494c331e9p-5 maximum=FALSE tol=0x1p-40
+OUT x -0x1.98f4958ae945dp-5
+OUT objective 0x1.46a6432c17db2p-9
+OUT calls 0x1.58p+5
+CALL optimize obj=neginf lower=-0x1.d7438917ae871p-1 upper=0x1.b48a38f369148p-3 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.143cc404b68f6p-10
+OUT objective 0x1.2a131516a1f1fp-20
+OUT calls 0x1.5p+4
+CALL optimize obj=neginf lower=-0x1.d7438917ae871p-1 upper=0x1.b48a38f369148p-3 maximum=TRUE
+OUT x -0x1.d739b694bcb54p-1
+OUT objective 0x1.b1b2b56d0f6b6p-1
+OUT calls 0x1.5p+4
+CALL optimize obj=neginf lower=-0x1.d7438917ae871p-1 upper=0x1.b48a38f369148p-3 maximum=FALSE tol=0x1p-1
+OUT x -0x1.b396b583684dp-5
+OUT objective 0x1.7294c2cae5938p-9
+OUT calls 0x1p+2
+CALL optimize obj=neginf lower=-0x1.d7417bdfae83p-1 upper=0x1.e7a8cb8bcf518p-2 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.10d1ab701277fp-10
+OUT objective 0x1.22be3807870bfp-20
+OUT calls 0x1.5p+4
+CALL optimize obj=neginf lower=-0x1.d7417bdfae83p-1 upper=0x1.e7a8cb8bcf518p-2 maximum=TRUE
+OUT x -0x1.d73ab7a41e357p-1
+OUT objective 0x1.b1b48e9ad0a13p-1
+OUT calls 0x1.6p+4
+CALL optimize obj=neginf lower=-0x1.d7417bdfae83p-1 upper=0x1.e7a8cb8bcf518p-2 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x -0x1.3f6c0d18bafb5p-10
+OUT objective 0x1.8e8e763eaf87ap-20
+OUT calls 0x1.1p+4
+CALL optimize obj=neginf lower=-0x1.d73f6ea7ae7eep+1 upper=0x1.7a863d4ef50c8p+1 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.1934ddb097b8ap-10
+OUT objective 0x1.34e519987ccb5p-20
+OUT calls 0x1.8p+4
+CALL optimize obj=neginf lower=-0x1.d73f6ea7ae7eep+1 upper=0x1.7a863d4ef50c8p+1 maximum=TRUE
+OUT x -0x1.d73d5f5ac913ep+1
+OUT objective 0x1.b1b971cb5257cp+3
+OUT calls 0x1.9p+4
+CALL optimize obj=neginf lower=-0x1.d73f6ea7ae7eep+1 upper=0x1.7a863d4ef50c8p+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.0624dda17a39p-10
+OUT objective 0x1.0c6f7af59b774p-20
+OUT calls 0x1.a8p+5
+CALL optimize obj=neginf lower=-0x1.fec7eb27fd8fdp+1 upper=-0x1.d73d616fae7acp+1 maximum=FALSE
+OUT x -0x1.d73ee15031f08p+1
+OUT objective 0x1.b1bc38438074ap+3
+OUT calls 0x1.3p+4
+CALL optimize obj=neginf lower=-0x1.fec7eb27fd8fdp+1 upper=-0x1.d73d616fae7acp+1 maximum=TRUE
+OUT x -0x1.fec66b515b51ap+1
+OUT objective 0x1.fd8d96b12b57dp+3
+OUT calls 0x1.3p+4
+CALL optimize obj=neginf lower=-0x1.fec7eb27fd8fdp+1 upper=-0x1.d73d616fae7acp+1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.d73d624c0d33ep+1
+OUT objective 0x1.b1b97735eb48cp+3
+OUT calls 0x1p+5
+CALL optimize obj=neginf lower=-0x1.d73b5437ae76ap+1 upper=-0x1.7816139ef02c2p+1 maximum=FALSE
+OUT x -0x1.7818ae95ff9a1p+1
+OUT objective 0x1.1444419ce9026p+3
+OUT calls 0x1.4p+4
+CALL optimize obj=neginf lower=-0x1.d73b5437ae76ap+1 upper=-0x1.7816139ef02c2p+1 maximum=TRUE
+OUT x -0x1.d738b9409f08bp+1
+OUT objective 0x1.b1b0e31eadc3p+3
+OUT calls 0x1.4p+4
+CALL optimize obj=neginf lower=-0x1.d73b5437ae76ap+1 upper=-0x1.7816139ef02c2p+1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.9c6db81afb70bp+1
+OUT objective 0x1.4c38abce9259dp+3
+OUT calls 0x1.8p+1
+CALL optimize obj=neginf lower=-0x1.d73946ffae729p+1 upper=-0x1.e2c8782bc591p+0 maximum=FALSE
+OUT x -0x1.e2cd46f364e8ep+0
+OUT objective 0x1.c744d1e39ebb4p+1
+OUT calls 0x1.6p+4
+CALL optimize obj=neginf lower=-0x1.d73946ffae729p+1 upper=-0x1.e2c8782bc591p+0 maximum=TRUE
+OUT x -0x1.d736df9bdec69p+1
+OUT objective 0x1.b1ad7b495368cp+3
+OUT calls 0x1.6p+4
+CALL optimize obj=neginf lower=-0x1.d73946ffae729p+1 upper=-0x1.e2c8782bc591p+0 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.e2e7f0d9d1333p+0
+OUT objective 0x1.c7771c8c61babp+1
+OUT calls 0x1.2p+4
+CALL optimize obj=tiny lower=-0x1.d73739c7ae6e7p-1 upper=-0x1.aac9923355934p-3 maximum=FALSE
+OUT x -0x1.aaf17f3bbc694p-3
+OUT objective 0x1.185beea11c1eap-1000
+OUT calls 0x1.4p+4
+CALL optimize obj=tiny lower=-0x1.d73739c7ae6e7p-1 upper=-0x1.aac9923355934p-3 maximum=TRUE
+OUT x -0x1.d72d3e8594b9p-1
+OUT objective 0x1.053dae83618d4p-999
+OUT calls 0x1.4p+4
+CALL optimize obj=tiny lower=-0x1.d73739c7ae6e7p-1 upper=-0x1.aac9923355934p-3 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.aac992df5ee1cp-3
+OUT objective 0x1.1858da8fdc037p-1000
+OUT calls 0x1.4p+5
+CALL optimize obj=tiny lower=-0x1.d7352c8fae6a6p-1 upper=0x1.bff72fc37feep-5 maximum=FALSE
+OUT x 0x1.bf71cf0eaecdbp-5
+OUT objective 0x1.0086f686967f8p-1000
+OUT calls 0x1.5p+4
+CALL optimize obj=tiny lower=-0x1.d7352c8fae6a6p-1 upper=0x1.bff72fc37feep-5 maximum=TRUE
+OUT x -0x1.d72cd6f32ec6cp-1
+OUT objective 0x1.053d79ad8498p-999
+OUT calls 0x1.5p+4
+CALL optimize obj=tiny lower=-0x1.d7352c8fae6a6p-1 upper=0x1.bff72fc37feep-5 maximum=FALSE tol=0x1p-40
+OUT x 0x1.bff72ee3d05dep-5
+OUT objective 0x1.008695c0a4077p-1000
+OUT calls 0x1.58p+5
+CALL optimize obj=tiny lower=-0x1.d7331f57ae664p-1 upper=0x1.4562950a8ac54p-2 maximum=FALSE
+OUT x 0x1.99999999999a3p-4
+OUT objective 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optimize obj=tiny lower=-0x1.d7331f57ae664p-1 upper=0x1.4562950a8ac54p-2 maximum=TRUE
+OUT x -0x1.d72dbadec5727p-1
+OUT objective 0x1.053dedf2969c6p-999
+OUT calls 0x1.6p+4
+CALL optimize obj=tiny lower=-0x1.d7331f57ae664p-1 upper=0x1.4562950a8ac54p-2 maximum=FALSE tol=0x1p-1
+OUT x 0x1.a1a0d7ee172cp-6
+OUT objective 0x1.016bd6b8e5f48p-1000
+OUT calls 0x1p+2
+CALL optimize obj=tiny lower=-0x1.d731121fae622p-1 upper=0x1.2963220e52c64p-1 maximum=FALSE
+OUT x 0x1.9999999999994p-4
+OUT objective 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optimize obj=tiny lower=-0x1.d731121fae622p-1 upper=0x1.2963220e52c64p-1 maximum=TRUE
+OUT x -0x1.d7296623032fap-1
+OUT objective 0x1.053bb85a44f35p-999
+OUT calls 0x1.6p+4
+CALL optimize obj=tiny lower=-0x1.d731121fae622p-1 upper=0x1.2963220e52c64p-1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x 0x1.9999999999994p-4
+OUT objective 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optimize obj=tiny lower=-0x1.d72f04e7ae5e1p+1 upper=0x1.b014f997602ap+1 maximum=FALSE
+OUT x 0x1.99999999999ap-4
+OUT objective 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optimize obj=tiny lower=-0x1.d72f04e7ae5e1p+1 upper=0x1.b014f997602ap+1 maximum=TRUE
+OUT x -0x1.d72cc9f683a05p+1
+OUT objective 0x1.e97be11dd11bep-997
+OUT calls 0x1.9p+4
+CALL optimize obj=tiny lower=-0x1.d72f04e7ae5e1p+1 upper=0x1.b014f997602ap+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x 0x1.999997feb672ep-4
+OUT objective 0x1p-1000
+OUT calls 0x1.dp+4
+CALL optimize obj=tiny lower=-0x1.d72cf7afae59fp+1 upper=-0x1.c9392edf92726p+1 maximum=FALSE
+OUT x -0x1.c93bcd3cb92a1p+1
+OUT objective 0x1.cf81caf27a973p-997
+OUT calls 0x1p+4
+CALL optimize obj=tiny lower=-0x1.d72cf7afae59fp+1 upper=-0x1.c9392edf92726p+1 maximum=TRUE
+OUT x -0x1.d72a595287a24p+1
+OUT objective 0x1.e977443a675ebp-997
+OUT calls 0x1p+4
+CALL optimize obj=tiny lower=-0x1.d72cf7afae59fp+1 upper=-0x1.c9392edf92726p+1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.c9392fab258bbp+1
+OUT objective 0x1.cf7cfd9621c46p-997
+OUT calls 0x1.ep+4
+CALL optimize obj=tiny lower=-0x1.d72aea77ae55dp+1 upper=-0x1.42875756850ebp+1 maximum=FALSE
+OUT x -0x1.4289db4c9f5b7p+1
+OUT objective 0x1.f743e947e8876p-998
+OUT calls 0x1.5p+4
+CALL optimize obj=tiny lower=-0x1.d72aea77ae55dp+1 upper=-0x1.42875756850ebp+1 maximum=TRUE
+OUT x -0x1.d728668194091p+1
+OUT objective 0x1.e973953a7fda6p-997
+OUT calls 0x1.5p+4
+CALL optimize obj=tiny lower=-0x1.d72aea77ae55dp+1 upper=-0x1.42875756850ebp+1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.659e19758c4bep+1
+OUT objective 0x1.2bfc971da3cc3p-997
+OUT calls 0x1p+2
+CALL optimize obj=tiny lower=-0x1.d728dd3fae51cp+1 upper=-0x1.77aaff9aef56p+0 maximum=FALSE
+OUT x -0x1.77ae41d0c0fe8p+0
+OUT objective 0x1.ba8118c7506fp-999
+OUT calls 0x1.7p+4
+CALL optimize obj=tiny lower=-0x1.d728dd3fae51cp+1 upper=-0x1.77aaff9aef56p+0 maximum=TRUE
+OUT x -0x1.d7273c6b98d98p+1
+OUT objective 0x1.e97161b631b43p-997
+OUT calls 0x1.7p+4
+CALL optimize obj=tiny lower=-0x1.d728dd3fae51cp+1 upper=-0x1.77aaff9aef56p+0 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.77d39ef2e538bp+0
+OUT objective 0x1.babbace0acb85p-999
+OUT calls 0x1.2p+4
+CALL optimize obj=huge lower=-0x1.d726d007ae4dap-1 upper=-0x1.a91d4223523a8p-4 maximum=FALSE
+OUT x -0x1.9999999999952p-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d726d007ae4dap-1 upper=-0x1.a91d4223523a8p-4 maximum=TRUE
+OUT x -0x1.d720b39435992p-1
+OUT objective 0x1.84c6095dfc61ep+1000
+OUT calls 0x1.5p+4
+CALL optimize obj=huge lower=-0x1.d726d007ae4dap-1 upper=-0x1.a91d4223523a8p-4 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.99999ad03c64ap-3
+OUT objective 0x1p+1000
+OUT calls 0x1.9p+4
+CALL optimize obj=huge lower=-0x1.d724c2cfae498p-1 upper=0x1.4638bd128c718p-3 maximum=FALSE
+OUT x -0x1.9999999999994p-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d724c2cfae498p-1 upper=0x1.4638bd128c718p-3 maximum=TRUE
+OUT x -0x1.d71b684e50801p-1
+OUT objective 0x1.84c2395d9cbfap+1000
+OUT calls 0x1.5p+4
+CALL optimize obj=huge lower=-0x1.d724c2cfae498p-1 upper=0x1.4638bd128c718p-3 maximum=FALSE tol=0x1p-40
+OUT x -0x1.99999af556144p-3
+OUT objective 0x1p+1000
+OUT calls 0x1.9p+4
+CALL optimize obj=huge lower=-0x1.d722b597ae457p-1 upper=0x1.b0800d9b61p-2 maximum=FALSE
+OUT x -0x1.999999999999dp-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d722b597ae457p-1 upper=0x1.b0800d9b61p-2 maximum=TRUE
+OUT x -0x1.d71c695daa6cdp-1
+OUT objective 0x1.84c2f27bc6ccp+1000
+OUT calls 0x1.6p+4
+CALL optimize obj=huge lower=-0x1.d722b597ae457p-1 upper=0x1.b0800d9b61p-2 maximum=FALSE tol=0x1p-1
+OUT x -0x1.7276821726818p-4
+OUT objective 0x1.031294f6f6c83p+1000
+OUT calls 0x1p+2
+CALL optimize obj=huge lower=-0x1.d720a85fae415p-1 upper=0x1.5ef1de56bde3cp-1 maximum=FALSE
+OUT x -0x1.999999999999ap-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d720a85fae415p-1 upper=0x1.5ef1de56bde3cp-1 maximum=TRUE
+OUT x 0x1.5ee94a7aec19ep-1
+OUT objective 0x1.c8acc83304d06p+1000
+OUT calls 0x1.6p+4
+CALL optimize obj=huge lower=-0x1.d720a85fae415p-1 upper=0x1.5ef1de56bde3cp-1 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.999999999999ap-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d71e9b27ae3d3p+1 upper=0x1.e5a3b5dfcb476p+1 maximum=FALSE
+OUT x -0x1.999999999999cp-3
+OUT objective 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optimize obj=huge lower=-0x1.d71e9b27ae3d3p+1 upper=0x1.e5a3b5dfcb476p+1 maximum=TRUE
+OUT x 0x1.e5a1591ea13a5p+1
+OUT objective 0x1.0f3b18a3971d6p+1004
+OUT calls 0x1.9p+4
+CALL optimize obj=huge lower=-0x1.d71e9b27ae3d3p+1 upper=0x1.e5a3b5dfcb476p+1 maximum=FALSE tol=0x1.b7cdfd9d7bdbbp-34
+OUT x -0x1.999998ca82651p-3
+OUT objective 0x1p+1000
+OUT calls 0x1.bp+4
+CALL optimize obj=huge lower=-0x1.d71c8defae392p+1 upper=-0x1.93aa72972754ep+1 maximum=FALSE
+OUT x -0x1.93ac19dad6f93p+1
+OUT objective 0x1.372d520b79561p+1003
+OUT calls 0x1.4p+4
+CALL optimize obj=huge lower=-0x1.d71c8defae392p+1 upper=-0x1.93aa72972754ep+1 maximum=TRUE
+OUT x -0x1.d71ae6bcd99d2p+1
+OUT objective 0x1.a3a563bdb0a87p+1003
+OUT calls 0x1.4p+4
+CALL optimize obj=huge lower=-0x1.d71c8defae392p+1 upper=-0x1.93aa72972754ep+1 maximum=FALSE tol=0x1p-40
+OUT x -0x1.93aa731a8c2e4p+1
+OUT objective 0x1.372ae1b65aa49p+1003
+OUT calls 0x1.1p+5
+CALL optimize obj=huge lower=-0x1.d71a80b7ae35p+1 upper=-0x1.0cf89b0e19f14p+1 maximum=FALSE
+OUT x -0x1.0cfab12cb6779p+1
+OUT objective 0x1.276177942875p+1002
+OUT calls 0x1.6p+4
+CALL optimize obj=huge lower=-0x1.d71a80b7ae35p+1 upper=-0x1.0cf89b0e19f14p+1 maximum=TRUE
+OUT x -0x1.d7186acb98724p+1
+OUT objective 0x1.a3a1110d34135p+1003
+OUT calls 0x1.6p+4
+CALL optimize obj=huge lower=-0x1.d71a80b7ae35p+1 upper=-0x1.0cf89b0e19f14p+1 maximum=FALSE tol=0x1p-1
+OUT x -0x1.275ad206ff4b2p+1
+OUT objective 0x1.5c3fa26c091a6p+1002
+OUT calls 0x1.4p+2
+CALL optimize obj=huge lower=-0x1.d718737fae30ep+1 upper=-0x1.0c8d870a191bp+0 maximum=FALSE
+OUT x -0x1.0c91e1cacb63ep+0
+OUT objective 0x1.b891a701ae68cp+1000
+OUT calls 0x1.7p+4
+CALL optimize obj=huge lower=-0x1.d718737fae30ep+1 upper=-0x1.0c8d870a191bp+0 maximum=TRUE
+OUT x -0x1.d716461f550c8p+1
+OUT objective 0x1.a39d564041bf7p+1003
+OUT calls 0x1.7p+4
+CALL optimize obj=huge lower=-0x1.d718737fae30ep+1 upper=-0x1.0c8d870a191bp+0 maximum=FALSE tol=0x1.0624dd2f1a9fcp-10
+OUT x -0x1.0ca7f92b356c9p+0
+OUT objective 0x1.b8b72ce2759efp+1000
+OUT calls 0x1.3p+4
+CASE 2
+IN z HEX 0x1.1658bd362cb18p+0 0x1.51ac68fea359p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.7ec0ae8319968p-1
+OUT objective -0x1.577c74a57aa6cp-5
+OUT calls 0x1p+4
+CASE 3
+IN par HEX 0x0p+0
+IN z HEX 0x1.1658bd362cb18p+0 0x1.51ac68fea359p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.7ec1f7d41db87p-1
+OUT value -0x1.577c74a5cf65cp-5
+OUT calls 0x1.7p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.7ec1f68d49a3ap-1
+OUT value -0x1.577c74a5cf65cp-5
+OUT calls 0x1.8p+4
+CASE 4
+IN z HEX 0x1.4adb9e6695b72p+0 0x1.19b5e402334p-8 0x1.56ece862addap-3
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe383a72bdc3p+4
+OUT objective 0x1.7000000000042p-46
+OUT calls 0x1.3p+5
+CASE 5
+IN par HEX 0x0p+0
+IN z HEX 0x1.4adb9e6695b72p+0 0x1.19b5e402334p-8 0x1.56ece862addap-3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe3cfe99b656p+4
+OUT value 0x1.7000000000042p-46
+OUT calls 0x1.8p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe3cfe84615fp+4
+OUT value 0x1.7000000000042p-46
+OUT calls 0x1.8p+5
+CASE 6
+IN z HEX 0x1.45982bfa8b308p+0 0x1.5f966862bf2dp+0 0x1.bba64763774dp-1 -0x1.130cfe62261ap-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.cd0d30f78964cp+0
+OUT objective -0x1.4ef8394c4e821p-8
+OUT calls 0x1.1p+4
+CASE 7
+IN par HEX 0x0p+0
+IN z HEX 0x1.45982bfa8b308p+0 0x1.5f966862bf2dp+0 0x1.bba64763774dp-1 -0x1.130cfe62261ap-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.cd0c6560a4454p+0
+OUT value -0x1.4ef8394d02b5bp-8
+OUT calls 0x1.6p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.cd0c64ccc930bp+0
+OUT value -0x1.4ef8394d02b5bp-8
+OUT calls 0x1.7p+4
+CASE 8
+IN z HEX -0x1.fcb8cd06f971ap+1 -0x1.92dd7f8525baep+0 -0x1.8e70c0ec1ce19p+1 -0x1.0c2c4a3f98588p+2 0x1.2d7f7e125aff3p+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.61cac9de47b85p+1
+OUT objective -0x1.6797101a22d4bp+2
+OUT calls 0x1p+4
+CASE 9
+IN par HEX 0x0p+0
+IN z HEX -0x1.fcb8cd06f971ap+1 -0x1.92dd7f8525baep+0 -0x1.8e70c0ec1ce19p+1 -0x1.0c2c4a3f98588p+2 0x1.2d7f7e125aff3p+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.61ca33912ee7ap+1
+OUT value -0x1.6797101a36498p+2
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.61ca33912ee7ap+1
+OUT value -0x1.6797101a36498p+2
+OUT calls 0x1.2p+4
+CASE 10
+IN z HEX 0x1.79fb7622f3f8p-4 0x1.bd3fec837a8p-6 -0x1.d8d58d0bb1abp-2 -0x1.156414662ac84p-1 0x1.d880b5d3b1018p-1 -0x1.e930f75bd262p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe54b0f19c97p+4
+OUT objective 0x1.370000000005ep-45
+OUT calls 0x1.18p+5
+CASE 11
+IN par HEX 0x0p+0
+IN z HEX 0x1.79fb7622f3f8p-4 0x1.bd3fec837a8p-6 -0x1.d8d58d0bb1abp-2 -0x1.156414662ac84p-1 0x1.d880b5d3b1018p-1 -0x1.e930f75bd262p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe58a0b8f90bp+4
+OUT value 0x1.370000000005ep-45
+OUT calls 0x1.6p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe58a0b8f90bp+4
+OUT value 0x1.370000000005ep-45
+OUT calls 0x1.6p+5
+CASE 12
+IN z HEX -0x1.50dc9b02a1b8p-5 -0x1.43069b02860d4p+0 -0x1.3429e56a6854p-1 0x1.824b813304974p+0 0x1.7f9d40caff3a8p-1 0x1.e649b533cc938p+0 -0x1.ee08a61fdc114p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.121acadcb9a4ap-2
+OUT objective -0x1.3c4839943b776p-3
+OUT calls 0x1.ep+3
+CASE 13
+IN par HEX 0x0p+0
+IN z HEX -0x1.50dc9b02a1b8p-5 -0x1.43069b02860d4p+0 -0x1.3429e56a6854p-1 0x1.824b813304974p+0 0x1.7f9d40caff3a8p-1 0x1.e649b533cc938p+0 -0x1.ee08a61fdc114p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.121a900a6589ep-2
+OUT value -0x1.3c4839943be0cp-3
+OUT calls 0x1.bp+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.121a8eda0b7bp-2
+OUT value -0x1.3c4839943be05p-3
+OUT calls 0x1.dp+4
+CASE 14
+IN z HEX -0x1.99cf52bb339fp-2 0x1.110697f1220d2p+1 -0x1.ae7ab95b5cf58p-2 0x1.37c511926f88p-3 0x1.3d5568397aaafp+1 -0x1.de3e26dfbc7c6p+0 -0x1.33f1ebc267e4p-3 0x1.7163805de2c6fp+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.b78ee5c8e5358p+0
+OUT objective -0x1.1fc75664cbb4p+0
+OUT calls 0x1.ap+3
+CASE 15
+IN par HEX 0x0p+0
+IN z HEX -0x1.99cf52bb339fp-2 0x1.110697f1220d2p+1 -0x1.ae7ab95b5cf58p-2 0x1.37c511926f88p-3 0x1.3d5568397aaafp+1 -0x1.de3e26dfbc7c6p+0 -0x1.33f1ebc267e4p-3 0x1.7163805de2c6fp+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.b78f515f9a647p+0
+OUT value -0x1.1fc75664d34d3p+0
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.b78f51cd7e96ap+0
+OUT value -0x1.1fc75664d34d5p+0
+OUT calls 0x1.cp+3
+CASE 16
+IN z HEX -0x1.f84e3043f09c8p-1 -0x1.e4e7cfcfc9cfap+1 -0x1.f5694b13ead2ap+1 0x1.635558cac6abp+0 0x1.1cd4eb1239a98p+0 -0x1.8fc7a4231f8fp-1 -0x1.15295a022a53p-1 -0x1.3957ef2272bp-1 -0x1.17d97fea2fb3p+2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.6c3ea3356a581p+1
+OUT objective -0x1.6843a68a0dccp+2
+OUT calls 0x1p+4
+CASE 17
+IN par HEX 0x0p+0
+IN z HEX -0x1.f84e3043f09c8p-1 -0x1.e4e7cfcfc9cfap+1 -0x1.f5694b13ead2ap+1 0x1.635558cac6abp+0 0x1.1cd4eb1239a98p+0 -0x1.8fc7a4231f8fp-1 -0x1.15295a022a53p-1 -0x1.3957ef2272bp-1 -0x1.17d97fea2fb3p+2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.6c3f0630662d4p+1
+OUT value -0x1.6843a68a164c4p+2
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.6c3f057a464c7p+1
+OUT value -0x1.6843a68a164c4p+2
+OUT calls 0x1.4p+4
+CASE 18
+IN z HEX 0x1.9a2fa867345f5p+1 0x1.f962f677f2c58p+0 0x1.d09eabafa13dp-1 -0x1.c89e5b03913ccp+0 -0x1.59b30fbcb3662p+0 0x1.2958b39e52b14p+0 -0x1.1a4bf4ba3497ap+0 -0x1.56f996ceadf32p+0 0x1.061d91420c3a8p-2 -0x1.5927f882b25p-5
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.072b4f7b403bap+1
+OUT objective -0x1.5cedd1447a8e8p+0
+OUT calls 0x1.cp+3
+CASE 19
+IN par HEX 0x0p+0
+IN z HEX 0x1.9a2fa867345f5p+1 0x1.f962f677f2c58p+0 0x1.d09eabafa13dp-1 -0x1.c89e5b03913ccp+0 -0x1.59b30fbcb3662p+0 0x1.2958b39e52b14p+0 -0x1.1a4bf4ba3497ap+0 -0x1.56f996ceadf32p+0 0x1.061d91420c3a8p-2 -0x1.5927f882b25p-5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.072bd19c1fa1ep+1
+OUT value -0x1.5cedd144ab5ecp+0
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.072bd19c1fa1ep+1
+OUT value -0x1.5cedd144ab5ecp+0
+OUT calls 0x1.ep+3
+CASE 20
+IN z HEX 0x1.0e5fccb61cbf8p-1 -0x1.0d92093a1b24p-2 -0x1.50bda372a17b4p-1 -0x1.ef628683dec6p-5 -0x1.a2f9b55345f36p-1 0x1.51d278baa3a5p-1 -0x1.39180dc2723p-2 0x1.3bf4b65677e98p-1 0x1.907d405320fbp-3 -0x1.4d78d28a9af1ap+0 0x1.60c2354ac1848p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfea5c98cd4dp+4
+OUT objective 0x1.0600000000043p-45
+OUT calls 0x1.4p+5
+CASE 21
+IN par HEX 0x0p+0
+IN z HEX 0x1.0e5fccb61cbf8p-1 -0x1.0d92093a1b24p-2 -0x1.50bda372a17b4p-1 -0x1.ef628683dec6p-5 -0x1.a2f9b55345f36p-1 0x1.51d278baa3a5p-1 -0x1.39180dc2723p-2 0x1.3bf4b65677e98p-1 0x1.907d405320fbp-3 -0x1.4d78d28a9af1ap+0 0x1.60c2354ac1848p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfea8f33bc02p+4
+OUT value 0x1.0600000000043p-45
+OUT calls 0x1.88p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfea8f33bc02p+4
+OUT value 0x1.0600000000043p-45
+OUT calls 0x1.88p+5
+CASE 22
+IN z HEX 0x1.a932f2335266p-1 0x1.1423307e28466p+1 -0x1.fccf9f43f99f4p-1 0x1.3c5cb69878b96p+1 -0x1.5dd5e560bbabdp+1 0x1.65a54ce2cb4ap-3 0x1.37d320ee6fa64p+0 -0x1.fdcbe133fb98p-1 0x1.5c10f012b8218p-1 0x1.9cda6b7b39b5p-1 0x1.53701edaa6e04p+0 -0x1.ded202abbda4p-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.6cee648975624p+0
+OUT objective -0x1.475437bc0aa5cp-1
+OUT calls 0x1.cp+3
+CASE 23
+IN par HEX 0x0p+0
+IN z HEX 0x1.a932f2335266p-1 0x1.1423307e28466p+1 -0x1.fccf9f43f99f4p-1 0x1.3c5cb69878b96p+1 -0x1.5dd5e560bbabdp+1 0x1.65a54ce2cb4ap-3 0x1.37d320ee6fa64p+0 -0x1.fdcbe133fb98p-1 0x1.5c10f012b8218p-1 0x1.9cda6b7b39b5p-1 0x1.53701edaa6e04p+0 -0x1.ded202abbda4p-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.6cee4c9c738c5p+0
+OUT value -0x1.475437bc0b46p-1
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.6cee4cf7af7d5p+0
+OUT value -0x1.475437bc0b46p-1
+OUT calls 0x1.ep+3
+CASE 24
+IN z HEX -0x1.0be1a3e217c35p+1 0x1.4300a9e086014p+0 0x1.fde50645fbcap+0 -0x1.67627bd0cec5p+0 -0x1.5f466823be8cdp+1 0x1.8b6247bd16c4ap+0 -0x1.6db492e2db694p+0 -0x1.d6a0e34fad41bp+0 -0x1.8c159003182b2p+0 0x1.a9d90c6c53b2p+1 0x1.78df5a4bf1bebp+1 0x1.f6937c2bed27p-2 -0x1.04e6fe7d09cdfp+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.0ae893c02bd99p+1
+OUT objective -0x1.db8eb27271688p+0
+OUT calls 0x1.cp+3
+CASE 25
+IN par HEX 0x0p+0
+IN z HEX -0x1.0be1a3e217c35p+1 0x1.4300a9e086014p+0 0x1.fde50645fbcap+0 -0x1.67627bd0cec5p+0 -0x1.5f466823be8cdp+1 0x1.8b6247bd16c4ap+0 -0x1.6db492e2db694p+0 -0x1.d6a0e34fad41bp+0 -0x1.8c159003182b2p+0 0x1.a9d90c6c53b2p+1 0x1.78df5a4bf1bebp+1 0x1.f6937c2bed27p-2 -0x1.04e6fe7d09cdfp+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.0ae8ed47284d9p+1
+OUT value -0x1.db8eb272891c4p+0
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.0ae8ed51d2c95p+1
+OUT value -0x1.db8eb272891c4p+0
+OUT calls 0x1.ep+3
+CASE 26
+IN z HEX -0x1.9ef32e1f3de64p+1 -0x1.3ccd69e8799adp+2 -0x1.66f0a002cde1p-1 0x1.a818986350314p+1 -0x1.da1feb3bb43fcp+0 -0x1.d86f4a03b0ep-3 0x1.c122e11b8246p+0 0x1.16c9830a2d93p+0 0x1.41dac7f283b58p+1 -0x1.7b545272f6a9p-1 0x1.331c4e8a66388p+0 0x1.96ef800f2ddfp+1 -0x1.df9f5bbbbf3e8p+0 0x1.8ea280831d45p+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.93b91cf575e2bp+1
+OUT objective -0x1.e124f9e1a0daep+2
+OUT calls 0x1p+4
+CASE 27
+IN par HEX 0x0p+0
+IN z HEX -0x1.9ef32e1f3de64p+1 -0x1.3ccd69e8799adp+2 -0x1.66f0a002cde1p-1 0x1.a818986350314p+1 -0x1.da1feb3bb43fcp+0 -0x1.d86f4a03b0ep-3 0x1.c122e11b8246p+0 0x1.16c9830a2d93p+0 0x1.41dac7f283b58p+1 -0x1.7b545272f6a9p-1 0x1.331c4e8a66388p+0 0x1.96ef800f2ddfp+1 -0x1.df9f5bbbbf3e8p+0 0x1.8ea280831d45p+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.93b9aa16e014dp+1
+OUT value -0x1.e124f9e1b2bacp+2
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.93b9aa16e014dp+1
+OUT value -0x1.e124f9e1b2bacp+2
+OUT calls 0x1.2p+4
+CASE 28
+IN z HEX 0x1.88c0eeab1182p-2 0x1.0b46d8ea168dp-1 -0x1.449ff49e093fep+2 0x1.3ee8e5ee7dd14p-1 -0x1.cca373c3994ap-5 0x1.d96416a3b2c84p+0 0x1.c4597ce988b32p+0 0x1.92b284e725654p-1 -0x1.2296283e452c5p+0 0x1.4d2c37c39a586p+1 -0x1.e877134dd0ee6p+0 -0x1.6f5d4f0ddebaap+1 -0x1.4961bfb492c32p+0 0x1.c296332d052c5p+2 -0x1.2aed6e5255dafp+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.f1046c082397cp+1
+OUT objective -0x1.39fc06c95eb36p+4
+OUT calls 0x1p+4
+CASE 29
+IN par HEX 0x0p+0
+IN z HEX 0x1.88c0eeab1182p-2 0x1.0b46d8ea168dp-1 -0x1.449ff49e093fep+2 0x1.3ee8e5ee7dd14p-1 -0x1.cca373c3994ap-5 0x1.d96416a3b2c84p+0 0x1.c4597ce988b32p+0 0x1.92b284e725654p-1 -0x1.2296283e452c5p+0 0x1.4d2c37c39a586p+1 -0x1.e877134dd0ee6p+0 -0x1.6f5d4f0ddebaap+1 -0x1.4961bfb492c32p+0 0x1.c296332d052c5p+2 -0x1.2aed6e5255dafp+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.f10480b48e552p+1
+OUT value -0x1.39fc06c95ece6p+4
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.f10480bf38d0ep+1
+OUT value -0x1.39fc06c95ece6p+4
+OUT calls 0x1.1p+4
+CASE 30
+IN z HEX -0x1.27fd55824ffap-5 -0x1.1b7c089e36f8p-1 0x1.2577bfd04aef8p+0 0x1.aeef872b5ddfp-2 -0x1.1e74207a3ce84p-1 -0x1.9f0a4b733e15p-3 0x1.129f805a253fp-2 -0x1.ea508c5bd4a12p-1 0x1.d5ad17dbab5a4p-1 -0x1.8c175ef7182eap-1 -0x1.1029e8282053dp+0 0x1.d4801743a9p-5 0x1.e84e47b3d09c8p-1 0x1.099f11a0133e2p+0 0x1.6d8738aadb0e8p-1 0x1.0f4e0d7a1e9cp-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe267ac28192p+4
+OUT objective 0x1.9800000000051p-46
+OUT calls 0x1.3p+5
+CASE 31
+IN par HEX 0x0p+0
+IN z HEX -0x1.27fd55824ffap-5 -0x1.1b7c089e36f8p-1 0x1.2577bfd04aef8p+0 0x1.aeef872b5ddfp-2 -0x1.1e74207a3ce84p-1 -0x1.9f0a4b733e15p-3 0x1.129f805a253fp-2 -0x1.ea508c5bd4a12p-1 0x1.d5ad17dbab5a4p-1 -0x1.8c175ef7182eap-1 -0x1.1029e8282053dp+0 0x1.d4801743a9p-5 0x1.e84e47b3d09c8p-1 0x1.099f11a0133e2p+0 0x1.6d8738aadb0e8p-1 0x1.0f4e0d7a1e9cp-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe350b4ac5adp+4
+OUT value 0x1.9800000000051p-46
+OUT calls 0x1.8p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe350b756aa8p+4
+OUT value 0x1.9800000000051p-46
+OUT calls 0x1.8p+5
+CASE 32
+IN z HEX -0x1.3118a3d262318p-2 0x1.93935cfb2726cp+0 0x1.3a8aa6e27515p-1 -0x1.21b14da243628p-1 -0x1.b931af437264p-3 0x1.cc7e781398fdp-2 0x1.2ed773fe5daeep+1 -0x1.29599a6252b3p-3 0x1.f963fd03f2c8p-4 0x1.dd477bdbba8fp+0 0x1.057667ca0aedp-1 0x1.60744226c0e88p+0 0x1.517509f2a2eap-2 -0x1.54e816c2a9dp-1 -0x1.ae69b3435cd3p-3 -0x1.3b8f113e771e2p+0 -0x1.f776426feeec8p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.3288c4e486affp-3
+OUT objective -0x1.e8445df6b9af3p-5
+OUT calls 0x1p+4
+CASE 33
+IN par HEX 0x0p+0
+IN z HEX -0x1.3118a3d262318p-2 0x1.93935cfb2726cp+0 0x1.3a8aa6e27515p-1 -0x1.21b14da243628p-1 -0x1.b931af437264p-3 0x1.cc7e781398fdp-2 0x1.2ed773fe5daeep+1 -0x1.29599a6252b3p-3 0x1.f963fd03f2c8p-4 0x1.dd477bdbba8fp+0 0x1.057667ca0aedp-1 0x1.60744226c0e88p+0 0x1.517509f2a2eap-2 -0x1.54e816c2a9dp-1 -0x1.ae69b3435cd3p-3 -0x1.3b8f113e771e2p+0 -0x1.f776426feeec8p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.328ffa4ccae6bp-3
+OUT value -0x1.e8445df7c077bp-5
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.328ffc8b0782fp-3
+OUT value -0x1.e8445df7c077bp-5
+OUT calls 0x1.ap+4
+CASE 34
+IN z HEX -0x1.922575b3244bp-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe4e88f89b14p+4
+OUT objective 0x1.4400000000033p-46
+OUT calls 0x1.18p+5
+CASE 35
+IN par HEX 0x0p+0
+IN z HEX -0x1.922575b3244bp-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe4a962cb795p+4
+OUT value 0x1.4400000000033p-46
+OUT calls 0x1.6p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe4a962cb795p+4
+OUT value 0x1.4400000000033p-46
+OUT calls 0x1.6p+5
+CASE 36
+IN z HEX 0x1.402d2fd2805a8p+1 0x1.e364505bc6c9p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.85f512ad2165p+0
+OUT objective -0x1.4d1f2cf5e465cp+0
+OUT calls 0x1.ap+3
+CASE 37
+IN par HEX 0x0p+0
+IN z HEX 0x1.402d2fd2805a8p+1 0x1.e364505bc6c9p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.85f4d2dfdc7abp+0
+OUT value -0x1.4d1f2cf5e7041p+0
+OUT calls 0x1.cp+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.85f4d2e93e982p+0
+OUT value -0x1.4d1f2cf5e7042p+0
+OUT calls 0x1.cp+3
+CASE 38
+IN z HEX -0x1.37ff6cbc6ffedp+1 -0x1.dc383b1bb871p-1 0x1.f958829bf2b0ep+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.5600e0974bb07p+1
+OUT objective -0x1.3558281770f87p+2
+OUT calls 0x1p+4
+CASE 39
+IN par HEX 0x0p+0
+IN z HEX -0x1.37ff6cbc6ffedp+1 -0x1.dc383b1bb871p-1 0x1.f958829bf2b0ep+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.56004c457604ap+1
+OUT value -0x1.3558281783b84p+2
+OUT calls 0x1.5p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.56004c457604ap+1
+OUT value -0x1.3558281783b84p+2
+OUT calls 0x1.2p+4
+CASE 40
+IN z HEX -0x1.335f776666bfp-1 0x1.27e879b04fd0ep+0 -0x1.9635d4c32c6cp-5 -0x1.190d2836321a5p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe936176caaap+4
+OUT objective 0x1.d000000000035p-47
+OUT calls 0x1.3p+5
+CASE 41
+IN par HEX 0x0p+0
+IN z HEX -0x1.335f776666bfp-1 0x1.27e879b04fd0ep+0 -0x1.9635d4c32c6cp-5 -0x1.190d2836321a5p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe96da45815bp+4
+OUT value 0x1.d000000000035p-47
+OUT calls 0x1.78p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe96da45815bp+4
+OUT value 0x1.d000000000035p-47
+OUT calls 0x1.78p+5
+CASE 42
+IN z HEX -0x1.6d25cb02da4bcp+0 -0x1.808fd383011fap+1 0x1.1c793b4238f26p+1 0x1.965514b32caap-2 0x1.357d7bc26afbp-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.ef84004116613p+0
+OUT objective -0x1.86e7332cdc30fp+0
+OUT calls 0x1.ap+3
+CASE 43
+IN par HEX 0x0p+0
+IN z HEX -0x1.6d25cb02da4bcp+0 -0x1.808fd383011fap+1 0x1.1c793b4238f26p+1 0x1.965514b32caap-2 0x1.357d7bc26afbp-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.ef83b1a50a784p+0
+OUT value -0x1.86e7332ce0a11p+0
+OUT calls 0x1.cp+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.ef83b18fb580cp+0
+OUT value -0x1.86e7332ce0a1p+0
+OUT calls 0x1.cp+3
+CASE 44
+IN z HEX 0x1.0b3ba42216774p-1 -0x1.ec61888bd8c3p-2 0x1.a1d8deff43b18p-1 -0x1.8418b7d708316p+0 0x1.cf03ee439e07cp+0 -0x1.42b9b61285738p-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.d9b5495c230b2p-1
+OUT objective -0x1.0ac843f19b796p-6
+OUT calls 0x1.1p+4
+CASE 45
+IN par HEX 0x0p+0
+IN z HEX 0x1.0b3ba42216774p-1 -0x1.ec61888bd8c3p-2 0x1.a1d8deff43b18p-1 -0x1.8418b7d708316p+0 0x1.cf03ee439e07cp+0 -0x1.42b9b61285738p-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.d9b55a69f56adp-1
+OUT value -0x1.0ac843f19bc04p-6
+OUT calls 0x1.7p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.d9b55b2f09d45p-1
+OUT value -0x1.0ac843f19bc04p-6
+OUT calls 0x1.8p+4
+CASE 46
+IN z HEX 0x1.f4d8dc43e9bp-3 -0x1.a300dbd34601cp+1 0x1.bb3c3c4b76788p+0 0x1.94f4705f29e9p+1 0x1.bfb341437f68p-3 0x1.bd3bd0c37a78p-1 -0x1.a76e02ab4edcp+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.198884a9a2662p+1
+OUT objective -0x1.2901e8236a8a1p+1
+OUT calls 0x1.ap+3
+CASE 47
+IN par HEX 0x0p+0
+IN z HEX 0x1.f4d8dc43e9bp-3 -0x1.a300dbd34601cp+1 0x1.bb3c3c4b76788p+0 0x1.94f4705f29e9p+1 0x1.bfb341437f68p-3 0x1.bd3bd0c37a78p-1 -0x1.a76e02ab4edcp+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.1987ff3216c1fp+1
+OUT value -0x1.2901e82386424p+1
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.1987feebb4934p+1
+OUT value -0x1.2901e82386424p+1
+OUT calls 0x1p+4
+CASE 48
+IN z HEX -0x1.08b7ba72116fp-2 0x1.4f122c379e244p+1 0x1.7bf0ee73f7e2p+1 0x1.5be683bb37cdp+2 -0x1.3be499b077c93p+1 -0x1.c68523518d0a6p+0 -0x1.3f2dcfe77e5bbp+1 0x1.3fde9f027fc4p-5
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.ad006e2ea1cc5p+1
+OUT objective -0x1.501359e92339ep+3
+OUT calls 0x1.ep+3
+CASE 49
+IN par HEX 0x0p+0
+IN z HEX -0x1.08b7ba72116fp-2 0x1.4f122c379e244p+1 0x1.7bf0ee73f7e2p+1 0x1.5be683bb37cdp+2 -0x1.3be499b077c93p+1 -0x1.c68523518d0a6p+0 -0x1.3f2dcfe77e5bbp+1 0x1.3fde9f027fc4p-5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.ad00347e41a88p+1
+OUT value -0x1.501359e924bcap+3
+OUT calls 0x1.1p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.ad0034e981e49p+1
+OUT value -0x1.501359e924bcbp+3
+OUT calls 0x1.1p+4
+CASE 50
+IN z HEX -0x1.50fc65d2a1f9p-3 0x1.bb1def5f763cp-1 -0x1.f6d8e8e3edb2p-3 -0x1.3bac646e7758cp-1 -0x1.568f6c82ad2p-5 0x1.289aafa25136p-4 -0x1.2af8b1b655f16p-1 -0x1.b6d88e036db1p-4 0x1.71914ed2e3228p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dff15aeaf8a05p+4
+OUT objective 0x1.5700000000073p-45
+OUT calls 0x1.3p+5
+CASE 51
+IN par HEX 0x0p+0
+IN z HEX -0x1.50fc65d2a1f9p-3 0x1.bb1def5f763cp-1 -0x1.f6d8e8e3edb2p-3 -0x1.3bac646e7758cp-1 -0x1.568f6c82ad2p-5 0x1.289aafa25136p-4 -0x1.2af8b1b655f16p-1 -0x1.b6d88e036db1p-4 0x1.71914ed2e3228p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dff195bfaa2d6p+4
+OUT value 0x1.5700000000073p-45
+OUT calls 0x1.78p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dff195bfaa2d6p+4
+OUT value 0x1.5700000000073p-45
+OUT calls 0x1.78p+5
+CASE 52
+IN z HEX 0x1.71fa92eee3f5p+0 0x1.a8b553e3516ap-2 -0x1.15b033342b606p+1 0x1.5c03312ab8064p+0 -0x1.2e1b0c365c362p+0 -0x1.000a792a0015p+0 0x1.52ccec32a59ap-1 0x1.8e4a474f1c948p+0 0x1.02b1cf5e05638p+0 0x1.fafc0817f5f84p+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.cca8f4b64fa64p-2
+OUT objective -0x1.a828fbfd2a852p-3
+OUT calls 0x1.ep+3
+CASE 53
+IN par HEX 0x0p+0
+IN z HEX 0x1.71fa92eee3f5p+0 0x1.a8b553e3516ap-2 -0x1.15b033342b606p+1 0x1.5c03312ab8064p+0 -0x1.2e1b0c365c362p+0 -0x1.000a792a0015p+0 0x1.52ccec32a59ap-1 0x1.8e4a474f1c948p+0 0x1.02b1cf5e05638p+0 0x1.fafc0817f5f84p+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.cca94d5f34e3fp-2
+OUT value -0x1.a828fbfd2bc1p-3
+OUT calls 0x1.7p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.cca94f98dc32dp-2
+OUT value -0x1.a828fbfd2bc16p-3
+OUT calls 0x1.4p+4
+CASE 54
+IN z HEX -0x1.2bb1a10457634p+0 0x1.a5db17db4bb64p+0 -0x1.62c7edf1c58fep+1 -0x1.273d5da24e79p-4 -0x1.a8cec9db519ccp-2 -0x1.bde363637bc6p-3 -0x1.21abc99143579p+1 -0x1.02d88f7205b12p+0 -0x1.0345e341068bcp+2 -0x1.d2ef573fa5decp-1 -0x1.72ded972e5bdcp-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.5bb84571d6e2p+1
+OUT objective -0x1.f7d2140fea0cdp+1
+OUT calls 0x1p+4
+CASE 55
+IN par HEX 0x0p+0
+IN z HEX -0x1.2bb1a10457634p+0 0x1.a5db17db4bb64p+0 -0x1.62c7edf1c58fep+1 -0x1.273d5da24e79p-4 -0x1.a8cec9db519ccp-2 -0x1.bde363637bc6p-3 -0x1.21abc99143579p+1 -0x1.02d88f7205b12p+0 -0x1.0345e341068bcp+2 -0x1.d2ef573fa5decp-1 -0x1.72ded972e5bdcp-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.5bb8217e794aep+1
+OUT value -0x1.f7d2140fec4e4p+1
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.5bb82173cecf2p+1
+OUT value -0x1.f7d2140fec4e4p+1
+OUT calls 0x1.2p+4
+CASE 56
+IN z HEX -0x1.0192144a03242p+1 -0x1.bd9efea37b3ep-2 0x1.e52d04e3ca5ap-1 0x1.16c4b8ba2d898p+0 -0x1.5f7f3712befe8p+1 0x1.6b73d132d6e78p+0 0x1.489316e29126p-1 -0x1.ced60d239dacp+0 -0x1.a5ef82e34bdfp-1 0x1.9b737b7b36e7p+0 0x1.3b7b332276f6p-2 0x1.0d0e950a1a1dp+0
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.4c177f7f19f68p+0
+OUT objective -0x1.edd433fa1bd4fp-2
+OUT calls 0x1.ep+3
+CASE 57
+IN par HEX 0x0p+0
+IN z HEX -0x1.0192144a03242p+1 -0x1.bd9efea37b3ep-2 0x1.e52d04e3ca5ap-1 0x1.16c4b8ba2d898p+0 -0x1.5f7f3712befe8p+1 0x1.6b73d132d6e78p+0 0x1.489316e29126p-1 -0x1.ced60d239dacp+0 -0x1.a5ef82e34bdfp-1 0x1.9b737b7b36e7p+0 0x1.3b7b332276f6p-2 0x1.0d0e950a1a1dp+0
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.4c16cf63f7847p+0
+OUT value -0x1.edd433fa58984p-2
+OUT calls 0x1.1p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.4c16cf0960b5fp+0
+OUT value -0x1.edd433fa58986p-2
+OUT calls 0x1.2p+4
+CASE 58
+IN z HEX -0x1.8a2e81e0145cfp+1 0x1.2a64ce6c54c98p+0 -0x1.8176a5b402ed3p+1 -0x1.1429918c2853p+1 -0x1.2c7b3f4258f69p+0 0x1.f4c31fd9e9865p+1 0x1.81274753024d8p-2 0x1.1528e71d2a51fp+1 -0x1.3bbb37aa7775cp-2 0x1.626f5f5a44decp+2 0x1.fa3c0a7ff4788p+0 -0x1.61efc8fd43df9p+2 -0x1.d4c00d23a98p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.b1bba44af3394p+1
+OUT objective -0x1.676670fec2ee4p+3
+OUT calls 0x1p+4
+CASE 59
+IN par HEX 0x0p+0
+IN z HEX -0x1.8a2e81e0145cfp+1 0x1.2a64ce6c54c98p+0 -0x1.8176a5b402ed3p+1 -0x1.1429918c2853p+1 -0x1.2c7b3f4258f69p+0 0x1.f4c31fd9e9865p+1 0x1.81274753024d8p-2 0x1.1528e71d2a51fp+1 -0x1.3bbb37aa7775cp-2 0x1.626f5f5a44decp+2 0x1.fa3c0a7ff4788p+0 -0x1.61efc8fd43df9p+2 -0x1.d4c00d23a98p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.b1bb3ecea6f65p+1
+OUT value -0x1.676670fec7b0bp+3
+OUT calls 0x1.6p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.b1bb3e4ce3005p+1
+OUT value -0x1.676670fec7b0bp+3
+OUT calls 0x1.1p+4
+CASE 60
+IN z HEX 0x1.15c288fa2b85p-2 -0x1.b32a294366548p-2 -0x1.c4122e4b88248p-2 -0x1.14f9e1c229f38p-3 -0x1.90e361ef21c6cp-1 -0x1.9481b5a329038p-1 -0x1.473aaa028e7p-7 -0x1.5d205472ba40ap-1 0x1.52b37982a568p-4 -0x1.7e223272fc45p-3 -0x1.24e5226249ca4p-2 -0x1.e640682bcc80cp-2 -0x1.c2d1068785a2p-1 0x1.eb9acf93d7358p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dff17a038d98ap+4
+OUT objective 0x1.3d00000000062p-45
+OUT calls 0x1.3p+5
+CASE 61
+IN par HEX 0x0p+0
+IN z HEX 0x1.15c288fa2b85p-2 -0x1.b32a294366548p-2 -0x1.c4122e4b88248p-2 -0x1.14f9e1c229f38p-3 -0x1.90e361ef21c6cp-1 -0x1.9481b5a329038p-1 -0x1.473aaa028e7p-7 -0x1.5d205472ba40ap-1 0x1.52b37982a568p-4 -0x1.7e223272fc45p-3 -0x1.24e5226249ca4p-2 -0x1.e640682bcc80cp-2 -0x1.c2d1068785a2p-1 0x1.eb9acf93d7358p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dff1b4023341dp+4
+OUT value 0x1.3d00000000062p-45
+OUT calls 0x1.78p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dff1b4023341dp+4
+OUT value 0x1.3d00000000062p-45
+OUT calls 0x1.78p+5
+CASE 62
+IN z HEX 0x1.446bc38288d7p-2 -0x1.542d7842a85bp-3 -0x1.1f6686aa3ecdp-1 -0x1.ad8ee2d75b1dcp+0 0x1.566a88a2acd54p+0 0x1.46607b3e8cc1p+0 -0x1.85ee16c30bdcp-3 0x1.a01412734028p-2 -0x1.8bc068db1780cp+0 0x1.09d64e3613ac8p+0 -0x1.ef638cfbdec7p+0 0x1.40303272806p-2 -0x1.56c20bbead842p+0 0x1.c0d9c94381b4p-3 -0x1.8f7f71131effp-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.667d2cdc9ba4dp+0
+OUT objective -0x1.9541db4a7a4a1p-8
+OUT calls 0x1.1p+4
+CASE 63
+IN par HEX 0x0p+0
+IN z HEX 0x1.446bc38288d7p-2 -0x1.542d7842a85bp-3 -0x1.1f6686aa3ecdp-1 -0x1.ad8ee2d75b1dcp+0 0x1.566a88a2acd54p+0 0x1.46607b3e8cc1p+0 -0x1.85ee16c30bdcp-3 0x1.a01412734028p-2 -0x1.8bc068db1780cp+0 0x1.09d64e3613ac8p+0 -0x1.ef638cfbdec7p+0 0x1.40303272806p-2 -0x1.56c20bbead842p+0 0x1.c0d9c94381b4p-3 -0x1.8f7f71131effp-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.667c2532e9b21p+0
+OUT value -0x1.9541db4be4ea4p-8
+OUT calls 0x1.3p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.667c25e628806p+0
+OUT value -0x1.9541db4be4ea4p-8
+OUT calls 0x1.ap+4
+CASE 64
+IN z HEX 0x1.17f75f322fefp-3 -0x1.1c98b71339316p+1 -0x1.70309d1ae0614p-2 0x1.5f310c22be624p+0 0x1.7252b33ae4a48p-2 0x1.8f2011831e42p-3 -0x1.151bd11a2a37cp-1 -0x1.5e2039bebc407p+1 0x1.1d3d1ea63a7a4p+0 -0x1.2998213953304p+1 0x1.03604cb586c08p+2 -0x1.465718128cae2p-1 0x1.9ff3668f3fe6ap+0 -0x1.90c4e06b218ap-1 -0x1.413c76d682792p-1 0x1.b32e4d1b665c4p-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.5b25b4a2bc48cp+1
+OUT objective -0x1.c962c33f5465fp+1
+OUT calls 0x1.ep+3
+CASE 65
+IN par HEX 0x0p+0
+IN z HEX 0x1.17f75f322fefp-3 -0x1.1c98b71339316p+1 -0x1.70309d1ae0614p-2 0x1.5f310c22be624p+0 0x1.7252b33ae4a48p-2 0x1.8f2011831e42p-3 -0x1.151bd11a2a37cp-1 -0x1.5e2039bebc407p+1 0x1.1d3d1ea63a7a4p+0 -0x1.2998213953304p+1 0x1.03604cb586c08p+2 -0x1.465718128cae2p-1 0x1.9ff3668f3fe6ap+0 -0x1.90c4e06b218ap-1 -0x1.413c76d682792p-1 0x1.b32e4d1b665c4p-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.5b259aadd494cp+1
+OUT value -0x1.c962c33f5592p+1
+OUT calls 0x1.1p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.5b259a4c60838p+1
+OUT value -0x1.c962c33f5592p+1
+OUT calls 0x1.1p+4
+CASE 66
+IN z HEX -0x1.138db2c2271bp-2 0x1.33991c2a67324p+1 0x1.4f8644c29f1p-3 -0x1.3f17dbd27e2fcp+2 0x1.25065dc64a0ccp+1 0x1.f849ba03f0938p+0 0x1.78008cc6f001p+1 0x1.f24fb6bbe49f8p+1 -0x1.efdc31e3dfb88p+0 -0x1.1b5fe12236cp-2 -0x1.528b0922a516p+0 -0x1.299b71fe5336ep+1 -0x1.fa9058b3f521p-1 0x1.796db7caf2db8p+0 -0x1.cd12d6039a28p-4 -0x1.3226a8f2644d4p+1 0x1.05fc39fe0bf88p+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.95714230a57ep+1
+OUT objective -0x1.dffe398ae0b97p+2
+OUT calls 0x1p+4
+CASE 67
+IN par HEX 0x0p+0
+IN z HEX -0x1.138db2c2271bp-2 0x1.33991c2a67324p+1 0x1.4f8644c29f1p-3 -0x1.3f17dbd27e2fcp+2 0x1.25065dc64a0ccp+1 0x1.f849ba03f0938p+0 0x1.78008cc6f001p+1 0x1.f24fb6bbe49f8p+1 -0x1.efdc31e3dfb88p+0 -0x1.1b5fe12236cp-2 -0x1.528b0922a516p+0 -0x1.299b71fe5336ep+1 -0x1.fa9058b3f521p-1 0x1.796db7caf2db8p+0 -0x1.cd12d6039a28p-4 -0x1.3226a8f2644d4p+1 0x1.05fc39fe0bf88p+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.9571ccaa7beedp+1
+OUT value -0x1.dffe398af1f31p+2
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.9571cc451f4ccp+1
+OUT value -0x1.dffe398af1f31p+2
+OUT calls 0x1.3p+4
+CASE 68
+IN z HEX -0x1.cd1831c79a30ap-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe910b1583b1p+4
+OUT objective 0x1.4000000000019p-47
+OUT calls 0x1.38p+5
+CASE 69
+IN par HEX 0x0p+0
+IN z HEX -0x1.cd1831c79a30ap-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe948df07a4ep+4
+OUT value 0x1.4000000000019p-47
+OUT calls 0x1.8p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe948df07a4ep+4
+OUT value 0x1.4000000000019p-47
+OUT calls 0x1.8p+5
+CASE 70
+IN z HEX -0x1.2bfcbb2257f98p-2 0x1.236fceba46df8p-2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dffa53e4feed4p+4
+OUT objective 0x1.8300000000092p-45
+OUT calls 0x1.3p+5
+CASE 71
+IN par HEX 0x0p+0
+IN z HEX -0x1.2bfcbb2257f98p-2 0x1.236fceba46df8p-2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dffa8d97c7a47p+4
+OUT value 0x1.8300000000092p-45
+OUT calls 0x1.78p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dffa8d97c7a47p+4
+OUT value 0x1.8300000000092p-45
+OUT calls 0x1.78p+5
+CASE 72
+IN z HEX -0x1.9f89625b3f12cp-1 -0x1.7e716612fce3p-1 -0x1.e80c4083d0188p-1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfe46aa9eea29p+4
+OUT objective 0x1.ec0000000003bp-47
+OUT calls 0x1.3p+5
+CASE 73
+IN par HEX 0x0p+0
+IN z HEX -0x1.9f89625b3f12cp-1 -0x1.7e716612fce3p-1 -0x1.e80c4083d0188p-1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfe3568ba6facp+4
+OUT value 0x1.ec0000000003bp-47
+OUT calls 0x1.8p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfe35688fcabp+4
+OUT value 0x1.ec0000000003bp-47
+OUT calls 0x1.8p+5
+CASE 74
+IN z HEX -0x1.8e50872f1ca1p+0 -0x1.83df428307bfp-4 0x1.06bbc6ab0d777p+1 0x1.686af70fd0d5fp+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.c03380fc88edfp+0
+OUT objective -0x1.5341883eab643p+0
+OUT calls 0x1.ap+3
+CASE 75
+IN par HEX 0x0p+0
+IN z HEX -0x1.8e50872f1ca1p+0 -0x1.83df428307bfp-4 0x1.06bbc6ab0d777p+1 0x1.686af70fd0d5fp+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.c033d1e07f1cbp+0
+OUT value -0x1.5341883eafccdp+0
+OUT calls 0x1.cp+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.c033d1e07f1cbp+0
+OUT value -0x1.5341883eafccdp+0
+OUT calls 0x1.cp+3
+CASE 76
+IN z HEX 0x1.795d4f32f2bbp+0 0x1.3dcc30527b988p+0 -0x1.3d69e2827ad38p-1 0x1.e0f8d163c1f2p-1 0x1.a98bf29f5318p+1
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.21848c94c36c6p+1
+OUT objective -0x1.21b719cd08a46p+1
+OUT calls 0x1.ap+3
+CASE 77
+IN par HEX 0x0p+0
+IN z HEX 0x1.795d4f32f2bbp+0 0x1.3dcc30527b988p+0 -0x1.3d69e2827ad38p-1 0x1.e0f8d163c1f2p-1 0x1.a98bf29f5318p+1
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.2184ecf92a30fp+1
+OUT value -0x1.21b719cd1729ep+1
+OUT calls 0x1.ep+3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.2184ecee7fb53p+1
+OUT value -0x1.21b719cd1729dp+1
+OUT calls 0x1.ep+3
+CASE 78
+IN z HEX 0x1.4744d1f88e89ep+0 0x1.a172dd3342e5cp+1 -0x1.3e22e701fc45cp+2 0x1.53e93c6ea7d26p+1 -0x1.caefab8295df5p+1 -0x1.2d98be905b318p+2
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x 0x1.91d1155ed7401p+1
+OUT objective -0x1.173f043c8c6d5p+3
+OUT calls 0x1p+4
+CASE 79
+IN par HEX 0x0p+0
+IN z HEX 0x1.4744d1f88e89ep+0 0x1.a172dd3342e5cp+1 -0x1.3e22e701fc45cp+2 0x1.53e93c6ea7d26p+1 -0x1.caefab8295df5p+1 -0x1.2d98be905b318p+2
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par 0x1.91d160e235c09p+1
+OUT value -0x1.173f043c8f029p+3
+OUT calls 0x1.2p+4
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par 0x1.91d160ece03c5p+1
+OUT value -0x1.173f043c8f029p+3
+OUT calls 0x1.2p+4
+CASE 80
+IN z HEX 0x1.24880182491p-3 -0x1.7d8e5202fb1p-8 0x1.2aa8978055512p+0 0x1.a79d5f8b4f3acp-1 -0x1.0fb0707a1f61p-2 0x1.f0a8665be151p-2 0x1.1a6a8dd234d6p-3
+CALL optimize obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 maximum=FALSE
+OUT x -0x1.dfee712ec1bd2p+4
+OUT objective 0x1.160000000004bp-45
+OUT calls 0x1.38p+5
+CASE 81
+IN par HEX 0x0p+0
+IN z HEX 0x1.24880182491p-3 -0x1.7d8e5202fb1p-8 0x1.2aa8978055512p+0 0x1.a79d5f8b4f3acp-1 -0x1.0fb0707a1f61p-2 0x1.f0a8665be151p-2 0x1.1a6a8dd234d6p-3
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3
+OUT par -0x1.dfee9ad9c7663p+4
+OUT value 0x1.160000000004bp-45
+OUT calls 0x1.8p+5
+CALL optim_brent obj=lse lower=-0x1.ep+4 upper=0x1.ep+3 reltol=0x1.19799812dea11p-40
+OUT par -0x1.dfee9ad7e477p+4
+OUT value 0x1.160000000004bp-45
+OUT calls 0x1.8p+5
+CASE 82
+IN par HEX 0x0p+0
+IN z HEX 0x0p+0
+CALL optim_brent obj=parab lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par 0x1.3333329111111p-2
+OUT value 0x1p+0
+OUT calls 0x1.cp+2
+CALL optim_brent obj=parab lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par -0x1.7fffff7c23a14p+1
+OUT value 0x1.7c7ae06e1c11dp+3
+OUT calls 0x1.38p+5
+CALL optim_brent obj=parab lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par 0x1.3333333333333p-2
+OUT value 0x1p+0
+OUT calls 0x1.cp+2
+CALL optim_brent obj=quartic lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par -0x1.71c9bfd9092f9p+0
+OUT value -0x1.6df437de92572p-1
+OUT calls 0x1.cp+3
+CALL optim_brent obj=quartic lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par 0x1.0080c31639b7ep-4
+OUT value 0x1.0100404060b17p+2
+OUT calls 0x1.ap+3
+CALL optim_brent obj=quartic lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par -0x1.71c9bfd9092f9p+0
+OUT value -0x1.6df437de92572p-1
+OUT calls 0x1.ap+3
+CALL optim_brent obj=cosx lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par -0x1.7fffff7c23a14p+1
+OUT value -0x1.4a3cf281654ebp+0
+OUT calls 0x1.38p+5
+CALL optim_brent obj=cosx lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par 0x1.9a492ad709debp-4
+OUT value 0x1.0147f4321aeadp+0
+OUT calls 0x1.cp+3
+CALL optim_brent obj=cosx lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par -0x1.7ffffcc8efa85p+1
+OUT value -0x1.4a3cf13411d62p+0
+OUT calls 0x1.18p+5
+CALL optim_brent obj=expq lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par 0x1.193ea7a08346bp+0
+OUT value -0x1.2eefdc01c2478p-2
+OUT calls 0x1.ap+3
+CALL optim_brent obj=expq lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par -0x1.7fffff7c23a14p+1
+OUT value 0x1.2197daab8bcc6p+3
+OUT calls 0x1.38p+5
+CALL optim_brent obj=expq lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par 0x1.193ea7a08346bp+0
+OUT value -0x1.2eefdc01c2478p-2
+OUT calls 0x1.8p+3
+CALL optim_brent obj=nanwall lower=-0x1.8p+1 upper=0x1.8p+1
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT par 0x1.7ffffffff0bc4p-1
+OUT value 0x1.d204dc2p-75
+OUT calls 0x1.4p+3
+CALL optim_brent obj=nanwall lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT par 0x1.00000013c6d7ep-1
+OUT value 0x1.ffffff61c9411p-5
+OUT calls 0x1.5p+5
+CALL optim_brent obj=nanwall lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT par 0x1.80000036de448p-1
+OUT value 0x1.7850bc1c0a88p-55
+OUT calls 0x1.2p+3
+CALL optim_brent obj=infwall lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par 0x1.8p+0
+OUT value 0x0p+0
+OUT calls 0x1.cp+2
+CALL optim_brent obj=infwall lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par -0x1.7fffff7c23a14p+1
+OUT value 0x1.43ffff6ba8158p+4
+OUT calls 0x1.38p+5
+CALL optim_brent obj=infwall lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par 0x1.8p+0
+OUT value 0x0p+0
+OUT calls 0x1.cp+2
+CALL optim_brent obj=neginf lower=-0x1.8p+1 upper=0x1.8p+1
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT par 0x1.0625332953f53p-10
+OUT value 0x1.0c702a206c05ap-20
+OUT calls 0x1.6p+5
+CALL optim_brent obj=neginf lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par -0x1.7fffff7c23a14p+1
+OUT value 0x1.1fffff3a3572p+3
+OUT calls 0x1.38p+5
+CALL optim_brent obj=neginf lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT par 0x1.06280c095c9f7p-10
+OUT value 0x1.0c75fee6ed143p-20
+OUT calls 0x1.18p+5
+CALL optim_brent obj=tiny lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par 0x1.999997ddddddcp-4
+OUT value 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optim_brent obj=tiny lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par -0x1.7fffff7c23a14p+1
+OUT value 0x1.53851debef8cp-997
+OUT calls 0x1.38p+5
+CALL optim_brent obj=tiny lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par 0x1.9999999999998p-4
+OUT value 0x1p-1000
+OUT calls 0x1.cp+2
+CALL optim_brent obj=huge lower=-0x1.8p+1 upper=0x1.8p+1
+OUT par -0x1.9999988888887p-3
+OUT value 0x1p+1000
+OUT calls 0x1.cp+2
+CALL optim_brent obj=huge lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=-0x1p+0
+OUT par 0x1.7fffff7c23a14p+1
+OUT value 0x1.67ae13a7e716ap+1003
+OUT calls 0x1.38p+5
+CALL optim_brent obj=huge lower=-0x1.8p+1 upper=0x1.8p+1 fnscale=0x1p+2 reltol=0x1.0c6f7a0b5ed8dp-20
+OUT par -0x1.9999999999998p-3
+OUT value 0x1p+1000
+OUT calls 0x1.cp+2
+CASE 83
+IN z HEX 0x0p+0
+CALL optimize obj=parab lower=0x1p+0 upper=0x1p+0 maximum=FALSE
+OUT ERROR 'xmin' not less than 'xmax'
+CALL optimize obj=parab lower=0x1p+1 upper=0x1p+0 maximum=FALSE
+OUT ERROR 'xmin' not less than 'xmax'
+CALL optimize obj=parab lower=-Inf upper=0x1p+0 maximum=FALSE
+OUT ERROR invalid 'xmin' value
+CALL optimize obj=parab lower=0x0p+0 upper=NaN maximum=FALSE
+OUT ERROR invalid 'xmax' value
+CALL optimize obj=parab lower=0x0p+0 upper=0x1p+0 maximum=FALSE tol=0x0p+0
+OUT ERROR invalid 'tol' value
+CALL optimize obj=parab lower=0x0p+0 upper=0x1p+0 maximum=FALSE tol=-0x1p+0
+OUT ERROR invalid 'tol' value
+CASE 84
+IN par HEX 0x0p+0
+IN z HEX 0x0p+0
+CALL optim_brent obj=parab lower=-Inf upper=0x1p+0
+OUT ERROR 'lower' and 'upper' must be finite values
+CASE 85
+IN par HEX 0x0p+0 0x1p+0
+IN z HEX 0x0p+0
+CALL optim_brent obj=parab lower=-0x1p+0 upper=0x1p+0
+OUT ERROR method = "Brent" is only available for one-dimensional optimization
+CASE 86
+IN z HEX 0x0p+0
+CALL optimize obj=parab lower=0x0p+0 upper=0x1.56e1fc2f8f359p-997 maximum=FALSE
+OUT x 0x1.05f069e785364p-998
+OUT objective 0x1.170a3d70a3d71p+0
+OUT calls 0x1p+1
+CALL optimize obj=parab lower=-0x1.7e43c8800759cp+996 upper=0x1.7e43c8800759cp+996 maximum=FALSE
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT WARNING NA/Inf replaced by maximum positive value
+OUT x 0x1.7e43c7f225311p+996
+OUT objective Inf
+OUT calls 0x1.38p+5
+CALL optimize obj=parab lower=0x1.3333333333333p-2 upper=0x1.3333333333343p-2 maximum=FALSE
+OUT x 0x1.3333333333339p-2
+OUT objective 0x1p+0
+OUT calls 0x1p+1

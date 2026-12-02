@@ -23,8 +23,8 @@ for operation. This file lists, per part, the files that were followed. (Taken f
 * `crates/rstats/src/stats/`: `src/main/summary.c`, `cum.c`, `sort.c`, `qsort-body.c`, `seq.c`;
   `src/appl/dqrdc2.f`, `dqrls.f`, `dqrsl.f`, `dqrutl.f`, `optim.c`; `src/nmath/dnorm.c`;
   `src/library/stats/src/cov.c`, `lm.c`, `massdist.c`, `fft.c`, `fourier.c`, `approx.c`,
-  `optim.c`; `src/library/stats/R/cor.R`, `sd.R`, `median.R`, `mad.R`, `quantile.R`,
-  `weighted.mean.R`, `lm.R`, `density.R`, `bandwidths.R`, `approx.R`, `optim.R`;
+  `optim.c`, `optimize.c`; `src/library/stats/R/cor.R`, `sd.R`, `median.R`, `mad.R`, `quantile.R`,
+  `weighted.mean.R`, `lm.R`, `density.R`, `bandwidths.R`, `approx.R`, `optim.R`, `optimize.R`;
   `src/library/base/R/mean.R`, `range.R`, `sort.R`. `fft.c` is R's translation of
   Singleton's mixed-radix FFT, `qsort-body.c` Singleton's CACM algorithm 347, and the
   Nelder-Mead routine is from J. C. Nash.
