@@ -1,0 +1,11 @@
+[package]
+name = "fast_rlib"
+description = "fast_core: R's random numbers and distribution functions (src/nmath), operation for operation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }

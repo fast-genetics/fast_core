@@ -1,0 +1,8 @@
+[package]
+name = "fast_base"
+description = "fast_core: R-like values, their text form in an answer key, tables, the answer-key harness, 80-bit arithmetic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
