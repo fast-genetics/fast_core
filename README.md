@@ -68,7 +68,9 @@ reports, without failing, what differs (`v0.1.0`):
   largest is 1e-13 relative) and `density` (183 of 208 calls, about 1e-14 relative), because
   they call the C library's `exp`, `log` and `pow`, and Windows' are not glibc's. The generator, `sample`, `lm`, `optim`, the summaries,
   the linear algebra, the 80-bit arithmetic and the panel are identical.
-* **macOS:** see the CI run of the release.
+* **macOS (Apple silicon):** the same 2 cases of `%*%` as on Linux arm64; the functions of
+  `src/nmath` (up to about 1 % of the values of a function) and `density` (20 of 208 calls),
+  for the same reason as on Windows (Apple's C library). Everything else is identical.
 
 What the library should promise there (a portable copy of glibc's functions, a tolerance, or
 nothing) is open in [issue 19](https://github.com/fast-genetics/skills/issues/19).
