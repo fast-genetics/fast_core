@@ -9,6 +9,7 @@ use super::dpq::{d0, d1, d_exp, dt0, dt1, log1_exp};
 use super::gamma::lgammafn;
 use super::pnorm::{dnorm, pnorm};
 use super::{fmax2, nan_in, pow, DBL_EPSILON, DBL_MIN, M_LN2};
+use fast_libm::Glibc;
 
 /// 2^256
 const SCALEFACTOR: f64 = 115792089237316195423570985008687907853269984665640564039457584007913129639936.0;
@@ -58,7 +59,7 @@ fn logcf(x: f64, i: f64, d: f64, eps: f64) -> f64 {
 pub fn log1pmx(x: f64) -> f64 {
     const MIN_LOG1_VALUE: f64 = -0.79149064;
     if x > 1. || x < MIN_LOG1_VALUE {
-        x.ln_1p() - x
+        x.glibc_ln_1p() - x
     } else {
         let r = x / (2. + x);
         let y = r * r;
@@ -129,7 +130,7 @@ pub fn lgamma1p(a: f64) -> f64 {
 }
 
 /// logspace_add(logx, logy) = log(exp(logx) + exp(logy)).
-pub fn logspace_add(logx: f64, logy: f64) -> f64 { fmax2(logx, logy) + (-(logx - logy).abs()).exp().ln_1p() }
+pub fn logspace_add(logx: f64, logy: f64) -> f64 { fmax2(logx, logy) + (-(logx - logy).abs()).glibc_exp().glibc_ln_1p() }
 
 /// logspace_sub(logx, logy) = log(exp(logx) - exp(logy)).
 pub fn logspace_sub(logx: f64, logy: f64) -> f64 { logx + log1_exp(logy - logx) }
@@ -142,7 +143,7 @@ fn dpois_wrap(x_plus_1: f64, lambda: f64, give_log: bool) -> f64 {
         d_exp(give_log, -lambda - lgammafn(x_plus_1))
     } else {
         let d = dpois_raw(x_plus_1, lambda, give_log);
-        if give_log { d + (x_plus_1 / lambda).ln() } else { d * (x_plus_1 / lambda) }
+        if give_log { d + (x_plus_1 / lambda).glibc_ln() } else { d * (x_plus_1 / lambda) }
     }
 }
 
@@ -158,24 +159,24 @@ fn pgamma_smallx(x: f64, alph: f64, lower_tail: bool, log_p: bool) -> f64 {
         if !(term.abs() > DBL_EPSILON * sum.abs()) { break; }
     }
     if lower_tail {
-        let f1 = if log_p { sum.ln_1p() } else { 1. + sum };
+        let f1 = if log_p { sum.glibc_ln_1p() } else { 1. + sum };
         let mut f2;
         if alph > 1. {
             f2 = dpois_raw(alph, x, log_p);
-            f2 = if log_p { f2 + x } else { f2 * x.exp() };
+            f2 = if log_p { f2 + x } else { f2 * x.glibc_exp() };
         } else if log_p {
-            f2 = alph * x.ln() - lgamma1p(alph);
+            f2 = alph * x.glibc_ln() - lgamma1p(alph);
         } else {
-            f2 = pow(x, alph) / lgamma1p(alph).exp();
+            f2 = pow(x, alph) / lgamma1p(alph).glibc_exp();
         }
         if log_p { f1 + f2 } else { f1 * f2 }
     } else {
-        let lf2 = alph * x.ln() - lgamma1p(alph);
+        let lf2 = alph * x.glibc_ln() - lgamma1p(alph);
         if log_p {
-            log1_exp(sum.ln_1p() + lf2)
+            log1_exp(sum.glibc_ln_1p() + lf2)
         } else {
             let f1m1 = sum;
-            let f2m1 = lf2.exp_m1();
+            let f2m1 = lf2.glibc_exp_m1();
             -(f1m1 + f2m1 + f1m1 * f2m1)
         }
     }
@@ -191,7 +192,7 @@ fn pd_upper_series(x: f64, y: f64, log_p: bool) -> f64 {
         sum += term;
         if !(term > sum * DBL_EPSILON) { break; }
     }
-    if log_p { sum.ln() } else { sum }
+    if log_p { sum.glibc_ln() } else { sum }
 }
 
 /// Continued fraction for the scaled upper tail.
@@ -277,7 +278,7 @@ fn dpnorm(x: f64, lower_tail: bool, lp: f64) -> f64 {
         1. / sum
     } else {
         let d = dnorm(x, 0., 1., false);
-        d / lp.exp()
+        d / lp.glibc_exp()
     }
 }
 
@@ -318,7 +319,7 @@ fn ppois_asymp(x: f64, lambda: f64, lower_tail: bool, log_p: bool) -> f64 {
     let np = pnorm(s2pt, 0.0, 1.0, !lower_tail, log_p);
     if log_p {
         let n_d_over_p = dpnorm(s2pt, !lower_tail, np);
-        np + (f * n_d_over_p).ln_1p()
+        np + (f * n_d_over_p).glibc_ln_1p()
     } else {
         let nd = dnorm(s2pt, 0., 1., log_p);
         np + f * nd
@@ -349,11 +350,11 @@ pub(crate) fn pgamma_raw(x: f64, alph: f64, lower_tail: bool, log_p: bool) -> f6
                 sum = d1(log_p);
             } else {
                 let f = pd_lower_cf(alph, x - (alph - 1.)) * x / alph;
-                sum = if log_p { f.ln() } else { f };
+                sum = if log_p { f.glibc_ln() } else { f };
             }
         } else {
             sum = pd_lower_series(x, alph - 1.);
-            sum = if log_p { sum.ln_1p() } else { 1. + sum };
+            sum = if log_p { sum.glibc_ln_1p() } else { 1. + sum };
         }
         res = if !lower_tail {
             if log_p { sum + d } else { sum * d }
@@ -364,7 +365,7 @@ pub(crate) fn pgamma_raw(x: f64, alph: f64, lower_tail: bool, log_p: bool) -> f6
     }
     // near DBL_MIN much accuracy is lost to underflow: redo on the log scale
     if !log_p && res < DBL_MIN / DBL_EPSILON {
-        pgamma_raw(x, alph, lower_tail, true).exp()
+        pgamma_raw(x, alph, lower_tail, true).glibc_exp()
     } else {
         res
     }
@@ -392,17 +393,17 @@ pub fn dgamma(x: f64, shape: f64, scale: f64, give_log: bool) -> f64 {
     if x == 0. {
         if shape < 1. { return f64::INFINITY; }
         if shape > 1. { return d0(give_log); }
-        return if give_log { -scale.ln() } else { 1. / scale };
+        return if give_log { -scale.glibc_ln() } else { 1. / scale };
     }
     let pr;
     if shape < 1. {
         pr = dpois_raw(shape, x / scale, give_log);
         return if give_log {
-            pr + if (shape / x).is_finite() { (shape / x).ln() } else { shape.ln() - x.ln() }
+            pr + if (shape / x).is_finite() { (shape / x).glibc_ln() } else { shape.glibc_ln() - x.glibc_ln() }
         } else {
             pr * shape / x
         };
     }
     pr = dpois_raw(shape - 1., x / scale, give_log);
-    if give_log { pr - scale.ln() } else { pr / scale }
+    if give_log { pr - scale.glibc_ln() } else { pr / scale }
 }

@@ -10,6 +10,7 @@ use super::gamma::lbeta;
 use super::pbeta::pbeta_raw;
 use super::qgamma::qchisq;
 use super::{fmax2, fmin2, nan_in, pow, r_pow_di, DBL_MIN, M_LN2};
+use fast_libm::Glibc;
 
 /// qbeta(p, shape1, shape2, lower_tail, log_p); the C argument names are (alpha, p, q).
 pub fn qbeta(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: bool) -> f64 {
@@ -98,16 +99,16 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
 
                 // the accuracy of the Newton iteration
                 acu = fmax2(ACU_MIN, pow(10., -13. - 2.5 / (pp * pp) - 0.5 / (a * a)));
-                u0 = (la + pp.ln() + logbeta) / pp;
+                u0 = (la + pp.glibc_ln() + logbeta) / pp;
                 rp = pp * (1. - qq) / (pp + 1.);
                 t = 0.2;
                 let u0_maybe = M_LN2 * -1021. < u0 && u0 < -0.01;
                 u_n = 1.;
-                if u0_maybe && u0 < (t * LOG_EPS_C - (pp * (1. - qq) * (2. - qq) / (2. * (pp + 2.))).abs().ln()) / 2. {
+                if u0_maybe && u0 < (t * LOG_EPS_C - (pp * (1. - qq) * (2. - qq) / (2. * (pp + 2.))).abs().glibc_ln()) / 2. {
                     // the approximation of u1 is "full precision"
-                    rp = rp * u0.exp();
-                    if rp > -1. { u = u0 - rp.ln_1p() / pp; } else { u = u0; }
-                    xinbta = u.exp();
+                    rp = rp * u0.glibc_exp();
+                    if rp > -1. { u = u0 - rp.glibc_ln_1p() / pp; } else { u = u0; }
+                    xinbta = u.glibc_exp();
                     tx = xinbta;
                     use_log_x = true;
                     state = State::Newton;
@@ -126,12 +127,12 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                     w = y * (h + r).sqrt() / h - (t - s) * (r + 5. / 6. - 2. / (3. * h));
                     if w > 300. {
                         // exp(w + w) is huge or overflows
-                        t = w + w + qq.ln() - pp.ln();
-                        u = if t <= 18. { -t.exp().ln_1p() } else { -t - (-t).exp() };
-                        xinbta = u.exp();
+                        t = w + w + qq.glibc_ln() - pp.glibc_ln();
+                        u = if t <= 18. { -t.glibc_exp().glibc_ln_1p() } else { -t - (-t).glibc_exp() };
+                        xinbta = u.glibc_exp();
                     } else {
-                        xinbta = pp / (pp + qq * (w + w).exp());
-                        u = -(qq / pp * (w + w).exp()).ln_1p();
+                        xinbta = pp / (pp + qq * (w + w).glibc_exp());
+                        u = -(qq / pp * (w + w).glibc_exp()).glibc_ln_1p();
                     }
                 } else {
                     // one or both of pp, qq <= 1
@@ -141,32 +142,32 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                     let s = 4. * pp + r - 2.;
                     if t == 0. || (t < 0. && s >= t) {
                         let l1ma = if swap_tail { dt_log(lower_tail, log_p, alpha) } else { dt_clog(lower_tail, log_p, alpha) };
-                        let xx = (l1ma + qq.ln() + logbeta) / qq;
+                        let xx = (l1ma + qq.glibc_ln() + logbeta) / qq;
                         if xx <= 0. {
-                            xinbta = -xx.exp_m1();
+                            xinbta = -xx.glibc_exp_m1();
                             u = log1_exp(xx);
                         } else {
                             // 1 - exp(xx) would be negative: use the other approximation
-                            let r_ = rp * u0.exp();
-                            if r_ > -1. { u = u0 - r_.ln_1p() / pp; } else { u = u0; }
-                            xinbta = u.exp();
+                            let r_ = rp * u0.glibc_exp();
+                            if r_ > -1. { u = u0 - r_.glibc_ln_1p() / pp; } else { u = u0; }
+                            xinbta = u.glibc_exp();
                         }
                     } else {
                         t = s / t;
                         if t <= 1. {
                             u = u0;
-                            xinbta = u.exp();
+                            xinbta = u.glibc_exp();
                         } else {
                             xinbta = 1. - 2. / (t + 1.);
-                            u = (-2. / (t + 1.)).ln_1p();
+                            u = (-2. / (t + 1.)).glibc_ln_1p();
                         }
                     }
                 }
 
                 // swap the tail after all?
                 if swap_choose
-                    && ((swap_tail && u >= -log_q_cut.exp())
-                        || (!swap_tail && u >= -(4. * log_q_cut).exp() && pp / qq < 1000.))
+                    && ((swap_tail && u >= -log_q_cut.glibc_exp())
+                        || (!swap_tail && u >= -(4. * log_q_cut).glibc_exp() && pp / qq < 1000.))
                 {
                     swap_tail = !swap_tail;
                     if swap_tail {
@@ -180,7 +181,7 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                     }
                     // we could redo computations above, but this should be stable
                     u = log1_exp(u);
-                    xinbta = u.exp();
+                    xinbta = u.glibc_exp();
                 }
 
                 if !use_log_x { use_log_x = u < log_q_cut; }
@@ -215,8 +216,8 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                         u = M_LN2 * -1021.;
                         xinbta = DBL_MIN;
                     } else {
-                        xinbta = if xinbta > 1.1 { 0.5 } else if xinbta < P_LO { u.exp() } else { P_HI };
-                        if bad_u { u = xinbta.ln(); }
+                        xinbta = if xinbta > 1.1 { 0.5 } else if xinbta < P_LO { u.glibc_exp() } else { P_HI };
+                        if bad_u { u = xinbta.glibc_ln(); }
                     }
                 }
                 state = State::Newton;
@@ -238,7 +239,7 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                         w = if y == f64::NEG_INFINITY {
                             0.
                         } else {
-                            (y - la) * (y - u + logbeta + r * u + t * log1_exp(u)).exp()
+                            (y - la) * (y - u + logbeta + r * u + t * log1_exp(u)).glibc_exp()
                         };
                         if !w.is_finite() {
                             if n_maybe_swaps <= 1 {
@@ -270,16 +271,16 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                             break 'outer;
                         }
                         u = u_n;
-                        xinbta = u.exp();
+                        xinbta = u.glibc_exp();
                         wprev = w;
                     }
                 } else {
                     'outer: for i_pb in 0..1000 {
                         y = pbeta_raw(xinbta, pp, qq, true, log_p);
                         w = if log_p {
-                            (y - la) * (y + logbeta + r * xinbta.ln() + t * (-xinbta).ln_1p()).exp()
+                            (y - la) * (y + logbeta + r * xinbta.glibc_ln() + t * (-xinbta).glibc_ln_1p()).glibc_exp()
                         } else {
-                            (y - a) * (logbeta + r * xinbta.ln() + t * (-xinbta).ln_1p()).exp()
+                            (y - a) * (logbeta + r * xinbta.glibc_ln() + t * (-xinbta).glibc_ln_1p()).glibc_exp()
                         };
                         if !w.is_finite() {
                             if n_maybe_swaps <= 2 {
@@ -346,16 +347,16 @@ pub(crate) fn qbeta_raw(alpha: f64, p: f64, q: f64, lower_tail: bool, log_p: boo
                 if use_log_x {
                     if add_n_step {
                         // a final Newton step on the x scale
-                        if u_n != 1. { xinbta = u_n.exp(); }
+                        if u_n != 1. { xinbta = u_n.glibc_exp(); }
                         y = pbeta_raw(xinbta, pp, qq, true, log_p);
                         w = if log_p {
-                            (y - la) * (y + logbeta + r * xinbta.ln() + t * (-xinbta).ln_1p()).exp()
+                            (y - la) * (y + logbeta + r * xinbta.glibc_ln() + t * (-xinbta).glibc_ln_1p()).glibc_exp()
                         } else {
-                            (y - a) * (logbeta + r * xinbta.ln() + t * (-xinbta).ln_1p()).exp()
+                            (y - a) * (logbeta + r * xinbta.glibc_ln() + t * (-xinbta).glibc_ln_1p()).glibc_exp()
                         };
                         tx = if w.is_finite() { xinbta - w } else { xinbta };
                     } else {
-                        return if swap_tail { (-u_n.exp_m1(), u_n.exp()) } else { (u_n.exp(), -u_n.exp_m1()) };
+                        return if swap_tail { (-u_n.glibc_exp_m1(), u_n.glibc_exp()) } else { (u_n.glibc_exp(), -u_n.glibc_exp_m1()) };
                     }
                 }
                 return if swap_tail { (1. - tx, tx) } else { (tx, 1. - tx) };

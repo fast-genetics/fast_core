@@ -14,6 +14,7 @@ use super::fft::{fft, fft_pairs, Plan4};
 use super::order::iqr;
 use super::summary::{max, min, sum};
 use super::Warned;
+use fast_libm::Glibc;
 
 /// The `bw` argument: the default rule, or a number.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -42,7 +43,7 @@ pub fn bw_nrd0(x: &[f64]) -> Result<f64, String> {
         if lo == 0.0 { lo = x[0].abs(); }
         if lo == 0.0 { lo = 1.0; }
     }
-    Ok(0.9 * lo * (x.len() as f64).powf(-0.2))
+    Ok(0.9 * lo * (x.len() as f64).glibc_powf(-0.2))
 }
 
 /// `seq.int(from, to, length.out = n)` for finite ends.
@@ -79,13 +80,13 @@ fn dnorm0(x: f64, sigma: f64) -> f64 {
     if !x.is_finite() { return 0.0; }
     let x = x.abs();
     if x >= 2.0 * f64::MAX.sqrt() { return 0.0; }
-    if x < 5.0 { return M_1_SQRT_2PI * (-0.5 * x * x).exp() / sigma; }
+    if x < 5.0 { return M_1_SQRT_2PI * (-0.5 * x * x).glibc_exp() / sigma; }
     // -x^2/2 underflows anyway beyond sqrt(-2 log(2) (DBL_MIN_EXP + 1 - DBL_MANT_DIG))
     if x > (-2.0 * std::f64::consts::LN_2 * (-1021.0 + 1.0 - 53.0)).sqrt() { return 0.0; }
     // x is split in two parts so that x1^2 is exact
     let x1 = (x * 65536.0).round_ties_even() / 65536.0;
     let x2 = x - x1;
-    M_1_SQRT_2PI / sigma * ((-0.5 * x1 * x1).exp() * ((-0.5 * x2 - x1) * x2).exp())
+    M_1_SQRT_2PI / sigma * ((-0.5 * x1 * x1).glibc_exp() * ((-0.5 * x2 - x1) * x2).glibc_exp())
 }
 
 /// The product of two complex numbers as C99 defines it (what gcc's __muldc3 computes):
@@ -186,7 +187,7 @@ fn density_inner(x: &[f64], bw: Bandwidth, weights: Option<&[f64]>, n: usize, cu
     };
     let n_user = n;
     let mut n = n.max(512);
-    if n > 512 { n = 2f64.powf((n as f64).log2().ceil()) as usize; }      // to be fast with FFT
+    if n > 512 { n = 2f64.glibc_powf((n as f64).glibc_log2().ceil()) as usize; }      // to be fast with FFT
     let bw = match bw {
         Bandwidth::Value(b) => b,
         Bandwidth::Nrd0 => {

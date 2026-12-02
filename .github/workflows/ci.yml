@@ -1,12 +1,10 @@
-# Builds fast_core and runs every test (each routine against its bundled answer key).
-#
-# The answer keys are pinned to R 4.3.3 on Linux x86-64 with glibc 2.39: that platform must
-# give every bit, with the stable Rust and the oldest one the crates accept (rust-version).
-# The other platforms the tools are released for run the same tests and show which values
-# differ, without failing the run: their C library's exp, log and pow are not glibc's
-# (Windows, macOS), and arm64 propagates the payload of a NaN otherwise than x86-64 (an NA
-# can come out as NaN). What the library promises there is open in
-# fast-genetics/skills, issue 19. The repository is public, so these runners cost no minutes.
+# Builds fast_core and runs every test (each routine against its bundled answer key) on the
+# four platforms the tools are released for. Every platform must give every bit: nothing
+# reaches the platform's C maths library (crates/libm carries glibc 2.39's functions), and the
+# NaN that an operation returns where NA and NaN meet is that of x86-64 (fast_base::x86).
+# On Linux x86-64 the runner's own glibc 2.39 is also compared with crates/libm on fresh
+# inputs, on the FMA copy and on the portable path. The repository is public, so these
+# runners cost no minutes.
 name: CI
 on:
   push:
@@ -20,14 +18,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, toolchain: "1.89", reference: true }
-          - { os: ubuntu-24.04, toolchain: stable, reference: true }
-          - { os: ubuntu-24.04-arm, toolchain: stable, reference: false }
-          - { os: macos-latest, toolchain: stable, reference: false }   # Apple silicon
-          - { os: windows-2022, toolchain: stable, reference: false }
-    name: ${{ matrix.os }}, Rust ${{ matrix.toolchain }}${{ matrix.reference && ' (reference)' || ' (report only)' }}
+          - { os: ubuntu-24.04, toolchain: "1.89", glibc: true }    # the oldest Rust the crates accept
+          - { os: ubuntu-24.04, toolchain: stable, glibc: true }
+          - { os: ubuntu-24.04-arm, toolchain: stable, glibc: false }
+          - { os: macos-latest, toolchain: stable, glibc: false }   # Apple silicon
+          - { os: windows-2022, toolchain: stable, glibc: false }
+    name: ${{ matrix.os }}, Rust ${{ matrix.toolchain }}
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ !matrix.reference }}
     steps:
       - uses: actions/checkout@v4
       - name: Rust
@@ -40,3 +37,8 @@ jobs:
         run: cargo test --release --locked --no-fail-fast
       - name: Tests, test profile
         run: cargo test --locked --no-fail-fast
+      - name: crates/libm against the runner's glibc 2.39 (20 million inputs per function, each path)
+        if: matrix.glibc
+        run: |
+          cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }}
+          cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }} portable

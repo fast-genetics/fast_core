@@ -28,7 +28,7 @@ for operation. This file lists, per part, the files that were followed. (Taken f
   `src/library/base/R/mean.R`, `range.R`, `sort.R`. `fft.c` is R's translation of
   Singleton's mixed-radix FFT, `qsort-body.c` Singleton's CACM algorithm 347, and the
   Nelder-Mead routine is from J. C. Nash.
-* `crates/rstats/src/linalg/`: `src/main/array.c` (`matprod`), `src/modules/lapack/Lapack.c`
+* `crates/rstats/src/linalg/`: `src/main/array.c` (`matprod`, `simple_matprod`), `src/modules/lapack/Lapack.c`
   (`La_solve`, `La_chol2inv`), `src/library/base/R/solve.R`, `diag.R`, `qr.R`, `chol.R`,
   `eigen.R`.
 
@@ -54,6 +54,32 @@ for operation. This file lists, per part, the files that were followed. (Taken f
   `plink_misc.c` (`calc_plink_maxsnp`), `plink.c` (the checks of the `.bed` file,
   `calc_marker_reverse_bin`).
 
+## glibc 2.39 (LGPL-2.1 or later, the Free Software Foundation and contributors)
+
+* `crates/libm/src/exp.rs`, `log.rs`, `log2.rs`, `pow.rs` and the tables in `tables.rs`:
+  `sysdeps/ieee754/dbl-64/e_exp.c`, `e_exp_data.c`, `e_log.c`, `e_log_data.c`, `e_log2.c`,
+  `e_log2_data.c`, `e_pow.c`, `e_pow_log_data.c`, `math_config.h` (written by Szabolcs Nagy
+  of Arm).
+* `crates/libm/src/sin.rs` and `sin_tables.rs`: `sysdeps/ieee754/dbl-64/s_sin.c`, `usncs.h`,
+  `sincostab.c`, `branred.c`, `branred.h` (the IBM Accurate Mathematical Library).
+* `crates/libm/src/log1p.rs`, `expm1.rs`, `lgamma.rs`: `sysdeps/ieee754/dbl-64/s_log1p.c`,
+  `s_expm1.c`, `e_lgamma_r.c`, which come from Sun's fdlibm and carry its notice:
+
+  > Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+  >
+  > Developed at SunPro, a Sun Microsystems, Inc. business.
+  > Permission to use, copy, modify, and distribute this
+  > software is freely granted, provided that this notice
+  > is preserved.
+
+  `s_log1p.c` was modified by Naohiko Shimizu (Tokai University, 1997).
+* The places where GCC fused a multiplication into an addition when it built glibc's FMA
+  variants (`sysdeps/x86_64/fpu/multiarch`, `-mfma -mavx2`) were read from the machine code of
+  Ubuntu 24.04's `libm.so.6` (package version 2.39-0ubuntu8.12).
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
+
+The `.tsv` answer key of `crates/libm` holds results computed by glibc; the other fixtures hold
+results computed by R.

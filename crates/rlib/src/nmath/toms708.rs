@@ -8,6 +8,7 @@
 use super::dpq::{d0, d1};
 use super::pgamma::logspace_add;
 use super::{M_LN_SQRT_2PI, M_SQRT_PI};
+use fast_libm::Glibc;
 
 const DBL_MIN: f64 = f64::MIN_POSITIVE;
 const NEG_INF: f64 = f64::NEG_INFINITY;
@@ -17,7 +18,7 @@ fn min(a: f64, b: f64) -> f64 { if a < b { a } else { b } }
 fn max(a: f64, b: f64) -> f64 { if a > b { a } else { b } }
 
 /// R_Log1_Exp as toms708.c redefines it: with its own rexpm1, not the system's expm1.
-fn log1_exp(x: f64) -> f64 { if x > -M_LN2 { (-rexpm1(x)).ln() } else { (-x.exp()).ln_1p() } }
+fn log1_exp(x: f64) -> f64 { if x > -M_LN2 { (-rexpm1(x)).glibc_ln() } else { (-x.glibc_exp()).glibc_ln_1p() } }
 
 enum Jump { WBpser, W1Bpser, Bfrac, L140, End, EndFromW, EndFromW1, EndFromW1Log }
 
@@ -54,11 +55,11 @@ pub(crate) fn bratio(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> (f64, f64, 
         // both shape parameters very small: the simple ratios
         if log_p {
             if a_lt_b {
-                w = (-a / (a + b)).ln_1p();
-                w1 = (a / (a + b)).ln();
+                w = (-a / (a + b)).glibc_ln_1p();
+                w1 = (a / (a + b)).glibc_ln();
             } else {
-                w = (b / (a + b)).ln();
-                w1 = (-b / (a + b)).ln_1p();
+                w = (b / (a + b)).glibc_ln();
+                w1 = (-b / (a + b)).glibc_ln_1p();
             }
         } else {
             w = b / (a + b);
@@ -91,14 +92,14 @@ pub(crate) fn bratio(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> (f64, f64, 
             if max(a0, b0) > 1. {
                 if b0 <= 1. { break 'small Jump::WBpser; }
                 if x0 >= 0.29 { break 'small Jump::W1Bpser; }
-                if x0 < 0.1 && (x0 * b0).powf(a0) <= 0.7 { break 'small Jump::WBpser; }
+                if x0 < 0.1 && (x0 * b0).glibc_powf(a0) <= 0.7 { break 'small Jump::WBpser; }
                 if b0 > 15. {
                     w1 = 0.;
                     to_l131 = true;
                 }
             } else {
                 if a0 >= min(0.2, b0) { break 'small Jump::WBpser; }
-                if x0.powf(a0) <= 0.9 { break 'small Jump::WBpser; }
+                if x0.glibc_powf(a0) <= 0.9 { break 'small Jump::WBpser; }
                 if x0 >= 0.3 { break 'small Jump::W1Bpser; }
             }
             n = 20;
@@ -201,8 +202,8 @@ pub(crate) fn bratio(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> (f64, f64, 
             }
             Jump::EndFromW => {
                 if log_p {
-                    w1 = (-w).ln_1p();
-                    w = w.ln();
+                    w1 = (-w).glibc_ln_1p();
+                    w = w.glibc_ln();
                 } else {
                     w1 = 0.5 - w + 0.5;
                 }
@@ -210,8 +211,8 @@ pub(crate) fn bratio(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> (f64, f64, 
             }
             Jump::EndFromW1 => {
                 if log_p {
-                    w = (-w1).ln_1p();
-                    w1 = w1.ln();
+                    w = (-w1).glibc_ln_1p();
+                    w1 = w1.glibc_ln();
                 } else {
                     w = 0.5 - w1 + 0.5;
                 }
@@ -222,8 +223,8 @@ pub(crate) fn bratio(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> (f64, f64, 
                 if log_p {
                     w = log1_exp(w1);
                 } else {
-                    w = -w1.exp_m1();
-                    w1 = w1.exp();
+                    w = -w1.glibc_exp_m1();
+                    w1 = w1.glibc_exp();
                 }
                 jump = Jump::End;
             }
@@ -240,15 +241,15 @@ fn fpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
     let mut ans;
     let (mut c, mut s, mut t, mut an);
     if log_p {
-        ans = a * x.ln();
+        ans = a * x.glibc_ln();
     } else if a > eps * 0.001 {
-        t = a * x.ln();
+        t = a * x.glibc_ln();
         if t < exparg(1) { return 0.; }
-        ans = t.exp();
+        ans = t.glibc_exp();
     } else {
         ans = 1.;
     }
-    if log_p { ans += b.ln() - a.ln(); } else { ans *= b / a; }
+    if log_p { ans += b.glibc_ln() - a.glibc_ln(); } else { ans *= b / a; }
 
     let tol = eps / a;
     an = a + 1.;
@@ -261,7 +262,7 @@ fn fpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
         s += c;
         if !(c.abs() > tol) { break; }
     }
-    if log_p { ans += (a * s).ln_1p(); } else { ans *= a * s + 1.; }
+    if log_p { ans += (a * s).glibc_ln_1p(); } else { ans *= a * s + 1.; }
     ans
 }
 
@@ -270,7 +271,7 @@ fn apser(a: f64, b: f64, x: f64, eps: f64) -> f64 {
     const G: f64 = 0.577215664901533;
     let bx = b * x;
     let mut t = x - bx;
-    let c = if b * eps <= 0.02 { x.ln() + psi(b) + G + t } else { bx.ln() + G + t };
+    let c = if b * eps <= 0.02 { x.glibc_ln() + psi(b) + G + t } else { bx.glibc_ln() + G + t };
     let tol = eps * 5. * c.abs();
     let mut j = 1.;
     let mut s = 0.;
@@ -291,16 +292,16 @@ fn bpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
     if x == 0. { return d0(log_p); }
     let a0 = min(a, b);
     if a0 >= 1. {
-        z = a * x.ln() - betaln(a, b);
-        ans = if log_p { z - a.ln() } else { z.exp() / a };
+        z = a * x.glibc_ln() - betaln(a, b);
+        ans = if log_p { z - a.glibc_ln() } else { z.glibc_exp() / a };
     } else {
         let mut b0 = max(a, b);
         if b0 < 8. {
             if b0 <= 1. {
                 if log_p {
-                    ans = a * x.ln();
+                    ans = a * x.glibc_ln();
                 } else {
-                    ans = x.powf(a);
+                    ans = x.glibc_powf(a);
                     if ans == 0. { return ans; }
                 }
                 apb = a + b;
@@ -311,7 +312,7 @@ fn bpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
                     z = gam1(apb) + 1.;
                 }
                 c = (gam1(a) + 1.) * (gam1(b) + 1.) / z;
-                if log_p { ans += (c * (b / apb)).ln(); } else { ans *= c * (b / apb); }
+                if log_p { ans += (c * (b / apb)).glibc_ln(); } else { ans *= c * (b / apb); }
             } else {
                 u = gamln1(a0);
                 let m = (b0 - 1.) as i32;
@@ -321,9 +322,9 @@ fn bpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
                         b0 += -1.;
                         c *= b0 / (a0 + b0);
                     }
-                    u += c.ln();
+                    u += c.glibc_ln();
                 }
-                z = a * x.ln() - u;
+                z = a * x.glibc_ln() - u;
                 b0 += -1.;
                 apb = a0 + b0;
                 if apb > 1. {
@@ -333,15 +334,15 @@ fn bpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
                     t = gam1(apb) + 1.;
                 }
                 if log_p {
-                    ans = z + (a0 / a).ln() + gam1(b0).ln_1p() - t.ln();
+                    ans = z + (a0 / a).glibc_ln() + gam1(b0).glibc_ln_1p() - t.glibc_ln();
                 } else {
-                    ans = z.exp() * (a0 / a) * (gam1(b0) + 1.) / t;
+                    ans = z.glibc_exp() * (a0 / a) * (gam1(b0) + 1.) / t;
                 }
             }
         } else {
             u = gamln1(a0) + algdiv(a0, b0);
-            z = a * x.ln() - u;
-            if log_p { ans = z + (a0 / a).ln(); } else { ans = a0 / a * z.exp(); }
+            z = a * x.glibc_ln() - u;
+            if log_p { ans = z + (a0 / a).glibc_ln(); } else { ans = a0 / a * z.glibc_exp(); }
         }
     }
     if ans == d0(log_p) || (!log_p && a <= eps * 0.1) { return ans; }
@@ -359,7 +360,7 @@ fn bpser(a: f64, b: f64, x: f64, eps: f64, log_p: bool) -> f64 {
         if !(n < 1e7 && w.abs() > tol) { break; }
     }
     if log_p {
-        if a * sum > -1. { ans += (a * sum).ln_1p(); } else { ans = NEG_INF; }
+        if a * sum > -1. { ans += (a * sum).glibc_ln_1p(); } else { ans = NEG_INF; }
     } else if a * sum > -1. {
         ans *= a * sum + 1.;
     } else {
@@ -379,12 +380,12 @@ fn bup(a: f64, b: f64, x: f64, y: f64, n: i32, eps: f64, give_log: bool) -> f64 
         let k = exparg(0) as i32;
         if m > k { m = k; }
         mu = m;
-        d = (-(mu as f64)).exp();
+        d = (-(mu as f64)).glibc_exp();
     } else {
         mu = 0;
         d = 1.;
     }
-    let mut ret_val = if give_log { brcmp1(mu, a, b, x, y, true) - a.ln() } else { brcmp1(mu, a, b, x, y, false) / a };
+    let mut ret_val = if give_log { brcmp1(mu, a, b, x, y, true) - a.glibc_ln() } else { brcmp1(mu, a, b, x, y, false) / a };
     if n == 1 || (give_log && ret_val == NEG_INF) || (!give_log && ret_val == 0.) { return ret_val; }
 
     let nm1 = n - 1;
@@ -411,7 +412,7 @@ fn bup(a: f64, b: f64, x: f64, y: f64, n: i32, eps: f64, give_log: bool) -> f64 
         w += d;
         if d <= eps * w { break; }
     }
-    if give_log { ret_val += w.ln(); } else { ret_val *= w; }
+    if give_log { ret_val += w.glibc_ln(); } else { ret_val *= w; }
     ret_val
 }
 
@@ -459,7 +460,7 @@ fn bfrac(a: f64, b: f64, x: f64, y: f64, lambda: f64, eps: f64, log_p: bool) -> 
         bnp1 = 1.;
         if !(n < 10000.) { break; }
     }
-    if log_p { brc + r.ln() } else { brc * r }
+    if log_p { brc + r.glibc_ln() } else { brc * r }
 }
 
 /// x^a * y^b / Beta(a,b).
@@ -471,27 +472,27 @@ fn brcomp(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> f64 {
     if a0 < 8. {
         let (lnx, lny);
         if x <= 0.375 {
-            lnx = x.ln();
+            lnx = x.glibc_ln();
             lny = alnrel(-x);
         } else if y > 0.375 {
-            lnx = x.ln();
-            lny = y.ln();
+            lnx = x.glibc_ln();
+            lny = y.glibc_ln();
         } else {
             lnx = alnrel(-y);
-            lny = y.ln();
+            lny = y.glibc_ln();
         }
         z = a * lnx + b * lny;
         if a0 >= 1. {
             z -= betaln(a, b);
-            return if log_p { z } else { z.exp() };
+            return if log_p { z } else { z.glibc_exp() };
         }
         let mut b0 = max(a, b);
         if b0 >= 8. {
             u = gamln1(a0) + algdiv(a0, b0);
-            return if log_p { a0.ln() + (z - u) } else { a0 * (z - u).exp() };
+            return if log_p { a0.glibc_ln() + (z - u) } else { a0 * (z - u).glibc_exp() };
         }
         if b0 <= 1. {
-            let e_z = if log_p { z } else { z.exp() };
+            let e_z = if log_p { z } else { z.glibc_exp() };
             if !log_p && e_z == 0. { return 0.; }
             apb = a + b;
             if apb > 1. {
@@ -501,7 +502,7 @@ fn brcomp(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> f64 {
                 z = gam1(apb) + 1.;
             }
             c = (gam1(a) + 1.) * (gam1(b) + 1.) / z;
-            return if log_p { e_z + (a0 * c).ln() - (a0 / b0).ln_1p() } else { e_z * (a0 * c) / (a0 / b0 + 1.) };
+            return if log_p { e_z + (a0 * c).glibc_ln() - (a0 / b0).glibc_ln_1p() } else { e_z * (a0 * c) / (a0 / b0 + 1.) };
         }
         // 1 < b0 < 8
         u = gamln1(a0);
@@ -512,7 +513,7 @@ fn brcomp(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> f64 {
                 b0 += -1.;
                 c *= b0 / (a0 + b0);
             }
-            u = c.ln() + u;
+            u = c.glibc_ln() + u;
         }
         z -= u;
         b0 += -1.;
@@ -524,7 +525,7 @@ fn brcomp(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> f64 {
         } else {
             t = gam1(apb) + 1.;
         }
-        if log_p { a0.ln() + z + gam1(b0).ln_1p() - t.ln() } else { a0 * z.exp() * (gam1(b0) + 1.) / t }
+        if log_p { a0.glibc_ln() + z + gam1(b0).glibc_ln_1p() - t.glibc_ln() } else { a0 * z.glibc_exp() * (gam1(b0) + 1.) / t }
     } else {
         let (h, x0, y0, lambda);
         if a <= b {
@@ -539,11 +540,11 @@ fn brcomp(a: f64, b: f64, x: f64, y: f64, log_p: bool) -> f64 {
             lambda = (a + b) * y - b;
         }
         e = -lambda / a;
-        if e.abs() > 0.6 { u = e - (x / x0).ln(); } else { u = rlog1(e); }
+        if e.abs() > 0.6 { u = e - (x / x0).glibc_ln(); } else { u = rlog1(e); }
         e = lambda / b;
-        if e.abs() <= 0.6 { v = rlog1(e); } else { v = e - (y / y0).ln(); }
-        z = if log_p { -(a * u + b * v) } else { (-(a * u + b * v)).exp() };
-        if log_p { -M_LN_SQRT_2PI + 0.5 * (b * x0).ln() + z - bcorr(a, b) } else { CONST * (b * x0).sqrt() * z * (-bcorr(a, b)).exp() }
+        if e.abs() <= 0.6 { v = rlog1(e); } else { v = e - (y / y0).glibc_ln(); }
+        z = if log_p { -(a * u + b * v) } else { (-(a * u + b * v)).glibc_exp() };
+        if log_p { -M_LN_SQRT_2PI + 0.5 * (b * x0).glibc_ln() + z - bcorr(a, b) } else { CONST * (b * x0).sqrt() * z * (-bcorr(a, b)).glibc_exp() }
     }
 }
 
@@ -555,14 +556,14 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
     if a0 < 8. {
         let (lnx, lny);
         if x <= 0.375 {
-            lnx = x.ln();
+            lnx = x.glibc_ln();
             lny = alnrel(-x);
         } else if y > 0.375 {
-            lnx = x.ln();
-            lny = y.ln();
+            lnx = x.glibc_ln();
+            lny = y.glibc_ln();
         } else {
             lnx = alnrel(-y);
-            lny = y.ln();
+            lny = y.glibc_ln();
         }
         z = a * lnx + b * lny;
         if a0 >= 1. {
@@ -572,7 +573,7 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
         let mut b0 = max(a, b);
         if b0 >= 8. {
             u = gamln1(a0) + algdiv(a0, b0);
-            return if give_log { a0.ln() + esum(mu, z - u, true) } else { a0 * esum(mu, z - u, false) };
+            return if give_log { a0.glibc_ln() + esum(mu, z - u, true) } else { a0 * esum(mu, z - u, false) };
         } else if b0 <= 1. {
             let ans = esum(mu, z, give_log);
             if ans == (if give_log { NEG_INF } else { 0. }) { return ans; }
@@ -583,8 +584,8 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
             } else {
                 z = gam1(apb) + 1.;
             }
-            c = if give_log { gam1(a).ln_1p() + gam1(b).ln_1p() - z.ln() } else { (gam1(a) + 1.) * (gam1(b) + 1.) / z };
-            return if give_log { ans + a0.ln() + c - (a0 / b0).ln_1p() } else { ans * (a0 * c) / (a0 / b0 + 1.) };
+            c = if give_log { gam1(a).glibc_ln_1p() + gam1(b).glibc_ln_1p() - z.glibc_ln() } else { (gam1(a) + 1.) * (gam1(b) + 1.) / z };
+            return if give_log { ans + a0.glibc_ln() + c - (a0 / b0).glibc_ln_1p() } else { ans * (a0 * c) / (a0 / b0 + 1.) };
         }
         // 1 < b0 < 8
         u = gamln1(a0);
@@ -595,7 +596,7 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
                 b0 += -1.;
                 c *= b0 / (a0 + b0);
             }
-            u += c.ln();
+            u += c.glibc_ln();
         }
         z -= u;
         b0 += -1.;
@@ -605,7 +606,7 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
         } else {
             t = gam1(apb) + 1.;
         }
-        if give_log { a0.ln() + esum(mu, z, true) + gam1(b0).ln_1p() - t.ln() } else { a0 * esum(mu, z, false) * (gam1(b0) + 1.) / t }
+        if give_log { a0.glibc_ln() + esum(mu, z, true) + gam1(b0).glibc_ln_1p() - t.glibc_ln() } else { a0 * esum(mu, z, false) * (gam1(b0) + 1.) / t }
     } else {
         let (h, x0, y0, lambda);
         if a > b {
@@ -619,13 +620,13 @@ fn brcmp1(mu: i32, a: f64, b: f64, x: f64, y: f64, give_log: bool) -> f64 {
             y0 = 1. / (h + 1.);
             lambda = a - (a + b) * x;
         }
-        let lx0 = -(b / a).ln_1p();
+        let lx0 = -(b / a).glibc_ln_1p();
         let mut e = -lambda / a;
-        if e.abs() > 0.6 { u = e - (x / x0).ln(); } else { u = rlog1(e); }
+        if e.abs() > 0.6 { u = e - (x / x0).glibc_ln(); } else { u = rlog1(e); }
         e = lambda / b;
-        if e.abs() > 0.6 { v = e - (y / y0).ln(); } else { v = rlog1(e); }
+        if e.abs() > 0.6 { v = e - (y / y0).glibc_ln(); } else { v = rlog1(e); }
         z = esum(mu, -(a * u + b * v), give_log);
-        if give_log { CONST.ln() + (b.ln() + lx0) / 2. + z - bcorr(a, b) } else { CONST * (b * x0).sqrt() * z * (-bcorr(a, b)).exp() }
+        if give_log { CONST.glibc_ln() + (b.glibc_ln() + lx0) / 2. + z - bcorr(a, b) } else { CONST * (b * x0).sqrt() * z * (-bcorr(a, b)).glibc_exp() }
     }
 }
 
@@ -636,23 +637,23 @@ fn bgrat(a: f64, b: f64, x: f64, y: f64, w: &mut f64, eps: f64, ierr: &mut i32, 
     let mut d = [0f64; N_TERMS];
     let bm1 = b - 0.5 - 0.5;
     let nu = a + bm1 * 0.5;
-    let lnx = if y > 0.375 { x.ln() } else { alnrel(-y) };
+    let lnx = if y > 0.375 { x.glibc_ln() } else { alnrel(-y) };
     let z = -nu * lnx;
     if b * z == 0. {
         *ierr = 1;
         return;
     }
-    let log_r = b.ln() + gam1(b).ln_1p() + b * z.ln() + nu * lnx;
-    let log_u = log_r - (algdiv(b, a) + b * nu.ln());
-    let u = log_u.exp();
+    let log_r = b.glibc_ln() + gam1(b).glibc_ln_1p() + b * z.glibc_ln() + nu * lnx;
+    let log_u = log_r - (algdiv(b, a) + b * nu.glibc_ln());
+    let u = log_u.glibc_exp();
     if log_u == NEG_INF {
         *ierr = 2;
         return;
     }
     let u_0 = u == 0.;
     let l = if log_w {
-        if *w == NEG_INF { 0. } else { (*w - log_u).exp() }
-    } else if *w == 0. { 0. } else { (w.ln() - log_u).exp() };
+        if *w == NEG_INF { 0. } else { (*w - log_u).glibc_exp() }
+    } else if *w == 0. { 0. } else { (w.glibc_ln() - log_u).glibc_exp() };
     let q_r = grat_r(b, z, log_r, eps);
     let v = 0.25 / (nu * nu);
     let t2 = lnx * 0.25 * lnx;
@@ -692,20 +693,20 @@ fn bgrat(a: f64, b: f64, x: f64, y: f64, w: &mut f64, eps: f64, ierr: &mut i32, 
         }
     }
     if log_w {
-        *w = logspace_add(*w, log_u + sum.ln());
+        *w = logspace_add(*w, log_u + sum.glibc_ln());
     } else {
-        *w += if u_0 { (log_u + sum.ln()).exp() } else { u * sum };
+        *w += if u_0 { (log_u + sum.glibc_ln()).glibc_exp() } else { u * sum };
     }
 }
 
 /// Scaled complement of the incomplete gamma ratio, q(a,x) / r.
 fn grat_r(a: f64, x: f64, log_r: f64, eps: f64) -> f64 {
     if a * x == 0. {
-        if x <= a { (-log_r).exp() } else { 0. }
+        if x <= a { (-log_r).glibc_exp() } else { 0. }
     } else if a == 0.5 {
         if x < 0.25 {
             let p = erf__(x.sqrt());
-            (0.5 - p + 0.5) * (-log_r).exp()
+            (0.5 - p + 0.5) * (-log_r).glibc_exp()
         } else {
             let sx = x.sqrt();
             erfc1(1, sx) / sx * M_SQRT_PI
@@ -724,16 +725,16 @@ fn grat_r(a: f64, x: f64, log_r: f64, eps: f64) -> f64 {
             if !(t.abs() > tol) { break; }
         }
         let j = a * x * ((sum / 6. - 0.5 / (a + 2.)) * x + 1. / (a + 1.));
-        let z = a * x.ln();
+        let z = a * x.glibc_ln();
         let h = gam1(a);
         let g = h + 1.;
         if (x >= 0.25 && (a < x / 2.59)) || (z > -0.13394) {
             let l = rexpm1(z);
             let q = ((l + 0.5 + 0.5) * j - l) * g - h;
-            if q <= 0. { 0. } else { q * (-log_r).exp() }
+            if q <= 0. { 0. } else { q * (-log_r).glibc_exp() }
         } else {
-            let p = z.exp() * g * (0.5 - j + 0.5);
-            (0.5 - p + 0.5) * (-log_r).exp()
+            let p = z.glibc_exp() * g * (0.5 - j + 0.5);
+            (0.5 - p + 0.5) * (-log_r).glibc_exp()
         }
     } else {
         // continued fraction expansion
@@ -774,7 +775,7 @@ fn basym(a: f64, b: f64, lambda: f64, eps: f64, log_p: bool) -> f64 {
     if log_p {
         t = -f;
     } else {
-        t = (-f).exp();
+        t = (-f).glibc_exp();
         if t == 0. { return 0.; }
     }
     let z0 = f.sqrt();
@@ -843,9 +844,9 @@ fn basym(a: f64, b: f64, lambda: f64, eps: f64, log_p: bool) -> f64 {
         n += 2;
     }
     if log_p {
-        LN_E0 + t - bcorr(a, b) + sum.ln()
+        LN_E0 + t - bcorr(a, b) + sum.glibc_ln()
     } else {
-        let u = (-bcorr(a, b)).exp();
+        let u = (-bcorr(a, b)).glibc_exp();
         E0 * t * u * sum
     }
 }
@@ -864,15 +865,15 @@ fn esum(mu: i32, x: f64, give_log: bool) -> f64 {
     if give_log { return x + muf; }
     let w;
     if x > 0. {
-        if mu > 0 { return muf.exp() * x.exp(); }
+        if mu > 0 { return muf.glibc_exp() * x.glibc_exp(); }
         w = muf + x;
-        if w < 0. { return muf.exp() * x.exp(); }
+        if w < 0. { return muf.glibc_exp() * x.glibc_exp(); }
     } else {
-        if mu < 0 { return muf.exp() * x.exp(); }
+        if mu < 0 { return muf.glibc_exp() * x.glibc_exp(); }
         w = muf + x;
-        if w > 0. { return muf.exp() * x.exp(); }
+        if w > 0. { return muf.glibc_exp() * x.glibc_exp(); }
     }
-    w.exp()
+    w.glibc_exp()
 }
 
 /// exp(x) - 1.
@@ -886,14 +887,14 @@ pub(crate) fn rexpm1(x: f64) -> f64 {
     if x.abs() <= 0.15 {
         x * (((P2 * x + P1) * x + 1.) / ((((Q4 * x + Q3) * x + Q2) * x + Q1) * x + 1.))
     } else {
-        let w = x.exp();
+        let w = x.glibc_exp();
         if x > 0. { w * (0.5 - 1. / w + 0.5) } else { w - 0.5 - 0.5 }
     }
 }
 
 /// ln(1 + a).
 fn alnrel(a: f64) -> f64 {
-    if a.abs() > 0.375 { return (1. + a).ln(); }
+    if a.abs() > 0.375 { return (1. + a).glibc_ln(); }
     const P1: f64 = -1.29418923021993;
     const P2: f64 = 0.405303492862024;
     const P3: f64 = -0.0178874546012214;
@@ -918,7 +919,7 @@ fn rlog1(x: f64) -> f64 {
     let (mut h, w1);
     if x < -0.39 || x > 0.57 {
         let w = x + 0.5 + 0.5;
-        return x - w.ln();
+        return x - w.glibc_ln();
     }
     if x < -0.18 {
         h = x + 0.3;
@@ -960,7 +961,7 @@ fn erf__(x: f64) -> f64 {
     if ax <= 4. {
         let top = ((((((p[0] * ax + p[1]) * ax + p[2]) * ax + p[3]) * ax + p[4]) * ax + p[5]) * ax + p[6]) * ax + p[7];
         let bot = ((((((q[0] * ax + q[1]) * ax + q[2]) * ax + q[3]) * ax + q[4]) * ax + q[5]) * ax + q[6]) * ax + q[7];
-        let rr = 0.5 - (-x * x).exp() * top / bot + 0.5;
+        let rr = 0.5 - (-x * x).glibc_exp() * top / bot + 0.5;
         return if x < 0. { -rr } else { rr };
     }
     if ax >= 5.8 { return if x > 0. { 1. } else { -1. }; }
@@ -969,7 +970,7 @@ fn erf__(x: f64) -> f64 {
     let top = (((r[0] * t + r[1]) * t + r[2]) * t + r[3]) * t + r[4];
     let bot = (((s[0] * t + s[1]) * t + s[2]) * t + s[3]) * t + 1.;
     t = (ERF_C - top / (x2 * bot)) / ax;
-    let rr = 0.5 - (-x2).exp() * t + 0.5;
+    let rr = 0.5 - (-x2).glibc_exp() * t + 0.5;
     if x < 0. { -rr } else { rr }
 }
 
@@ -983,7 +984,7 @@ fn erfc1(ind: i32, x: f64) -> f64 {
         let top = (((a[0] * t + a[1]) * t + a[2]) * t + a[3]) * t + a[4] + 1.;
         let bot = ((b[0] * t + b[1]) * t + b[2]) * t + 1.;
         ret_val = 0.5 - x * (top / bot) + 0.5;
-        if ind != 0 { ret_val = t.exp() * ret_val; }
+        if ind != 0 { ret_val = t.glibc_exp() * ret_val; }
         return ret_val;
     }
     if ax <= 4. {
@@ -993,7 +994,7 @@ fn erfc1(ind: i32, x: f64) -> f64 {
     } else {
         if x <= -5.6 {
             ret_val = 2.;
-            if ind != 0 { ret_val = (x * x).exp() * 2.; }
+            if ind != 0 { ret_val = (x * x).glibc_exp() * 2.; }
             return ret_val;
         }
         if ind == 0 && (x > 100. || x * x > -exparg(1)) { return 0.; }
@@ -1003,12 +1004,12 @@ fn erfc1(ind: i32, x: f64) -> f64 {
         ret_val = (ERF_C - t * top / bot) / ax;
     }
     if ind != 0 {
-        if x < 0. { ret_val = (x * x).exp() * 2. - ret_val; }
+        if x < 0. { ret_val = (x * x).glibc_exp() * 2. - ret_val; }
     } else {
         let w = x * x;
         let t = w;
         let e = w - t;
-        ret_val = (0.5 - e + 0.5) * (-t).exp() * ret_val;
+        ret_val = (0.5 - e + 0.5) * (-t).glibc_exp() * ret_val;
         if x < 0. { ret_val = 2. - ret_val; }
     }
     ret_val
@@ -1123,9 +1124,9 @@ fn psi(x_in: f64) -> f64 {
             m += m;
             if m == n {
                 if z == 0. { return 0.; }
-                aug = sgn * (z.cos() / z.sin() * 4.);
+                aug = sgn * (z.glibc_cos() / z.glibc_sin() * 4.);
             } else {
-                aug = sgn * (z.sin() / z.cos() * 4.);
+                aug = sgn * (z.glibc_sin() / z.glibc_cos() * 4.);
             }
         }
         x = 1. - x;
@@ -1151,7 +1152,7 @@ fn psi(x_in: f64) -> f64 {
         }
         aug = upper / (den + Q2[3]) - 0.5 / x + aug;
     }
-    aug + x.ln()
+    aug + x.glibc_ln()
 }
 
 /// The logarithm of the beta function.
@@ -1186,7 +1187,7 @@ fn betaln(a0: f64, b0: f64) -> f64 {
                     let h = a / b;
                     w *= h / (h + 1.);
                 }
-                w = w.ln();
+                w = w.glibc_ln();
                 if b >= 8. { return w + gamln(a) + algdiv(a, b); }
             }
             // L40: reduction of b when b < 8
@@ -1196,7 +1197,7 @@ fn betaln(a0: f64, b0: f64) -> f64 {
                 b += -1.;
                 z *= b / (a + b);
             }
-            w + z.ln() + (gamln(a) + (gamln(b) - gsumln(a, b)))
+            w + z.glibc_ln() + (gamln(a) + (gamln(b) - gsumln(a, b)))
         } else {
             // reduction of a when b > 1000
             let n = (a - 1.) as i32;
@@ -1205,14 +1206,14 @@ fn betaln(a0: f64, b0: f64) -> f64 {
                 a += -1.;
                 w *= a / (a / b + 1.);
             }
-            w.ln() - n as f64 * b.ln() + (gamln(a) + algdiv(a, b))
+            w.glibc_ln() - n as f64 * b.glibc_ln() + (gamln(a) + algdiv(a, b))
         }
     } else {
         let w = bcorr(a, b);
         let h = a / b;
-        let u = -(a - 0.5) * (h / (h + 1.)).ln();
+        let u = -(a - 0.5) * (h / (h + 1.)).glibc_ln();
         let v = b * alnrel(h);
-        if u > v { b.ln() * -0.5 + E + w - v - u } else { b.ln() * -0.5 + E + w - u - v }
+        if u > v { b.glibc_ln() * -0.5 + E + w - v - u } else { b.glibc_ln() * -0.5 + E + w - u - v }
     }
 }
 
@@ -1221,7 +1222,7 @@ fn gsumln(a: f64, b: f64) -> f64 {
     let x = a + b - 2.;
     if x <= 0.25 { return gamln1(x + 1.); }
     if x <= 1.25 { return gamln1(x) + alnrel(x); }
-    gamln1(x - 1.) + (x * (x + 1.)).ln()
+    gamln1(x - 1.) + (x * (x + 1.)).glibc_ln()
 }
 
 const C0: f64 = 0.0833333333333333;
@@ -1277,7 +1278,7 @@ fn algdiv(a: f64, b: f64) -> f64 {
     let mut w = ((((C5 * s11 * t + C4 * s9) * t + C3 * s7) * t + C2 * s5) * t + C1 * s3) * t + C0;
     w *= c / b;
     let u = d * alnrel(a / b);
-    let v = a * (b.ln() - 1.);
+    let v = a * (b.glibc_ln() - 1.);
     if u > v { w - v - u } else { w - u - v }
 }
 
@@ -1285,7 +1286,7 @@ fn algdiv(a: f64, b: f64) -> f64 {
 fn gamln(a: f64) -> f64 {
     const D: f64 = 0.418938533204673;
     if a <= 0.8 {
-        gamln1(a) - a.ln()
+        gamln1(a) - a.glibc_ln()
     } else if a <= 2.25 {
         gamln1(a - 0.5 - 0.5)
     } else if a < 10. {
@@ -1296,10 +1297,10 @@ fn gamln(a: f64) -> f64 {
             t += -1.;
             w *= t;
         }
-        gamln1(t - 1.) + w.ln()
+        gamln1(t - 1.) + w.glibc_ln()
     } else {
         let t = 1. / (a * a);
         let w = (((((C5 * t + C4) * t + C3) * t + C2) * t + C1) * t + C0) / a;
-        D + w + (a - 0.5) * (a.ln() - 1.)
+        D + w + (a - 0.5) * (a.glibc_ln() - 1.)
     }
 }

@@ -13,6 +13,7 @@
 use crate::nmath::qnorm;
 use fast_base::NA_REAL;
 use std::collections::HashSet;
+use fast_libm::Glibc;
 
 const N: usize = 624;
 const M: usize = 397;
@@ -148,7 +149,7 @@ impl Rng {
     /// R_unif_index(dn): a uniform integer in 0 .. dn-1, by rejection sampling ("Rejection").
     pub fn unif_index(&mut self, dn: f64) -> f64 {
         if dn <= 0. { return 0.0; }
-        let bits = dn.log2().ceil() as i32;
+        let bits = dn.glibc_log2().ceil() as i32;
         loop {
             let dv = self.rbits(bits);
             if !(dn <= dv) { return dv; }
