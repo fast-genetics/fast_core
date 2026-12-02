@@ -84,6 +84,7 @@ for operation. This file lists, per part, the files that were followed. (Taken f
 
 ## susie_fast and cojo_fast (GPL-3.0-or-later, fast-genetics)
 
+* `crates/base/src/ld.rs`: the x87 loops of susie_fast's `src/ld80.rs` (commit 824f2cb).
 * `crates/tabix`: susie_fast's `src/tabix.rs` and `src/pread.rs` (commit 824f2cb), with
   `query_with` and `first_line` of cojo_fast's `src/tabix.rs` (commit c4f188b). The `.bgz`
   and `.tbi` files of its key were made by htslib 1.19 (MIT/Expat).
