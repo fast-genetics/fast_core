@@ -13,5 +13,5 @@ pub fn power(x: f64, e: f64) -> f64 {
     else if e == -1.0 { 1.0 / x }
     else if e == 1.0 { x }
     else if e == 0.0 { 1.0 }
-    else { x.glibc_pow(e) }
+    else { x.glibc_powf(e) }
 }
