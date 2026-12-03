@@ -1,0 +1,11 @@
+[package]
+name = "fast_pandas"
+description = "fast_core: what pandas does with tables on the way to a result (reading and writing text tables, its statistics, the text of frames and series)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_numpy = { path = "../numpy" }

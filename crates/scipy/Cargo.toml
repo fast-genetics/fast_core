@@ -1,0 +1,11 @@
+[package]
+name = "fast_scipy"
+description = "fast_core: functions of scipy.stats as scipy 1.15.0 computes them (cephes, cdflib), operation for operation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }

@@ -1,0 +1,11 @@
+[package]
+name = "fast_numpy"
+description = "fast_core: what NumPy computes on the way to a result (its order of summation, statistics, the text of arrays, and numpy.linalg on the reference LAPACK)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }
