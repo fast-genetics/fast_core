@@ -84,8 +84,9 @@ The answer-key harness (`fast_base::golden`) reads the key of the tool that runs
 
 ## Every platform gives the same bits
 
-The answer keys come from Linux x86-64 with glibc 2.39, and CI runs every test on Linux x86-64
-and arm64, macOS on Apple silicon and Windows x86-64: all must give every bit. Two things
+The answer keys come from Linux x86-64 with glibc 2.39. CI runs every test on Linux x86-64 for
+every pull request, and on Linux arm64, macOS on Apple silicon and Windows x86-64 before every
+release: all must give every bit, or the release is not made. Two things
 would otherwise differ between them, and both are reproduced here:
 
 * **The C maths library.** R's distribution functions and `density` call `exp`, `log`, `pow`,
