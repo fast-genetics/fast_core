@@ -1,34 +1,62 @@
-# Builds fast_core and runs every test (each routine against its bundled answer key) on the
-# four platforms the tools are released for. Every platform must give every bit: nothing
-# reaches the platform's C maths library (crates/libm carries glibc 2.39's functions), and the
-# NaN that an operation returns where NA and NaN meet is that of x86-64 (fast_base::x86).
-# On Linux x86-64 the runner's own glibc 2.39 is also compared with crates/libm on fresh
-# inputs, on the FMA copy and on the portable path. The repository is public, so these
-# runners cost no minutes.
+# Builds fast_core and runs every test (each routine against its bundled answer key).
+#
+# A pull request and an ordinary push to main: Linux x86-64, the reference platform, with the
+# oldest Rust the crates accept and with stable; the runner's own glibc 2.39 is also compared
+# with crates/libm on fresh inputs, on the FMA copy and on the portable path.
+#
+# A release (a push to main whose version in Cargo.toml has no release yet) and a run started
+# by hand: also Linux arm64, macOS on Apple silicon and Windows x86-64. Every platform must
+# give every bit: nothing reaches the platform's C maths library (crates/libm carries glibc
+# 2.39's functions), and the NaN that an operation returns where NA and NaN meet is that of
+# x86-64 (fast_base::x86). The tools release a binary for Linux x86-64 only and are built
+# from source elsewhere, so this run is where the other platforms are checked. Start it by
+# hand on the branch before merging a pull request that raises the version:
+#   gh workflow run ci.yml --ref <branch>
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 permissions:
   contents: read
 jobs:
+  version:
+    # is the version of Cargo.toml one that has no release yet?
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      new: ${{ steps.v.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "new=false" >> "$GITHUB_OUTPUT"; echo "v$v is released already"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"; echo "v$v has no release yet"
+            if [ ! -f "docs/releases/v$v.md" ]; then echo "::error::version $v has no release notes (docs/releases/v$v.md)"; exit 1; fi
+          fi
   test:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-24.04, toolchain: "1.89", glibc: true }    # the oldest Rust the crates accept
-          - { os: ubuntu-24.04, toolchain: stable, glibc: true }
-          - { os: ubuntu-24.04-arm, toolchain: stable, glibc: false }
-          - { os: macos-latest, toolchain: stable, glibc: false }   # Apple silicon
-          - { os: windows-2022, toolchain: stable, glibc: false }
+          - { os: ubuntu-24.04, toolchain: "1.89" }    # the oldest Rust the crates accept
+          - { os: ubuntu-24.04, toolchain: stable }
     name: ${{ matrix.os }}, Rust ${{ matrix.toolchain }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Rust
-        shell: bash
         run: |
           rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
           rustup default ${{ matrix.toolchain }}
@@ -38,27 +66,49 @@ jobs:
       - name: Tests, test profile
         run: cargo test --locked --no-fail-fast
       - name: crates/libm against the runner's glibc 2.39 (20 million inputs per function, each path)
-        if: matrix.glibc
         run: |
           cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }}
           cargo run --release --locked -p fast_libm --example against_system -- all 20 ${{ github.run_number }} portable
+  platforms:
+    # the other platforms: before a release, and by hand
+    needs: version
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && needs.version.outputs.new == 'true')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-latest, windows-2022]    # macos-latest is Apple silicon
+    name: ${{ matrix.os }}, Rust stable
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+          rustc --version
+      - name: Tests, release profile (what a tool ships)
+        run: cargo test --release --locked --no-fail-fast
+      - name: Tests, test profile
+        run: cargo test --locked --no-fail-fast
   release:
-    # A version in Cargo.toml without its tag: once every test has passed on main, the merge
-    # commit is tagged vX.Y.Z and released with the notes of docs/releases/vX.Y.Z.md. So a pull
-    # request that raises the version and adds its notes is released by merging it.
-    needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # A version in Cargo.toml without its tag: once every test has passed on main, on every
+    # platform, the merge commit is tagged vX.Y.Z and released with the notes of
+    # docs/releases/vX.Y.Z.md. So a pull request that raises the version and adds its notes is
+    # released by merging it.
+    needs: [version, test, platforms]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Tag and release a new version
+      - name: Tag and release the new version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
-          notes="docs/releases/v$v.md"
-          if gh release view "v$v" > /dev/null 2>&1; then echo "v$v is released already: nothing to do"; exit 0; fi
-          if [ ! -f "$notes" ]; then echo "::error::version $v has no release notes ($notes)"; exit 1; fi
-          gh release create "v$v" --target "$GITHUB_SHA" --title "fast_core $v" --notes-file "$notes"
+          v=${{ needs.version.outputs.version }}
+          gh release create "v$v" --target "$GITHUB_SHA" --title "fast_core $v" --notes-file "docs/releases/v$v.md"

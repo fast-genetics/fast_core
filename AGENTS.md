@@ -29,11 +29,15 @@ Rules of the library, decided in that issue:
 cargo test --release      # under a minute; also `cargo test` (the test profile)
 ```
 
-CI (`.github/workflows/ci.yml`) runs both on every push and pull request, on Linux x86-64
-(stable Rust and 1.89, the `rust-version`), Linux arm64, macOS on Apple silicon and Windows
-x86-64: every bit on every one, or CI fails. On Linux x86-64 it also compares `crates/libm`
-with the runner's glibc 2.39 on fresh inputs. The repository is public, so these runners cost
-no minutes.
+CI (`.github/workflows/ci.yml`) runs both on every pull request and on `main`, on Linux
+x86-64 (stable Rust and 1.89, the `rust-version`), where it also compares `crates/libm` with
+the runner's glibc 2.39 on fresh inputs. Linux arm64, macOS on Apple silicon and Windows
+x86-64 run before a release (a version on `main` that has no release yet) and when the
+workflow is started by hand: every bit on every one, or no release is made. Before merging
+a pull request that raises the version, start it by hand on the branch
+(`gh workflow run ci.yml --ref <branch>`), so that a difference on another platform is found
+before the merge and not after it. The tools release a binary for Linux x86-64 only, so this
+is where the other platforms are checked.
 
 `cargo run --release -p fast_libm --example against_system -- all <millions> [seed] [portable]`
 compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with FMA and AVX2);
@@ -78,7 +82,7 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
   down first (issue 19).
 * **Releasing:** raise the version in `Cargo.toml` and write `docs/releases/vX.Y.Z.md` (what
   was added, and any result that changes) in the pull request. When it is merged and every
-  test has passed on `main`, CI (`release` in `ci.yml`) tags the merge commit `vX.Y.Z` and
+  test has passed on `main`, on all four platforms, CI (`release` in `ci.yml`) tags the merge commit `vX.Y.Z` and
   publishes the release with those notes; nobody makes a tag by hand. A new routine raises the
   minor version. Tools depend on the tag.
 
