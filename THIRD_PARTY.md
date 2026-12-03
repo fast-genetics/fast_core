@@ -96,9 +96,26 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `query_with` and `first_line` of cojo_fast's `src/tabix.rs` (commit c4f188b). The `.bgz`
   and `.tbi` files of its key were made by htslib 1.19 (MIT/Expat).
 
+## SciPy 1.15.0 (BSD-3-Clause, the SciPy developers)
+
+* `crates/scipy/src/lib.rs`: `scipy/stats/_distn_infrastructure.py` (`rv_continuous.sf`, `isf`,
+  `pdf`), `scipy/stats/_continuous_distns.py` (`chi2_gen`, `norm_gen`, `t_gen`, `_norm_pdf`).
+* `crates/scipy/src/cephes.rs` and `igam_coeff.rs`: of `scipy/special/xsf/cephes/`, `polevl.h`,
+  `trig.h`, `gamma.h`, `zeta.h`, `unity.h`, `lanczos.h`, `ndtr.h`, `ndtri.h`, `igam.h`,
+  `igam_asymp_coeff.h`, `igami.h`, `chdtr.h`, `const.h`. These are the Cephes Math Library
+  (Copyright 1984-2000 by Stephen L. Moshier; SciPy distributes it under the 3-clause BSD
+  licence with the author's permission) as SciPy changed it; `lanczos.h` and `igami.h` were
+  formed from Boost.Math ((C) Copyright John Maddock 2006, Boost Software License 1.0), and
+  `igami.h` follows Didonato and Morris (ACM TOMS 12, 1986).
+* `crates/scipy/src/cdflib.rs`: `scipy/special/cdflib.c` (Copyright 2024 SciPy developers,
+  BSD-3-Clause; SciPy's C rewrite of the public-domain Fortran CDFLIB of Brown, Lovato and
+  Russell, whose `bratio` is ACM TOMS 708 by Didonato and Morris) and the `stdtr` wrapper of
+  `scipy/special/_cdflib_wrappers.pxd`.
+* numpy 2.4.3 (BSD-3-Clause) only through what `norm.pdf` computes with it.
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
 
-The `.tsv` answer key of `crates/libm` holds results computed by glibc; the other fixtures hold
-results computed by R.
+The `.tsv` answer key of `crates/libm` holds results computed by glibc, that of `crates/scipy`
+results computed by scipy; the other fixtures hold results computed by R.

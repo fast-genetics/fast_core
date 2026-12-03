@@ -21,6 +21,7 @@ which order, and how each tool moves onto it is in
 | `fast_rstats` | `crates/rstats` | `sum`, `prod`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead and Brent), `optimize`; `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations; and what R does with text on the way to a result (`text`): `order()` of names as ICU orders them, `as.character()` and `format()` of doubles, the rows of `merge()` and their order | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`; for `text`: 11,779 names, 41,842 numbers in three formats, 60 merges) |
 | `fast_tabix` | `crates/tabix` | windows of a bgzip-compressed, tabix-indexed table: the lines `tabix` prints; a truncated table, an index of another table and a damaged block are errors | 4,000 windows of two tables as htslib 1.19 prints them (`validation/tabix/make_key.py`) |
 | `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 filesets of every kind as PLINK 1.9 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`); and the plain loader against the fast one (`tests/panel.rs`) |
+| `fast_scipy` | `crates/scipy` | of `scipy.stats` as scipy 1.15.0 computes them, `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf` and `t.sf`, with the special functions under them (cephes' `igamc`, `igamci`, `ndtr`, `ndtri`; cdflib's `stdtr`, TOMS 708) | 104,285 results of scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
 
 Each crate's tests compare every bit of every number with the stored output of the original
 (R's own fixtures leave out the sign and payload of a NaN, which R does not show, but keep
@@ -41,6 +42,9 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
 * data.table 1.14.10 (the Ubuntu 24.04 package `r-cran-data.table`) and 1.18.6.1 (built from
   CRAN's source), each with Ubuntu 24.04's GCC 13.
 * htslib 1.19 (the Ubuntu 24.04 package `tabix`).
+* scipy 1.15.0 with numpy 2.4.3 and Python 3.13, the conda-forge builds for Linux x86-64
+  (`scipy-1.15.0-py313h750cbce_1`, `numpy-2.4.3-py313hf6604e3_0`), numpy's AVX-512 code switched
+  off (`NPY_DISABLE_CPU_FEATURES`), so that its `exp` is the C library's.
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
 `container/original/Dockerfile` describes this installation.
