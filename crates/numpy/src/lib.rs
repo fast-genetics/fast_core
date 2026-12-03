@@ -10,3 +10,4 @@ pub mod linalg;
 pub mod reduce;
 pub mod stats;
 pub mod text;
+pub mod umath;
