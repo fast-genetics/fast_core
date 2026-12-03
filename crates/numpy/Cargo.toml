@@ -8,4 +8,3 @@ repository.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-fast_libm = { path = "../libm" }
