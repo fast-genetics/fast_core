@@ -23,6 +23,9 @@ which order, and how each tool moves onto it is in
 | `fast_plink2` | `crates/plink2` | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset (founders, autosomes); AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0`: no, some and very many missing calls, variants without a call, non-founders (`validation/plink2/make_key.sh`) |
 | `fast_dcdflib` | `crates/dcdflib` | the upper tail of the chi-square distribution with one degree of freedom as GCTA 1.95.4 computes it (DCDFLIB's `cdfchi`), with glibc's `exp` | 24,826 results of GCTA's own copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
 | `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 filesets of every kind as PLINK 1.9 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`); and the plain loader against the fast one (`tests/panel.rs`) |
+| `fast_numpy` | `crates/numpy` | NumPy 2.4.3: its order of summation (`sum`, `mean`, `var`, `std` pairwise, sums along the other axis in order), `median`, `cov`, `linspace`, `power` with one exponent; the text of numbers and arrays (`repr` of a float, C's `%f` and `%e`, `numpy.round`, `str()` of a float array at a precision); `numpy.linalg.lstsq` (rcond=None, one right-hand side, m >= n), `solve` (one right-hand side), `svd(compute_uv=False)` and `cond` (m >= n), as numpy 2.4.3 computes them through the reference BLAS and LAPACK 3.11.0 (DGELSD with its divide and conquer, DGESV, DGESDD), every routine ported loop by loop | 1,257 cases from numpy 2.4.3 itself, n from 1 to 200, m up to a million, ill-conditioned, rank-deficient and singular matrices (`tests/fixtures/linalg_gen.py`); 349 cases of sums and statistics, 11,567 numbers and 428 arrays as text, 30,090 powers (`tests/fixtures/*_gen.py`) |
+| `fast_scipy` | `crates/scipy` | of `scipy.stats` as scipy 1.15.0 computes them, `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf` and `t.sf`, with the special functions under them (cephes' `igamc`, `igamci`, `ndtr`, `ndtri`; cdflib's `stdtr`, TOMS 708) | 104,285 results of scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
+| `fast_pandas` | `crates/pandas` | pandas 2.3.3: `read_csv` of the C engine (its tokenizer, type inference per column and per internal piece, its number parser, which is not correctly rounded, chunked reading, its error texts) and `to_csv`; `Series` and `DataFrame` statistics (`sum`, `mean`, `var`, `std`, `median`, `quantile`, `describe`, `corr`, sums along both axes by memory layout, the row order of `sort_values`); the text of `str(DataFrame)`, `str(Series)` and `to_string` with a float format, wrapped at the display width | 149 tables and 54,156 numbers read, 21 tables written, 945 cases of statistics, 165 printed frames and series, all from pandas 2.3.3 (`tests/fixtures/*_gen.py`) |
 
 Each crate's tests compare every bit of every number with the stored output of the original
 (R's own fixtures leave out the sign and payload of a NaN, which R does not show, but keep
@@ -41,6 +44,9 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
 * glibc 2.39 on a processor with FMA and AVX2, where glibc chooses its FMA variants of the
   maths functions (as on every x86-64 processor of the last ten years); the same code that
   glibc runs on Linux arm64.
+* numpy 2.4.3 with Python 3.13 from conda-forge (`numpy-2.4.3-py313hf6604e3_0`), linked to
+  conda-forge's reference (netlib) BLAS and LAPACK 3.11.0 (`libblas`/`liblapack` 3.11.0, build
+  `*_netlib`), Linux x86-64.
 * PLINK 1.9, v1.90b7.2 64-bit (11 Dec 2023), the Ubuntu 24.04 package `plink1.9`.
 * data.table 1.14.10 (the Ubuntu 24.04 package `r-cran-data.table`) and 1.18.6.1 (built from
   CRAN's source), each with Ubuntu 24.04's GCC 13.
@@ -49,6 +55,11 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
   `fast_plink2`; it is not in the container, `validation/plink2/make_key.sh` takes its path.
 * DCDFLIB as GCTA carries it (`main/dcdflib.cpp` of GCTA's source at commit `c6bbbee`, the same
   file as in release 1.95.4), built as GCTA's release is (`g++ -O3`, no `-march`) with GCC 13.
+* scipy 1.15.0 with numpy 2.4.3 and Python 3.13, the conda-forge builds for Linux x86-64
+  (`scipy-1.15.0-py313h750cbce_1`, `numpy-2.4.3-py313hf6604e3_0`), numpy's AVX-512 code switched
+  off (`NPY_DISABLE_CPU_FEATURES`), so that its `exp` is the C library's.
+* pandas 2.3.3 with numpy 2.4.3 and Python 3.13, the conda-forge build for Linux x86-64
+  (`pandas-2.3.3-py313h08cd8bf_2`), without bottleneck, numexpr and pyarrow.
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
 `container/original/Dockerfile` describes this installation.
@@ -57,7 +68,7 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
 
 ```toml
 [dependencies]
-fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.6.0" }
+fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.7.0" }
 ```
 
 Pin a tag, never a branch, and commit `Cargo.lock`: a release of a tool is then reproducible.

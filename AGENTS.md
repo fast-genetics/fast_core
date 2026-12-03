@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.6.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.7.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `plink2` (susie_fast's LD matrix) and `dcdflib` (cojo_fast's p-value). mr_fast
@@ -51,6 +51,9 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 | `crates/dcdflib` (`fast_dcdflib`) | the chi-square tail with one degree of freedom, as GCTA calls DCDFLIB | `tests/pchisq1_fixture.tsv`, from GCTA's copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
+| `crates/numpy` (`fast_numpy`) | NumPy 2.4.3: its order of summation and the statistics on it (`reduce`, `stats`), `power` (`umath`), numbers and float arrays as text (`text`), and `linalg.lstsq`, `solve`, `svd` (values), `cond` with the reference BLAS and LAPACK 3.11.0 (`linalg`) | `tests/fixtures/*.tsv` and `*.txt`, each from NumPy itself by the `*_gen.py` beside it |
+| `crates/scipy` (`fast_scipy`) | `scipy.stats` of scipy 1.15.0: `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf`, `t.sf` (for LDSC), through cephes and cdflib | `tests/fixtures/stats_*.tsv`, from scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
+| `crates/pandas` (`fast_pandas`) | pandas 2.3.3: `read_csv` and `to_csv` (`io`), statistics of series and frames (`stats`), the text of frames and series (`display`) | `tests/fixtures/io_*`, `stats_key.tsv`, `display_key.txt`, from pandas itself (`io_gen.py`, `stats_gen.py`, `display_gen.py`) |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
 
