@@ -1,0 +1,11 @@
+[package]
+name = "fast_numpy"
+description = "fast_core: numpy.linalg's lstsq, solve, svd (values) and cond as numpy 2.4.3 computes them with the reference BLAS and LAPACK 3.11.0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }
