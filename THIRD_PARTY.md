@@ -46,6 +46,11 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `drscl`, `dlabad`, `dpotri`, `dtrtri`, `dtrti2`, `dlauum`, `dlauu2`, `dlamch`. Read in R's
   bundled copy (LAPACK 3.11.0) and checked against the installed 3.12.0.
 
+* `crates/numpy/src/linalg/`: LAPACK 3.11.0 as NumPy calls it (`dgelsd` with `dlalsd` and the
+  divide and conquer routines, `dgeqrf`, `dormqr`, `dgebrd`, `dormbr`, `dgesdd` for the values,
+  `dbdsdc`, `dlasdq`, `dbdsqr`, `dlasq1` to `dlasq6`, `dgesv`, `dgetrf`, `dgetrf2`, `dgetrs`) and
+  the BLAS routines under them, each ported from the Fortran of that version.
+
 ## psych 2.4.1 (GPL-2 or later, William Revelle)
 
 * `crates/rlib/src/nmath/tests_stat.rs`: `R/r.test.R` (the branch for two independent
@@ -96,9 +101,50 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `query_with` and `first_line` of cojo_fast's `src/tabix.rs` (commit c4f188b). The `.bgz`
   and `.tbi` files of its key were made by htslib 1.19 (MIT/Expat).
 
+## SciPy 1.15.0 (BSD-3-Clause, the SciPy developers)
+
+* `crates/scipy/src/lib.rs`: `scipy/stats/_distn_infrastructure.py` (`rv_continuous.sf`, `isf`,
+  `pdf`), `scipy/stats/_continuous_distns.py` (`chi2_gen`, `norm_gen`, `t_gen`, `_norm_pdf`).
+* `crates/scipy/src/cephes.rs` and `igam_coeff.rs`: of `scipy/special/xsf/cephes/`, `polevl.h`,
+  `trig.h`, `gamma.h`, `zeta.h`, `unity.h`, `lanczos.h`, `ndtr.h`, `ndtri.h`, `igam.h`,
+  `igam_asymp_coeff.h`, `igami.h`, `chdtr.h`, `const.h`. These are the Cephes Math Library
+  (Copyright 1984-2000 by Stephen L. Moshier; SciPy distributes it under the 3-clause BSD
+  licence with the author's permission) as SciPy changed it; `lanczos.h` and `igami.h` were
+  formed from Boost.Math ((C) Copyright John Maddock 2006, Boost Software License 1.0), and
+  `igami.h` follows Didonato and Morris (ACM TOMS 12, 1986).
+* `crates/scipy/src/cdflib.rs`: `scipy/special/cdflib.c` (Copyright 2024 SciPy developers,
+  BSD-3-Clause; SciPy's C rewrite of the public-domain Fortran CDFLIB of Brown, Lovato and
+  Russell, whose `bratio` is ACM TOMS 708 by Didonato and Morris) and the `stdtr` wrapper of
+  `scipy/special/_cdflib_wrappers.pxd`.
+* numpy 2.4.3 (BSD-3-Clause) only through what `norm.pdf` computes with it.
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
 
-The `.tsv` answer key of `crates/libm` holds results computed by glibc; the other fixtures hold
-results computed by R.
+The `.tsv` answer key of `crates/libm` holds results computed by glibc, that of `crates/scipy`
+results computed by scipy; the other fixtures hold results computed by R.
+
+## NumPy 2.4.3 (BSD-3-Clause, the NumPy developers)
+
+* `crates/numpy/src/reduce.rs`: the pairwise summation of
+  `numpy/_core/src/umath/loops_utils.h.src`, and `_mean`, `_var` of `numpy/_core/_methods.py`.
+* `crates/numpy/src/stats.rs`: `median`, `cov` (`numpy/lib/_function_base_impl.py`), `linspace`
+  (`numpy/_core/function_base.py`).
+* `crates/numpy/src/text.rs`: `FloatingFormat` and `_formatArray` of
+  `numpy/_core/arrayprint.py`; the digits are those of NumPy's Dragon4 (Ryan Juckett's
+  algorithm, MIT) and of Python's `repr` (David Gay's `dtoa`), obtained here from Rust's
+  formatter.
+* `crates/numpy/src/linalg/mod.rs`: what `numpy/linalg/_linalg.py` and `umath_linalg.cpp` do
+  around LAPACK.
+* `crates/pandas/src/stats.rs`: `percentile` of `numpy/lib/_function_base_impl.py`, and the
+  order of `argsort` (x86-simd-sort, BSD-3-Clause, Intel Corporation, as NumPy ships it).
+
+## pandas 2.3.3 (BSD-3-Clause, the pandas development team)
+
+* `crates/pandas/src/io.rs` and `io/`: `pandas/_libs/src/parser/tokenizer.c`,
+  `pandas/_libs/parsers.pyx`, `pandas/io/parsers/`, `pandas/io/formats/csvs.py`.
+* `crates/pandas/src/stats.rs`: `pandas/core/nanops.py`, `nancorr` of `pandas/_libs/algos.pyx`,
+  `pandas/core/methods/describe.py`.
+* `crates/pandas/src/display.rs`: `pandas/io/formats/format.py`, `string.py`, `printing.py`.
+
