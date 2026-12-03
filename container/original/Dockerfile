@@ -19,3 +19,9 @@ RUN mkdir -p /opt/dt18 \
     && R CMD INSTALL --library=/opt/dt18 /tmp/dt.tar.gz && rm /tmp/dt.tar.gz
 ENV DT18_LIB=/opt/dt18
 CMD ["R"]
+
+# The Python originals (fast_numpy, fast_scipy, fast_pandas) are pinned as a conda-forge
+# environment, not as Ubuntu packages:
+#   micromamba create -p /opt/ref -c conda-forge python=3.13 numpy=2.4.3 pandas=2.3.3 scipy=1.15.0 \
+#       "libblas=*=*netlib" "liblapack=*=*netlib" "libcblas=*=*netlib"
+# and run with NPY_DISABLE_CPU_FEATURES="AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR".

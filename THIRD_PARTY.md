@@ -46,6 +46,11 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `drscl`, `dlabad`, `dpotri`, `dtrtri`, `dtrti2`, `dlauum`, `dlauu2`, `dlamch`. Read in R's
   bundled copy (LAPACK 3.11.0) and checked against the installed 3.12.0.
 
+* `crates/numpy/src/linalg/`: LAPACK 3.11.0 as NumPy calls it (`dgelsd` with `dlalsd` and the
+  divide and conquer routines, `dgeqrf`, `dormqr`, `dgebrd`, `dormbr`, `dgesdd` for the values,
+  `dbdsdc`, `dlasdq`, `dbdsqr`, `dlasq1` to `dlasq6`, `dgesv`, `dgetrf`, `dgetrf2`, `dgetrs`) and
+  the BLAS routines under them, each ported from the Fortran of that version.
+
 ## psych 2.4.1 (GPL-2 or later, William Revelle)
 
 * `crates/rlib/src/nmath/tests_stat.rs`: `R/r.test.R` (the branch for two independent
@@ -119,3 +124,27 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
 
 The `.tsv` answer key of `crates/libm` holds results computed by glibc, that of `crates/scipy`
 results computed by scipy; the other fixtures hold results computed by R.
+
+## NumPy 2.4.3 (BSD-3-Clause, the NumPy developers)
+
+* `crates/numpy/src/reduce.rs`: the pairwise summation of
+  `numpy/_core/src/umath/loops_utils.h.src`, and `_mean`, `_var` of `numpy/_core/_methods.py`.
+* `crates/numpy/src/stats.rs`: `median`, `cov` (`numpy/lib/_function_base_impl.py`), `linspace`
+  (`numpy/_core/function_base.py`).
+* `crates/numpy/src/text.rs`: `FloatingFormat` and `_formatArray` of
+  `numpy/_core/arrayprint.py`; the digits are those of NumPy's Dragon4 (Ryan Juckett's
+  algorithm, MIT) and of Python's `repr` (David Gay's `dtoa`), obtained here from Rust's
+  formatter.
+* `crates/numpy/src/linalg/mod.rs`: what `numpy/linalg/_linalg.py` and `umath_linalg.cpp` do
+  around LAPACK.
+* `crates/pandas/src/stats.rs`: `percentile` of `numpy/lib/_function_base_impl.py`, and the
+  order of `argsort` (x86-simd-sort, BSD-3-Clause, Intel Corporation, as NumPy ships it).
+
+## pandas 2.3.3 (BSD-3-Clause, the pandas development team)
+
+* `crates/pandas/src/io.rs` and `io/`: `pandas/_libs/src/parser/tokenizer.c`,
+  `pandas/_libs/parsers.pyx`, `pandas/io/parsers/`, `pandas/io/formats/csvs.py`.
+* `crates/pandas/src/stats.rs`: `pandas/core/nanops.py`, `nancorr` of `pandas/_libs/algos.pyx`,
+  `pandas/core/methods/describe.py`.
+* `crates/pandas/src/display.rs`: `pandas/io/formats/format.py`, `string.py`, `printing.py`.
+

@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.4.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.5.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast). No tool uses the library yet; mr_fast moves first. The plan
@@ -48,8 +48,9 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
-| `crates/numpy` (`fast_numpy`) | numpy 2.4.3's `linalg.lstsq`, `solve`, `svd` (values) and `cond` with the reference BLAS and LAPACK 3.11.0, ported routine by routine | `tests/fixtures/linalg_numpy.tsv`, from numpy itself (`tests/fixtures/linalg_gen.py`) |
+| `crates/numpy` (`fast_numpy`) | NumPy 2.4.3: its order of summation and the statistics on it (`reduce`, `stats`), `power` (`umath`), numbers and float arrays as text (`text`), and `linalg.lstsq`, `solve`, `svd` (values), `cond` with the reference BLAS and LAPACK 3.11.0 (`linalg`) | `tests/fixtures/*.tsv` and `*.txt`, each from NumPy itself by the `*_gen.py` beside it |
 | `crates/scipy` (`fast_scipy`) | `scipy.stats` of scipy 1.15.0: `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf`, `t.sf` (for LDSC), through cephes and cdflib | `tests/fixtures/stats_*.tsv`, from scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
+| `crates/pandas` (`fast_pandas`) | pandas 2.3.3: `read_csv` and `to_csv` (`io`), statistics of series and frames (`stats`), the text of frames and series (`display`) | `tests/fixtures/io_*`, `stats_key.tsv`, `display_key.txt`, from pandas itself (`io_gen.py`, `stats_gen.py`, `display_gen.py`) |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
 
