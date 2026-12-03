@@ -4,10 +4,10 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.4.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.5.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
-coloc_fast). No tool uses the library yet; mr_fast moves first. The plan
+coloc_fast). mr_fast is built on it; susie_fast and cojo_fast move next. The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
@@ -43,7 +43,7 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`) and its loops on the x87 unit (`ld`), x86-64's NaN results (`x86`), data.table's `fread` reading of numbers in two versions (`fread`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`); `tests/fixtures/fread_double.tsv`, from data.table 1.14.10 and 1.18.6.1 (`validation/fread/make_key.R`) |
-| `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `lgamma` as built for x86-64 with FMA | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`) |
+| `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos`, `lgamma` as built for x86-64 with FMA | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`) |
 | `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
 | `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
@@ -58,7 +58,7 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
 * A routine that follows another version of its original gets its own function beside the
   first, named by the version (`fread::Version`), with its own key.
 * Nothing calls the platform's maths library: not `f64::exp`, `ln`, `ln_1p`, `exp_m1`,
-  `powf`, `sin`, `cos`, `log2` or any other function of `f64` that is not exact (`sqrt`,
+  `powf`, `sin`, `cos`, `acos`, `log2` or any other function of `f64` that is not exact (`sqrt`,
   `abs`, `floor` and the like are). Use `fast_libm` (`use fast_libm::Glibc;` gives
   `x.glibc_exp()` and so on), and port a missing function there with its key. Where NA and
   NaN can meet in double arithmetic, use `fast_base::x86`.

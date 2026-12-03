@@ -69,6 +69,9 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   of Arm).
 * `crates/libm/src/sin.rs` and `sin_tables.rs`: `sysdeps/ieee754/dbl-64/s_sin.c`, `usncs.h`,
   `sincostab.c`, `branred.c`, `branred.h` (the IBM Accurate Mathematical Library).
+* `crates/libm/src/acos.rs` and `asin_tables.rs`: `sysdeps/ieee754/dbl-64/e_asin.c`,
+  `uasncs.h`, `asincos.tbl`, `root.tbl`, `powtwo.tbl` (the IBM Accurate Mathematical Library),
+  and the wrapper `math/w_acos_compat.c`.
 * `crates/libm/src/log1p.rs`, `expm1.rs`, `lgamma.rs`, `log10.rs`: `sysdeps/ieee754/dbl-64/s_log1p.c`,
   `s_expm1.c`, `e_lgamma_r.c`, `e_log10.c`, which come from Sun's fdlibm and carry its notice:
 

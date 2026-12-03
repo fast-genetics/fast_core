@@ -3,7 +3,8 @@
 //! The maths functions that R's results rest on, as glibc 2.39 computes them on x86-64 with
 //! FMA (the variants glibc chooses on a processor with FMA and AVX2, and the code it runs on
 //! Linux arm64), written in Rust so that every platform gives the same bits: `exp`, `log`,
-//! `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, and `lgamma` of non-negative arguments.
+//! `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos`, and `lgamma` of non-negative
+//! arguments.
 //!
 //! Each follows glibc's C source operation for operation. Where GCC fused a product into an
 //! addition when it built the FMA variant (glibc is compiled with -ffp-contract=fast), the
@@ -17,6 +18,8 @@
 //! `examples/against_system.rs` compares with the machine's glibc on any number of inputs.
 //!
 //! Error reporting (errno, floating-point exceptions) is not reproduced: only the values.
+mod acos;
+mod asin_tables;
 mod exp;
 mod expm1;
 mod lgamma;
@@ -74,6 +77,8 @@ public!(/// The sine.
     sin = sin::sin; (x));
 public!(/// The cosine.
     cos = sin::cos; (x));
+public!(/// The arc cosine.
+    acos = acos::acos; (x));
 public!(/// log|Γ(x)| for x >= 0, for |x| < 2^-70, and for ±inf and NaN.
     ///
     /// # Panics
@@ -111,6 +116,7 @@ pub trait Glibc {
     fn glibc_exp_m1(self) -> f64;
     fn glibc_sin(self) -> f64;
     fn glibc_cos(self) -> f64;
+    fn glibc_acos(self) -> f64;
 }
 impl Glibc for f64 {
     #[inline(always)] fn glibc_exp(self) -> f64 { exp(self) }
@@ -122,12 +128,14 @@ impl Glibc for f64 {
     #[inline(always)] fn glibc_exp_m1(self) -> f64 { expm1(self) }
     #[inline(always)] fn glibc_sin(self) -> f64 { sin(self) }
     #[inline(always)] fn glibc_cos(self) -> f64 { cos(self) }
+    #[inline(always)] fn glibc_acos(self) -> f64 { acos(self) }
 }
 
 /// The portable paths themselves, without the FMA copy, for the tests (a processor without FMA
 /// runs these).
 #[doc(hidden)]
 pub mod portable {
+    pub use crate::acos::acos;
     pub use crate::exp::exp;
     pub use crate::expm1::expm1;
     pub use crate::lgamma::lgamma;

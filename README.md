@@ -16,7 +16,7 @@ which order, and how each tool moves onto it is in
 | Crate | Directory | Holds | Answer key (bundled) |
 |---|---|---|---|
 | `fast_base` | `crates/base` | values as R holds them (with its NA), their text form with every bit, tab-separated tables, the answer-key harness (`golden`), 80-bit arithmetic in integers (`f80`) and its loops over a vector on the x87 unit where there is one (`ld`), the NaN results of x86-64 on every processor (`x86`), data.table's `fread` reading of a decimal number in versions 1.14.10 and 1.18.6.1 (`fread`) | `f80`: 3,000 cases of 7 operations computed by the x87 unit (`validation/f80/gen.c`); `ld`: the x87 loops against `f80` on 300,000 vectors; `fread`: 8,300 numbers read by both versions of data.table (`validation/fread/make_key.R`) |
-| `fast_libm` | `crates/libm` | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos` and `lgamma` (x >= 0), as built for x86-64 with FMA, which is what R calls on the pinned platform | 41,431 results of glibc 2.39 on x86-64 with FMA (`validation/libm/gen.c`) |
+| `fast_libm` | `crates/libm` | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos` and `lgamma` (x >= 0), as built for x86-64 with FMA, which is what R calls on the pinned platform | 44,609 results of glibc 2.39 on x86-64 with FMA (`validation/libm/gen.c`) |
 | `fast_rlib` | `crates/rlib` | R 4.3.3's generator (`set.seed`, `.Random.seed` in and out, `runif`, `rnorm`, `sample`), and of `src/nmath` the normal, t, chi-square, F, beta, gamma, binomial and Poisson functions, `gamma`, `lgamma`, `beta`, `lbeta`, R's `^`, `binom.test`, `psych::r.test` | R 4.3.3 (`tests/fixtures/make_*.R`) |
 | `fast_rstats` | `crates/rstats` | `sum`, `prod`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead and Brent), `optimize`; `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations; and what R does with text on the way to a result (`text`): `order()` of names as ICU orders them, `as.character()` and `format()` of doubles, the rows of `merge()` and their order | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`; for `text`: 11,779 names, 41,842 numbers in three formats, 60 merges) |
 | `fast_tabix` | `crates/tabix` | windows of a bgzip-compressed, tabix-indexed table: the lines `tabix` prints; a truncated table, an index of another table and a damaged block are errors | 4,000 windows of two tables as htslib 1.19 prints them (`validation/tabix/make_key.py`) |
@@ -49,7 +49,7 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
 
 ```toml
 [dependencies]
-fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.1.0" }
+fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.5.0" }
 ```
 
 Pin a tag, never a branch, and commit `Cargo.lock`: a release of a tool is then reproducible.
@@ -70,11 +70,12 @@ and arm64, macOS on Apple silicon and Windows x86-64: all must give every bit. T
 would otherwise differ between them, and both are reproduced here:
 
 * **The C maths library.** R's distribution functions and `density` call `exp`, `log`, `pow`,
-  `log1p`, `expm1`, `sin`, `cos` and `lgamma`, which macOS and Windows compute differently
+  `log1p`, `expm1`, `sin`, `cos` and `lgamma` (and PLINK calls `acos`), which macOS and Windows compute differently
   from glibc in the last bits. `fast_libm` is glibc 2.39's code in Rust, operation for
   operation, with the multiply-adds that GCC fused when it built glibc's FMA variants (read
   from the disassembly of Ubuntu 24.04's libm). It was compared with glibc on 9 billion
-  inputs on the FMA path and 9 billion on the portable path, without a difference. On x86-64
+  inputs on the FMA path and 9 billion on the portable path, without a difference (`acos`,
+  added later, on 3 billion on each). On x86-64
   it chooses at run time between a copy built with the FMA instruction and the portable path
   (where `f64::mul_add` calls the C library's `fma`); both give the same bits, and the copy
   with FMA is as fast as glibc.
