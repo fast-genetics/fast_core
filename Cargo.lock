@@ -34,6 +34,9 @@ version = "0.4.0"
 [[package]]
 name = "fast_numpy"
 version = "0.4.0"
+dependencies = [
+ "fast_libm",
+]
 
 [[package]]
 name = "fast_pandas"
