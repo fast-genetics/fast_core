@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink", "crates/tabix"]
+members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink", "crates/tabix", "crates/numpy"]
 
 [workspace.package]
 version = "0.4.0"
