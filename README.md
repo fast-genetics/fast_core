@@ -20,6 +20,8 @@ which order, and how each tool moves onto it is in
 | `fast_rlib` | `crates/rlib` | R 4.3.3's generator (`set.seed`, `.Random.seed` in and out, `runif`, `rnorm`, `sample`), and of `src/nmath` the normal, t, chi-square, F, beta, gamma, binomial and Poisson functions, `gamma`, `lgamma`, `beta`, `lbeta`, R's `^`, `binom.test`, `psych::r.test` | R 4.3.3 (`tests/fixtures/make_*.R`) |
 | `fast_rstats` | `crates/rstats` | `sum`, `prod`, `mean`, `var`, `sd`, `cov`, `cor`, `median`, `mad`, `quantile`, `sort`, `order`, `cumsum`, `density` with its FFT, `approx`, `lm` and `summary.lm` (LINPACK `dqrdc2`), `optim` (Nelder-Mead and Brent), `optimize`; `%*%`, `crossprod`, `solve`, `eigen` of 1 x 1, through the reference BLAS and LAPACK in their order of operations; and what R does with text on the way to a result (`text`): `order()` of names as ICU orders them, `as.character()` and `format()` of doubles, the rows of `merge()` and their order | R 4.3.3 with the reference BLAS and LAPACK (`tests/fixtures/*_gen*.R`; for `text`: 11,779 names, 41,842 numbers in three formats, 60 merges) |
 | `fast_tabix` | `crates/tabix` | windows of a bgzip-compressed, tabix-indexed table: the lines `tabix` prints; a truncated table, an index of another table and a damaged block are errors | 4,000 windows of two tables as htslib 1.19 prints them (`validation/tabix/make_key.py`) |
+| `fast_plink2` | `crates/plink2` | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset (founders, autosomes); AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0`: no, some and very many missing calls, variants without a call, non-founders (`validation/plink2/make_key.sh`) |
+| `fast_dcdflib` | `crates/dcdflib` | the upper tail of the chi-square distribution with one degree of freedom as GCTA 1.95.4 computes it (DCDFLIB's `cdfchi`), with glibc's `exp` | 24,826 results of GCTA's own copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
 | `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 filesets of every kind as PLINK 1.9 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`); and the plain loader against the fast one (`tests/panel.rs`) |
 
 Each crate's tests compare every bit of every number with the stored output of the original
@@ -28,7 +30,9 @@ NA apart from NaN). Every number in the fixtures is written with all its bits.
 
 The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) at commit
 `15666e7`, where they were written and validated; `fast_tabix` and the x87 loops of `ld` from
-[susie_fast](https://github.com/fast-genetics/susie_fast) (commit `824f2cb`).
+[susie_fast](https://github.com/fast-genetics/susie_fast) (commit `824f2cb`); `fast_plink2` from
+susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
+[cojo_fast](https://github.com/fast-genetics/cojo_fast)'s `src/stat.rs` (commit `8cd1cd7`).
 
 ## Pinned originals
 
@@ -41,6 +45,10 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
 * data.table 1.14.10 (the Ubuntu 24.04 package `r-cran-data.table`) and 1.18.6.1 (built from
   CRAN's source), each with Ubuntu 24.04's GCC 13.
 * htslib 1.19 (the Ubuntu 24.04 package `tabix`).
+* plink2 2.0.0-b.1.4 (the bioconda build `plink2=2.0.0b1.post4=hea6131b_0`, x86-64), for
+  `fast_plink2`; it is not in the container, `validation/plink2/make_key.sh` takes its path.
+* DCDFLIB as GCTA carries it (`main/dcdflib.cpp` of GCTA's source at commit `c6bbbee`, the same
+  file as in release 1.95.4), built as GCTA's release is (`g++ -O3`, no `-march`) with GCC 13.
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
 `container/original/Dockerfile` describes this installation.
@@ -49,7 +57,7 @@ The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) a
 
 ```toml
 [dependencies]
-fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.5.0" }
+fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.6.0" }
 ```
 
 Pin a tag, never a branch, and commit `Cargo.lock`: a release of a tool is then reproducible.

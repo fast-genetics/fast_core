@@ -4,10 +4,11 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.5.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.6.0` released.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
-coloc_fast). mr_fast is built on it; susie_fast and cojo_fast move next. The plan
+coloc_fast); `plink2` (susie_fast's LD matrix) and `dcdflib` (cojo_fast's p-value). mr_fast
+is built on it; susie_fast and cojo_fast move with this release. The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
@@ -47,6 +48,8 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
 | `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
+| `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
+| `crates/dcdflib` (`fast_dcdflib`) | the chi-square tail with one degree of freedom, as GCTA calls DCDFLIB | `tests/pchisq1_fixture.tsv`, from GCTA's copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
 | `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
