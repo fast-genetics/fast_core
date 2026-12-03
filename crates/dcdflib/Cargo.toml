@@ -1,0 +1,11 @@
+[package]
+name = "fast_dcdflib"
+description = "fast_core: DCDFLIB's chi-square tail with one degree of freedom, as GCTA calls it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }

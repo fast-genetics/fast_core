@@ -1,0 +1,11 @@
+[package]
+name = "fast_plink2"
+description = "fast_core: the LD matrix of plink2 --r-unphased and its --maf filter, from PLINK 1 genotype rows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rayon = "1"

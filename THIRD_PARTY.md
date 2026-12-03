@@ -121,6 +121,18 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `scipy/special/_cdflib_wrappers.pxd`.
 * numpy 2.4.3 (BSD-3-Clause) only through what `norm.pdf` computes with it.
 
+* `crates/plink2`: susie_fast's `src/panel.rs` and the two bit-counting loops of its
+  `src/simd.rs` (commit 7eed6d0). The arithmetic of the correlation follows plink2's
+  `ComputeR2` and `VcorMatrixThread` (plink2 is GPL-3.0-or-later, Christopher Chang); the
+  filesets and matrices of its key were made by plink2 2.0.0-b.1.4.
+* `crates/dcdflib`: cojo_fast's `src/stat.rs` (commit 8cd1cd7).
+
+## DCDFLIB (public domain; Barry Brown, James Lovato, Kathy Russell, University of Texas)
+
+* `crates/dcdflib/src/lib.rs`: `cumchi`, `cumgam`, `gratio`, `erf1`, `erfc1` and `exparg` of
+  `dcdflib.cpp` as GCTA 1.95.4 carries it, for the one call GCTA makes (`cdfchi` with one
+  degree of freedom). The key was computed by that file.
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
