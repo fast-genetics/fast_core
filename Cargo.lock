@@ -25,19 +25,19 @@ dependencies = [
 
 [[package]]
 name = "fast_base"
-version = "0.4.0"
+version = "0.5.0"
 
 [[package]]
 name = "fast_libm"
-version = "0.4.0"
+version = "0.5.0"
 
 [[package]]
 name = "fast_plink"
-version = "0.4.0"
+version = "0.5.0"
 
 [[package]]
 name = "fast_rlib"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -45,7 +45,7 @@ dependencies = [
 
 [[package]]
 name = "fast_rstats"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -53,7 +53,7 @@ dependencies = [
 
 [[package]]
 name = "fast_tabix"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "flate2",
 ]

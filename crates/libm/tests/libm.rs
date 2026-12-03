@@ -28,10 +28,10 @@ fn check(portable: bool) {
                 let got = match (name, portable) {
                     ("exp", false) => fast_libm::exp(x), ("log", false) => fast_libm::log(x), ("log2", false) => fast_libm::log2(x), ("log10", false) => fast_libm::log10(x),
                     ("log1p", false) => fast_libm::log1p(x), ("expm1", false) => fast_libm::expm1(x), ("sin", false) => fast_libm::sin(x),
-                    ("cos", false) => fast_libm::cos(x), ("lgamma", false) => fast_libm::lgamma(x),
+                    ("cos", false) => fast_libm::cos(x), ("acos", false) => fast_libm::acos(x), ("lgamma", false) => fast_libm::lgamma(x),
                     ("exp", true) => p::exp(x), ("log", true) => p::log(x), ("log2", true) => p::log2(x), ("log10", true) => p::log10(x),
                     ("log1p", true) => p::log1p(x), ("expm1", true) => p::expm1(x), ("sin", true) => p::sin(x),
-                    ("cos", true) => p::cos(x), ("lgamma", true) => p::lgamma(x), _ => panic!("{name}"),
+                    ("cos", true) => p::cos(x), ("acos", true) => p::acos(x), ("lgamma", true) => p::lgamma(x), _ => panic!("{name}"),
                 };
                 (got, h(f[2]))
             }
@@ -42,6 +42,6 @@ fn check(portable: bool) {
             if bad <= 10 { eprintln!("{line}: port {:016x}", got.to_bits()); }
         }
     }
-    assert_eq!(n, 41431);
+    assert_eq!(n, 44609);
     assert_eq!(bad, 0, "{bad} of {n} results differ");
 }

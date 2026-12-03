@@ -19,6 +19,7 @@ mod sys {
         pub fn expm1(x: f64) -> f64;
         pub fn sin(x: f64) -> f64;
         pub fn cos(x: f64) -> f64;
+        pub fn acos(x: f64) -> f64;
         pub fn lgamma(x: f64) -> f64;
     }
 }
@@ -52,6 +53,7 @@ fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
         "log1p" => &[(-1.0, 4.0), (-1e-3, 1e-3), (-1e-9, 1e-9), (0.0, 1e20)],
         "expm1" => &[(-40.0, 710.0), (-1.0, 1.0), (-1e-3, 1e-3), (-1e-9, 1e-9)],
         "sin" | "cos" => &[(-10.0, 10.0), (-1.0, 1.0), (-1e5, 1e5), (-1e22, 1e22), (-1e-6, 1e-6)],
+        "acos" => &[(-1.0, 1.0), (-1.0, 1.0), (-0.125, 0.125), (0.96875, 1.0), (-1.0, -0.96875), (-1e-15, 1e-15), (-2.0, 2.0)],
         "lgamma" => &[(0.0, 1e-300), (0.0, 3.0), (0.0, 10.0), (8.0, 1e6), (0.0, 1e20)],
         "pow" => &[(0.0, 4.0), (-4.0, 4.0), (0.99, 1.01), (0.0, 1e-300), (0.0, 1e300)],
         _ => panic!("unknown function {name}"),
@@ -65,7 +67,7 @@ fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
             use fast_libm::portable as p;
             match name {
                 "exp" => p::exp(x), "log" => p::log(x), "log2" => p::log2(x), "log10" => p::log10(x), "pow" => p::pow(x, y), "log1p" => p::log1p(x),
-                "expm1" => p::expm1(x), "sin" => p::sin(x), "cos" => p::cos(x),
+                "expm1" => p::expm1(x), "sin" => p::sin(x), "cos" => p::cos(x), "acos" => p::acos(x),
                 "lgamma" => p::lgamma(if x < 0.0 && x.abs() >= f64::from_bits(0x3b90_0000_0000_0000) { -x } else { x }),
                 _ => unreachable!(),
             }
@@ -81,6 +83,7 @@ fn run(name: &str, n: u64, rng: &mut Rng, portable: bool) -> u64 {
                 "expm1" => (fast_libm::expm1(x), sys::expm1(x)),
                 "sin" => (fast_libm::sin(x), sys::sin(x)),
                 "cos" => (fast_libm::cos(x), sys::cos(x)),
+                "acos" => (fast_libm::acos(x), sys::acos(x)),
                 "lgamma" => { let x = if x < 0.0 && x.abs() >= f64::from_bits(0x3b90_0000_0000_0000) { -x } else { x }; (fast_libm::lgamma(x), sys::lgamma(x)) }
                 _ => unreachable!(),
             }
@@ -122,7 +125,7 @@ fn main() {
     let name = a.get(1).map(|s| s.as_str()).unwrap_or("all");
     let n = (a.get(2).and_then(|s| s.parse::<f64>().ok()).unwrap_or(1.0) * 1e6) as u64;
     let mut rng = Rng(a.get(3).and_then(|s| s.parse().ok()).unwrap_or(0x9e37_79b9_7f4a_7c15));
-    let names: Vec<&str> = if name == "all" { vec!["exp", "log", "log2", "log10", "pow", "log1p", "expm1", "sin", "cos", "lgamma"] } else { vec![name] };
+    let names: Vec<&str> = if name == "all" { vec!["exp", "log", "log2", "log10", "pow", "log1p", "expm1", "sin", "cos", "acos", "lgamma"] } else { vec![name] };
     let portable = a.get(4).map(|s| s == "portable").unwrap_or(false);
     if portable { println!("the portable path (as on a processor without FMA)"); }
     let bad: u64 = names.iter().map(|f| run(f, n, &mut rng, portable)).sum();

@@ -105,5 +105,31 @@ int main(int argc, char **argv) {
       printf("log10\t%016llx\t%016llx\n", (unsigned long long)bits(x), (unsigned long long)bits(log10(x)));
     }
   }
+  /* acos, added in 0.5.0 after everything else so that the lines above stay as they were: the
+     special values, the boundaries between its code paths with their neighbours, then n values */
+  {
+    const double lo[3] = {-1, -0.125, 0.96875}, hi[3] = {1, 0.125, 1};
+    const uint64_t edge[] = {
+      0x3c88000000000000ULL, 0x3fc0000000000000ULL, 0x3fd0000000000000ULL, 0x3fe0000000000000ULL,
+      0x3fe8000000000000ULL, 0x3fed800000000000ULL, 0x3fee800000000000ULL, 0x3fef000000000000ULL,
+      0x3ff0000000000000ULL,
+    };
+    for (size_t i = 0; i < ns; i++)
+      for (int sign = 0; sign < 2; sign++) {
+        double y = sign ? -from(special[i]) : from(special[i]);
+        printf("acos\t%016llx\t%016llx\n", (unsigned long long)bits(y), (unsigned long long)bits(acos(y)));
+      }
+    for (size_t i = 0; i < sizeof edge / sizeof edge[0]; i++)
+      for (int d = -2; d <= 2; d++)
+        for (int sign = 0; sign < 2; sign++) {
+          uint64_t b = (edge[i] + (uint64_t)(int64_t)d) | ((uint64_t)sign << 63);
+          printf("acos\t%016llx\t%016llx\n", (unsigned long long)b, (unsigned long long)bits(acos(from(b))));
+        }
+    for (int i = 0; i < n; i++) {
+      double x = draw(lo, hi);
+      if (rnd() % 2) x = -x;
+      printf("acos\t%016llx\t%016llx\n", (unsigned long long)bits(x), (unsigned long long)bits(acos(x)));
+    }
+  }
   return 0;
 }
