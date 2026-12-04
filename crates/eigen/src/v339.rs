@@ -1,0 +1,350 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE and THIRD_PARTY.md.
+//! Eigen 3.3.9 with SSE2 and no FMA (`Eigen/src/Core/Redux.h`, `Visitor.h`,
+//! `arch/SSE/MathFunctions.h`, `arch/SSE/PacketMath.h`). A packet is two doubles.
+//!
+//! Which function an expression of the original needs:
+//!
+//! | Eigen | here |
+//! |---|---|
+//! | `v.sum()`, `a.dot(b)`, `v.prod()`, `v.maxCoeff()` of contiguous vectors (`VectorXd`, `ArrayXd`, a column) | [`sum`], [`dot`], [`prod`], [`max_coeff`] |
+//! | the same of a row of a column-major matrix, of a diagonal, or of any expression without packet access | [`sum_seq`], [`dot_seq`], [`prod_seq`], [`max_coeff_seq`] |
+//! | `v.maxCoeff(&index)` (a visitor: one coefficient at a time) | [`max_coeff_index`] |
+//! | `dst = x.array().exp()` into a contiguous array | [`exp_assign`] |
+//! | `x.array().exp().sum()` | [`exp_sum`] |
+
+/// `_mm_min_pd(a, b)` per lane: the second operand unless the first is smaller (so a NaN in
+/// either place gives the second).
+#[inline(always)] fn pmin(a: f64, b: f64) -> f64 { if a < b { a } else { b } }
+/// `_mm_max_pd(a, b)` per lane.
+#[inline(always)] fn pmax(a: f64, b: f64) -> f64 { if a > b { a } else { b } }
+/// `std::max(a, b)`.
+#[inline(always)] fn std_max(a: f64, b: f64) -> f64 { if a < b { b } else { a } }
+
+/// The reduction of a contiguous vector whose coefficient `i` is `at(i)`: two running packets
+/// over the first `size / 2 * 2` coefficients, then the remaining one
+/// (`redux_impl<Func, Derived, LinearVectorizedTraversal, NoUnrolling>`). `pk` combines two
+/// lanes as the packet operation does, `sc` two scalars as the functor does, and `fold` the
+/// two lanes of the last packet (`predux`).
+#[inline(always)]
+fn redux(size: usize, at: impl Fn(usize) -> f64, pk: impl Fn(f64, f64) -> f64, fold: impl Fn(f64, f64) -> f64, sc: impl Fn(f64, f64) -> f64) -> f64 {
+    assert!(size > 0, "you are using an empty matrix");
+    let aligned2 = size / 4 * 4;
+    let aligned = size / 2 * 2;
+    if aligned == 0 { return at(0); }
+    let mut p0 = [at(0), at(1)];
+    if aligned > 2 {
+        let mut p1 = [at(2), at(3)];
+        let mut i = 4;
+        while i < aligned2 {
+            p0 = [pk(p0[0], at(i)), pk(p0[1], at(i + 1))];
+            p1 = [pk(p1[0], at(i + 2)), pk(p1[1], at(i + 3))];
+            i += 4;
+        }
+        p0 = [pk(p0[0], p1[0]), pk(p0[1], p1[1])];
+        if aligned > aligned2 { p0 = [pk(p0[0], at(aligned2)), pk(p0[1], at(aligned2 + 1))]; }
+    }
+    let mut res = fold(p0[0], p0[1]);
+    for i in aligned..size { res = sc(res, at(i)); }
+    res
+}
+/// The reduction of an expression without packet access: one coefficient after the other
+/// (`redux_impl<Func, Derived, DefaultTraversal, NoUnrolling>`).
+#[inline(always)]
+fn redux_seq(size: usize, at: impl Fn(usize) -> f64, sc: impl Fn(f64, f64) -> f64) -> f64 {
+    assert!(size > 0, "you are using an empty matrix");
+    let mut res = at(0);
+    for i in 1..size { res = sc(res, at(i)); }
+    res
+}
+
+/// `v.sum()` of a contiguous vector. An empty vector gives 0, as Eigen's `sum()` does.
+pub fn sum(v: &[f64]) -> f64 { if v.is_empty() { 0.0 } else { redux(v.len(), |i| v[i], |a, b| a + b, |a, b| a + b, |a, b| a + b) } }
+/// `a.dot(b)` of two contiguous vectors.
+pub fn dot(a: &[f64], b: &[f64]) -> f64 { assert_eq!(a.len(), b.len()); if a.is_empty() { 0.0 } else { redux(a.len(), |i| a[i] * b[i], |x, y| x + y, |x, y| x + y, |x, y| x + y) } }
+/// `v.prod()` of a contiguous vector. An empty vector gives 1.
+pub fn prod(v: &[f64]) -> f64 { if v.is_empty() { 1.0 } else { redux(v.len(), |i| v[i], |a, b| a * b, |a, b| a * b, |a, b| a * b) } }
+/// `v.maxCoeff()` of a contiguous vector (not empty).
+pub fn max_coeff(v: &[f64]) -> f64 { redux(v.len(), |i| v[i], pmax, pmax, std_max) }
+/// `x.array().exp().sum()` of a contiguous vector: Eigen's packet `exp` for the pairs, the C
+/// library's for a last single coefficient.
+pub fn exp_sum(v: &[f64]) -> f64 {
+    if v.is_empty() { return 0.0; }
+    let aligned = v.len() / 2 * 2;
+    redux(v.len(), |i| if i < aligned { pexp(v[i]) } else { fast_libm::exp(v[i]) }, |a, b| a + b, |a, b| a + b, |a, b| a + b)
+}
+
+pub fn sum_seq(n: usize, at: impl Fn(usize) -> f64) -> f64 { if n == 0 { 0.0 } else { redux_seq(n, at, |a, b| a + b) } }
+pub fn dot_seq(n: usize, a: impl Fn(usize) -> f64, b: impl Fn(usize) -> f64) -> f64 { if n == 0 { 0.0 } else { redux_seq(n, |i| a(i) * b(i), |x, y| x + y) } }
+pub fn prod_seq(n: usize, at: impl Fn(usize) -> f64) -> f64 { if n == 0 { 1.0 } else { redux_seq(n, at, |a, b| a * b) } }
+pub fn max_coeff_seq(n: usize, at: impl Fn(usize) -> f64) -> f64 { redux_seq(n, at, std_max) }
+
+/// `v.maxCoeff(&index)`: the value and the place of the first largest coefficient. A NaN in
+/// the first place stays (nothing compares greater than it); a NaN elsewhere is passed over.
+pub fn max_coeff_index(v: &[f64]) -> (f64, usize) {
+    assert!(!v.is_empty(), "you are using an empty matrix");
+    let (mut res, mut at) = (v[0], 0);
+    for (i, &x) in v.iter().enumerate().skip(1) { if x > res { res = x; at = i; } }
+    (res, at)
+}
+
+/// `dst = x.array().exp()` for contiguous `dst`: packets for the first `n / 2 * 2`
+/// coefficients, the C library's `exp` for a last one.
+pub fn exp_assign(x: &[f64], dst: &mut [f64]) {
+    assert_eq!(x.len(), dst.len());
+    let aligned = x.len() / 2 * 2;
+    for i in 0..aligned { dst[i] = pexp(x[i]); }
+    if aligned < x.len() { dst[aligned] = fast_libm::exp(x[aligned]); }
+}
+
+/// One lane of `pexp<Packet2d>` (the exponential of Cephes, as Eigen's SSE code computes it).
+pub fn pexp(x0: f64) -> f64 {
+    const EXP_HI: f64 = 709.437;
+    const EXP_LO: f64 = -709.436139303;
+    const LOG2EF: f64 = 1.4426950408889634073599;
+    const P0: f64 = 1.26177193074810590878e-4;
+    const P1: f64 = 3.02994407707441961300e-2;
+    const P2: f64 = 9.99999999999999999910e-1;
+    const Q0: f64 = 3.00198505138664455042e-6;
+    const Q1: f64 = 2.52448340349684104192e-3;
+    const Q2: f64 = 2.27265548208155028766e-1;
+    const Q3: f64 = 2.00000000000000000009e0;
+    const C1: f64 = 0.693145751953125;
+    const C2: f64 = 1.42860682030941723212e-6;
+    let mut x = pmax(pmin(x0, EXP_HI), EXP_LO);
+    let fx = LOG2EF * x + 0.5;
+    // _mm_cvttpd_epi32, back to double, and one less where that is above: the floor
+    let t = (fx as i32) as f64;
+    let fx = t - if t > fx { 1.0 } else { 0.0 };
+    let tmp = fx * C1;
+    let z = fx * C2;
+    x -= tmp;
+    x -= z;
+    let x2 = x * x;
+    let mut px = P0;
+    px = px * x2 + P1;
+    px = px * x2 + P2;
+    px *= x;
+    let mut qx = Q0;
+    qx = qx * x2 + Q1;
+    qx = qx * x2 + Q2;
+    qx = qx * x2 + Q3;
+    x = px / (qx - px);
+    x = 2.0 * x + 1.0;
+    // 2^n from its bits; n is in -1023..=1024, so the two ends are 0 and infinity
+    let n = fx as i32;
+    let pow = f64::from_bits((((n + 1023) as u32 as u64) << 20) << 32);
+    pmax(x * pow, x0)
+}
+
+// ---------------------------------------------------------------------------------------------
+// Dense matrices: products, the Cholesky factorisation, triangular solves
+// (`Eigen/src/Core/ProductEvaluators.h`, `products/GeneralMatrixMatrix.h`,
+// `products/GeneralBlockPanelKernel.h`, `products/GeneralMatrixVector.h`,
+// `products/TriangularSolverMatrix.h`, `Cholesky/LLT.h`).
+//
+// Eigen aligns the memory of a matrix to 16 bytes, and several kernels treat the coefficients
+// before and after an aligned boundary differently from those between, so the address of a
+// coefficient matters: here it is its index in the matrix's storage, even or odd.
+
+/// A matrix of doubles, one column after the other (`MatrixXd`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Mat { pub r: usize, pub c: usize, pub d: Vec<f64> }
+impl Mat {
+    pub fn new(r: usize, c: usize, d: Vec<f64>) -> Mat { assert_eq!(d.len(), r * c); Mat { r, c, d } }
+    pub fn zeros(r: usize, c: usize) -> Mat { Mat { r, c, d: vec![0.0; r * c] } }
+    pub fn identity(n: usize) -> Mat { let mut m = Mat::zeros(n, n); for i in 0..n { m.d[i * n + i] = 1.0; } m }
+    #[inline(always)] pub fn at(&self, i: usize, j: usize) -> f64 { self.d[j * self.r + i] }
+    #[inline(always)] pub fn set(&mut self, i: usize, j: usize, v: f64) { self.d[j * self.r + i] = v; }
+    pub fn col(&self, j: usize) -> &[f64] { &self.d[j * self.r..(j + 1) * self.r] }
+}
+
+/// `first_default_aligned(pointer, size)`: how many doubles come before the first 16-byte
+/// boundary, for a pointer whose index in an aligned buffer has the parity given.
+#[inline(always)] fn first_aligned(parity: usize, size: usize) -> usize { (parity & 1).min(size) }
+
+/// `A * B` of two plain matrices (`MatrixXd`), as Eigen evaluates the product: coefficient by
+/// coefficient when `B.rows() + A.rows() + B.cols() < 20`, by the blocked kernel otherwise.
+pub fn mat_mul(a: &Mat, b: &Mat) -> Mat { scaled_mat_mul(1.0, a, b, false) }
+/// `(s * A) * B`, where Eigen takes the factor out of the product.
+pub fn scaled_mat_mul(s: f64, a: &Mat, b: &Mat, scaled: bool) -> Mat {
+    assert_eq!(a.c, b.r);
+    let (n, k, m) = (a.r, a.c, b.c);
+    let mut c = Mat::zeros(n, m);
+    if b.r + n + m < 20 && b.r > 0 {
+        // `dst = A.lazyProduct(B)`, assigned by slices: in each column the coefficients from the
+        // first aligned one are computed as packets, which start from zero; the others as the
+        // sum of a row times a column, which starts from the first product
+        let step = (2 - n % 2) & 1;
+        let mut start = 0usize;
+        for j in 0..m {
+            let end = start + ((n - start) & !1);
+            for i in 0..n {
+                let v = if i >= start && i < end {
+                    let mut res = 0.0;
+                    for t in 0..k { res = a.at(i, t) * b.at(t, j) + res; }
+                    res
+                } else if k == 0 { 0.0 } else {
+                    let mut res = a.at(i, 0) * b.at(0, j);
+                    for t in 1..k { res += a.at(i, t) * b.at(t, j); }
+                    res
+                };
+                c.set(i, j, if scaled { s * v } else { v });
+            }
+            start = ((start + step) % 2).min(n);
+        }
+    } else if n > 0 && k > 0 && m > 0 {
+        // the blocked kernel: each coefficient is a sum over the inner index from zero, then
+        // `sum * alpha + 0`
+        let alpha = if scaled { s } else { 1.0 };
+        for j in 0..m { for i in 0..n {
+            let mut acc = 0.0;
+            for t in 0..k { acc = a.at(i, t) * b.at(t, j) + acc; }
+            c.set(i, j, acc * alpha + 0.0);
+        } }
+    }
+    c
+}
+/// `A.transpose() * B` of two plain matrices.
+pub fn tmat_mul(a: &Mat, b: &Mat) -> Mat {
+    assert_eq!(a.r, b.r);
+    let (n, k, m) = (a.c, a.r, b.c);
+    let mut c = Mat::zeros(n, m);
+    if b.r + n + m < 20 && b.r > 0 {
+        // no packets for the product itself; each coefficient is `row.dot(column)` of two
+        // contiguous vectors, which is reduced in packets
+        for j in 0..m { for i in 0..n { c.set(i, j, dot(a.col(i), b.col(j))); } }
+    } else if n > 0 && k > 0 && m > 0 {
+        for j in 0..m { for i in 0..n {
+            let mut acc = 0.0;
+            for t in 0..k { acc = a.at(t, i) * b.at(t, j) + acc; }
+            c.set(i, j, acc + 0.0);
+        } }
+    }
+    c
+}
+/// `(z * S) * z.transpose()` for a row `z` of a matrix with several rows and a plain matrix `S`:
+/// the row times the matrix by the row-major matrix-vector kernel, then a sum of products.
+pub fn row_quad(z: &[f64], s: &Mat) -> f64 {
+    let n = z.len();
+    assert!(s.r == n && s.c == n);
+    let aligned = n & !1;
+    let mut q = 0.0;
+    for j in 0..n {
+        let col = s.col(j);
+        let mut tmp = 0.0;
+        if aligned > 0 {
+            let (mut p0, mut p1) = (0.0, 0.0);
+            let mut t = 0;
+            while t < aligned { p0 = col[t] * z[t] + p0; p1 = col[t + 1] * z[t + 1] + p1; t += 2; }
+            tmp += p0 + p1;
+        }
+        for t in aligned..n { tmp += col[t] * z[t]; }
+        let v = 0.0 + 1.0 * tmp;
+        q = if j == 0 { v * z[0] } else { q + v * z[j] };
+    }
+    q
+}
+
+/// `general_matrix_vector_product<..., ColMajor, ...>::run`: `res += alpha * A * x` for a
+/// column-major block `A` (`rows` by `cols`, coefficient `(i, j)` given by `lhs`), whose first
+/// coefficient has storage index parity `lhs_parity` and whose columns are `stride` apart, and
+/// a result whose first coefficient has parity `res_parity`.
+#[allow(clippy::too_many_arguments)]
+fn gemv_col(rows: usize, cols: usize, lhs: impl Fn(usize, usize) -> f64, lhs_parity: usize, stride: usize, rhs: impl Fn(usize) -> f64, res: &mut [f64], res_parity: usize, alpha: f64) {
+    let size = rows;
+    let mut aligned_start = first_aligned(res_parity, size);
+    let mut aligned_size = aligned_start + ((size - aligned_start) & !1);
+    let step = (2 - stride % 2) & 1;
+    let lhs_off = first_aligned(lhs_parity, size);
+    let mut skip = 0usize;
+    if lhs_off == size {
+        aligned_size = 0; aligned_start = 0;
+    } else {
+        while skip < 2 && aligned_start != (lhs_off + step * skip) % 2 { skip += 1; }
+        if skip == 2 { skip = 0; } else { skip = skip.min(cols); }
+    }
+    let bound = (cols - skip) / 4 * 4 + skip;
+    let mut i = skip;
+    while i < bound {
+        let t = [alpha * rhs(i), alpha * rhs(i + 1), alpha * rhs(i + 2), alpha * rhs(i + 3)];
+        for j in 0..size {
+            if j >= aligned_start && j < aligned_size {
+                res[j] += (lhs(j, i) * t[0] + lhs(j, i + 1) * t[1]) + (lhs(j, i + 2) * t[2] + lhs(j, i + 3) * t[3]);
+            } else {
+                for (c, tc) in t.iter().enumerate() { res[j] = lhs(j, i + c) * tc + res[j]; }
+            }
+        }
+        i += 4;
+    }
+    let one = |k: usize, res: &mut [f64]| { let t = alpha * rhs(k); for j in 0..size { res[j] += lhs(j, k) * t; } };
+    for k in bound..cols { one(k, res); }
+    for k in 0..skip { one(k, res); }
+}
+
+/// `llt_inplace<double, Lower>::unblocked` on the square block of `size` rows whose first
+/// coefficient is at `(r0, c0)` of the matrix `m` (whose storage is aligned). Returns the
+/// column at which the factorisation stopped, if it did.
+fn llt_unblocked(m: &mut Mat, r0: usize, c0: usize, size: usize) -> Option<usize> {
+    let n = m.r;
+    for k in 0..size {
+        let rs = size - k - 1;
+        let mut x = m.at(r0 + k, c0 + k);
+        if k > 0 { x -= dot_seq(k, |t| m.at(r0 + k, c0 + t), |t| m.at(r0 + k, c0 + t)); }
+        if x <= 0.0 { return Some(k); }
+        x = x.sqrt();
+        m.set(r0 + k, c0 + k, x);
+        if k > 0 && rs > 0 {
+            // A21 -= A20 * A10.adjoint()
+            let row: Vec<f64> = (0..k).map(|t| m.at(r0 + k, c0 + t)).collect();
+            let a20: Vec<f64> = (0..k).flat_map(|t| (0..rs).map(move |i| (i, t))).map(|(i, t)| m.at(r0 + k + 1 + i, c0 + t)).collect();
+            let start = (c0 + k) * n + r0 + k + 1;
+            let lhs_parity = (c0 * n + r0 + k + 1) & 1;
+            let res = &mut m.d[start..start + rs];
+            gemv_col(rs, k, |i, t| a20[t * rs + i], lhs_parity, n, |t| row[t], res, start & 1, -1.0);
+        }
+        if rs > 0 { for i in 0..rs { let v = m.at(r0 + k + 1 + i, c0 + k) / x; m.set(r0 + k + 1 + i, c0 + k, v); } }
+    }
+    None
+}
+/// `LLT<MatrixXd>(a)`: the matrix after the factorisation in place (its lower triangle is L;
+/// where the factorisation stopped, what was there at that point) and whether it succeeded.
+/// Matrices of fewer than 32 rows, which Eigen factorises without blocks; `Err` for larger ones.
+pub fn llt(a: &Mat) -> Result<(Mat, bool), String> {
+    assert_eq!(a.r, a.c);
+    if a.r >= 32 { return Err(format!("the Cholesky factorisation of a matrix of {} rows: Eigen's blocked kernel is not ported (31 rows at most)", a.r)); }
+    let mut m = a.clone();
+    let stopped = llt_unblocked(&mut m, 0, 0, a.r);
+    Ok((m, stopped.is_none()))
+}
+/// `tri.triangularView<Lower>().solve(B)` for plain matrices: the solver with a matrix on the
+/// right (`triangular_solve_matrix<..., OnTheLeft, Lower, ...>`), panels of four rows.
+pub fn solve_lower(tri: &Mat, b: &Mat) -> Mat {
+    let n = tri.r;
+    assert!(tri.c == n && b.r == n);
+    let mut x = b.clone();
+    let cols = b.c;
+    let mut k1 = 0;
+    while k1 < n {
+        let pw = (n - k1).min(4);
+        for k in 0..pw {
+            let i = k1 + k;
+            let rs = pw - k - 1;
+            let a = 1.0 / tri.at(i, i);
+            for j in 0..cols {
+                let bb = x.at(i, j) * a;
+                x.set(i, j, bb);
+                for i3 in 0..rs { let v = x.at(i + 1 + i3, j) - bb * tri.at(i + 1 + i3, i); x.set(i + 1 + i3, j, v); }
+            }
+        }
+        // the rows below the panel: minus the product with the panel, summed from zero
+        for t in k1 + pw..n { for j in 0..cols {
+            let mut acc = 0.0;
+            for k in 0..pw { acc = tri.at(t, k1 + k) * x.at(k1 + k, j) + acc; }
+            let v = acc * -1.0 + x.at(t, j);
+            x.set(t, j, v);
+        } }
+        k1 += 4;
+    }
+    x
+}

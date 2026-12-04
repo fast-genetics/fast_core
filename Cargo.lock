@@ -72,6 +72,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast_eigen"
+version = "0.7.0"
+dependencies = [
+ "fast_libm",
+]
+
+[[package]]
 name = "fast_libm"
 version = "0.7.0"
 

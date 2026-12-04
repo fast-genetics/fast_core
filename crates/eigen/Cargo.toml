@@ -1,0 +1,11 @@
+[package]
+name = "fast_eigen"
+description = "fast_core: Eigen's dense kernels in the order of operations that Eigen 3.3.9 has when compiled for x86-64 with SSE2 and no FMA (as RcppEigen 0.3.3.9.4 is by R's default flags)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }
