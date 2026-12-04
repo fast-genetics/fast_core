@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.7.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.8.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `plink2` (susie_fast's LD matrix) and `dcdflib` (cojo_fast's p-value). mr_fast
@@ -58,6 +58,8 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/numpy` (`fast_numpy`) | NumPy 2.4.3: its order of summation and the statistics on it (`reduce`, `stats`), `power` (`umath`), numbers and float arrays as text (`text`), and `linalg.lstsq`, `solve`, `svd` (values), `cond` with the reference BLAS and LAPACK 3.11.0 (`linalg`) | `tests/fixtures/*.tsv` and `*.txt`, each from NumPy itself by the `*_gen.py` beside it |
 | `crates/scipy` (`fast_scipy`) | `scipy.stats` of scipy 1.15.0: `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf`, `t.sf` (for LDSC), through cephes and cdflib | `tests/fixtures/stats_*.tsv`, from scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
 | `crates/pandas` (`fast_pandas`) | pandas 2.3.3: `read_csv` and `to_csv` (`io`), statistics of series and frames (`stats`), the text of frames and series (`display`) | `tests/fixtures/io_*`, `stats_key.tsv`, `display_key.txt`, from pandas itself (`io_gen.py`, `stats_gen.py`, `display_gen.py`) |
+| `crates/mpfr` (`fast_mpfr`) | numbers of a fixed precision with correct rounding, as MPFR 4.2.1 and Rmpfr give them: sums, products, quotients, `exp`, `log`, comparisons, the conversion to double | `tests/mpfr_fixture.tsv`, from Rmpfr 0.9-5 (`validation/mpfr/make_key.R`) |
+| `crates/eigen` (`fast_eigen`) | Eigen 3.3.9's reductions, vector `exp`, dense products, Cholesky factorisation and triangular solve in their SSE2 order (`v339`); a later Eigen or another build goes beside it under its own name | `tests/redux_fixture.tsv`, `tests/dense_fixture.tsv`, from Eigen itself (`validation/eigen/make_key.sh`) |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
 

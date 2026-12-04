@@ -10,6 +10,7 @@ cxx=$(R CMD config CXX17); std=$(R CMD config CXX17STD); flags=$(R CMD config CX
 Rscript -e 'stopifnot(packageVersion("RcppEigen") == "0.3.3.9.4")'
 for part in redux dense; do
   $cxx $std $flags -DNDEBUG -I"$inc" "$here/$part.cpp" -o "$tmp/$part"
-  "$tmp/$part" > "$out/${part}_fixture.tsv"
+  # the dense kernels: the sizes listed, once each (a size is a line of n * n numbers per matrix)
+  if [ "$part" = dense ]; then "$tmp/$part" 1 2 3 4 5 6 7 8 9 10 13 16 17 31 32 > "$out/${part}_fixture.tsv"; else "$tmp/$part" > "$out/${part}_fixture.tsv"; fi
   echo "$part: $(wc -l < "$out/${part}_fixture.tsv") lines"
 done

@@ -19,9 +19,9 @@ fn bf(s: &Mat, z: &[f64], w: &[f64]) -> Option<(Mat, Mat, Mat, Mat, f64)> {
     for i in 0..n { wd.set(i, i, w[i]); }
     let adj = e::mat_mul(&e::mat_mul(&wd, s), &wd);
     let id = Mat::identity(n);
-    let zl = e::solve_lower(&e::llt(s).ok()?.0, &id);
+    let zl = e::solve_lower(&e::llt(s).ok()?.0, &id).ok()?;
     let sum = Mat::new(n, n, s.d.iter().zip(&adj.d).map(|(a, b)| a + b).collect());
-    let zal = e::solve_lower(&e::llt(&sum).ok()?.0, &id);
+    let zal = e::solve_lower(&e::llt(&sum).ok()?.0, &id).ok()?;
     let c = e::scaled_mat_mul(0.5, &e::tmat_mul(&zal, &zal), &adj, true);
     let siginv = e::mat_mul(&c, &e::tmat_mul(&zl, &zl));
     let out = -fast_libm::log(e::prod_seq(n, |i| zl.at(i, i)) / e::prod_seq(n, |i| zal.at(i, i))) + e::row_quad(z, &siginv);
@@ -40,7 +40,7 @@ fn as_eigen() {
         let mut zero_sign = false;
         let ok: Option<bool> = match f[0] {
             "llt" => e::llt(&sq(f[2], n)).ok().map(|(m, good)| same_mat(&m, &sq(f[3], n)) && good == (f[4] == "1")),
-            "solve" => Some(same_mat(&e::solve_lower(&sq(f[2], n), &Mat::identity(n)), &sq(f[3], n))),
+            "solve" => e::solve_lower(&sq(f[2], n), &Mat::identity(n)).ok().map(|x| same_mat(&x, &sq(f[3], n))),
             "mm" => { let (got, want) = (e::mat_mul(&sq(f[2], n), &sq(f[3], n)), sq(f[4], n)); zero_sign = near(&got, &want); Some(same_mat(&got, &want)) }
             "mmm" => { let a = sq(f[2], n); let (got, want) = (e::mat_mul(&e::mat_mul(&a, &sq(f[3], n)), &a), sq(f[4], n)); zero_sign = near(&got, &want); Some(same_mat(&got, &want)) }
             "tmm" => { let a = sq(f[2], n); let (got, want) = (e::tmat_mul(&a, &a), sq(f[3], n)); zero_sign = near(&got, &want); Some(same_mat(&got, &want)) }

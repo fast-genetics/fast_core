@@ -7,6 +7,8 @@
 #include <cstdint>
 #include <cstring>
 #include <random>
+#include <vector>
+#include <cstdlib>
 using namespace Eigen;
 static std::mt19937_64 gen(20261205);
 static std::normal_distribution<double> nrm(0, 1);
@@ -49,9 +51,13 @@ static double bf(const MatrixXd& sigZ, const MatrixXd& Z, const MatrixXd& W, int
   ZLo = ZL; ZALo = ZAL;
   return -log(ZL.diagonal().prod() / ZAL.diagonal().prod()) + ((Z.row(row)) * (SIGINV) * Z.row(row).transpose());
 }
-int main() {
-  for (int n = 1; n <= 40; n++) {
-    int reps = n <= 12 ? 6 : (n <= 33 ? 3 : 2);
+// Without arguments: sizes 1 to 40. With arguments: those sizes, once each (for sizes where
+// Eigen's blocking by cache size comes into play; the lines are long).
+int main(int argc, char** argv) {
+  std::vector<int> sizes;
+  if (argc > 1) for (int i = 1; i < argc; i++) sizes.push_back(std::atoi(argv[i])); else for (int n = 1; n <= 40; n++) sizes.push_back(n);
+  for (int n : sizes) {
+    int reps = argc > 1 ? 1 : (n <= 12 ? 6 : (n <= 33 ? 3 : 2));
     for (int rep = 0; rep < reps; rep++) {
       for (int kind = 0; kind < 4; kind++) {
         if (kind > 0 && rep > 1) continue;

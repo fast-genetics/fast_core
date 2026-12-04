@@ -307,19 +307,90 @@ fn llt_unblocked(m: &mut Mat, r0: usize, c0: usize, size: usize) -> Option<usize
     }
     None
 }
+/// `A11.adjoint().triangularView<Upper>().solveInPlace<OnTheRight>(A21)` of the blocked
+/// factorisation: every row of A21 (below the block of `bs` rows at `(k, k)`) is solved against
+/// the transpose of the block's lower triangle, in panels of four columns. The columns before
+/// a panel enter as one product summed from zero; inside a panel one column after the other.
+fn solve_right_block(m: &mut Mat, k: usize, bs: usize) {
+    let n = m.r;
+    let u = |a: usize, b: usize, m: &Mat| m.at(k + b, k + a);
+    for i in k + bs..n {
+        let mut j2 = 0;
+        while j2 < bs {
+            let pw = (bs - j2).min(4);
+            if j2 > 0 {
+                for jj in 0..pw {
+                    let j = j2 + jj;
+                    let mut acc = 0.0;
+                    for t in 0..j2 { acc = m.at(i, k + t) * u(t, j, m) + acc; }
+                    let v = acc * -1.0 + m.at(i, k + j);
+                    m.set(i, k + j, v);
+                }
+            }
+            for kk in 0..pw {
+                let j = j2 + kk;
+                let mut r = m.at(i, k + j);
+                for k3 in 0..kk { r -= m.at(i, k + j2 + k3) * u(j2 + k3, j, m); }
+                r *= 1.0 / u(j, j, m);
+                m.set(i, k + j, r);
+            }
+            j2 += 4;
+        }
+    }
+}
+/// `A22.selfadjointView<Lower>().rankUpdate(A21, -1)`: minus `A21 * A21.transpose()` on the
+/// lower triangle below and right of the block. Each coefficient is a sum over the columns of
+/// A21 from zero; in the blocks of four on the diagonal it passes through a buffer.
+fn rank_update_block(m: &mut Mat, k: usize, bs: usize) {
+    let n = m.r;
+    let s0 = k + bs;
+    for j in 0..n - s0 { for i in j..n - s0 {
+        let mut acc = 0.0;
+        for t in 0..bs { acc = m.at(s0 + i, k + t) * m.at(s0 + j, k + t) + acc; }
+        let old = m.at(s0 + i, s0 + j);
+        let v = if i / 4 == j / 4 { old + (acc * -1.0 + 0.0) } else { acc * -1.0 + old };
+        m.set(s0 + i, s0 + j, v);
+    } }
+}
 /// `LLT<MatrixXd>(a)`: the matrix after the factorisation in place (its lower triangle is L;
 /// where the factorisation stopped, what was there at that point) and whether it succeeded.
-/// Matrices of fewer than 32 rows, which Eigen factorises without blocks; `Err` for larger ones.
+/// Below 32 rows Eigen factorises without blocks, from 32 in blocks of 8 or more columns.
+/// `Err` above 500 rows, where Eigen's blocking by cache size would split the sums.
 pub fn llt(a: &Mat) -> Result<(Mat, bool), String> {
     assert_eq!(a.r, a.c);
-    if a.r >= 32 { return Err(format!("the Cholesky factorisation of a matrix of {} rows: Eigen's blocked kernel is not ported (31 rows at most)", a.r)); }
+    let n = a.r;
+    if n > 500 { return Err(format!("the Cholesky factorisation of a matrix of {n} rows is not ported (500 rows at most)")); }
     let mut m = a.clone();
-    let stopped = llt_unblocked(&mut m, 0, 0, a.r);
-    Ok((m, stopped.is_none()))
+    if n < 32 {
+        let stopped = llt_unblocked(&mut m, 0, 0, n);
+        return Ok((m, stopped.is_none()));
+    }
+    let block = ((n / 8) / 16 * 16).clamp(8, 128);
+    let mut k = 0;
+    while k < n {
+        let bs = block.min(n - k);
+        if llt_unblocked(&mut m, k, k, bs).is_some() { return Ok((m, false)); }
+        if n - k - bs > 0 { solve_right_block(&mut m, k, bs); rank_update_block(&mut m, k, bs); }
+        k += block;
+    }
+    Ok((m, true))
 }
+/// The largest triangular matrix `solve_lower` takes. Eigen splits the solve into blocks whose
+/// number of rows comes from the size of the processor's first-level cache: 120 rows with
+/// 32 KB, 184 with 48 KB. Up to 120 rows every x86-64 processor gives the same bits; above,
+/// the original's own last digits depend on the machine it runs on.
+pub const SOLVE_MAX: usize = 120;
 /// `tri.triangularView<Lower>().solve(B)` for plain matrices: the solver with a matrix on the
-/// right (`triangular_solve_matrix<..., OnTheLeft, Lower, ...>`), panels of four rows.
-pub fn solve_lower(tri: &Mat, b: &Mat) -> Mat {
+/// right (`triangular_solve_matrix<..., OnTheLeft, Lower, ...>`), panels of four rows. `Err`
+/// for more than [`SOLVE_MAX`] rows.
+pub fn solve_lower(tri: &Mat, b: &Mat) -> Result<Mat, String> {
+    let n = tri.r;
+    assert!(tri.c == n && b.r == n);
+    if n > SOLVE_MAX { return Err(format!("a triangular solve with {n} rows: above {SOLVE_MAX} rows the results of Eigen depend on the cache size of the processor, and are not reproduced")); }
+    Ok(solve_lower_one_block(tri, b))
+}
+/// The solve as one block, whatever the size: what Eigen computes when its block holds every row.
+pub fn solve_lower_one_block(tri: &Mat, b: &Mat) -> Mat {
     let n = tri.r;
     assert!(tri.c == n && b.r == n);
     let mut x = b.clone();

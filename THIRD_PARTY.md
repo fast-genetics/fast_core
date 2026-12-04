@@ -137,6 +137,27 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
 
+## Eigen 3.3.9 (MPL-2.0, Benoît Jacob, Gaël Guennebaud and the Eigen contributors)
+
+* `crates/eigen/src/v339.rs`: `Eigen/src/Core/Redux.h`, `Visitor.h`, `ProductEvaluators.h`,
+  `arch/SSE/PacketMath.h`, `arch/SSE/MathFunctions.h` (`pexp<Packet2d>`, which is the
+  exponential of the Cephes Math Library, Stephen L. Moshier, as adapted by Julien Pommier and
+  the Eigen authors), `products/GeneralMatrixMatrix.h`, `GeneralBlockPanelKernel.h`,
+  `GeneralMatrixVector.h`, `GeneralMatrixMatrixTriangular.h`, `TriangularSolverMatrix.h`,
+  `Cholesky/LLT.h`. Eigen is distributed under the Mozilla Public License 2.0, which allows
+  its code to be combined with and distributed under the GNU GPL version 3 or later
+  (section 3.3, a "Larger Work" under a Secondary License); the text of the MPL is at
+  https://www.mozilla.org/MPL/2.0/.
+
+## MPFR and Rmpfr
+
+* `crates/mpfr` follows no code of MPFR (LGPL-3.0-or-later, the MPFR developers) or of Rmpfr
+  (GPL-2-or-later, Martin Maechler): it computes the correctly rounded results that MPFR is
+  specified to return, and how Rmpfr hands a double to MPFR (a whole number as an integer)
+  was read from Rmpfr's `src/Ops.c`. Its answer key holds results computed by Rmpfr 0.9-5 on
+  MPFR 4.2.1.
+* `crates/rlib/src/nmath/mod.rs`, `fround`: `src/nmath/fround.c` of R 4.3.3.
+
 The `.tsv` answer key of `crates/libm` holds results computed by glibc, that of `crates/scipy`
 results computed by scipy; the other fixtures hold results computed by R.
 
