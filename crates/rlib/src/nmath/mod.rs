@@ -210,3 +210,37 @@ pub(crate) fn sinpi(x: f64) -> f64 {
     if x == -0.5 { return -1.; }
     (M_PI * x).glibc_sin()
 }
+
+/// fround of src/nmath/fround.c, R 4.0.0 and later: `round(x, digits)`. Of the two numbers with
+/// `digits` decimals next to x, the nearer one as doubles; in a tie the one with an even last digit.
+pub fn fround(x: f64, digits: f64) -> f64 {
+    const MAX10E: i32 = 308;
+    if x.is_nan() || digits.is_nan() { return nan_sum(x, digits); }
+    if !x.is_finite() { return x; }
+    if digits > (MAX10E + 15) as f64 || x == 0. { return x; }
+    if digits < -(MAX10E as f64) { return 0.; }
+    if digits == 0. { return x.round_ties_even(); }
+    let dig = (digits + 0.5).floor() as i32;
+    let (sgn, x) = if x < 0. { (-1., -x) } else { (1., x) };
+    // logb(x): the exponent of x
+    let logb = { let b = x.to_bits(); let e = ((b >> 52) & 0x7ff) as i64; if e == 0 { 63 - (b & ((1u64 << 52) - 1)).leading_zeros() as i64 - 1074 } else { e - 1023 } } as f64;
+    let l10x = std::f64::consts::LOG10_2 * (0.5 + logb);
+    if l10x + dig as f64 > 15. { return sgn * x; }
+    let (i10, xd, xu);
+    if dig <= MAX10E {
+        let pow10 = r_pow_di(10., dig);
+        let x10 = x * pow10;
+        i10 = x10.floor();
+        xd = i10 / pow10;
+        xu = x10.ceil() / pow10;
+    } else {
+        let p10 = r_pow_di(10., dig - MAX10E);
+        let pow10 = r_pow_di(10., MAX10E);
+        let x10 = (x * pow10) * p10;
+        i10 = x10.floor();
+        xd = i10 / pow10 / p10;
+        xu = x10.ceil() / pow10 / p10;
+    }
+    let (du, dd) = (xu - x, x - xd);
+    sgn * if du < dd || (i10 % 2. == 1. && du == dd) { xu } else { xd }
+}

@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE and THIRD_PARTY.md.
+//! Dense kernels of Eigen, operation for operation, so that code ported from C++ that uses
+//! Eigen gives the bits the original gives.
+//!
+//! The order of the floating-point operations of an Eigen expression is decided at compile
+//! time by the instruction set and by the shape of the expression (a contiguous vector is
+//! reduced in packets, a row of a column-major matrix one coefficient at a time). Each module
+//! is named after the version and the build it follows:
+//!
+//! * [`v339`]: Eigen 3.3.9 compiled for x86-64 with SSE2 only (packets of two doubles, no
+//!   fused multiply-add), which is what R's default compiler flags give RcppEigen 0.3.3.9.4.
+//!
+//! Nothing here uses vector instructions: the packets are written out as pairs of doubles, so
+//! every platform gives the same bits.
+pub mod v339;

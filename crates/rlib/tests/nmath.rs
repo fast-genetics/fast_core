@@ -168,3 +168,19 @@ fn internal_() {
     assert!(!counts.is_empty());
     assert_eq!(bad, 0);
 }
+
+/// `round(x, digits)` against R 4.3.3 (tests/fixtures/nmath_fround.tsv), every bit.
+#[test]
+fn fround_as_r() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/nmath_fround.tsv")).unwrap();
+    let h = |s: &str| f64::from_bits(u64::from_str_radix(s, 16).unwrap());
+    let (mut n, mut bad) = (0, 0);
+    for line in text.lines() {
+        let f: Vec<&str> = line.split('\t').collect();
+        let (x, d, want) = (h(f[0]), f[1].parse::<f64>().unwrap(), h(f[2]));
+        let got = fast_rlib::nmath::fround(x, d);
+        n += 1;
+        if got.to_bits() != want.to_bits() && !(got.is_nan() && want.is_nan() && fast_base::value::is_na(got) == fast_base::value::is_na(want)) { bad += 1; if bad < 6 { eprintln!("round({x:e}, {d}) = {got:e}, R gives {want:e}"); } }
+    }
+    assert!(n > 9000 && bad == 0, "{bad} of {n} differ");
+}

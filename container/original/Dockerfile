@@ -18,6 +18,13 @@ RUN mkdir -p /opt/dt18 \
         || curl -fsSL -o /tmp/dt.tar.gz https://cran.r-project.org/src/contrib/Archive/data.table/data.table_1.18.6.1.tar.gz) \
     && R CMD INSTALL --library=/opt/dt18 /tmp/dt.tar.gz && rm /tmp/dt.tar.gz
 ENV DT18_LIB=/opt/dt18
+# Rmpfr 0.9-5 on MPFR 4.2.1, for the key of fast_mpfr; RcppEigen 0.3.3.9.4 (Eigen 3.3.9) from
+# CRAN's archive, compiled by R's own flags, for the key of fast_eigen (validation/eigen/make_key.sh)
+RUN apt-get update && apt-get install -y --no-install-recommends r-cran-rmpfr r-cran-rcpp r-cran-matrix libgmp-dev libmpfr-dev \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -fsSL -o /tmp/RcppEigen.tar.gz https://cran.r-project.org/src/contrib/Archive/RcppEigen/RcppEigen_0.3.3.9.4.tar.gz \
+    && echo "41eabb8d034ffae0fcfcf23ca92b8f0fba5aec8f1ba108d922e19db7e10d5fb9  /tmp/RcppEigen.tar.gz" | sha256sum -c - \
+    && R CMD INSTALL /tmp/RcppEigen.tar.gz && rm /tmp/RcppEigen.tar.gz
 CMD ["R"]
 
 # The Python originals (fast_numpy, fast_scipy, fast_pandas) are pinned as a conda-forge
