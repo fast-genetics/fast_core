@@ -159,6 +159,18 @@ impl Mat {
     pub fn col(&self, j: usize) -> &[f64] { &self.d[j * self.r..(j + 1) * self.r] }
 }
 
+/// A matrix in a slice of the caller, one column after the other, with `r` rows.
+struct MatRef<'a> { r: usize, d: &'a [f64] }
+impl MatRef<'_> {
+    #[inline(always)] fn at(&self, i: usize, j: usize) -> f64 { self.d[j * self.r + i] }
+    #[inline(always)] fn col(&self, j: usize) -> &[f64] { &self.d[j * self.r..(j + 1) * self.r] }
+}
+struct MatMut<'a> { r: usize, d: &'a mut [f64] }
+impl MatMut<'_> {
+    #[inline(always)] fn at(&self, i: usize, j: usize) -> f64 { self.d[j * self.r + i] }
+    #[inline(always)] fn set(&mut self, i: usize, j: usize, v: f64) { self.d[j * self.r + i] = v; }
+}
+
 /// `first_default_aligned(pointer, size)`: how many doubles come before the first 16-byte
 /// boundary, for a pointer whose index in an aligned buffer has the parity given.
 #[inline(always)] fn first_aligned(parity: usize, size: usize) -> usize { (parity & 1).min(size) }
@@ -169,9 +181,21 @@ pub fn mat_mul(a: &Mat, b: &Mat) -> Mat { scaled_mat_mul(1.0, a, b, false) }
 /// `(s * A) * B`, where Eigen takes the factor out of the product.
 pub fn scaled_mat_mul(s: f64, a: &Mat, b: &Mat, scaled: bool) -> Mat {
     assert_eq!(a.c, b.r);
-    let (n, k, m) = (a.r, a.c, b.c);
-    let mut c = Mat::zeros(n, m);
-    if b.r + n + m < 20 && b.r > 0 {
+    let mut c = Mat::zeros(a.r, b.c);
+    scaled_mat_mul_into(s, &a.d, a.r, a.c, &b.d, b.c, scaled, &mut c.d);
+    c
+}
+/// [`scaled_mat_mul`] into a buffer of the caller: `a` has `n` rows and `k` columns, `b` has
+/// `k` rows and `m` columns, both one column after the other, and `c` takes the `n * m`
+/// coefficients of the product. The same operations, so the same bits; nothing is allocated.
+#[allow(clippy::too_many_arguments)]
+pub fn scaled_mat_mul_into(s: f64, a: &[f64], n: usize, k: usize, b: &[f64], m: usize, scaled: bool, c: &mut [f64]) {
+    assert!(a.len() == n * k && b.len() == k * m && c.len() == n * m);
+    let a = MatRef { r: n, d: a };
+    let b = MatRef { r: k, d: b };
+    let mut c = MatMut { r: n, d: c };
+    for x in c.d.iter_mut() { *x = 0.0; }
+    if k + n + m < 20 && k > 0 {
         // `dst = A.lazyProduct(B)`, assigned by slices: in each column the coefficients from the
         // first aligned one are computed as packets, which start from zero; the others as the
         // sum of a row times a column, which starts from the first product
@@ -203,14 +227,25 @@ pub fn scaled_mat_mul(s: f64, a: &Mat, b: &Mat, scaled: bool) -> Mat {
             c.set(i, j, acc * alpha + 0.0);
         } }
     }
-    c
 }
+/// [`mat_mul`] into a buffer of the caller (see [`scaled_mat_mul_into`]).
+pub fn mat_mul_into(a: &[f64], n: usize, k: usize, b: &[f64], m: usize, c: &mut [f64]) { scaled_mat_mul_into(1.0, a, n, k, b, m, false, c) }
 /// `A.transpose() * B` of two plain matrices.
 pub fn tmat_mul(a: &Mat, b: &Mat) -> Mat {
     assert_eq!(a.r, b.r);
-    let (n, k, m) = (a.c, a.r, b.c);
-    let mut c = Mat::zeros(n, m);
-    if b.r + n + m < 20 && b.r > 0 {
+    let mut c = Mat::zeros(a.c, b.c);
+    tmat_mul_into(&a.d, a.r, a.c, &b.d, b.c, &mut c.d);
+    c
+}
+/// [`tmat_mul`] into a buffer of the caller: `a` has `k` rows and `n` columns, `b` has `k`
+/// rows and `m` columns, and `c` takes the `n * m` coefficients.
+pub fn tmat_mul_into(a: &[f64], k: usize, n: usize, b: &[f64], m: usize, c: &mut [f64]) {
+    assert!(a.len() == k * n && b.len() == k * m && c.len() == n * m);
+    let a = MatRef { r: k, d: a };
+    let b = MatRef { r: k, d: b };
+    let mut c = MatMut { r: n, d: c };
+    for x in c.d.iter_mut() { *x = 0.0; }
+    if k + n + m < 20 && k > 0 {
         // no packets for the product itself; each coefficient is `row.dot(column)` of two
         // contiguous vectors, which is reduced in packets
         for j in 0..m { for i in 0..n { c.set(i, j, dot(a.col(i), b.col(j))); } }
@@ -221,13 +256,19 @@ pub fn tmat_mul(a: &Mat, b: &Mat) -> Mat {
             c.set(i, j, acc + 0.0);
         } }
     }
-    c
 }
 /// `(z * S) * z.transpose()` for a row `z` of a matrix with several rows and a plain matrix `S`:
 /// the row times the matrix by the row-major matrix-vector kernel, then a sum of products.
 pub fn row_quad(z: &[f64], s: &Mat) -> f64 {
+    assert!(s.r == z.len() && s.c == z.len());
+    row_quad_of(z, &s.d)
+}
+/// [`row_quad`] for a matrix in a slice of the caller (`n * n` doubles, one column after the
+/// other).
+pub fn row_quad_of(z: &[f64], s: &[f64]) -> f64 {
     let n = z.len();
-    assert!(s.r == n && s.c == n);
+    assert!(s.len() == n * n);
+    let s = MatRef { r: n, d: s };
     let aligned = n & !1;
     let mut q = 0.0;
     for j in 0..n {
@@ -287,6 +328,12 @@ fn gemv_col(rows: usize, cols: usize, lhs: impl Fn(usize, usize) -> f64, lhs_par
 /// column at which the factorisation stopped, if it did.
 fn llt_unblocked(m: &mut Mat, r0: usize, c0: usize, size: usize) -> Option<usize> {
     let n = m.r;
+    let mut scratch = vec![0.0; size * size];
+    llt_unblocked_in(&mut m.d, n, r0, c0, size, &mut scratch)
+}
+/// The same on a matrix of `n` rows in a slice; `scratch` holds `size * size` doubles.
+fn llt_unblocked_in(d: &mut [f64], n: usize, r0: usize, c0: usize, size: usize, scratch: &mut [f64]) -> Option<usize> {
+    let mut m = MatMut { r: n, d };
     for k in 0..size {
         let rs = size - k - 1;
         let mut x = m.at(r0 + k, c0 + k);
@@ -296,8 +343,10 @@ fn llt_unblocked(m: &mut Mat, r0: usize, c0: usize, size: usize) -> Option<usize
         m.set(r0 + k, c0 + k, x);
         if k > 0 && rs > 0 {
             // A21 -= A20 * A10.adjoint()
-            let row: Vec<f64> = (0..k).map(|t| m.at(r0 + k, c0 + t)).collect();
-            let a20: Vec<f64> = (0..k).flat_map(|t| (0..rs).map(move |i| (i, t))).map(|(i, t)| m.at(r0 + k + 1 + i, c0 + t)).collect();
+            let (row, a20) = scratch.split_at_mut(k);
+            for t in 0..k { row[t] = m.at(r0 + k, c0 + t); }
+            for t in 0..k { for i in 0..rs { a20[t * rs + i] = m.at(r0 + k + 1 + i, c0 + t); } }
+            let (row, a20) = (&*row, &*a20);
             let start = (c0 + k) * n + r0 + k + 1;
             let lhs_parity = (c0 * n + r0 + k + 1) & 1;
             let res = &mut m.d[start..start + rs];
@@ -375,6 +424,14 @@ pub fn llt(a: &Mat) -> Result<(Mat, bool), String> {
     }
     Ok((m, true))
 }
+/// [`llt`] in place, for a matrix of fewer than 32 rows in a slice of the caller (`n * n`
+/// doubles, one column after the other); `scratch` holds `n * n` doubles. Returns whether the
+/// factorisation succeeded. The same operations as [`llt`], so the same bits; nothing is
+/// allocated.
+pub fn llt_in_place(a: &mut [f64], n: usize, scratch: &mut [f64]) -> bool {
+    assert!(n < 32 && a.len() == n * n && scratch.len() >= n * n);
+    llt_unblocked_in(a, n, 0, 0, n, scratch).is_none()
+}
 /// The largest triangular matrix `solve_lower` takes. Eigen splits the solve into blocks whose
 /// number of rows comes from the size of the processor's first-level cache: 120 rows with
 /// 32 KB, 184 with 48 KB. Up to 120 rows every x86-64 processor gives the same bits; above,
@@ -394,7 +451,20 @@ pub fn solve_lower_one_block(tri: &Mat, b: &Mat) -> Mat {
     let n = tri.r;
     assert!(tri.c == n && b.r == n);
     let mut x = b.clone();
-    let cols = b.c;
+    solve_lower_core(&tri.d, n, &mut x.d, b.c);
+    x
+}
+/// [`solve_lower`] in place: `x` holds the right-hand sides (`n` rows, `cols` columns, one
+/// column after the other) and is overwritten with the solution; `tri` holds the `n * n`
+/// coefficients of the triangular matrix. For at most [`SOLVE_MAX`] rows. The same operations,
+/// so the same bits; nothing is allocated.
+pub fn solve_lower_in_place(tri: &[f64], n: usize, x: &mut [f64], cols: usize) {
+    assert!(n <= SOLVE_MAX && tri.len() == n * n && x.len() == n * cols);
+    solve_lower_core(tri, n, x, cols);
+}
+fn solve_lower_core(tri: &[f64], n: usize, x: &mut [f64], cols: usize) {
+    let tri = MatRef { r: n, d: tri };
+    let mut x = MatMut { r: n, d: x };
     let mut k1 = 0;
     while k1 < n {
         let pw = (n - k1).min(4);
@@ -417,5 +487,4 @@ pub fn solve_lower_one_block(tri: &Mat, b: &Mat) -> Mat {
         } }
         k1 += 4;
     }
-    x
 }
