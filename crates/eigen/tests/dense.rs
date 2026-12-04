@@ -61,3 +61,56 @@ fn as_eigen() {
     for (k, (a, b, s)) in &per { eprintln!("{k}: {a} lines, {b} differ, {s} beyond the ported sizes"); }
     assert!(total > 100 && bad == 0, "{bad} of {total} results differ from Eigen");
 }
+
+/// The kernels that write into buffers of the caller against the ones that return a matrix
+/// (which the fixture checks against Eigen): every bit, for every size up to 31 rows, with
+/// buffers that held other numbers before.
+#[test]
+fn into_buffers() {
+    let mut state = 0x9e3779b97f4a7c15u64;
+    let mut unif = move || { state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); ((state >> 11) as f64 + 0.5) / (1u64 << 53) as f64 };
+    let mut checked = 0;
+    for n in 1..32usize {
+        // a positive definite matrix, a general one and a rectangular one
+        let g = Mat::new(n, n, (0..n * n).map(|_| unif() * 2.0 - 1.0).collect());
+        let mut spd = e::tmat_mul(&g, &g);
+        for i in 0..n { spd.d[i * n + i] += 0.5 + unif(); }
+        let cols = 1 + n % 5;
+        let rect = Mat::new(n, cols, (0..n * cols).map(|_| unif() * 4.0 - 2.0).collect());
+        let z: Vec<f64> = (0..n).map(|_| unif() * 6.0 - 3.0).collect();
+        assert!(same(e::row_quad_of(&z, &g.d), e::row_quad(&z, &g)), "row_quad_of, {n}");
+        let mut junk = |len: usize| -> Vec<f64> { (0..len).map(|_| unif() * 1e6).collect() };
+
+        let mut c = junk(n * n);
+        e::mat_mul_into(&g.d, n, n, &spd.d, n, &mut c);
+        assert!(same_mat(&Mat::new(n, n, c), &e::mat_mul(&g, &spd)), "mat_mul_into, {n}");
+        let mut c = junk(n * cols);
+        e::scaled_mat_mul_into(0.5, &g.d, n, n, &rect.d, cols, true, &mut c);
+        assert!(same_mat(&Mat::new(n, cols, c), &e::scaled_mat_mul(0.5, &g, &rect, true)), "scaled_mat_mul_into, {n}");
+        let mut c = junk(cols * n);
+        e::tmat_mul_into(&rect.d, n, cols, &g.d, n, &mut c);
+        assert!(same_mat(&Mat::new(cols, n, c), &e::tmat_mul(&rect, &g)), "tmat_mul_into, {n}");
+
+        let (l, ok) = e::llt(&spd).unwrap();
+        let mut a = spd.d.clone();
+        let mut scratch = junk(n * n);
+        assert_eq!(e::llt_in_place(&mut a, n, &mut scratch), ok);
+        assert!(same_mat(&Mat::new(n, n, a.clone()), &l), "llt_in_place, {n}");
+        // a matrix on which the factorisation stops
+        let mut bad = spd.clone();
+        bad.d[(n / 2) * n + n / 2] = -1.0;
+        let (lb, okb) = e::llt(&bad).unwrap();
+        let mut ab = bad.d.clone();
+        assert_eq!(e::llt_in_place(&mut ab, n, &mut scratch), okb);
+        assert!(!okb && same_mat(&Mat::new(n, n, ab), &lb), "llt_in_place on a matrix that is not positive definite, {n}");
+
+        let mut x = rect.d.clone();
+        e::solve_lower_in_place(&l.d, n, &mut x, cols);
+        assert!(same_mat(&Mat::new(n, cols, x), &e::solve_lower(&l, &rect).unwrap()), "solve_lower_in_place, {n}");
+        let mut x = Mat::identity(n).d;
+        e::solve_lower_in_place(&l.d, n, &mut x, n);
+        assert!(same_mat(&Mat::new(n, n, x), &e::solve_lower(&l, &Mat::identity(n)).unwrap()), "solve_lower_in_place with the identity, {n}");
+        checked += 8;
+    }
+    assert_eq!(checked, 248);
+}

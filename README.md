@@ -75,7 +75,7 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
 
 ```toml
 [dependencies]
-fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.8.0" }
+fast_rlib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.9.0" }
 ```
 
 Pin a tag, never a branch, and commit `Cargo.lock`: a release of a tool is then reproducible.
