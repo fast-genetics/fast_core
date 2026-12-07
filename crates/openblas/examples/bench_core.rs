@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! What the processor can do: fused multiply-adds per nanosecond with 4, 8 and 12 running
 //! sums, with and without loads. A measurement for the design, not a part of the library.
 #[cfg(target_arch = "x86_64")]

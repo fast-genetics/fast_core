@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! Time per dot product of rows of 2000 floats, for the ways of going through many pairs.
 use fast_openblas::v0330::*;
 use std::time::Instant;
