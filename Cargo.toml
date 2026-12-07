@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink", "crates/tabix", "crates/numpy", "crates/pandas", "crates/scipy", "crates/dcdflib", "crates/plink2", "crates/mpfr", "crates/eigen"]
+members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/plink", "crates/tabix", "crates/numpy", "crates/pandas", "crates/scipy", "crates/dcdflib", "crates/plink2", "crates/mpfr", "crates/eigen", "crates/openblas"]
 
 [workspace.package]
-version = "0.10.0"
+version = "0.11.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/fast-genetics/fast_core"

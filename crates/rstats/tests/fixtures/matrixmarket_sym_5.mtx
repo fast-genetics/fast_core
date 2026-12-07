@@ -1,0 +1,5 @@
+%%MatrixMarket matrix coordinate real symmetric
+7 7 3
+2 2 1e-7
+7 1 -.5
+7 7 2.5e10

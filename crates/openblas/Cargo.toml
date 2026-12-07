@@ -1,0 +1,10 @@
+[package]
+name = "fast_openblas"
+description = "Routines of OpenBLAS 0.3.30 in the order of their x86-64 kernels, and Armadillo's calls of them, with every bit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
