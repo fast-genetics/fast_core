@@ -175,7 +175,7 @@ pub fn sdot_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, 
     {
         if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
             // SAFETY: the features were just detected; the sizes were asserted above
-            unsafe { block_avx2(a, ni, b, nj, n, scratch, out) };
+            unsafe { block_avx2(a, ni, b, nj, n, scratch, out, 256) };
             return;
         }
     }
@@ -196,16 +196,15 @@ pub fn arma_dot_f32_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n:
 
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx2,fma")]
-unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
     use std::arch::x86_64::*;
-    const STRETCH: usize = 256;
     let n1 = n & !31;
     scratch.clear();
     scratch.resize(ni * nj * 32, 0.0);
     let sp = scratch.as_mut_ptr();
     let mut c = 0;
     while c < n1 {
-        let len = STRETCH.min(n1 - c);
+        let len = stretch.min(n1 - c);
         for i in 0..ni {
             let pa = a.as_ptr().add(i * n + c);
             let mut j = 0;
@@ -270,4 +269,20 @@ unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scrat
             out[i * nj + j] = dot as f32;
         }
     }
+}
+
+/// `sdot_haswell_block` with a chosen length of the stretches (a multiple of 32), for
+/// measurements; without AVX2 and FMA the plain path.
+#[doc(hidden)]
+pub fn sdot_haswell_block_stretch(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
+    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj && stretch >= 32 && stretch % 32 == 0);
+    #[cfg(target_arch = "x86_64")]
+    {
+        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
+            // SAFETY: the features were just detected; the sizes were asserted above
+            unsafe { block_avx2(a, ni, b, nj, n, scratch, out, stretch) };
+            return;
+        }
+    }
+    sdot_haswell_block_plain(a, ni, b, nj, n, out);
 }
