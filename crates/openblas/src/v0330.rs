@@ -162,3 +162,112 @@ pub fn arma_dot_f32_haswell_rows(a: &[f32], rows: &[f32], out: &mut [f32]) {
     if n > 32 { sdot_haswell_rows(a, rows, out); }
     else { for (k, o) in out.iter_mut().enumerate() { *o = arma_dot_f32_haswell(a, &rows[k * n..(k + 1) * n]); } }
 }
+
+/// `sdot_haswell` of every row of `a` (`ni` rows of `n` floats) with every row of `b` (`nj`
+/// rows): `out[i * nj + j]`. The same bits as `sdot_haswell`. With AVX2 and FMA the rows are
+/// taken a stretch of 256 elements at a time, all pairs on one stretch before the next, with
+/// the running sums of every pair kept in `scratch`: a few rows on each side then stay in the
+/// first cache, which is what makes many dot products of long rows fast. Meant for small
+/// `ni` and `nj` (8 by 8 for rows of a few thousand floats).
+pub fn sdot_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj, "sdot_haswell_block: sizes");
+    #[cfg(target_arch = "x86_64")]
+    {
+        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
+            // SAFETY: the features were just detected; the sizes were asserted above
+            unsafe { block_avx2(a, ni, b, nj, n, scratch, out) };
+            return;
+        }
+    }
+    sdot_haswell_block_plain(a, ni, b, nj, n, out);
+}
+
+/// As `sdot_haswell_block`, pair after pair without vector instructions.
+pub fn sdot_haswell_block_plain(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, out: &mut [f32]) {
+    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj);
+    for i in 0..ni { for j in 0..nj { out[i * nj + j] = sdot_haswell(&a[i * n..(i + 1) * n], &b[j * n..(j + 1) * n]); } }
+}
+
+/// `arma_dot_f32_haswell` of every row of `a` with every row of `b`.
+pub fn arma_dot_f32_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+    if n > 32 { sdot_haswell_block(a, ni, b, nj, n, scratch, out); }
+    else { for i in 0..ni { for j in 0..nj { out[i * nj + j] = arma_dot_f32_haswell(&a[i * n..(i + 1) * n], &b[j * n..(j + 1) * n]); } } }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+    use std::arch::x86_64::*;
+    const STRETCH: usize = 256;
+    let n1 = n & !31;
+    scratch.clear();
+    scratch.resize(ni * nj * 32, 0.0);
+    let sp = scratch.as_mut_ptr();
+    let mut c = 0;
+    while c < n1 {
+        let len = STRETCH.min(n1 - c);
+        for i in 0..ni {
+            let pa = a.as_ptr().add(i * n + c);
+            let mut j = 0;
+            while j + 1 < nj {
+                let (p0, p1) = (b.as_ptr().add(j * n + c), b.as_ptr().add((j + 1) * n + c));
+                let s = sp.add((i * nj + j) * 32);
+                let (mut c0, mut c1, mut c2, mut c3) = (_mm256_loadu_ps(s), _mm256_loadu_ps(s.add(8)), _mm256_loadu_ps(s.add(16)), _mm256_loadu_ps(s.add(24)));
+                let (mut d0, mut d1, mut d2, mut d3) = (_mm256_loadu_ps(s.add(32)), _mm256_loadu_ps(s.add(40)), _mm256_loadu_ps(s.add(48)), _mm256_loadu_ps(s.add(56)));
+                let mut k = 0;
+                while k < len {
+                    let x0 = _mm256_loadu_ps(pa.add(k));
+                    let x1 = _mm256_loadu_ps(pa.add(k + 8));
+                    let x2 = _mm256_loadu_ps(pa.add(k + 16));
+                    let x3 = _mm256_loadu_ps(pa.add(k + 24));
+                    c0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p0.add(k)), c0);
+                    d0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p1.add(k)), d0);
+                    c1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p0.add(k + 8)), c1);
+                    d1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p1.add(k + 8)), d1);
+                    c2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p0.add(k + 16)), c2);
+                    d2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p1.add(k + 16)), d2);
+                    c3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p0.add(k + 24)), c3);
+                    d3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p1.add(k + 24)), d3);
+                    k += 32;
+                }
+                _mm256_storeu_ps(s, c0); _mm256_storeu_ps(s.add(8), c1); _mm256_storeu_ps(s.add(16), c2); _mm256_storeu_ps(s.add(24), c3);
+                _mm256_storeu_ps(s.add(32), d0); _mm256_storeu_ps(s.add(40), d1); _mm256_storeu_ps(s.add(48), d2); _mm256_storeu_ps(s.add(56), d3);
+                j += 2;
+            }
+            if j < nj {
+                let p0 = b.as_ptr().add(j * n + c);
+                let s = sp.add((i * nj + j) * 32);
+                let (mut c0, mut c1, mut c2, mut c3) = (_mm256_loadu_ps(s), _mm256_loadu_ps(s.add(8)), _mm256_loadu_ps(s.add(16)), _mm256_loadu_ps(s.add(24)));
+                let mut k = 0;
+                while k < len {
+                    c0 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k)), _mm256_loadu_ps(p0.add(k)), c0);
+                    c1 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 8)), _mm256_loadu_ps(p0.add(k + 8)), c1);
+                    c2 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 16)), _mm256_loadu_ps(p0.add(k + 16)), c2);
+                    c3 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 24)), _mm256_loadu_ps(p0.add(k + 24)), c3);
+                    k += 32;
+                }
+                _mm256_storeu_ps(s, c0); _mm256_storeu_ps(s.add(8), c1); _mm256_storeu_ps(s.add(16), c2); _mm256_storeu_ps(s.add(24), c3);
+            }
+        }
+        c += len;
+    }
+    // the four sums of every pair folded as the kernel folds them, then the last elements
+    for i in 0..ni {
+        let ra = &a[i * n..(i + 1) * n];
+        for j in 0..nj {
+            let s = sp.add((i * nj + j) * 32);
+            let q0 = _mm_add_ps(_mm_loadu_ps(s), _mm_loadu_ps(s.add(4)));
+            let q1 = _mm_add_ps(_mm_loadu_ps(s.add(8)), _mm_loadu_ps(s.add(12)));
+            let q2 = _mm_add_ps(_mm_loadu_ps(s.add(16)), _mm_loadu_ps(s.add(20)));
+            let q3 = _mm_add_ps(_mm_loadu_ps(s.add(24)), _mm_loadu_ps(s.add(28)));
+            let t = _mm_add_ps(_mm_add_ps(q0, q1), _mm_add_ps(q2, q3));
+            let h = _mm_hadd_ps(t, t);
+            let mydot = _mm_cvtss_f32(_mm_hadd_ps(h, h));
+            let pb = b.as_ptr().add(j * n);
+            let mut dot = 0.0f64;
+            for e in n1..n { dot += (*pb.add(e) * ra[e]) as f64; }
+            dot += mydot as f64;
+            out[i * nj + j] = dot as f32;
+        }
+    }
+}
