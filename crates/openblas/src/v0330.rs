@@ -163,40 +163,101 @@ pub fn arma_dot_f32_haswell_rows(a: &[f32], rows: &[f32], out: &mut [f32]) {
     else { for (k, o) in out.iter_mut().enumerate() { *o = arma_dot_f32_haswell(a, &rows[k * n..(k + 1) * n]); } }
 }
 
-/// `sdot_haswell` of every row of `a` (`ni` rows of `n` floats) with every row of `b` (`nj`
-/// rows): `out[i * nj + j]`. The same bits as `sdot_haswell`. With AVX2 and FMA the rows are
-/// taken a stretch of 256 elements at a time, all pairs on one stretch before the next, with
-/// the running sums of every pair kept in `scratch`: a few rows on each side then stay in the
-/// first cache, which is what makes many dot products of long rows fast. Meant for small
-/// `ni` and `nj` (8 by 8 for rows of a few thousand floats).
-pub fn sdot_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
-    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj, "sdot_haswell_block: sizes");
-    #[cfg(target_arch = "x86_64")]
-    {
-        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
-            // SAFETY: the features were just detected; the sizes were asserted above
-            unsafe { block_avx2(a, ni, b, nj, n, scratch, out, 256) };
-            return;
-        }
-    }
-    sdot_haswell_block_plain(a, ni, b, nj, n, out);
+/// `sdot_haswell` of every row of `a` with every row of `b`: `out[i * nj + j]`, the same bits
+/// as `sdot_haswell`. Row i of `a` is `a[i * stride .. i * stride + n]`, and so for `b`.
+///
+/// With AVX2 and FMA the rows are taken a stretch of 512 elements at a time, all pairs on one
+/// stretch before the next, with the running sums of every pair kept in `scratch`, and one
+/// row of `a` meets three rows of `b` at once. A few rows on each side then stay in the first
+/// cache, and that is what makes many dot products of long rows fast: use small `ni` and `nj`
+/// (4 by 6 for rows of a few thousand floats), and for full speed rows that start at multiples
+/// of 64 bytes (`AlignedRows`).
+pub fn sdot_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+    sdot_haswell_block_stretch(a, ni, b, nj, n, stride, scratch, out, 512)
+}
+
+fn check_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, out: &[f32]) {
+    assert!(n > 0 && stride >= n && ni > 0 && nj > 0 && a.len() >= (ni - 1) * stride + n && b.len() >= (nj - 1) * stride + n && out.len() == ni * nj, "sdot_haswell_block: sizes");
 }
 
 /// As `sdot_haswell_block`, pair after pair without vector instructions.
-pub fn sdot_haswell_block_plain(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, out: &mut [f32]) {
-    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj);
-    for i in 0..ni { for j in 0..nj { out[i * nj + j] = sdot_haswell(&a[i * n..(i + 1) * n], &b[j * n..(j + 1) * n]); } }
+pub fn sdot_haswell_block_plain(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, out: &mut [f32]) {
+    check_block(a, ni, b, nj, n, stride, out);
+    for i in 0..ni { for j in 0..nj { out[i * nj + j] = sdot_haswell(&a[i * stride..i * stride + n], &b[j * stride..j * stride + n]); } }
 }
 
 /// `arma_dot_f32_haswell` of every row of `a` with every row of `b`.
-pub fn arma_dot_f32_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
-    if n > 32 { sdot_haswell_block(a, ni, b, nj, n, scratch, out); }
-    else { for i in 0..ni { for j in 0..nj { out[i * nj + j] = arma_dot_f32_haswell(&a[i * n..(i + 1) * n], &b[j * n..(j + 1) * n]); } } }
+pub fn arma_dot_f32_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, scratch: &mut Vec<f32>, out: &mut [f32]) {
+    if n > 32 { sdot_haswell_block(a, ni, b, nj, n, stride, scratch, out); }
+    else {
+        check_block(a, ni, b, nj, n, stride, out);
+        for i in 0..ni { for j in 0..nj { out[i * nj + j] = arma_dot_f32_haswell(&a[i * stride..i * stride + n], &b[j * stride..j * stride + n]); } }
+    }
+}
+
+/// `sdot_haswell_block` with a chosen length of the stretches (a multiple of 32), for
+/// measurements.
+#[doc(hidden)]
+pub fn sdot_haswell_block_stretch(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
+    check_block(a, ni, b, nj, n, stride, out);
+    assert!(stretch >= 32 && stretch % 32 == 0);
+    #[cfg(target_arch = "x86_64")]
+    {
+        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
+            // SAFETY: the features were just detected; the sizes were checked above
+            unsafe { block_avx2(a, ni, b, nj, n, stride, scratch, out, stretch) };
+            return;
+        }
+    }
+    sdot_haswell_block_plain(a, ni, b, nj, n, stride, out);
+}
+
+/// Rows of floats that each start at a multiple of 64 bytes: `rows` rows of `n` floats,
+/// `stride` floats apart.
+pub struct AlignedRows {
+    buf: Vec<f32>,
+    skip: usize,
+    pub rows: usize,
+    pub n: usize,
+    pub stride: usize,
+}
+impl AlignedRows {
+    pub fn zeros(rows: usize, n: usize) -> AlignedRows {
+        let stride = n.div_ceil(16) * 16;
+        let buf = vec![0f32; rows * stride + 16];
+        let skip = (64 - (buf.as_ptr() as usize % 64)) % 64 / 4;
+        AlignedRows { buf, skip, rows, n, stride }
+    }
+    pub fn row_mut(&mut self, i: usize) -> &mut [f32] { let at = self.skip + i * self.stride; &mut self.buf[at..at + self.n] }
+    pub fn row(&self, i: usize) -> &[f32] { let at = self.skip + i * self.stride; &self.buf[at..at + self.n] }
+    /// The rows `i0 .. i1` as one slice, for the block functions (with `self.stride`).
+    pub fn rows(&self, i0: usize, i1: usize) -> &[f32] { &self.buf[self.skip + i0 * self.stride..self.skip + (i1 - 1) * self.stride + self.n] }
+    /// Everything, for filling in parallel: row i is `all[i * stride .. i * stride + n]`.
+    pub fn all_mut(&mut self) -> &mut [f32] { let (s, e) = (self.skip, self.skip + self.rows * self.stride); &mut self.buf[s..e] }
+}
+
+/// One row of `a` with R rows of `b` on a stretch: the running sums come from `s` and go back.
+#[cfg(target_arch = "x86_64")]
+#[inline]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn stretch_rows<const R: usize>(pa: *const f32, pb: [*const f32; R], s: *mut f32, len: usize) {
+    use std::arch::x86_64::*;
+    let mut acc = [[_mm256_setzero_ps(); 4]; R];
+    for r in 0..R { for q in 0..4 { acc[r][q] = _mm256_loadu_ps(s.add(r * 32 + q * 8)); } }
+    let mut k = 0;
+    while k < len {
+        for q in 0..4 {
+            let x = _mm256_loadu_ps(pa.add(k + 8 * q));
+            for r in 0..R { acc[r][q] = _mm256_fmadd_ps(x, _mm256_loadu_ps(pb[r].add(k + 8 * q)), acc[r][q]); }
+        }
+        k += 32;
+    }
+    for r in 0..R { for q in 0..4 { _mm256_storeu_ps(s.add(r * 32 + q * 8), acc[r][q]); } }
 }
 
 #[cfg(target_arch = "x86_64")]
 #[target_feature(enable = "avx2,fma")]
-unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
+unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
     use std::arch::x86_64::*;
     let n1 = n & !31;
     scratch.clear();
@@ -206,83 +267,45 @@ unsafe fn block_avx2(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scrat
     while c < n1 {
         let len = stretch.min(n1 - c);
         for i in 0..ni {
-            let pa = a.as_ptr().add(i * n + c);
+            let pa = a.as_ptr().add(i * stride + c);
+            let row = |j: usize| b.as_ptr().add(j * stride + c);
             let mut j = 0;
-            while j + 1 < nj {
-                let (p0, p1) = (b.as_ptr().add(j * n + c), b.as_ptr().add((j + 1) * n + c));
-                let s = sp.add((i * nj + j) * 32);
-                let (mut c0, mut c1, mut c2, mut c3) = (_mm256_loadu_ps(s), _mm256_loadu_ps(s.add(8)), _mm256_loadu_ps(s.add(16)), _mm256_loadu_ps(s.add(24)));
-                let (mut d0, mut d1, mut d2, mut d3) = (_mm256_loadu_ps(s.add(32)), _mm256_loadu_ps(s.add(40)), _mm256_loadu_ps(s.add(48)), _mm256_loadu_ps(s.add(56)));
-                let mut k = 0;
-                while k < len {
-                    let x0 = _mm256_loadu_ps(pa.add(k));
-                    let x1 = _mm256_loadu_ps(pa.add(k + 8));
-                    let x2 = _mm256_loadu_ps(pa.add(k + 16));
-                    let x3 = _mm256_loadu_ps(pa.add(k + 24));
-                    c0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p0.add(k)), c0);
-                    d0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p1.add(k)), d0);
-                    c1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p0.add(k + 8)), c1);
-                    d1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p1.add(k + 8)), d1);
-                    c2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p0.add(k + 16)), c2);
-                    d2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p1.add(k + 16)), d2);
-                    c3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p0.add(k + 24)), c3);
-                    d3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p1.add(k + 24)), d3);
-                    k += 32;
-                }
-                _mm256_storeu_ps(s, c0); _mm256_storeu_ps(s.add(8), c1); _mm256_storeu_ps(s.add(16), c2); _mm256_storeu_ps(s.add(24), c3);
-                _mm256_storeu_ps(s.add(32), d0); _mm256_storeu_ps(s.add(40), d1); _mm256_storeu_ps(s.add(48), d2); _mm256_storeu_ps(s.add(56), d3);
-                j += 2;
-            }
-            if j < nj {
-                let p0 = b.as_ptr().add(j * n + c);
-                let s = sp.add((i * nj + j) * 32);
-                let (mut c0, mut c1, mut c2, mut c3) = (_mm256_loadu_ps(s), _mm256_loadu_ps(s.add(8)), _mm256_loadu_ps(s.add(16)), _mm256_loadu_ps(s.add(24)));
-                let mut k = 0;
-                while k < len {
-                    c0 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k)), _mm256_loadu_ps(p0.add(k)), c0);
-                    c1 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 8)), _mm256_loadu_ps(p0.add(k + 8)), c1);
-                    c2 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 16)), _mm256_loadu_ps(p0.add(k + 16)), c2);
-                    c3 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(k + 24)), _mm256_loadu_ps(p0.add(k + 24)), c3);
-                    k += 32;
-                }
-                _mm256_storeu_ps(s, c0); _mm256_storeu_ps(s.add(8), c1); _mm256_storeu_ps(s.add(16), c2); _mm256_storeu_ps(s.add(24), c3);
-            }
+            while j + 3 <= nj { stretch_rows::<3>(pa, [row(j), row(j + 1), row(j + 2)], sp.add((i * nj + j) * 32), len); j += 3; }
+            if j + 2 <= nj { stretch_rows::<2>(pa, [row(j), row(j + 1)], sp.add((i * nj + j) * 32), len); j += 2; }
+            if j < nj { stretch_rows::<1>(pa, [row(j)], sp.add((i * nj + j) * 32), len); }
         }
         c += len;
     }
-    // the four sums of every pair folded as the kernel folds them, then the last elements
+    // The four sums of every pair folded as the kernel folds them, then the last elements:
+    // each pair has its own running sum in double, and four pairs go side by side (the sums
+    // of different pairs do not wait for each other; within a pair the order is the kernel's).
     for i in 0..ni {
-        let ra = &a[i * n..(i + 1) * n];
-        for j in 0..nj {
-            let s = sp.add((i * nj + j) * 32);
-            let q0 = _mm_add_ps(_mm_loadu_ps(s), _mm_loadu_ps(s.add(4)));
-            let q1 = _mm_add_ps(_mm_loadu_ps(s.add(8)), _mm_loadu_ps(s.add(12)));
-            let q2 = _mm_add_ps(_mm_loadu_ps(s.add(16)), _mm_loadu_ps(s.add(20)));
-            let q3 = _mm_add_ps(_mm_loadu_ps(s.add(24)), _mm_loadu_ps(s.add(28)));
-            let t = _mm_add_ps(_mm_add_ps(q0, q1), _mm_add_ps(q2, q3));
-            let h = _mm_hadd_ps(t, t);
-            let mydot = _mm_cvtss_f32(_mm_hadd_ps(h, h));
-            let pb = b.as_ptr().add(j * n);
-            let mut dot = 0.0f64;
-            for e in n1..n { dot += (*pb.add(e) * ra[e]) as f64; }
-            dot += mydot as f64;
-            out[i * nj + j] = dot as f32;
+        let pa = a.as_ptr().add(i * stride);
+        let mut j = 0;
+        while j < nj {
+            let js = [j, (j + 1).min(nj - 1), (j + 2).min(nj - 1), (j + 3).min(nj - 1)];
+            let pb = [b.as_ptr().add(js[0] * stride), b.as_ptr().add(js[1] * stride), b.as_ptr().add(js[2] * stride), b.as_ptr().add(js[3] * stride)];
+            let mut dot = _mm256_setzero_pd();
+            for e in n1..n {
+                let y = _mm_setr_ps(*pb[0].add(e), *pb[1].add(e), *pb[2].add(e), *pb[3].add(e));
+                dot = _mm256_add_pd(dot, _mm256_cvtps_pd(_mm_mul_ps(y, _mm_set1_ps(*pa.add(e)))));
+            }
+            let mut my = [0f32; 4];
+            for (q, &jj) in js.iter().enumerate() {
+                let s = sp.add((i * nj + jj) * 32);
+                let q0 = _mm_add_ps(_mm_loadu_ps(s), _mm_loadu_ps(s.add(4)));
+                let q1 = _mm_add_ps(_mm_loadu_ps(s.add(8)), _mm_loadu_ps(s.add(12)));
+                let q2 = _mm_add_ps(_mm_loadu_ps(s.add(16)), _mm_loadu_ps(s.add(20)));
+                let q3 = _mm_add_ps(_mm_loadu_ps(s.add(24)), _mm_loadu_ps(s.add(28)));
+                let t = _mm_add_ps(_mm_add_ps(q0, q1), _mm_add_ps(q2, q3));
+                let h = _mm_hadd_ps(t, t);
+                my[q] = _mm_cvtss_f32(_mm_hadd_ps(h, h));
+            }
+            let r = _mm256_cvtpd_ps(_mm256_add_pd(dot, _mm256_cvtps_pd(_mm_loadu_ps(my.as_ptr()))));
+            let mut res = [0f32; 4];
+            _mm_storeu_ps(res.as_mut_ptr(), r);
+            for (q, &jj) in js.iter().enumerate() { out[i * nj + jj] = res[q]; }
+            j += 4;
         }
     }
-}
-
-/// `sdot_haswell_block` with a chosen length of the stretches (a multiple of 32), for
-/// measurements; without AVX2 and FMA the plain path.
-#[doc(hidden)]
-pub fn sdot_haswell_block_stretch(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, scratch: &mut Vec<f32>, out: &mut [f32], stretch: usize) {
-    assert!(n > 0 && a.len() == ni * n && b.len() == nj * n && out.len() == ni * nj && stretch >= 32 && stretch % 32 == 0);
-    #[cfg(target_arch = "x86_64")]
-    {
-        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
-            // SAFETY: the features were just detected; the sizes were asserted above
-            unsafe { block_avx2(a, ni, b, nj, n, scratch, out, stretch) };
-            return;
-        }
-    }
-    sdot_haswell_block_plain(a, ni, b, nj, n, out);
 }

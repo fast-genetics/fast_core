@@ -46,21 +46,27 @@ fn rows_are_the_single_dot() {
 /// The block of all pairs of rows gives the bits of the single dot product, on both paths.
 #[test]
 fn blocks_are_the_single_dot() {
-    use fast_openblas::v0330::{sdot_haswell, sdot_haswell_block, sdot_haswell_block_plain};
+    use fast_openblas::v0330::{sdot_haswell, sdot_haswell_block, sdot_haswell_block_plain, sdot_haswell_block_stretch, AlignedRows};
     let mut s = 0x9e37_79b9_7f4a_7c15u64;
     let mut r = || { s ^= s << 13; s ^= s >> 7; s ^= s << 17; ((s >> 40) as f32 / 8388608.0 - 1.0) * 5.1 };
     let mut scratch = Vec::new();
     for &n in &[1usize, 31, 32, 33, 64, 255, 256, 257, 288, 511, 513, 1000, 2000, 2017] {
-        for &(ni, nj) in &[(1usize, 1usize), (1, 2), (2, 1), (3, 5), (8, 8), (8, 7), (5, 24)] {
-            let a: Vec<f32> = (0..n * ni).map(|_| r()).collect();
-            let b: Vec<f32> = (0..n * nj).map(|_| r()).collect();
-            let (mut fast, mut plain) = (vec![0f32; ni * nj], vec![0f32; ni * nj]);
-            sdot_haswell_block(&a, ni, &b, nj, n, &mut scratch, &mut fast);
-            sdot_haswell_block_plain(&a, ni, &b, nj, n, &mut plain);
+        for &(ni, nj) in &[(1usize, 1usize), (1, 2), (2, 1), (3, 5), (4, 6), (8, 8), (8, 7), (5, 24)] {
+            let mut ra = AlignedRows::zeros(ni, n);
+            let mut rb = AlignedRows::zeros(nj, n);
+            for i in 0..ni { for v in ra.row_mut(i) { *v = r(); } }
+            for j in 0..nj { for v in rb.row_mut(j) { *v = r(); } }
+            assert_eq!(ra.row(0).as_ptr() as usize % 64, 0);
+            let (a, b, st) = (ra.rows(0, ni), rb.rows(0, nj), ra.stride);
+            let (mut fast, mut plain, mut other) = (vec![0f32; ni * nj], vec![0f32; ni * nj], vec![0f32; ni * nj]);
+            sdot_haswell_block(a, ni, b, nj, n, st, &mut scratch, &mut fast);
+            sdot_haswell_block_plain(a, ni, b, nj, n, st, &mut plain);
+            sdot_haswell_block_stretch(a, ni, b, nj, n, st, &mut scratch, &mut other, 96);
             for i in 0..ni { for j in 0..nj {
-                let one = sdot_haswell(&a[i * n..(i + 1) * n], &b[j * n..(j + 1) * n]);
+                let one = sdot_haswell(ra.row(i), rb.row(j));
                 assert_eq!(fast[i * nj + j].to_bits(), one.to_bits(), "n {n}, {ni} by {nj}, pair {i} {j}");
                 assert_eq!(plain[i * nj + j].to_bits(), one.to_bits());
+                assert_eq!(other[i * nj + j].to_bits(), one.to_bits());
             } }
         }
     }
