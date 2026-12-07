@@ -184,3 +184,19 @@ fn fround_as_r() {
     }
     assert!(n > 9000 && bad == 0, "{bad} of {n} differ");
 }
+
+/// `signif(x, digits)` against R 4.3.3 (tests/fixtures/nmath_fprec.tsv), every bit.
+#[test]
+fn fprec_as_r() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/nmath_fprec.tsv")).unwrap();
+    let h = |s: &str| f64::from_bits(u64::from_str_radix(s, 16).unwrap());
+    let (mut n, mut bad) = (0, 0);
+    for line in text.lines() {
+        let f: Vec<&str> = line.split('\t').collect();
+        let (x, d, want) = (h(f[0]), h(f[1]), h(f[2]));
+        let got = fast_rlib::nmath::signif(x, d);
+        n += 1;
+        if got.to_bits() != want.to_bits() { bad += 1; if bad < 12 { eprintln!("signif({x:e}, {d}) = {got:e} ({:#x}), R gives {want:e} ({:#x})", got.to_bits(), want.to_bits()); } }
+    }
+    assert!(n > 9000 && bad == 0, "{bad} of {n} differ");
+}

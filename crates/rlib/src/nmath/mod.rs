@@ -211,6 +211,53 @@ pub(crate) fn sinpi(x: f64) -> f64 {
     (M_PI * x).glibc_sin()
 }
 
+/// `signif(x, digits)` of R: `fprec`, after the rule of R's two-argument maths functions for
+/// missing values (an NA argument gives NA, another NaN gives NaN).
+pub fn signif(x: f64, digits: f64) -> f64 {
+    if fast_base::value::is_na(x) || fast_base::value::is_na(digits) { return fast_base::NA_REAL; }
+    if x.is_nan() || digits.is_nan() { return f64::from_bits(0x7ff8_0000_0000_0000); }
+    fprec(x, digits)
+}
+
+/// fprec of src/nmath/fprec.c (R 4.3.3): `signif(x, digits)`, x rounded to `digits`
+/// significant decimal digits. The powers of ten are R_pow_di's, the logarithm is the C
+/// library's log10 and the rounding of the scaled number is to the nearest even.
+pub fn fprec(x: f64, digits: f64) -> f64 {
+    const MAX_DIGITS: i32 = 22;
+    const MAX10E: i32 = 308;
+    if x.is_nan() || digits.is_nan() { return fast_base::x86::add(x, digits); }
+    if !x.is_finite() { return x; }
+    let mut digits = digits;
+    if !digits.is_finite() { if digits > 0.0 { return x; } else { digits = 1.0; } }
+    if x == 0.0 { return x; }
+    // (int) round(digits): halves away from zero; out of the range of int cannot be reached past MAX_DIGITS
+    let rounded = digits.round();
+    if rounded > MAX_DIGITS as f64 { return x; }
+    let dig = if rounded < 1.0 { 1 } else { rounded as i32 };
+    let (sgn, mut x) = if x < 0.0 { (-1.0, -x) } else { (1.0, x) };
+    let l10 = x.glibc_log10();
+    let mut e10 = (dig as f64 - 1.0 - l10.floor()) as i32;
+    if l10.abs() < (MAX10E - 2) as f64 {
+        let mut p10 = 1.0;
+        if e10 > MAX10E { p10 = r_pow_di(10.0, e10 - MAX10E); e10 = MAX10E; }
+        if e10 > 0 {
+            let pow10 = r_pow_di(10.0, e10);
+            sgn * (((x * pow10) * p10).round_ties_even() / pow10) / p10
+        } else {
+            let pow10 = r_pow_di(10.0, -e10);
+            sgn * ((x / pow10).round_ties_even() * pow10)
+        }
+    } else {
+        let do_round = MAX10E as f64 - l10 >= r_pow_di(10.0, -dig);
+        let e2 = dig + if e10 > 0 { MAX_DIGITS } else { -MAX_DIGITS };
+        let p10 = r_pow_di(10.0, e2); x *= p10;
+        let pp = r_pow_di(10.0, e10 - e2); x *= pp;
+        if do_round { x += 0.5; }
+        x = x.floor() / p10;
+        sgn * x / pp
+    }
+}
+
 /// fround of src/nmath/fround.c, R 4.0.0 and later: `round(x, digits)`. Of the two numbers with
 /// `digits` decimals next to x, the nearer one as doubles; in a tie the one with an even last digit.
 pub fn fround(x: f64, digits: f64) -> f64 {

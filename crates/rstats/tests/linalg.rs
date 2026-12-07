@@ -39,3 +39,22 @@ fn linalg_matches_r() {
         true
     }); }
 }
+
+/// `isSymmetric` and `all.equal` of numbers against R 4.3.3 (fixtures/linalg_symmetric.tsv).
+#[test]
+fn symmetric_as_r() {
+    let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/linalg_symmetric.tsv")).unwrap();
+    let h = |s: &str| -> Vec<f64> { s.split_whitespace().map(|x| f64::from_bits(u64::from_str_radix(x, 16).unwrap())).collect() };
+    let (mut n, mut bad) = (0, 0);
+    for line in text.lines() {
+        let f: Vec<&str> = line.split('\t').collect();
+        let (got, want) = match f[0] {
+            "sym" => { let k: usize = f[1].parse().unwrap(); (linalg::is_symmetric(&Matrix::new(k, k, h(f[2]))), f[3].trim() == "1") }
+            "eq" => (linalg::all_equal_numeric(&h(f[3]), &h(f[4]), h(f[1])[0]), f[5].trim() == "1"),
+            _ => continue,
+        };
+        n += 1;
+        if got != want { bad += 1; if bad < 10 { eprintln!("line {n}: {} gives {got}, R {want}", f[0]); } }
+    }
+    assert!(n > 1900 && bad == 0, "{bad} of {n} differ");
+}

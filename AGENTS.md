@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
 and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.9.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
+**State: `v0.10.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
 `plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `plink2` (susie_fast's LD matrix) and `dcdflib` (cojo_fast's p-value). mr_fast
@@ -49,8 +49,8 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 |---|---|---|
 | `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`) and its loops on the x87 unit (`ld`), x86-64's NaN results (`x86`), data.table's `fread` reading of numbers in two versions (`fread`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`); `tests/fixtures/fread_double.tsv`, from data.table 1.14.10 and 1.18.6.1 (`validation/fread/make_key.R`) |
 | `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos`, `lgamma` as built for x86-64 with FMA | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`) |
-| `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
-| `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
+| `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` (with `round` and `signif`) | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
+| `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK, `%*%`, `crossprod`, `isSymmetric` and `all.equal` of numbers; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
 | `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 | `crates/dcdflib` (`fast_dcdflib`) | the chi-square tail with one degree of freedom, as GCTA calls DCDFLIB | `tests/pchisq1_fixture.tsv`, from GCTA's copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
