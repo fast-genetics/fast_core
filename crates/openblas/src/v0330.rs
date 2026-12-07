@@ -195,6 +195,12 @@ pub fn arma_dot_f32_haswell_block(a: &[f32], ni: usize, b: &[f32], nj: usize, n:
     }
 }
 
+/// `arma_dot_f32_haswell_block` without vector instructions.
+pub fn arma_dot_f32_haswell_block_plain(a: &[f32], ni: usize, b: &[f32], nj: usize, n: usize, stride: usize, out: &mut [f32]) {
+    check_block(a, ni, b, nj, n, stride, out);
+    for i in 0..ni { for j in 0..nj { out[i * nj + j] = arma_dot_f32_haswell(&a[i * stride..i * stride + n], &b[j * stride..j * stride + n]); } }
+}
+
 /// `sdot_haswell_block` with a chosen length of the stretches (a multiple of 32), for
 /// measurements.
 #[doc(hidden)]
