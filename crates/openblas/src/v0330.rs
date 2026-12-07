@@ -55,3 +55,91 @@ pub fn arma_dot_f32_haswell(a: &[f32], b: &[f32]) -> f32 {
     if i < n { v1 += a[i] * b[i]; }
     v1 + v2
 }
+
+/// `sdot_haswell(a, row)` for every row of `rows` (rows of `a.len()` floats, one after the
+/// other): `out[k]` for row k. The same operations in the same order as `sdot_haswell`, so the
+/// same bits; on x86-64 with AVX2 and FMA the eight lanes of an accumulator are one register
+/// and two rows are taken at a time, which is where the speed comes from.
+pub fn sdot_haswell_rows(a: &[f32], rows: &[f32], out: &mut [f32]) {
+    let n = a.len();
+    assert!(n > 0 && rows.len() == n * out.len(), "sdot_haswell_rows: rows of the length of a, one result per row");
+    #[cfg(target_arch = "x86_64")]
+    {
+        if n >= 32 && is_x86_feature_detected!("avx2") && is_x86_feature_detected!("fma") {
+            // SAFETY: the features were just detected; the slices have the lengths asserted above
+            unsafe { rows_avx2(a, rows, out) };
+            return;
+        }
+    }
+    for (k, o) in out.iter_mut().enumerate() { *o = sdot_haswell(a, &rows[k * n..(k + 1) * n]); }
+}
+
+/// As `sdot_haswell_rows`, without vector instructions: the path of every other processor,
+/// and what the vector path is tested against.
+pub fn sdot_haswell_rows_plain(a: &[f32], rows: &[f32], out: &mut [f32]) {
+    let n = a.len();
+    assert!(n > 0 && rows.len() == n * out.len());
+    for (k, o) in out.iter_mut().enumerate() { *o = sdot_haswell(a, &rows[k * n..(k + 1) * n]); }
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn rows_avx2(a: &[f32], rows: &[f32], out: &mut [f32]) {
+    use std::arch::x86_64::*;
+    let n = a.len();
+    let n1 = n & !31;
+    let pa = a.as_ptr();
+    // the folding of the four accumulators of one row, as the kernel does it
+    #[inline(always)]
+    unsafe fn fold(acc: [__m256; 4]) -> f32 {
+        let q0 = _mm_add_ps(_mm256_castps256_ps128(acc[0]), _mm256_extractf128_ps(acc[0], 1));
+        let q1 = _mm_add_ps(_mm256_castps256_ps128(acc[1]), _mm256_extractf128_ps(acc[1], 1));
+        let q2 = _mm_add_ps(_mm256_castps256_ps128(acc[2]), _mm256_extractf128_ps(acc[2], 1));
+        let q3 = _mm_add_ps(_mm256_castps256_ps128(acc[3]), _mm256_extractf128_ps(acc[3], 1));
+        let s = _mm_add_ps(_mm_add_ps(q0, q1), _mm_add_ps(q2, q3));
+        let h = _mm_hadd_ps(s, s);
+        _mm_cvtss_f32(_mm_hadd_ps(h, h))
+    }
+    #[inline(always)]
+    unsafe fn tail(a: &[f32], b: *const f32, n1: usize, mydot: f32) -> f32 {
+        let mut dot = 0.0f64;
+        for i in n1..a.len() { dot += (*b.add(i) * a[i]) as f64; }
+        dot += mydot as f64;
+        dot as f32
+    }
+    let mut k = 0;
+    while k + 1 < out.len() {
+        let (p0, p1) = (rows.as_ptr().add(k * n), rows.as_ptr().add((k + 1) * n));
+        let z = _mm256_setzero_ps();
+        let (mut c, mut d) = ([z; 4], [z; 4]);
+        let mut i = 0;
+        while i < n1 {
+            for q in 0..4 {
+                let x = _mm256_loadu_ps(pa.add(i + 8 * q));
+                c[q] = _mm256_fmadd_ps(x, _mm256_loadu_ps(p0.add(i + 8 * q)), c[q]);
+                d[q] = _mm256_fmadd_ps(x, _mm256_loadu_ps(p1.add(i + 8 * q)), d[q]);
+            }
+            i += 32;
+        }
+        out[k] = tail(a, p0, n1, fold(c));
+        out[k + 1] = tail(a, p1, n1, fold(d));
+        k += 2;
+    }
+    if k < out.len() {
+        let p0 = rows.as_ptr().add(k * n);
+        let mut c = [_mm256_setzero_ps(); 4];
+        let mut i = 0;
+        while i < n1 {
+            for q in 0..4 { c[q] = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i + 8 * q)), _mm256_loadu_ps(p0.add(i + 8 * q)), c[q]); }
+            i += 32;
+        }
+        out[k] = tail(a, p0, n1, fold(c));
+    }
+}
+
+/// `arma_dot_f32_haswell(a, row)` for every row of `rows`.
+pub fn arma_dot_f32_haswell_rows(a: &[f32], rows: &[f32], out: &mut [f32]) {
+    let n = a.len();
+    if n > 32 { sdot_haswell_rows(a, rows, out); }
+    else { for (k, o) in out.iter_mut().enumerate() { *o = arma_dot_f32_haswell(a, &rows[k * n..(k + 1) * n]); } }
+}

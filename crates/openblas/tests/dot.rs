@@ -21,3 +21,24 @@ fn arma_dot_as_openblas_haswell() {
     }
     assert!(n > 300 && bad == 0, "{bad} of {n} differ");
 }
+
+/// The vector path and the plain path of `sdot_haswell_rows` give the same bits.
+#[test]
+fn rows_are_the_single_dot() {
+    use fast_openblas::v0330::{sdot_haswell, sdot_haswell_rows, sdot_haswell_rows_plain};
+    let mut s = 0x2545_f491_4f6c_dd1du64;
+    let mut r = || { s ^= s << 13; s ^= s >> 7; s ^= s << 17; ((s >> 40) as f32 / 8388608.0 - 1.0) * 3.7 };
+    for &n in &[1usize, 5, 31, 32, 33, 64, 100, 1984, 2000, 2001] {
+        for &k in &[1usize, 2, 3, 7, 8] {
+            let a: Vec<f32> = (0..n).map(|_| r()).collect();
+            let rows: Vec<f32> = (0..n * k).map(|_| r()).collect();
+            let (mut fast, mut plain) = (vec![0f32; k], vec![0f32; k]);
+            sdot_haswell_rows(&a, &rows, &mut fast);
+            sdot_haswell_rows_plain(&a, &rows, &mut plain);
+            for i in 0..k {
+                assert_eq!(fast[i].to_bits(), plain[i].to_bits(), "n {n}, row {i} of {k}");
+                assert_eq!(plain[i].to_bits(), sdot_haswell(&a, &rows[i * n..(i + 1) * n]).to_bits());
+            }
+        }
+    }
+}
