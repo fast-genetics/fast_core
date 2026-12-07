@@ -99,6 +99,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast_openblas"
+version = "0.10.0"
+
+[[package]]
 name = "fast_pandas"
 version = "0.10.0"
 dependencies = [
