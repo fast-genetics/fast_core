@@ -86,6 +86,42 @@ pub fn crossprod(x: &Matrix, y: Option<&Matrix>) -> Result<Matrix, String> {
     Ok(z)
 }
 
+/// `isTRUE(all.equal(target, current, tolerance = tolerance))` of two numeric vectors of the
+/// same length without attributes (`all.equal.numeric` of R 4.3.3 with its defaults):
+/// the same places missing; then, over the elements that differ, the sum of the differences,
+/// relative to the sum of the targets when that is finite and above the tolerance, at most
+/// the tolerance. The sums are R's `sum()`.
+pub fn all_equal_numeric(target: &[f64], current: &[f64], tolerance: f64) -> bool {
+    assert_eq!(target.len(), current.len(), "all_equal_numeric: two vectors of the same length");
+    if target.iter().zip(current).any(|(t, c)| t.is_nan() != c.is_nan()) { return false; }
+    let differ: Vec<(f64, f64)> = target.iter().zip(current).filter(|(t, c)| !(t.is_nan() || t == c)).map(|(&t, &c)| (t, c)).collect();
+    if differ.is_empty() { return true; }
+    let n = differ.len() as f64;
+    let mut scale = crate::stats::summary::sum(&differ.iter().map(|&(t, _)| t.abs() / n).collect::<Vec<f64>>(), false);
+    if !(scale.is_finite() && scale > tolerance) { scale = 1.0; }
+    let den = n * scale;
+    let xy = crate::stats::summary::sum(&differ.iter().map(|&(t, c)| (t - c).abs() / den).collect::<Vec<f64>>(), false);
+    !(xy.is_nan() || xy > tolerance)
+}
+
+/// `isSymmetric(x)` of a numeric matrix whose row names are its column names, or that has no
+/// names (`isSymmetric.matrix` of R 4.3.3, tol = 100 eps): square; the first two and the last
+/// two rows equal to their columns within 8 tol; then the matrix equal to its transpose
+/// within tol, each by `all.equal`.
+pub fn is_symmetric(x: &Matrix) -> bool {
+    let n = x.nrow;
+    if n != x.ncol { return false; }
+    let tol = 100.0 * f64::EPSILON;
+    if n > 1 {
+        let mut rows = vec![0, 1, n - 2, n - 1];
+        rows.sort_unstable(); rows.dedup();
+        for i in rows {
+            if !all_equal_numeric(&x.row(i), x.col(i), 8.0 * tol) { return false; }
+        }
+    }
+    all_equal_numeric(&x.data, &x.t().data, tol)
+}
+
 /// C's `%g` (six significant digits), as glibc prints it.
 pub fn format_g(x: f64) -> String {
     if x.is_nan() { return if x.is_sign_negative() { "-nan".into() } else { "nan".into() }; }

@@ -62,29 +62,29 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "fast_base"
-version = "0.9.0"
+version = "0.10.0"
 
 [[package]]
 name = "fast_dcdflib"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_eigen"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_libm"
-version = "0.9.0"
+version = "0.10.0"
 
 [[package]]
 name = "fast_mpfr"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "num-bigint",
  "num-integer",
@@ -93,32 +93,32 @@ dependencies = [
 
 [[package]]
 name = "fast_numpy"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_pandas"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_numpy",
 ]
 
 [[package]]
 name = "fast_plink"
-version = "0.9.0"
+version = "0.10.0"
 
 [[package]]
 name = "fast_plink2"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "rayon",
 ]
 
 [[package]]
 name = "fast_rlib"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -126,7 +126,7 @@ dependencies = [
 
 [[package]]
 name = "fast_rstats"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -134,14 +134,14 @@ dependencies = [
 
 [[package]]
 name = "fast_scipy"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_tabix"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "flate2",
 ]

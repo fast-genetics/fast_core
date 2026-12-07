@@ -13,7 +13,7 @@
 pub mod blas;
 pub mod lapack;
 pub mod solve;
-pub use solve::{crossprod, eigen_symmetric_1x1, matprod, solve, solve_inverse, Eigen};
+pub use solve::{all_equal_numeric, crossprod, eigen_symmetric_1x1, is_symmetric, matprod, solve, solve_inverse, Eigen};
 
 /// A matrix of doubles stored by columns: element (i, j) is `data[i + j * nrow]`.
 #[derive(Clone, Debug, PartialEq)]
