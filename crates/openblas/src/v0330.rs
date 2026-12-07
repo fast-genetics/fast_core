@@ -107,33 +107,52 @@ unsafe fn rows_avx2(a: &[f32], rows: &[f32], out: &mut [f32]) {
         dot += mydot as f64;
         dot as f32
     }
+    // two rows at a time: eight chains of fused multiply-adds that do not wait for each other
     let mut k = 0;
     while k + 1 < out.len() {
         let (p0, p1) = (rows.as_ptr().add(k * n), rows.as_ptr().add((k + 1) * n));
         let z = _mm256_setzero_ps();
-        let (mut c, mut d) = ([z; 4], [z; 4]);
+        let (mut c0, mut c1, mut c2, mut c3, mut d0, mut d1, mut d2, mut d3) = (z, z, z, z, z, z, z, z);
         let mut i = 0;
         while i < n1 {
-            for q in 0..4 {
-                let x = _mm256_loadu_ps(pa.add(i + 8 * q));
-                c[q] = _mm256_fmadd_ps(x, _mm256_loadu_ps(p0.add(i + 8 * q)), c[q]);
-                d[q] = _mm256_fmadd_ps(x, _mm256_loadu_ps(p1.add(i + 8 * q)), d[q]);
-            }
+            let x0 = _mm256_loadu_ps(pa.add(i));
+            let x1 = _mm256_loadu_ps(pa.add(i + 8));
+            let x2 = _mm256_loadu_ps(pa.add(i + 16));
+            let x3 = _mm256_loadu_ps(pa.add(i + 24));
+            c0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p0.add(i)), c0);
+            d0 = _mm256_fmadd_ps(x0, _mm256_loadu_ps(p1.add(i)), d0);
+            c1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p0.add(i + 8)), c1);
+            d1 = _mm256_fmadd_ps(x1, _mm256_loadu_ps(p1.add(i + 8)), d1);
+            c2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p0.add(i + 16)), c2);
+            d2 = _mm256_fmadd_ps(x2, _mm256_loadu_ps(p1.add(i + 16)), d2);
+            c3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p0.add(i + 24)), c3);
+            d3 = _mm256_fmadd_ps(x3, _mm256_loadu_ps(p1.add(i + 24)), d3);
             i += 32;
         }
-        out[k] = tail(a, p0, n1, fold(c));
-        out[k + 1] = tail(a, p1, n1, fold(d));
+        // the remaining elements of both rows, each in its own running sum in double
+        let (mut t0, mut t1) = (0.0f64, 0.0f64);
+        for i in n1..n {
+            let x = *pa.add(i);
+            t0 += (*p0.add(i) * x) as f64;
+            t1 += (*p1.add(i) * x) as f64;
+        }
+        out[k] = (t0 + fold([c0, c1, c2, c3]) as f64) as f32;
+        out[k + 1] = (t1 + fold([d0, d1, d2, d3]) as f64) as f32;
         k += 2;
     }
     if k < out.len() {
         let p0 = rows.as_ptr().add(k * n);
-        let mut c = [_mm256_setzero_ps(); 4];
+        let z = _mm256_setzero_ps();
+        let (mut c0, mut c1, mut c2, mut c3) = (z, z, z, z);
         let mut i = 0;
         while i < n1 {
-            for q in 0..4 { c[q] = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i + 8 * q)), _mm256_loadu_ps(p0.add(i + 8 * q)), c[q]); }
+            c0 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i)), _mm256_loadu_ps(p0.add(i)), c0);
+            c1 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i + 8)), _mm256_loadu_ps(p0.add(i + 8)), c1);
+            c2 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i + 16)), _mm256_loadu_ps(p0.add(i + 16)), c2);
+            c3 = _mm256_fmadd_ps(_mm256_loadu_ps(pa.add(i + 24)), _mm256_loadu_ps(p0.add(i + 24)), c3);
             i += 32;
         }
-        out[k] = tail(a, p0, n1, fold(c));
+        out[k] = tail(a, p0, n1, fold([c0, c1, c2, c3]));
     }
 }
 
