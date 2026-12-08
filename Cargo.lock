@@ -116,6 +116,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast_superlu"
+version = "0.13.0"
+dependencies = [
+ "fast_openblas",
+]
+
+[[package]]
 name = "fast_tabix"
 version = "0.13.0"
 dependencies = [
