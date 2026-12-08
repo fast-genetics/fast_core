@@ -1,0 +1,14 @@
+[package]
+name = "fast_r_openblas"
+description = "fast_core: the routines of R 4.5 whose last bits depend on the BLAS, for an R that is linked to OpenBLAS 0.3.34: qr, lm.fit, glm.fit, %*%, crossprod, solve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }
+fast_libm = { path = "../libm" }
+fast_openblas = { path = "../openblas" }
+fast_rstats = { path = "../rstats" }

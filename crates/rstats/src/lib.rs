@@ -4,5 +4,6 @@
 pub mod linalg;
 pub mod matrixmarket;
 mod pow10l;
+pub mod serialize;
 pub mod stats;
 pub mod text;

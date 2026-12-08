@@ -9,3 +9,4 @@
 //! therefore named by the kernel it follows. `OPENBLAS_CORETYPE=Haswell` makes OpenBLAS itself
 //! use that kernel on any processor that has AVX2.
 pub mod v0330;
+pub mod v0334;
