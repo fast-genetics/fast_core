@@ -1,0 +1,11 @@
+[package]
+name = "fast_superlu"
+description = "fast_core: SuperLU's sparse direct solve (dgssv as Armadillo's spsolve calls it) over OpenBLAS, with every bit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_openblas = { path = "../openblas" }

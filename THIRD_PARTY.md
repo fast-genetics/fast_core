@@ -203,3 +203,12 @@ results computed by scipy; the other fixtures hold results computed by R.
   `pandas/core/methods/describe.py`.
 * `crates/pandas/src/display.rs`: `pandas/io/formats/format.py`, `string.py`, `printing.py`.
 
+## SuperLU 7.0.1 (BSD-3-Clause, The Regents of the University of California, through Lawrence Berkeley National Laboratory) and COLAMD 2.9.1 (BSD-3-Clause, Timothy A. Davis and Stefan Larimore, as SuperLU carries it)
+
+* `crates/superlu/src/v701.rs`: `SRC/dgssv.c`, `get_perm_c.c` (`get_colamd`), `sp_preorder.c`,
+  `sp_coletree.c`, `relax_snode.c`, `dgstrf.c`, `dsnode_dfs.c`, `dsnode_bmod.c`, `dpanel_dfs.c`,
+  `dpanel_bmod.c`, `dcolumn_dfs.c`, `dcolumn_bmod.c`, `dcopy_to_ucol.c`, `dpivotL.c`,
+  `dpruneL.c`, `util.c` (`fixupL`), `dgstrs.c`, `sp_ienv.c`.
+* `crates/superlu/src/v701/colamd.rs`: `SRC/colamd.c`.
+* `validation/superlu/gen_dgssv.c` calls the library to make the answer key.
+

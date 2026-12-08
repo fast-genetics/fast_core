@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the reader for
 tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.13.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
+**State: `v0.14.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `dcdflib` (cojo_fast's p-value). `plink` and `plink2` were here up to 0.12.0 and
 are now in [plink_fast](https://github.com/fast-genetics/plink_fast) (issues 32 and 67). mr_fast
@@ -60,6 +60,7 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/pandas` (`fast_pandas`) | pandas 2.3.3: `read_csv` and `to_csv` (`io`), statistics of series and frames (`stats`), the text of frames and series (`display`) | `tests/fixtures/io_*`, `stats_key.tsv`, `display_key.txt`, from pandas itself (`io_gen.py`, `stats_gen.py`, `display_gen.py`) |
 | `crates/mpfr` (`fast_mpfr`) | numbers of a fixed precision with correct rounding, as MPFR 4.2.1 and Rmpfr give them: sums, products, quotients, `exp`, `log`, comparisons, the conversion to double | `tests/mpfr_fixture.tsv`, from Rmpfr 0.9-5 (`validation/mpfr/make_key.R`) |
 | `crates/eigen` (`fast_eigen`) | Eigen 3.3.9's reductions, vector `exp`, dense products, Cholesky factorisation and triangular solve in their SSE2 order (`v339`), each also in a form that writes into buffers of the caller (`*_into`, `*_in_place`); a later Eigen or another build goes beside it under its own name | `tests/redux_fixture.tsv`, `tests/dense_fixture.tsv`, from Eigen itself (`validation/eigen/make_key.sh`) |
+| `crates/superlu` (`fast_superlu`) | SuperLU 7.0.1's `dgssv` as Armadillo's `spsolve()` calls it (COLAMD, pivot threshold 1, no equilibration, no refinement), over `fast_openblas::v0334` (`v701`); another version or other options go beside it under their own name | `tests/fixtures/dgssv_key.txt`, from SuperLU itself over OpenBLAS 0.3.34 (`validation/superlu/make_key.sh`; solutions of orders above 64 as `h:` and a hash; `FAST_SUPERLU_KEY=<dir>` reads the full key) |
 
 The pinned originals are in the README; `container/original/Dockerfile` installs them.
 
