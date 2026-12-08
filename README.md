@@ -3,7 +3,7 @@
 The shared foundations of the [fast-genetics](https://github.com/fast-genetics) tools: the
 parts of R's runtime that the originals' results rest on, reproduced bit for bit (random
 numbers, distribution functions, statistics, linear algebra in R's order), the C maths
-library those rest on, 80-bit arithmetic without x86-only code, the reader for PLINK panels,
+library those rest on, 80-bit arithmetic without x86-only code,
 and the harness that compares a port with its answer key. Every routine gives the same bits
 on Linux x86-64 and arm64, macOS and Windows.
 
@@ -22,9 +22,7 @@ which order, and how each tool moves onto it is in
 | `fast_openblas` | `crates/openblas` | OpenBLAS in the order of operations of its Haswell kernels (processors with AVX2 and FMA; Zen runs the same code). `v0330`: `sdot`, `arma::dot` of floats, and the same for many pairs of rows at once. `v0334` (OpenBLAS 0.3.34, one thread): `ddot`, `daxpy`, `dscal`, `dnrm2`, `dgemv`, `sgemv`, `dgemm`, `sgemm`, `dtrsv`, `dtrsm` (left side), `dgetrf`, `dgetrs`, `dgesv`, and `spotrf` and `spotri` of the lower triangle up to 32 x 32 | the real libraries: 354 pairs of vectors through Armadillo for `v0330` (`tests/fixtures/sdot_fixture.R`); for `v0334` 19,000 calls of the library itself over sizes, strides and shapes (`validation/openblas/make_key_v0334.sh`; long outputs are kept as hashes), every bit |
 | `fast_r_openblas` | `crates/r_openblas` | what R 4.5.2 computes when it is linked to OpenBLAS 0.3.34: `qr()` (LINPACK `dqrdc2` over that BLAS), `qr.Q`, `qr.R`, `lm.fit`, `glm.fit` for the binomial and the gaussian family with offset and weights, `%*%`, `crossprod`, `t`, `solve` | R 4.5.2 with OpenBLAS 0.3.34 (`validation/r_openblas/make_key.R`): 507 cases, every bit |
 | `fast_tabix` | `crates/tabix` | windows of a bgzip-compressed, tabix-indexed table: the lines `tabix` prints; a truncated table, an index of another table and a damaged block are errors | 4,000 windows of two tables as htslib 1.19 prints them (`validation/tabix/make_key.py`) |
-| `fast_plink2` | `crates/plink2` | the LD matrix of `plink2 --r-unphased square bin4 ref-based` and plink2's `--maf` filter, from the 2-bit genotype rows of a PLINK 1 fileset (founders, autosomes); AVX-512, AVX2 or plain loops with the same bytes | 11 synthetic filesets with the matrices and kept variants of plink2 2.0.0-b.1.4 at `--maf 0.01` and `0`: no, some and very many missing calls, variants without a call, non-founders (`validation/plink2/make_key.sh`) |
 | `fast_dcdflib` | `crates/dcdflib` | the upper tail of the chi-square distribution with one degree of freedom as GCTA 1.95.4 computes it (DCDFLIB's `cdfchi`), with glibc's `exp` | 24,826 results of GCTA's own copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
-| `fast_plink` | `crates/plink` | a PLINK 1 binary fileset as PLINK 1.9 loads it (`Panel`), with PLINK's reading of numbers and wrapping of log lines | 40 filesets of every kind as PLINK 1.9 loads them: errors, counts, variants in order, the counted allele, every founder's genotype (`validation/panel/make_key.py`); and the plain loader against the fast one (`tests/panel.rs`) |
 | `fast_numpy` | `crates/numpy` | NumPy 2.4.3: its order of summation (`sum`, `mean`, `var`, `std` pairwise, sums along the other axis in order), `median`, `cov`, `linspace`, `power` with one exponent; the text of numbers and arrays (`repr` of a float, C's `%f` and `%e`, `numpy.round`, `str()` of a float array at a precision); `numpy.linalg.lstsq` (rcond=None, one right-hand side, m >= n), `solve` (one right-hand side), `svd(compute_uv=False)` and `cond` (m >= n), as numpy 2.4.3 computes them through the reference BLAS and LAPACK 3.11.0 (DGELSD with its divide and conquer, DGESV, DGESDD), every routine ported loop by loop | 1,257 cases from numpy 2.4.3 itself, n from 1 to 200, m up to a million, ill-conditioned, rank-deficient and singular matrices (`tests/fixtures/linalg_gen.py`); 349 cases of sums and statistics, 11,567 numbers and 428 arrays as text, 30,090 powers (`tests/fixtures/*_gen.py`) |
 | `fast_scipy` | `crates/scipy` | of `scipy.stats` as scipy 1.15.0 computes them, `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf` and `t.sf`, with the special functions under them (cephes' `igamc`, `igamci`, `ndtr`, `ndtri`; cdflib's `stdtr`, TOMS 708) | 104,285 results of scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
 | `fast_pandas` | `crates/pandas` | pandas 2.3.3: `read_csv` of the C engine (its tokenizer, type inference per column and per internal piece, its number parser, which is not correctly rounded, chunked reading, its error texts) and `to_csv`; `Series` and `DataFrame` statistics (`sum`, `mean`, `var`, `std`, `median`, `quantile`, `describe`, `corr`, sums along both axes by memory layout, the row order of `sort_values`); the text of `str(DataFrame)`, `str(Series)` and `to_string` with a float format, wrapped at the display width | 149 tables and 54,156 numbers read, 21 tables written, 945 cases of statistics, 165 printed frames and series, all from pandas 2.3.3 (`tests/fixtures/*_gen.py`) |
@@ -38,10 +36,11 @@ Each crate's tests compare every bit of every number with the stored output of t
 (R's own fixtures leave out the sign and payload of a NaN, which R does not show, but keep
 NA apart from NaN). Every number in the fixtures is written with all its bits.
 
+The readers for PLINK panels and plink2's LD matrix (`fast_plink`, `fast_plink2`) were here up to 0.12.0 and are now in [plink_fast](https://github.com/fast-genetics/plink_fast), unchanged; the earlier tags of fast_core keep them.
+
 The crates were taken from [mr_fast](https://github.com/fast-genetics/mr_fast) at commit
 `15666e7`, where they were written and validated; `fast_tabix` and the x87 loops of `ld` from
-[susie_fast](https://github.com/fast-genetics/susie_fast) (commit `824f2cb`); `fast_plink2` from
-susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
+[susie_fast](https://github.com/fast-genetics/susie_fast) (commit `824f2cb`); `fast_dcdflib` from
 [cojo_fast](https://github.com/fast-genetics/cojo_fast)'s `src/stat.rs` (commit `8cd1cd7`).
 
 ## Pinned originals
@@ -54,12 +53,9 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
 * numpy 2.4.3 with Python 3.13 from conda-forge (`numpy-2.4.3-py313hf6604e3_0`), linked to
   conda-forge's reference (netlib) BLAS and LAPACK 3.11.0 (`libblas`/`liblapack` 3.11.0, build
   `*_netlib`), Linux x86-64.
-* PLINK 1.9, v1.90b7.2 64-bit (11 Dec 2023), the Ubuntu 24.04 package `plink1.9`.
 * data.table 1.14.10 (the Ubuntu 24.04 package `r-cran-data.table`) and 1.18.6.1 (built from
   CRAN's source), each with Ubuntu 24.04's GCC 13.
 * htslib 1.19 (the Ubuntu 24.04 package `tabix`).
-* plink2 2.0.0-b.1.4 (the bioconda build `plink2=2.0.0b1.post4=hea6131b_0`, x86-64), for
-  `fast_plink2`; it is not in the container, `validation/plink2/make_key.sh` takes its path.
 * DCDFLIB as GCTA carries it (`main/dcdflib.cpp` of GCTA's source at commit `c6bbbee`, the same
   file as in release 1.95.4), built as GCTA's release is (`g++ -O3`, no `-march`) with GCC 13.
 * Rmpfr 0.9-5 on MPFR 4.2.1 (the Ubuntu 24.04 packages `r-cran-rmpfr` and `libmpfr6`), for

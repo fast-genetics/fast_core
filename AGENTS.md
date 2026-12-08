@@ -1,13 +1,13 @@
 # fast_core (notes for AI agents)
 
 `fast_core` will hold what every fast-genetics tool needs and none should write twice: the
-parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the readers for PLINK panels
-and tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
+parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the reader for
+tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.12.0`.** The crates `base`, `rlib`, `rstats` and the panel reader of
-`plink`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
+**State: `v0.13.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
-coloc_fast); `plink2` (susie_fast's LD matrix) and `dcdflib` (cojo_fast's p-value). mr_fast
+coloc_fast); `dcdflib` (cojo_fast's p-value). `plink` and `plink2` were here up to 0.12.0 and
+are now in [plink_fast](https://github.com/fast-genetics/plink_fast) (issues 32 and 67). mr_fast
 is built on it; susie_fast and cojo_fast move with this release. The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
@@ -54,9 +54,7 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/openblas` (`fast_openblas`) | OpenBLAS in the order of its Haswell kernels, one module per version of the library: `v0330` (`sdot`, Armadillo's `dot` of floats, the block forms with AVX2 and FMA beside a plain path) and `v0334` (level 1, `gemv`, `gemm`, `trsv`, `trsm`, `getrf`/`getrs`/`gesv`, small `spotrf`/`spotri`). A routine is added with a key from the library itself; another version or another core goes beside these under its own name | `tests/fixtures/arma_dot_haswell.tsv` (`sdot_fixture.R`); `tests/fixtures/v0334_*.txt`, made by `validation/openblas/make_key_v0334.sh` in the image that holds the library (long outputs as `h:` and a hash; `FAST_OPENBLAS_KEY=<dir>` reads full keys and names the first word that differs) |
 | `crates/r_openblas` (`fast_r_openblas`) | R 4.5.2 over OpenBLAS 0.3.34: `qr`, `lm.fit`, `glm.fit`, matrix products, `solve`. For a tool whose original runs R linked to OpenBLAS; `fast_rstats` holds the same functions over the reference BLAS | `tests/fixtures/r_openblas_key.txt`, made by `validation/r_openblas/make_key.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
-| `crates/plink2` (`fast_plink2`) | the LD matrix of `plink2 --r-unphased` and its `--maf` filter, from 2-bit genotype rows | `tests/fixtures`, from plink2 2.0.0-b.1.4 (`validation/plink2/make_key.sh`); every level of vector instructions against it |
 | `crates/dcdflib` (`fast_dcdflib`) | the chi-square tail with one degree of freedom, as GCTA calls DCDFLIB | `tests/pchisq1_fixture.tsv`, from GCTA's copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
-| `crates/plink` (`fast_plink`) | a PLINK 1 fileset as PLINK 1.9 loads it; PLINK's numbers and log lines | `tests/fixtures/panel_key`, from PLINK 1.9 itself (`validation/panel/make_key.py`); `tests/panel.rs` compares the plain and the fast loader |
 | `crates/numpy` (`fast_numpy`) | NumPy 2.4.3: its order of summation and the statistics on it (`reduce`, `stats`), `power` (`umath`), numbers and float arrays as text (`text`), and `linalg.lstsq`, `solve`, `svd` (values), `cond` with the reference BLAS and LAPACK 3.11.0 (`linalg`) | `tests/fixtures/*.tsv` and `*.txt`, each from NumPy itself by the `*_gen.py` beside it |
 | `crates/scipy` (`fast_scipy`) | `scipy.stats` of scipy 1.15.0: `chi2.sf`, `chi2.isf`, `norm.sf`, `norm.isf`, `norm.pdf`, `t.sf` (for LDSC), through cephes and cdflib | `tests/fixtures/stats_*.tsv`, from scipy 1.15.0 (`tests/fixtures/stats_gen.py`) |
 | `crates/pandas` (`fast_pandas`) | pandas 2.3.3: `read_csv` and `to_csv` (`io`), statistics of series and frames (`stats`), the text of frames and series (`display`) | `tests/fixtures/io_*`, `stats_key.tsv`, `display_key.txt`, from pandas itself (`io_gen.py`, `stats_gen.py`, `display_gen.py`) |

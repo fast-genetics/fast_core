@@ -34,8 +34,6 @@ the crate, and what of the original is not here. The sizes of the keys are those
 | `fast_rstats` | R 4.3.3 with the reference BLAS and LAPACK; Matrix 1.7-4 | `tests/stats_*.rs`, `linalg.rs`, `text.rs`, `matrixmarket.rs` | the same six | `eigen` beyond 1 x 1; `optim` methods other than Nelder-Mead and Brent; `writeMM` of matrices that are not symmetric |
 | `fast_openblas` | OpenBLAS 0.3.30 through RcppArmadillo 15.0 | `tests/dot.rs` | saige_fast | every routine but `sdot`; every kernel but Haswell's (the AVX-512 kernel gives other last bits) |
 | `fast_tabix` | htslib 1.19 | `tests/tabix.rs` | susie_fast, cojo_fast | everything of htslib but the lines of a window of a tabix-indexed text table |
-| `fast_plink2` | plink2 2.0.0-b.1.4 | `tests/ld.rs`, at every level of vector instructions | susie_fast | everything of plink2 but `--r-unphased square bin4 ref-based` and `--maf`; it reads PLINK 1 filesets only |
-| `fast_plink` | PLINK 1.9, v1.90b7.2 | `tests/panel_key.rs`, `panel.rs` | mr_fast | everything of PLINK 1.9 but loading a fileset; clumping and `--r` are in mr_fast |
 | `fast_dcdflib` | DCDFLIB as GCTA 1.95.4 carries it | `tests/pchisq1.rs` | cojo_fast | every function but the chi-square tail with one degree of freedom |
 | `fast_numpy` | NumPy 2.4.3 with the reference BLAS and LAPACK 3.11.0 | `tests/reduce.rs`, `text.rs`, `umath.rs`, `linalg.rs` | ldsc_fast | what the README does not list; `lstsq` and `solve` with several right-hand sides, `lstsq` and `cond` with m < n, the singular vectors of `svd`, `power` with an array of exponents |
 | `fast_scipy` | SciPy 1.15.0 | `tests/stats.rs` | ldsc_fast | every function of `scipy.stats` but the six listed |
@@ -56,5 +54,4 @@ cargo run --release -p fast_libm --example against_system -- all 20     # fast_l
 ```
 
 A key is made again by the script named in the README's table, inside the installation that
-`container/original/Dockerfile` describes; plink2 is not in that container, and
-`validation/plink2/make_key.sh` takes its path.
+`container/original/Dockerfile` describes.
