@@ -1,0 +1,60 @@
+# Validation
+
+fast_core is a library: it has no command to run, no benchmark and no public campaign of its
+own. What it promises is that every routine returns the bits of its pinned original, on every
+platform. This document says, crate by crate, what that promise rests on, which tools rest on
+the crate, and what of the original is not here. The sizes of the keys are those of the
+[README](../README.md); the pinned originals are listed there in full.
+
+## What is checked, and where
+
+* **The bundled answer keys.** Every crate has fixtures written by the original itself, and
+  the script that wrote them beside them. `cargo test --release` compares every bit of every
+  number (R's own fixtures leave out the sign and payload of a NaN, which R does not show,
+  and keep NA apart from NaN). No comparison has a tolerance.
+* **The platforms.** CI runs every test on Linux x86-64 for every pull request, in the release
+  and the test profile, and on Linux arm64, macOS on Apple silicon and Windows x86-64 before
+  every release: every bit on all four, or no release is made. The tools test on Linux
+  x86-64 only, so this is where the other platforms are checked for them.
+* **The tools' own keys and campaigns.** A tool takes a routine from here only when its whole
+  answer key stays identical with it, and its public campaign runs the routine on real data.
+  Those results are in each tool's `docs/VALIDATION.md`, not here.
+* **Not checked here:** speed against the original (a tool's benchmark measures it where it
+  matters), and anything of an original that no tool calls.
+
+## The crates
+
+"Tools" are the released tools whose `Cargo.toml` names the crate (8 December 2026).
+
+| Crate | Original, pinned | Tests | Tools | Not here |
+|---|---|---|---|---|
+| `fast_base` | the x87 unit of an x86-64 processor; data.table 1.14.10 and 1.18.6.1 | `tests/f80.rs`, `ld.rs`, `fread.rs` | susie_fast, mr_fast, coloc_fast, hyprcoloc_fast, popkin_fast | of data.table, everything but `fread`'s reading of a decimal number |
+| `fast_libm` | glibc 2.39, x86-64 with FMA | `tests/libm.rs`; in CI also the runner's glibc on 20 million fresh inputs per function and path | susie_fast, mr_fast, coloc_fast, hyprcoloc_fast, and the crates below that need `exp` or `log` | every function but the eleven listed; `lgamma` for x < 0; glibc's variants for processors without FMA |
+| `fast_rlib` | R 4.3.3; psych 2.4.1 | `tests/rng.rs`, `nmath.rs` | susie_fast, mr_fast, coloc_fast, hyprcoloc_fast, popkin_fast, saige_fast | what of R's generators and of `src/nmath` the README does not list |
+| `fast_rstats` | R 4.3.3 with the reference BLAS and LAPACK; Matrix 1.7-4 | `tests/stats_*.rs`, `linalg.rs`, `text.rs`, `matrixmarket.rs` | the same six | `eigen` beyond 1 x 1; `optim` methods other than Nelder-Mead and Brent; `writeMM` of matrices that are not symmetric |
+| `fast_openblas` | OpenBLAS 0.3.30 through RcppArmadillo 15.0 | `tests/dot.rs` | saige_fast | every routine but `sdot`; every kernel but Haswell's (the AVX-512 kernel gives other last bits) |
+| `fast_tabix` | htslib 1.19 | `tests/tabix.rs` | susie_fast, cojo_fast | everything of htslib but the lines of a window of a tabix-indexed text table |
+| `fast_plink2` | plink2 2.0.0-b.1.4 | `tests/ld.rs`, at every level of vector instructions | susie_fast | everything of plink2 but `--r-unphased square bin4 ref-based` and `--maf`; it reads PLINK 1 filesets only |
+| `fast_plink` | PLINK 1.9, v1.90b7.2 | `tests/panel_key.rs`, `panel.rs` | mr_fast | everything of PLINK 1.9 but loading a fileset; clumping and `--r` are in mr_fast |
+| `fast_dcdflib` | DCDFLIB as GCTA 1.95.4 carries it | `tests/pchisq1.rs` | cojo_fast | every function but the chi-square tail with one degree of freedom |
+| `fast_numpy` | NumPy 2.4.3 with the reference BLAS and LAPACK 3.11.0 | `tests/reduce.rs`, `text.rs`, `umath.rs`, `linalg.rs` | ldsc_fast | what the README does not list; `lstsq` and `solve` with several right-hand sides, `lstsq` and `cond` with m < n, the singular vectors of `svd`, `power` with an array of exponents |
+| `fast_scipy` | SciPy 1.15.0 | `tests/stats.rs` | ldsc_fast | every function of `scipy.stats` but the six listed |
+| `fast_pandas` | pandas 2.3.3 | `tests/io.rs`, `stats.rs`, `display.rs` | ldsc_fast | the engines of `read_csv` other than the C engine; what of pandas the README does not list |
+| `fast_mpfr` | Rmpfr 0.9-5 on MPFR 4.2.1 | `tests/mpfr.rs` | hyprcoloc_fast | precisions above 128 bits; rounding other than to nearest; functions other than `exp` and `log` |
+| `fast_eigen` | Eigen 3.3.9 as RcppEigen 0.3.3.9.4 carries it, SSE2 without FMA | `tests/redux.rs`, `dense.rs` | hyprcoloc_fast | other builds of Eigen (AVX, FMA); matrices above 120 rows in the triangular solve |
+
+A crate holds the part of its original that the tools call, and no more. A routine that a new
+tool needs is added with its own key (`AGENTS.md`, "Rules for a change"); what a crate lacks
+is then one pull request away, and nothing that is released changes.
+
+## Running it
+
+```bash
+cargo test --release      # every key, under a minute
+cargo test                # the same in the test profile
+cargo run --release -p fast_libm --example against_system -- all 20     # fast_libm against this machine's glibc (2.39, x86-64 with FMA and AVX2)
+```
+
+A key is made again by the script named in the README's table, inside the installation that
+`container/original/Dockerfile` describes; plink2 is not in that container, and
+`validation/plink2/make_key.sh` takes its path.

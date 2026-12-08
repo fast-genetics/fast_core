@@ -133,6 +133,19 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `dcdflib.cpp` as GCTA 1.95.4 carries it, for the one call GCTA makes (`cdfchi` with one
   degree of freedom). The key was computed by that file.
 
+## OpenBLAS 0.3.30 (BSD-3-Clause, the OpenBLAS Project) and Armadillo 15.0 (Apache-2.0, Conrad Sanderson and Ryan Curtin)
+
+* `crates/openblas/src/v0330.rs`: `kernel/x86_64/sdot.c` with its microkernel
+  `sdot_microk_haswell-2.c`; and the loop of Armadillo's `dot` for vectors of up to 32
+  elements (`op_dot` of `armadillo_bits`, as RcppArmadillo 15.0 carries it). The answer key
+  holds results computed by OpenBLAS through RcppArmadillo.
+
+## SuiteSparse, CHOLMOD's Check module (LGPL-2.1 or later, Timothy A. Davis)
+
+* `crates/rstats/src/matrixmarket.rs`: `CHOLMOD/Check/cholmod_write.c` (`cholmod_write_sparse`,
+  `print_value`), which the R package Matrix (GPL-2 or later, Douglas Bates, Martin Maechler
+  and Mikael Jagan) calls for `writeMM()`. The answer key holds files written by Matrix 1.7-4.
+
 ## musl (MIT)
 
 * `ldexp` in `crates/rlib/src/nmath/mod.rs` follows the steps of musl's `scalbn`.
