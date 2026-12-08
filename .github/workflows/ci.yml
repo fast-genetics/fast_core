@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04-arm, macos-latest, windows-2022]    # macos-latest is Apple silicon
+        os: [ubuntu-24.04-arm, macos-15, windows-2022]    # macos-15 is Apple silicon (macos-latest waited for a runner until it was cancelled)
     name: ${{ matrix.os }}, Rust stable
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
