@@ -76,16 +76,6 @@ drivers above them: `kernel/x86_64/*_microk_haswell-2.c` and the assembly kernel
 * `crates/rlib/src/nmath/tests_stat.rs`: `R/r.test.R` (the branch for two independent
   correlations), `fisherz`, `fisherz2r`.
 
-## PLINK 1.9, v1.90b7.2 (GPL-3, Shaun Purcell and Christopher Chang)
-
-* `crates/plink/src/` (`panel.rs`, `numfmt.rs`, `wrap.rs`): `plink_common.c` and `.h`
-  (`dtoa_g` and its relatives, `wordwrap`, `get_chrom_code_raw`, `chrom_error`, `eval_affection`,
-  `populate_id_htable`, `scan_double`, `scan_doublex`), `plink_data.c` (`load_bim`,
-  `load_fam`), `plink_filter.c` (`calc_freqs_and_hwe`, for the allele PLINK counts),
-  `plink_misc.c` (`calc_plink_maxsnp`), `plink.c` (the checks of the `.bed` file,
-  `calc_marker_reverse_bin`). The answer key of the panel (`crates/plink/tests/fixtures/panel_key`)
-  holds what PLINK 1.9 v1.90b7.2 writes for synthetic filesets.
-
 ## glibc 2.39 (LGPL-2.1 or later, the Free Software Foundation and contributors)
 
 * `crates/libm/src/exp.rs`, `log.rs`, `log2.rs`, `pow.rs` and the tables in `tables.rs`:
@@ -141,10 +131,6 @@ drivers above them: `kernel/x86_64/*_microk_haswell-2.c` and the assembly kernel
   `scipy/special/_cdflib_wrappers.pxd`.
 * numpy 2.4.3 (BSD-3-Clause) only through what `norm.pdf` computes with it.
 
-* `crates/plink2`: susie_fast's `src/panel.rs` and the two bit-counting loops of its
-  `src/simd.rs` (commit 7eed6d0). The arithmetic of the correlation follows plink2's
-  `ComputeR2` and `VcorMatrixThread` (plink2 is GPL-3.0-or-later, Christopher Chang); the
-  filesets and matrices of its key were made by plink2 2.0.0-b.1.4.
 * `crates/dcdflib`: cojo_fast's `src/stat.rs` (commit 8cd1cd7).
 
 ## DCDFLIB (public domain; Barry Brown, James Lovato, Kathy Russell, University of Texas)
