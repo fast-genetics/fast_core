@@ -4,7 +4,7 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the reader for
 tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.13.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
+**State: `v0.14.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `dcdflib` (cojo_fast's p-value). `plink` and `plink2` were here up to 0.12.0 and
 are now in [plink_fast](https://github.com/fast-genetics/plink_fast) (issues 32 and 67). mr_fast
