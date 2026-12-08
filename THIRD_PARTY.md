@@ -51,6 +51,26 @@ from ICU's data. `crates/rstats/src/pow10l.rs` holds values that glibc's `powl` 
   `dbdsdc`, `dlasdq`, `dbdsqr`, `dlasq1` to `dlasq6`, `dgesv`, `dgetrf`, `dgetrf2`, `dgetrs`) and
   the BLAS routines under them, each ported from the Fortran of that version.
 
+## R 4.5.2 (GPL-2 or later, the R Core Team and contributors)
+
+* `crates/rstats/src/serialize.rs`: `src/main/serialize.c`, `src/main/saveload.c` and the
+  compact classes of `src/main/altclasses.c` (the format of `save()` and `saveRDS()`).
+* `crates/r_openblas/src/linpack.rs`: `src/appl/dqrdc2.f`, `dqrsl.f`, `dqrls.f`.
+* `crates/r_openblas/src/lib.rs` and `glm.rs`: `src/library/base/R/qr.R`,
+  `src/library/stats/R/lm.R` (`lm.fit`), `glm.R` (`glm.fit`), `family.R`,
+  `src/library/stats/src/family.c`, `src/main/array.c` (matrix products),
+  `src/modules/lapack/Lapack.c` (`solve`).
+
+## OpenBLAS 0.3.34 and 0.3.30 (BSD-3-Clause, the OpenBLAS project; parts from GotoBLAS2, the University of Texas at Austin)
+
+`crates/openblas` follows, operation for operation, the x86-64 Haswell kernels and the
+drivers above them: `kernel/x86_64/*_microk_haswell-2.c` and the assembly kernels of
+`sgemm`, `dgemm`, `sgemv` and `dgemv`, `kernel/x86_64/ddot.c`, `daxpy.c`, `dscal.c`,
+`dgemv_n_4.c`, `dgemv_t_4.c`, `sgemv_n_4.c`, `sgemv_t_4.c`, `nrm2_sse2.S`,
+`kernel/generic/trsm_kernel_*.c`, `driver/level2/trsv_*.c`, `driver/level3/gemm.c`,
+`level3.c`, `trsm_L.c`, `lapack/getrf/getrf_single.c`, `getf2`, `getrs`, `potf2`, `trti2`,
+`lauu2`. The order of the operations in the compiled library was read from its machine code.
+
 ## psych 2.4.1 (GPL-2 or later, William Revelle)
 
 * `crates/rlib/src/nmath/tests_stat.rs`: `R/r.test.R` (the branch for two independent

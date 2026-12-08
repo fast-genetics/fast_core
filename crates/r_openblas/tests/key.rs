@@ -23,7 +23,16 @@ fn cases() -> Vec<Case> {
                 cur = Some(Case { kind, p, input: HashMap::new(), out: Vec::new() });
             }
             Some("in") => { let name = it.next().unwrap().to_string(); cur.as_mut().unwrap().input.insert(name, it.filter(|s| !s.is_empty()).map(|s| s.parse().unwrap()).collect()); }
-            Some("out") => { let name = it.next().unwrap().to_string(); cur.as_mut().unwrap().out.push((name, it.filter(|s| !s.is_empty()).map(|s| u64::from_str_radix(s, 16).unwrap()).collect())); }
+            Some("out") => {
+                let name = it.next().unwrap().to_string();
+                let words: Vec<&str> = it.filter(|s| !s.is_empty()).collect();
+                // a long output is kept as `h:` and the hash of its words (HASHED marks it)
+                let v = match words.first().and_then(|w| w.strip_prefix("h:")) {
+                    Some(h) => vec![HASHED, u64::from_str_radix(h, 16).unwrap()],
+                    None => words.iter().map(|s| u64::from_str_radix(s, 16).unwrap()).collect(),
+                };
+                cur.as_mut().unwrap().out.push((name, v));
+            }
             Some("end") => v.push(cur.take().unwrap()),
             _ => {}
         }
@@ -33,13 +42,27 @@ fn cases() -> Vec<Case> {
 
 fn bits(x: &[f64]) -> Vec<u64> { x.iter().map(|v| v.to_bits()).collect() }
 
+/// The first word of an output of which the key holds the hash (not a value R computes here: a signalling NaN pattern).
+const HASHED: u64 = 0x7ff4_0000_0000_dead;
+
+/// FNV-1a of the words, every NaN as the same word.
+fn fnv(words: &[u64]) -> u64 {
+    let mut h = 0xcbf29ce484222325u64;
+    for &w in words {
+        let w = if f64::from_bits(w).is_nan() { 0x7ff8_0000_0000_0000 } else { w };
+        for b in w.to_le_bytes() { h ^= b as u64; h = h.wrapping_mul(0x100000001b3); }
+    }
+    h
+}
+
 /// Compare every output of a case that `got` knows; returns the number of outputs that differ.
 fn check(c: &Case, got: &HashMap<&str, Vec<u64>>, shown: &mut usize) -> usize {
     let mut bad = 0;
     for (name, want) in &c.out {
         let Some(g) = got.get(name.as_str()) else { continue };
         // NA and NaN: compare as "is NaN"
-        let same = g.len() == want.len() && g.iter().zip(want).all(|(a, b)| a == b || (f64::from_bits(*a).is_nan() && f64::from_bits(*b).is_nan()));
+        let same = if want.len() == 2 && want[0] == HASHED { fnv(g) == want[1] }
+                   else { g.len() == want.len() && g.iter().zip(want).all(|(a, b)| a == b || (f64::from_bits(*a).is_nan() && f64::from_bits(*b).is_nan())) };
         if !same {
             bad += 1;
             if *shown < 8 {

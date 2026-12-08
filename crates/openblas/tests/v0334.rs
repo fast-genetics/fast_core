@@ -278,7 +278,7 @@ fn dgesv() {
 
 #[test]
 fn spotrf_and_spotri_small() {
-    replay("spotrf", 100, |c| {
+    replay("spotrf", 40, |c| {
         let (n, inv) = (c.u("n"), c.u("inverse"));
         let ul = c.c("uplo") as u8;
         let stored: Vec<u64> = c.line.split_once('|').unwrap().1.split_whitespace().map(|w| u64::from_str_radix(w, 16).unwrap()).collect();

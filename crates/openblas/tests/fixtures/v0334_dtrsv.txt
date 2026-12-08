@@ -1,0 +1,249 @@
+# OpenBLAS core Haswell, one thread
+dtrsv uplo=L trans=N diag=N n=1 seed=1 | 3f843bc89cb46ccf
+dtrsv uplo=L trans=N diag=U n=1 seed=2 | c005294e24955d49
+dtrsv uplo=L trans=T diag=N n=1 seed=3 | bf91970507850677
+dtrsv uplo=L trans=T diag=U n=1 seed=4 | bf8ce4205e0abbb4
+dtrsv uplo=U trans=N diag=N n=1 seed=5 | c04640b36accd20c
+dtrsv uplo=U trans=N diag=U n=1 seed=6 | bfb3276f93a4a796
+dtrsv uplo=U trans=T diag=N n=1 seed=7 | bf351d475903eacc
+dtrsv uplo=U trans=T diag=U n=1 seed=8 | bfe40770f5d4f823
+dtrsv uplo=L trans=N diag=N n=2 seed=9 | bff888d06235a49f 3ff1623084f29979
+dtrsv uplo=L trans=N diag=U n=2 seed=10 | bfea756ce3f522fe 3fbec7bcb1d75ab4
+dtrsv uplo=L trans=T diag=N n=2 seed=11 | 3fa721ab61b6c024 40280c54171342e4
+dtrsv uplo=L trans=T diag=U n=2 seed=12 | 4032b9c783654386 4077f2015fefee98
+dtrsv uplo=U trans=N diag=N n=2 seed=13 | c051435df2428bc7 c04c1758bbf5520c
+dtrsv uplo=U trans=N diag=U n=2 seed=14 | bff4a60fadc0a846 3ff172e98c2b033e
+dtrsv uplo=U trans=T diag=N n=2 seed=15 | 3f57912a92646f9b bf633543aae30190
+dtrsv uplo=U trans=T diag=U n=2 seed=16 | bffecb2886af7658 3fc67abda658cdf4
+dtrsv uplo=L trans=N diag=N n=3 seed=17 | c039858451b9feee c0759c2b6a3f4408 c0a2b8ee0b903139
+dtrsv uplo=L trans=N diag=U n=3 seed=18 | c006a652c0dd31e4 406a35104ba33ed2 406bfd921523da6f
+dtrsv uplo=L trans=T diag=N n=3 seed=19 | c0556f5624a1dfa4 c055dac4ef3fb286 400babdfc8ede304
+dtrsv uplo=L trans=T diag=U n=3 seed=20 | bffe8a7c95487756 40329586568bb81f 3fa209576f704ce9
+dtrsv uplo=U trans=N diag=N n=3 seed=21 | c0220cd77ada94f7 bf91f5fd8df0d538 bf219f70851d2e45
+dtrsv uplo=U trans=N diag=U n=3 seed=22 | 405db3cd23824401 3f95089879db20b3 c056a30ba7e04cc4
+dtrsv uplo=U trans=T diag=N n=3 seed=23 | bf02d77f84e1b3b1 401781ece93db85b c05f73cbaea02e6a
+dtrsv uplo=U trans=T diag=U n=3 seed=24 | bff129e609cb7200 c0471e2d58829609 c04e4658acf87411
+dtrsv uplo=L trans=N diag=N n=4 seed=25 | bf7092761ab53023 3fe61ed9ef7e8c50 c02b3b9a73b632dc c0373a94902f4a8d
+dtrsv uplo=L trans=N diag=U n=4 seed=26 | 3ffdea867f9288dd 406062741bb28147 c0091eb94d9ba276 404533155bc97d84
+dtrsv uplo=L trans=T diag=N n=4 seed=27 | c04b87e42bd8e4fa 406f6592d2ac8799 bff61ac1ff692fa4 400d1b11dbc42149
+dtrsv uplo=L trans=T diag=U n=4 seed=28 | c02871108c3631d0 c07bbf1b58ce71ed c07806303181f881 401466eee1f7fa66
+dtrsv uplo=U trans=N diag=N n=4 seed=29 | 3fb038cdc1f18ae6 bf47139d94bfbad3 3f82ee76c4135324 bf5130322e53d204
+dtrsv uplo=U trans=N diag=U n=4 seed=30 | 404854e968b62b39 3ff56bf110a218b8 bfbd8ed69249a12e c01b0d73772b91a5
+dtrsv uplo=U trans=T diag=N n=4 seed=31 | bfb2e94f57ff6982 bf9c0f71e0cccc1c c0160d148b7c5d61 4032d39debae3670
+dtrsv uplo=U trans=T diag=U n=4 seed=32 | 3f9ac2be9cbce322 bffcda5e156dd6df bff3b43a0cd0396c bfbf16631b444605
+dtrsv uplo=L trans=N diag=N n=5 seed=33 | bfea31ff6caf4023 4035f922f842f09d 404fc340425f1b75 c0b638378ab7e1a2 4070d8c929796fa0
+dtrsv uplo=L trans=N diag=U n=5 seed=34 | 3fabe60657578eda bfe665dbd5d63547 3feed4cfb9fceb79 3fb4eb984a5332fc 3fc50769dc3d494d
+dtrsv uplo=L trans=T diag=N n=5 seed=35 | 407b3950ef75bb35 406e00b8afefd1f5 405d6f233d2bf20b 4020176ddd898aee 402d0bc64f77151a
+dtrsv uplo=L trans=T diag=U n=5 seed=36 | bffee90a3c309a7c 3fcb32c1d8bca83d 3fd3e8f80518f664 401bb9641c8587a9 3f9799c2c58187e6
+dtrsv uplo=U trans=N diag=N n=5 seed=37 | c017cf468ec5ae44 c01ae6daa03eb56b bfa68cd98ffd1a0d 3fd329d4e901a2ce 3f8b7ed1f3c08241
+dtrsv uplo=U trans=N diag=U n=5 seed=38 | c0136eacd2eefcc7 c008d3f6a4b9342e 4027b54e626a9195 c02343e1521ff25c 40454f67e3594d3d
+dtrsv uplo=U trans=T diag=N n=5 seed=39 | 3fc6464698314332 3f7b9e190d91627a bfdb9d7303de2573 403e171edbdc1c91 3fe4d5e83d2f83d3
+dtrsv uplo=U trans=T diag=U n=5 seed=40 | bfe502011c0aa261 40192ea6bc1c55fd 4017e4dc51d39b9f c04d383cb31be529 40078772e1c74ebc
+dtrsv uplo=L trans=N diag=N n=6 seed=41 | bf88529a0d5ad42f bfc4928eb6bee52d bf59dca620fed60c bfc22bd30de1b67b c01723c148277b2a c03ee29410656f80
+dtrsv uplo=L trans=N diag=U n=6 seed=42 | 40766854d649674e bfe0e6255a2d8587 403aa1f748012460 403b4bb8ea17387f c057b52adca4e07f 403fb900d50089cf
+dtrsv uplo=L trans=T diag=N n=6 seed=43 | c04e96a193c7fae9 bfd0a18b20a6986d 40887da29c665d3e 4048ff221a95ee95 3f8c7961e8fc5b14 bf9761c3925321ce
+dtrsv uplo=L trans=T diag=U n=6 seed=44 | 3fefb8cd080f5258 c009fd04ba98c958 3fd4ab685f95f469 c043d0aa02c300bc bfe1391682c69f8e 3fe7c11eac2c65f0
+dtrsv uplo=U trans=N diag=N n=6 seed=45 | 4056a71fcea724d2 3fe536e87014c115 c00a28f0935fb7f9 bf661c55f5942b4c bfa823da4768857d 3f66662d92478c7a
+dtrsv uplo=U trans=N diag=U n=6 seed=46 | 40022c8c913ff4de c02a8a6be47147b3 bfe649325ddfd9e5 bfd2c3734083614c bfdea9fe93dd0117 bfc8d487dec64f17
+dtrsv uplo=U trans=T diag=N n=6 seed=47 | 3fc78c4e177a2908 bfbf29a6826b28a5 c0128c7a367b5ac4 3fbcf9c6824c34ce bfd026b6be1f0e20 c065186a257b5b35
+dtrsv uplo=U trans=T diag=U n=6 seed=48 | c025fc1299f77f47 bfc2f4f1d084e290 3f8857c50fff1c10 4038ee20be662cc7 bfd1c3d9f19296a2 c01e61ee6b6675de
+dtrsv uplo=L trans=N diag=N n=7 seed=49 | h:6402baa433bfa2d2
+dtrsv uplo=L trans=N diag=U n=7 seed=50 | h:ccf2eb2dd775d874
+dtrsv uplo=L trans=T diag=N n=7 seed=51 | h:57c8a13ef8f6d2fd
+dtrsv uplo=L trans=T diag=U n=7 seed=52 | h:82ef980e6701c66b
+dtrsv uplo=U trans=N diag=N n=7 seed=53 | h:5d3e75181ad1f797
+dtrsv uplo=U trans=N diag=U n=7 seed=54 | h:18646b2bd5e7f0b1
+dtrsv uplo=U trans=T diag=N n=7 seed=55 | h:057c48db3f004592
+dtrsv uplo=U trans=T diag=U n=7 seed=56 | h:ce526388f6258fa0
+dtrsv uplo=L trans=N diag=N n=8 seed=57 | h:1565920287a89777
+dtrsv uplo=L trans=N diag=U n=8 seed=58 | h:e9fa953c8b64afba
+dtrsv uplo=L trans=T diag=N n=8 seed=59 | h:18c1ce004142cecb
+dtrsv uplo=L trans=T diag=U n=8 seed=60 | h:fded112ee61c8de2
+dtrsv uplo=U trans=N diag=N n=8 seed=61 | h:e34a4fcbbef491f4
+dtrsv uplo=U trans=N diag=U n=8 seed=62 | h:78caea53a88552d0
+dtrsv uplo=U trans=T diag=N n=8 seed=63 | h:33dc08fe45a41f38
+dtrsv uplo=U trans=T diag=U n=8 seed=64 | h:6335e4722eeb0387
+dtrsv uplo=L trans=N diag=N n=9 seed=65 | h:8138040191f5625a
+dtrsv uplo=L trans=N diag=U n=9 seed=66 | h:9e2e0d2f8e7fed17
+dtrsv uplo=L trans=T diag=N n=9 seed=67 | h:01baa57d92d7ef13
+dtrsv uplo=L trans=T diag=U n=9 seed=68 | h:f8a7aadd84146305
+dtrsv uplo=U trans=N diag=N n=9 seed=69 | h:21251f4e788d6738
+dtrsv uplo=U trans=N diag=U n=9 seed=70 | h:977fd6115a9bea4c
+dtrsv uplo=U trans=T diag=N n=9 seed=71 | h:79d1120a6b91b527
+dtrsv uplo=U trans=T diag=U n=9 seed=72 | h:ba948ce68125c724
+dtrsv uplo=L trans=N diag=N n=10 seed=73 | h:0994d00985297baf
+dtrsv uplo=L trans=N diag=U n=10 seed=74 | h:d2020dc6644fa409
+dtrsv uplo=L trans=T diag=N n=10 seed=75 | h:b410cf61806d870c
+dtrsv uplo=L trans=T diag=U n=10 seed=76 | h:34fc5d31598df55b
+dtrsv uplo=U trans=N diag=N n=10 seed=77 | h:ffeae398005375b3
+dtrsv uplo=U trans=N diag=U n=10 seed=78 | h:8daecadac669d648
+dtrsv uplo=U trans=T diag=N n=10 seed=79 | h:60bc1bbde1f14568
+dtrsv uplo=U trans=T diag=U n=10 seed=80 | h:f8a830e09b0f22e0
+dtrsv uplo=L trans=N diag=N n=11 seed=81 | h:933a2ba3ca62750a
+dtrsv uplo=L trans=N diag=U n=11 seed=82 | h:2baf844f4ea0cdd8
+dtrsv uplo=L trans=T diag=N n=11 seed=83 | h:7aa96abbfd3c6e92
+dtrsv uplo=L trans=T diag=U n=11 seed=84 | h:fc56930631868986
+dtrsv uplo=U trans=N diag=N n=11 seed=85 | h:69f1e820ad140eb3
+dtrsv uplo=U trans=N diag=U n=11 seed=86 | h:526f3d4f03abd320
+dtrsv uplo=U trans=T diag=N n=11 seed=87 | h:77b94df293e56f99
+dtrsv uplo=U trans=T diag=U n=11 seed=88 | h:a679ca7ae6140437
+dtrsv uplo=L trans=N diag=N n=12 seed=89 | h:64e01db8027b859f
+dtrsv uplo=L trans=N diag=U n=12 seed=90 | h:2ff77033c41f13fd
+dtrsv uplo=L trans=T diag=N n=12 seed=91 | h:12fa24e3d8e1bbbb
+dtrsv uplo=L trans=T diag=U n=12 seed=92 | h:d8406815d0055eb6
+dtrsv uplo=U trans=N diag=N n=12 seed=93 | h:354fdcf7cb2da88e
+dtrsv uplo=U trans=N diag=U n=12 seed=94 | h:b3d9a2f8d24091ff
+dtrsv uplo=U trans=T diag=N n=12 seed=95 | h:5bab33e1741f7c6d
+dtrsv uplo=U trans=T diag=U n=12 seed=96 | h:924ad87b68ab04c3
+dtrsv uplo=L trans=N diag=N n=13 seed=97 | h:b6a3d92f28899fc1
+dtrsv uplo=L trans=N diag=U n=13 seed=98 | h:f5337e46d821bb1d
+dtrsv uplo=L trans=T diag=N n=13 seed=99 | h:ac881ab716e2ec37
+dtrsv uplo=L trans=T diag=U n=13 seed=100 | h:ab061c56854fce93
+dtrsv uplo=U trans=N diag=N n=13 seed=101 | h:ac364ebb19c15ae3
+dtrsv uplo=U trans=N diag=U n=13 seed=102 | h:9eedda3f12bc8a91
+dtrsv uplo=U trans=T diag=N n=13 seed=103 | h:80e497f97acb4dee
+dtrsv uplo=U trans=T diag=U n=13 seed=104 | h:3eae02ba8fae5e1f
+dtrsv uplo=L trans=N diag=N n=15 seed=105 | h:5cff6e8f45f2299d
+dtrsv uplo=L trans=N diag=U n=15 seed=106 | h:bfbeb681c73e7d09
+dtrsv uplo=L trans=T diag=N n=15 seed=107 | h:13416e859ca5b0e7
+dtrsv uplo=L trans=T diag=U n=15 seed=108 | h:2e6e792ecca29fe0
+dtrsv uplo=U trans=N diag=N n=15 seed=109 | h:5a3053669d0e45b3
+dtrsv uplo=U trans=N diag=U n=15 seed=110 | h:e282d266e3493bce
+dtrsv uplo=U trans=T diag=N n=15 seed=111 | h:bf259c0f667b9bcf
+dtrsv uplo=U trans=T diag=U n=15 seed=112 | h:a0d73d7371fc930a
+dtrsv uplo=L trans=N diag=N n=16 seed=113 | h:ea0dd84c835f8ee9
+dtrsv uplo=L trans=N diag=U n=16 seed=114 | h:d03b90319200bb88
+dtrsv uplo=L trans=T diag=N n=16 seed=115 | h:e071c53f9800bee6
+dtrsv uplo=L trans=T diag=U n=16 seed=116 | h:3a5ec72bd8d374a4
+dtrsv uplo=U trans=N diag=N n=16 seed=117 | h:ba6dde8253855e27
+dtrsv uplo=U trans=N diag=U n=16 seed=118 | h:28ceaf7f991f443e
+dtrsv uplo=U trans=T diag=N n=16 seed=119 | h:6087ac765d7b3696
+dtrsv uplo=U trans=T diag=U n=16 seed=120 | h:5a2f002dac871383
+dtrsv uplo=L trans=N diag=N n=17 seed=121 | h:5becb4a9d50acb90
+dtrsv uplo=L trans=N diag=U n=17 seed=122 | h:20d2fd6249fc4805
+dtrsv uplo=L trans=T diag=N n=17 seed=123 | h:2d885c2666189bda
+dtrsv uplo=L trans=T diag=U n=17 seed=124 | h:331a9874518ca27f
+dtrsv uplo=U trans=N diag=N n=17 seed=125 | h:e2c14f64745fba14
+dtrsv uplo=U trans=N diag=U n=17 seed=126 | h:25f63e3e9338f5c9
+dtrsv uplo=U trans=T diag=N n=17 seed=127 | h:36114f3c734ffefd
+dtrsv uplo=U trans=T diag=U n=17 seed=128 | h:0fc4e075f5988041
+dtrsv uplo=L trans=N diag=N n=20 seed=129 | h:f0da6e2dc18354db
+dtrsv uplo=L trans=N diag=U n=20 seed=130 | h:11bf0ce264629d23
+dtrsv uplo=L trans=T diag=N n=20 seed=131 | h:3b90a24950263534
+dtrsv uplo=L trans=T diag=U n=20 seed=132 | h:c5d049321af618bd
+dtrsv uplo=U trans=N diag=N n=20 seed=133 | h:c1d2a1d7392011f5
+dtrsv uplo=U trans=N diag=U n=20 seed=134 | h:286073ae857fa001
+dtrsv uplo=U trans=T diag=N n=20 seed=135 | h:b22f5a90ccb15a8e
+dtrsv uplo=U trans=T diag=U n=20 seed=136 | h:5471b3b32986522c
+dtrsv uplo=L trans=N diag=N n=31 seed=137 | h:ba148ac15b6a07ca
+dtrsv uplo=L trans=N diag=U n=31 seed=138 | h:a61adc5c6c24f35c
+dtrsv uplo=L trans=T diag=N n=31 seed=139 | h:6a796333db3745ea
+dtrsv uplo=L trans=T diag=U n=31 seed=140 | h:4885a9c13de2b52a
+dtrsv uplo=U trans=N diag=N n=31 seed=141 | h:0594e5162f8e61fb
+dtrsv uplo=U trans=N diag=U n=31 seed=142 | h:76f166d148c44870
+dtrsv uplo=U trans=T diag=N n=31 seed=143 | h:a0278c3427721dfe
+dtrsv uplo=U trans=T diag=U n=31 seed=144 | h:eb8dc70c2837b303
+dtrsv uplo=L trans=N diag=N n=32 seed=145 | h:0d23d9ebf9a06dd7
+dtrsv uplo=L trans=N diag=U n=32 seed=146 | h:a66e7b7b803d6ebf
+dtrsv uplo=L trans=T diag=N n=32 seed=147 | h:fa8b649a44fafa34
+dtrsv uplo=L trans=T diag=U n=32 seed=148 | h:1d542cdd99d70ecb
+dtrsv uplo=U trans=N diag=N n=32 seed=149 | h:5816c8c16ae2255d
+dtrsv uplo=U trans=N diag=U n=32 seed=150 | h:4d2a53c06cfe5a1d
+dtrsv uplo=U trans=T diag=N n=32 seed=151 | h:d2cd79afa5a9af82
+dtrsv uplo=U trans=T diag=U n=32 seed=152 | h:389ad144da278877
+dtrsv uplo=L trans=N diag=N n=33 seed=153 | h:b9a7b00c655c82a3
+dtrsv uplo=L trans=N diag=U n=33 seed=154 | h:a85df2a8df44ab54
+dtrsv uplo=L trans=T diag=N n=33 seed=155 | h:b2dab38a033ed881
+dtrsv uplo=L trans=T diag=U n=33 seed=156 | h:cf58f8292d9a2ac1
+dtrsv uplo=U trans=N diag=N n=33 seed=157 | h:90ce26250481c39c
+dtrsv uplo=U trans=N diag=U n=33 seed=158 | h:b52a7d54196e6c69
+dtrsv uplo=U trans=T diag=N n=33 seed=159 | h:2131cd077b8b4a5c
+dtrsv uplo=U trans=T diag=U n=33 seed=160 | h:7706cce254018f2e
+dtrsv uplo=L trans=N diag=N n=47 seed=161 | h:28add624f634a659
+dtrsv uplo=L trans=N diag=U n=47 seed=162 | h:449b6eebfa8bd5db
+dtrsv uplo=L trans=T diag=N n=47 seed=163 | h:bb9034b24e2220de
+dtrsv uplo=L trans=T diag=U n=47 seed=164 | h:e0c03a7031b3199b
+dtrsv uplo=U trans=N diag=N n=47 seed=165 | h:45cafe1c84e09b50
+dtrsv uplo=U trans=N diag=U n=47 seed=166 | h:7a2dd37d593a84b0
+dtrsv uplo=U trans=T diag=N n=47 seed=167 | h:29c28938a89cd02a
+dtrsv uplo=U trans=T diag=U n=47 seed=168 | h:754e361d8219cd85
+dtrsv uplo=L trans=N diag=N n=63 seed=169 | h:bef4f07d69a910bb
+dtrsv uplo=L trans=N diag=U n=63 seed=170 | h:c0170fdb86ec982c
+dtrsv uplo=L trans=T diag=N n=63 seed=171 | h:b101ac9aa452ea38
+dtrsv uplo=L trans=T diag=U n=63 seed=172 | h:a42131462ed84d37
+dtrsv uplo=U trans=N diag=N n=63 seed=173 | h:c90ae0c4e7787f98
+dtrsv uplo=U trans=N diag=U n=63 seed=174 | h:9bad8e66e2664ea9
+dtrsv uplo=U trans=T diag=N n=63 seed=175 | h:12328e04f7b7c935
+dtrsv uplo=U trans=T diag=U n=63 seed=176 | h:267cccf727ab8c8a
+dtrsv uplo=L trans=N diag=N n=64 seed=177 | h:5ebfac7045f233f4
+dtrsv uplo=L trans=N diag=U n=64 seed=178 | h:155544a5a3da8ef0
+dtrsv uplo=L trans=T diag=N n=64 seed=179 | h:855870ad4b3bad98
+dtrsv uplo=L trans=T diag=U n=64 seed=180 | h:9aa941a1911ca3eb
+dtrsv uplo=U trans=N diag=N n=64 seed=181 | h:b475a7dde687baf7
+dtrsv uplo=U trans=N diag=U n=64 seed=182 | h:2a3727a1f64f8a63
+dtrsv uplo=U trans=T diag=N n=64 seed=183 | h:d46256bdaec8b268
+dtrsv uplo=U trans=T diag=U n=64 seed=184 | h:66c056baee8a4897
+dtrsv uplo=L trans=N diag=N n=65 seed=185 | h:2670e05f79b3c022
+dtrsv uplo=L trans=N diag=U n=65 seed=186 | h:acc314c9ce93c5af
+dtrsv uplo=L trans=T diag=N n=65 seed=187 | h:75d8258140d80fc6
+dtrsv uplo=L trans=T diag=U n=65 seed=188 | h:043a9e459e17e4df
+dtrsv uplo=U trans=N diag=N n=65 seed=189 | h:79c1c8eabee92c5a
+dtrsv uplo=U trans=N diag=U n=65 seed=190 | h:8fe1b726b6601a12
+dtrsv uplo=U trans=T diag=N n=65 seed=191 | h:658c2fb6278beb2c
+dtrsv uplo=U trans=T diag=U n=65 seed=192 | h:9c80e085c778c9f8
+dtrsv uplo=L trans=N diag=N n=66 seed=193 | h:af3d7fc774065191
+dtrsv uplo=L trans=N diag=U n=66 seed=194 | h:754bb3dfd834b08f
+dtrsv uplo=L trans=T diag=N n=66 seed=195 | h:441815f511b2c407
+dtrsv uplo=L trans=T diag=U n=66 seed=196 | h:003a907f070deb1e
+dtrsv uplo=U trans=N diag=N n=66 seed=197 | h:b3a8327cff1b6927
+dtrsv uplo=U trans=N diag=U n=66 seed=198 | h:d201878d5eaa593e
+dtrsv uplo=U trans=T diag=N n=66 seed=199 | h:1db3cba24b5dc307
+dtrsv uplo=U trans=T diag=U n=66 seed=200 | h:c77b6ae3ea198de2
+dtrsv uplo=L trans=N diag=N n=100 seed=201 | h:6a9b062872288850
+dtrsv uplo=L trans=N diag=U n=100 seed=202 | h:87d12ed6287e6836
+dtrsv uplo=L trans=T diag=N n=100 seed=203 | h:a021aad93b4b3a95
+dtrsv uplo=L trans=T diag=U n=100 seed=204 | h:849a7c309ae6bc30
+dtrsv uplo=U trans=N diag=N n=100 seed=205 | h:accfe4eeae1ad7e3
+dtrsv uplo=U trans=N diag=U n=100 seed=206 | h:edab9e20e8e01d2e
+dtrsv uplo=U trans=T diag=N n=100 seed=207 | h:fe4cab80429eda49
+dtrsv uplo=U trans=T diag=U n=100 seed=208 | h:5b96b5b6a1401fac
+dtrsv uplo=L trans=N diag=N n=127 seed=209 | h:c6e5087a702e09a2
+dtrsv uplo=L trans=N diag=U n=127 seed=210 | h:f14fea770ac8d437
+dtrsv uplo=L trans=T diag=N n=127 seed=211 | h:0d77c34abcc3e889
+dtrsv uplo=L trans=T diag=U n=127 seed=212 | h:c0ed5303be76f40d
+dtrsv uplo=U trans=N diag=N n=127 seed=213 | h:a9e12dc3e0dcc080
+dtrsv uplo=U trans=N diag=U n=127 seed=214 | h:4a48e6042f16a3ff
+dtrsv uplo=U trans=T diag=N n=127 seed=215 | h:a1a9a08c1d98a160
+dtrsv uplo=U trans=T diag=U n=127 seed=216 | h:4032c543f41cabd7
+dtrsv uplo=L trans=N diag=N n=128 seed=217 | h:921c897ce2ee12f8
+dtrsv uplo=L trans=N diag=U n=128 seed=218 | h:9bb65407b55a84dd
+dtrsv uplo=L trans=T diag=N n=128 seed=219 | h:c407fc3d6d973099
+dtrsv uplo=L trans=T diag=U n=128 seed=220 | h:77f831eb1ace0a25
+dtrsv uplo=U trans=N diag=N n=128 seed=221 | h:251a2fd1217228f4
+dtrsv uplo=U trans=N diag=U n=128 seed=222 | h:c5ff0e4842f79473
+dtrsv uplo=U trans=T diag=N n=128 seed=223 | h:270837672a1cd3e2
+dtrsv uplo=U trans=T diag=U n=128 seed=224 | h:389ec556cdbb0924
+dtrsv uplo=L trans=N diag=N n=129 seed=225 | h:381277052e0b5013
+dtrsv uplo=L trans=N diag=U n=129 seed=226 | h:236c6f0ed555ac54
+dtrsv uplo=L trans=T diag=N n=129 seed=227 | h:2dc651687fb856ca
+dtrsv uplo=L trans=T diag=U n=129 seed=228 | h:29904413b3d288c3
+dtrsv uplo=U trans=N diag=N n=129 seed=229 | h:db4a88e0d628e5a4
+dtrsv uplo=U trans=N diag=U n=129 seed=230 | h:4e2a71953f1f8833
+dtrsv uplo=U trans=T diag=N n=129 seed=231 | h:c57a6499e1ffe6cc
+dtrsv uplo=U trans=T diag=U n=129 seed=232 | h:5feae164d4e31136
+dtrsv uplo=L trans=N diag=N n=200 seed=233 | h:58e2fc3a1d4701a4
+dtrsv uplo=L trans=N diag=U n=200 seed=234 | h:5f4b7176d18db9e2
+dtrsv uplo=L trans=T diag=N n=200 seed=235 | h:ab3e660584009eb5
+dtrsv uplo=L trans=T diag=U n=200 seed=236 | h:14ee3fd7fa005b89
+dtrsv uplo=U trans=N diag=N n=200 seed=237 | h:51ff0b954f5e9f69
+dtrsv uplo=U trans=N diag=U n=200 seed=238 | h:a34f7c9f38e9402a
+dtrsv uplo=U trans=T diag=N n=200 seed=239 | h:2edc8a84b5394d73
+dtrsv uplo=U trans=T diag=U n=200 seed=240 | h:4e2e06ea1f1cc6dc
+dtrsv uplo=L trans=N diag=N n=300 seed=241 | h:2c3ccb7b6ffb5fba
+dtrsv uplo=L trans=N diag=U n=300 seed=242 | h:bc8c449bfa327a5f
+dtrsv uplo=L trans=T diag=N n=300 seed=243 | h:b47d3a05efc986a3
+dtrsv uplo=L trans=T diag=U n=300 seed=244 | h:6fe1bf12d8a92a82
+dtrsv uplo=U trans=N diag=N n=300 seed=245 | h:d74fc937f11efcb4
+dtrsv uplo=U trans=N diag=U n=300 seed=246 | h:cdfa45d9e700ef46
+dtrsv uplo=U trans=T diag=N n=300 seed=247 | h:7bf061332b62749e
+dtrsv uplo=U trans=T diag=U n=300 seed=248 | h:f4c584e3c7a6a547
