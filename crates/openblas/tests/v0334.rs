@@ -257,3 +257,21 @@ fn dtrsm() {
         dw(&b)
     });
 }
+
+#[test]
+fn dgesv() {
+    replay("dgesv", 60, |c| {
+        let (n, nrhs, ident) = (c.u("n"), c.u("nrhs"), c.u("identity"));
+        let mut g = c.gen();
+        let mut a = g.dv(n * n);
+        let mut b = g.dv(n * nrhs);
+        if ident == 1 { for v in b.iter_mut() { *v = 0.0; } for i in 0..n { b[i + i * n] = 1.0; } }
+        let mut ipiv = vec![0i32; n];
+        let info = ob::dgesv(n, nrhs, &mut a, n, &mut ipiv, &mut b, n);
+        assert_eq!(info, c.u("info"));
+        let mut w = dw(&a);
+        w.extend(dw(&b));
+        w.extend(ipiv.iter().map(|&p| p as u64));
+        w
+    });
+}

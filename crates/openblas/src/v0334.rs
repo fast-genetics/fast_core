@@ -728,3 +728,171 @@ pub fn dtrsm_left(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64,
         done += min_l;
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// getrf, getrs, gesv
+
+/// `idamax` as the factorisation uses it: the place of the first element of largest absolute
+/// value (0-based).
+fn idamax(x: &[f64]) -> usize {
+    let mut best = 0;
+    for (i, v) in x.iter().enumerate() { if v.abs() > x[best].abs() { best = i; } }
+    best
+}
+
+/// Rows `k1..k2` (0-based, `k2` exclusive) of the columns `c0..c1` swapped with their pivot rows.
+fn laswp(a: &mut [f64], lda: usize, c0: usize, c1: usize, k1: usize, k2: usize, ipiv: &[i32]) {
+    for c in c0..c1 {
+        let col = &mut a[c * lda..];
+        for i in k1..k2 {
+            let p = ipiv[i] as usize - 1;
+            if p != i { col.swap(i, p); }
+        }
+    }
+}
+
+/// lapack/getf2/getf2_k.c on the columns `c0..c1` of the rows from `c0`: column by column,
+/// the part above the diagonal by dot products along the rows (the strided form of [`ddot`]),
+/// the part below by the kernel of [`dgemv`], the pivot the first largest element, and the
+/// column below it times the reciprocal of the pivot.
+fn dgetf2(a: &mut [f64], lda: usize, m: usize, c0: usize, c1: usize, ipiv: &mut [i32]) -> usize {
+    let (mm, nn) = (m - c0, c1 - c0);
+    let base = c0 * (lda + 1);
+    let mut info = 0;
+    let mut x = Vec::new();
+    for j in 0..nn {
+        let len = j.min(mm);
+        let bcol = base + j * lda;
+        for i in 0..len {
+            let ip = ipiv[i + c0] as usize - 1 - c0;
+            if ip != i { a.swap(bcol + i, bcol + ip); }
+        }
+        for i in 1..len {
+            // the row i of the columns before j, against the column j above the row i
+            let (left, right) = a.split_at(bcol);
+            let d = ddot(i, &left[base + i..], lda, &right[..i], 1);
+            a[bcol + i] -= d;
+        }
+        if j < mm {
+            if j > 0 {
+                let (left, right) = a.split_at_mut(bcol);
+                x.clear();
+                x.extend_from_slice(&right[..j]);
+                dgemv_n(mm - j, j, -1.0, &left[base + j..], lda, &x, &mut right[j..mm]);
+            }
+            let jp = j + idamax(&a[bcol + j..bcol + mm]);
+            ipiv[j + c0] = (jp + 1 + c0) as i32;
+            let mut t = a[bcol + jp];
+            if t != 0.0 {
+                if t.abs() >= f64::MIN_POSITIVE {
+                    t = 1.0 / t;
+                    if jp != j { for c in 0..=j { a.swap(base + j + c * lda, base + jp + c * lda); } }
+                    for v in a[bcol + j + 1..bcol + mm].iter_mut() { *v *= t; }
+                }
+            } else if info == 0 {
+                info = j + 1;
+            }
+        }
+    }
+    info
+}
+
+fn dgetrf_range(a: &mut [f64], lda: usize, m: usize, c0: usize, c1: usize, ipiv: &mut [i32]) -> usize {
+    let (mm, nn) = (m - c0, c1 - c0);
+    if mm == 0 || nn == 0 { return 0; }
+    let mn = mm.min(nn);
+    let mut blocking = ((mn / 2 + 7) / 8) * 8;
+    if blocking > 256 { blocking = 256; }
+    if blocking <= 16 { return dgetf2(a, lda, m, c0, c1, ipiv); }
+    let mut info = 0;
+    let mut j = 0;
+    while j < mn {
+        let jb = (mn - j).min(blocking);
+        let iinfo = dgetrf_range(a, lda, m, c0 + j, c0 + j + jb, ipiv);
+        if iinfo != 0 && info == 0 { info = iinfo + j; }
+        if j + jb < nn {
+            let (d0, t0) = (c0 + j, c0 + j + jb);          // the diagonal block starts at row and column d0; trailing columns from t0
+            let trailing = c1 - t0;
+            let last_odd = |c: usize| trailing & 1 == 1 && c == c1 - 1;
+            laswp(a, lda, t0, c1, d0, d0 + jb, ipiv);
+            // L11 X = A12: rows of the block in fours, then two, then one
+            let mut groups = Vec::new();
+            let mut r = 0;
+            while r + 4 <= jb { groups.push((r, 4)); r += 4; }
+            if jb & 2 != 0 { groups.push((r, 2)); r += 2; }
+            if jb & 1 != 0 { groups.push((r, 1)); }
+            for c in t0..c1 {
+                let (left, right) = a.split_at_mut(c * lda);
+                let col = &mut right[..m];
+                let l = |i: usize, k: usize| left[d0 + i + (d0 + k) * lda];
+                for &(g0, gr) in &groups {
+                    if g0 > 0 {
+                        for i in g0..g0 + gr {
+                            let acc = chain_d(g0, gr == 4 && last_odd(c), |k| (l(i, k), col[d0 + k]));
+                            col[d0 + i] += -1.0 * acc;
+                        }
+                    }
+                    for i in g0..g0 + gr {
+                        let bb = col[d0 + i] * 1.0;
+                        col[d0 + i] = bb;
+                        for k in i + 1..g0 + gr { col[d0 + k] -= bb * l(k, i); }
+                    }
+                }
+                // the rows below the block: A22 -= L21 U12, in chunks of 512 rows
+                let mut is = d0 + jb;
+                while is < m {
+                    let imin = (m - is).min(512);
+                    let i4 = imin & !3;
+                    for ii in 0..imin {
+                        let i = is + ii;
+                        let acc = chain_d(jb, ii < i4 && last_odd(c), |k| (left[i + (d0 + k) * lda], col[d0 + k]));
+                        col[i] += -1.0 * acc;
+                    }
+                    is += imin;
+                }
+            }
+        }
+        j += blocking;
+    }
+    let mut j = 0;
+    while j < mn {
+        let jb = (mn - j).min(blocking);
+        laswp(a, lda, c0 + j, c0 + j + jb, c0 + j + jb, c0 + mn, ipiv);
+        j += jb;
+    }
+    info
+}
+
+/// `dgetrf(m, n, A, lda, ipiv, info)` with one thread (lapack/getrf/getrf_single.c): the
+/// recursive factorisation `A = P L U` of OpenBLAS, which is not LAPACK's. A matrix whose
+/// smaller side is at most 33 is factorised column by column (`getf2`); a larger one in blocks of half
+/// its size (rounded up to a multiple of eight, at most 256), each factorised by the same
+/// routine, the columns to its right solved against it as in [`dtrsm_left`] and the rest
+/// updated as in [`dgemm`]. `ipiv` holds the pivot rows, counted from 1. Returns `info`.
+pub fn dgetrf(m: usize, n: usize, a: &mut [f64], lda: usize, ipiv: &mut [i32]) -> usize {
+    dgetrf_range(a, lda, m, 0, n, ipiv)
+}
+
+/// `dgetrs('N', n, nrhs, A, lda, ipiv, B, ldb)` after [`dgetrf`] (lapack/getrs/getrs_single.c):
+/// the rows of `B` swapped, then the two triangular solves, with [`dtrsv`] for one right-hand
+/// side and [`dtrsm_left`] for more.
+pub fn dgetrs(n: usize, nrhs: usize, a: &[f64], lda: usize, ipiv: &[i32], b: &mut [f64], ldb: usize) {
+    if n == 0 || nrhs == 0 { return; }
+    laswp(b, ldb, 0, nrhs, 0, n, ipiv);
+    if nrhs == 1 {
+        dtrsv(b'L', b'N', b'U', n, a, lda, &mut b[..n]);
+        dtrsv(b'U', b'N', b'N', n, a, lda, &mut b[..n]);
+    } else {
+        dtrsm_left(b'L', b'N', b'U', n, nrhs, 1.0, a, lda, b, ldb);
+        dtrsm_left(b'U', b'N', b'N', n, nrhs, 1.0, a, lda, b, ldb);
+    }
+}
+
+/// `dgesv(n, nrhs, A, lda, ipiv, B, ldb, info)` with one thread: [`dgetrf`], and if the matrix
+/// is not singular [`dgetrs`]. Returns `info`.
+pub fn dgesv(n: usize, nrhs: usize, a: &mut [f64], lda: usize, ipiv: &mut [i32], b: &mut [f64], ldb: usize) -> usize {
+    if n == 0 { return 0; }
+    let info = dgetrf(n, n, a, lda, ipiv);
+    if info == 0 && nrhs > 0 { dgetrs(n, nrhs, a, lda, ipiv, b, ldb); }
+    info
+}
