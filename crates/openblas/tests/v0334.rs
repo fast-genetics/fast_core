@@ -187,3 +187,33 @@ fn dgemv_last_rows_transposed() {
         dw(&y)
     });
 }
+
+#[test]
+fn dgemm() {
+    replay("dgemm", 3000, |c| {
+        let (m, n, k, v) = (c.u("m"), c.u("n"), c.u("k"), c.u("variant"));
+        let (ta, tb) = (c.c("ta") as u8, c.c("tb") as u8);
+        let (ar, ac) = if ta == b'N' { (m, k) } else { (k, m) };
+        let (br, bc) = if tb == b'N' { (k, n) } else { (n, k) };
+        let mut g = c.gen();
+        let (a, b, mut cc) = (g.dv(ar * ac), g.dv(br * bc), g.dv(m * n));
+        let (al, be) = match v { 0 => (1.0, 0.0), 1 => (-1.0, 1.0), _ => { let al = g.rd(); (al, g.rd()) } };
+        ob::dgemm(ta, tb, m, n, k, al, &a, ar, &b, br, be, &mut cc, m);
+        dw(&cc)
+    });
+}
+
+#[test]
+fn sgemm() {
+    replay("sgemm", 3000, |c| {
+        let (m, n, k, v) = (c.u("m"), c.u("n"), c.u("k"), c.u("variant"));
+        let (ta, tb) = (c.c("ta") as u8, c.c("tb") as u8);
+        let (ar, ac) = if ta == b'N' { (m, k) } else { (k, m) };
+        let (br, bc) = if tb == b'N' { (k, n) } else { (n, k) };
+        let mut g = c.gen();
+        let (a, b, mut cc) = (g.fv(ar * ac), g.fv(br * bc), g.fv(m * n));
+        let (al, be) = match v { 0 => (1.0, 0.0), 1 => (-1.0, 1.0), _ => { let al = g.rf(); (al, g.rf()) } };
+        ob::sgemm(ta, tb, m, n, k, al, &a, ar, &b, br, be, &mut cc, m);
+        fw(&cc)
+    });
+}

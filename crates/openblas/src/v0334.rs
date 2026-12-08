@@ -356,3 +356,159 @@ fn sgemv_t(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: 
     });
     stail_t(m, n, alpha, a, lda, x, y);
 }
+
+// ---------------------------------------------------------------------------------------------
+// gemm
+
+/// The chunks into which the level-3 driver (driver/level3/level3.c) cuts the inner dimension
+/// `k`: `q` at a time while at least `2 q` remain; a remainder between `q` and `2 q` is halved
+/// (rounded up to a multiple of `unroll`).
+fn k_chunks(k: usize, q: usize, unroll: usize, mut f: impl FnMut(usize, usize)) {
+    let mut ls = 0;
+    while ls < k {
+        let mut min_l = k - ls;
+        if min_l >= 2 * q { min_l = q; } else if min_l > q { min_l = ((min_l / 2 + unroll - 1) / unroll) * unroll; }
+        f(ls, min_l);
+        ls += min_l;
+    }
+}
+
+/// The row blocks of the level-3 driver: `p` rows at a time while at least `2 p` remain; a
+/// remainder between `p` and `2 p` is halved (rounded up to a multiple of `unroll`).
+fn row_chunks(m: usize, p: usize, unroll: usize) -> Vec<(usize, usize)> {
+    let mut v = Vec::new();
+    let mut is = 0;
+    while is < m {
+        let mut min_i = m - is;
+        if min_i >= 2 * p { min_i = p; } else if min_i > p { min_i = ((min_i / 2 + unroll - 1) / unroll) * unroll; }
+        v.push((is, min_i));
+        is += min_i;
+    }
+    v
+}
+
+fn beta_step<T: Copy + PartialEq + std::ops::MulAssign + From<f32>>(m: usize, n: usize, beta: T, c: &mut [T], ldc: usize) {
+    if beta == T::from(1.0) { return; }
+    for j in 0..n {
+        let col = &mut c[j * ldc..j * ldc + m];
+        if beta == T::from(0.0) { for v in col.iter_mut() { *v = T::from(0.0); } } else { for v in col.iter_mut() { *v *= beta; } }
+    }
+}
+
+/// `dgemm(transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc)`:
+/// `C = alpha op(A) op(B) + beta C`, with one thread (interface/gemm.c, driver/level3/level3.c
+/// and kernel/x86_64/dgemm_kernel_4x8_haswell.S). `C` is scaled by `beta` first (set to zero
+/// for `beta == 0`). Then, for each chunk of the inner dimension in turn, every element of
+/// the product is summed over the chunk in one accumulator with fused multiply-adds,
+/// multiplied by `alpha` and added to `C` (a product and a sum). One place differs: in the
+/// last column of an odd number of columns, the rows in whole fours use four accumulators
+/// (term l of the first `8 * (chunk / 8)` terms goes to accumulator l mod 4, the rest to the
+/// first), added as (0 + 1) + (2 + 3). `transa` and `transb` are `b'N'` or `b'T'`.
+#[allow(clippy::too_many_arguments)]
+pub fn dgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, a: &[f64], lda: usize, b: &[f64], ldb: usize, beta: f64, c: &mut [f64], ldc: usize) {
+    if m == 0 || n == 0 { return; }
+    beta_step(m, n, beta, c, ldc);
+    if k == 0 || alpha == 0.0 { return; }
+    let (ta, tb) = (transa != b'N', transb != b'N');
+    let m4 = m & !3;
+    k_chunks(k, 256, 4, |ls, min_l| {
+        let mut bcol = vec![0.0f64; min_l];
+        let mut arow = vec![0.0f64; min_l];
+        let l8 = min_l & !7;
+        for j in 0..n {
+            for l in 0..min_l { bcol[l] = if tb { b[j + (ls + l) * ldb] } else { b[ls + l + j * ldb] }; }
+            let last_odd = n & 1 == 1 && j == n - 1;
+            for i in 0..m {
+                for l in 0..min_l { arow[l] = if ta { a[ls + l + i * lda] } else { a[i + (ls + l) * lda] }; }
+                let total = if last_odd && i < m4 {
+                    let mut acc = [0.0f64; 4];
+                    for l in 0..l8 { acc[l & 3] = fma(arow[l], bcol[l], acc[l & 3]); }
+                    for l in l8..min_l { acc[0] = fma(arow[l], bcol[l], acc[0]); }
+                    (acc[0] + acc[1]) + (acc[2] + acc[3])
+                } else {
+                    let mut acc = 0.0f64;
+                    for l in 0..min_l { acc = fma(arow[l], bcol[l], acc); }
+                    acc
+                };
+                c[i + j * ldc] += alpha * total;
+            }
+        }
+    });
+}
+
+/// `sgemm(...)`: as [`dgemm`] in single precision (kernel/x86_64/sgemm_kernel_8x4_haswell_2.c),
+/// where the last step is fused (`C = alpha * sum + C` in one operation) and the places with
+/// more than one accumulator are others. The kernel takes the columns it is given twelve at a
+/// time, then eight, four, two, one, and the rows eight at a time, then four, two, one. Two
+/// accumulators (even and odd terms of the first `8 * (chunk / 8)`, the rest to the first)
+/// are used for a group of eight rows in a block of four columns, and in a block of twelve
+/// columns with at least sixteen rows for the first group of eight rows in the left six
+/// columns and for the last group of eight rows in the left six (an even number of groups)
+/// or the right six (an odd number). The driver hands the first block of rows its columns
+/// in pieces of twelve and then of four, later blocks of rows all columns at once, so the
+/// place of a block of four columns depends on the block of rows.
+#[allow(clippy::too_many_arguments)]
+pub fn sgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a: &[f32], lda: usize, b: &[f32], ldb: usize, beta: f32, c: &mut [f32], ldc: usize) {
+    if m == 0 || n == 0 { return; }
+    beta_step(m, n, beta, c, ldc);
+    if k == 0 || alpha == 0.0 { return; }
+    let (ta, tb) = (transa != b'N', transb != b'N');
+    // the kind of column block each column is in: 12 (with its place in the block), 8, 4, 2 or 1
+    let tile = |n0: usize, nn: usize, kinds: &mut Vec<(u8, u8)>| {
+        let _ = n0;
+        let mut r = nn;
+        while r > 11 { for q in 0..12 { kinds.push((12, q)); } r -= 12; }
+        while r > 7 { for q in 0..8 { kinds.push((8, q)); } r -= 8; }
+        while r > 3 { for q in 0..4 { kinds.push((4, q)); } r -= 4; }
+        while r > 1 { for q in 0..2 { kinds.push((2, q)); } r -= 2; }
+        if r > 0 { kinds.push((1, 0)); }
+    };
+    let mut first_kinds = Vec::with_capacity(n);
+    {
+        let mut j = 0;
+        while j < n {
+            let mut min_jj = n - j;
+            if min_jj >= 12 { min_jj = 12; } else if min_jj > 4 { min_jj = 4; }
+            tile(j, min_jj, &mut first_kinds);
+            j += min_jj;
+        }
+    }
+    let mut later_kinds = Vec::with_capacity(n);
+    tile(0, n, &mut later_kinds);
+    let rows = row_chunks(m, 320, 8);
+    k_chunks(k, 320, 8, |ls, min_l| {
+        let mut bcol = vec![0.0f32; min_l];
+        let mut arow = vec![0.0f32; min_l];
+        let l8 = min_l & !7;
+        for (bi, &(is, min_i)) in rows.iter().enumerate() {
+            let kinds = if bi == 0 { &first_kinds } else { &later_kinds };
+            let m8 = min_i / 8;
+            for j in 0..n {
+                for l in 0..min_l { bcol[l] = if tb { b[j + (ls + l) * ldb] } else { b[ls + l + j * ldb] }; }
+                let (kind, place) = kinds[j];
+                for ii in 0..min_i {
+                    let i = is + ii;
+                    let g = ii / 8;
+                    let two = g < m8 && match kind {
+                        4 => true,
+                        12 if m8 >= 2 => if place < 6 { g == 0 || (m8 % 2 == 0 && g == m8 - 1) } else { m8 % 2 == 1 && g == m8 - 1 },
+                        _ => false,
+                    };
+                    for l in 0..min_l { arow[l] = if ta { a[ls + l + i * lda] } else { a[i + (ls + l) * lda] }; }
+                    let total = if two {
+                        let (mut p, mut q) = (0.0f32, 0.0f32);
+                        let mut l = 0;
+                        while l < l8 { p = arow[l].mul_add(bcol[l], p); q = arow[l + 1].mul_add(bcol[l + 1], q); l += 2; }
+                        for l in l8..min_l { p = arow[l].mul_add(bcol[l], p); }
+                        p + q
+                    } else {
+                        let mut acc = 0.0f32;
+                        for l in 0..min_l { acc = arow[l].mul_add(bcol[l], acc); }
+                        acc
+                    };
+                    c[i + j * ldc] = alpha.mul_add(total, c[i + j * ldc]);
+                }
+            }
+        }
+    });
+}
