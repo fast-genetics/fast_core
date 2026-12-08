@@ -896,3 +896,139 @@ pub fn dgesv(n: usize, nrhs: usize, a: &mut [f64], lda: usize, ipiv: &mut [i32],
     if info == 0 && nrhs > 0 { dgetrs(n, nrhs, a, lda, ipiv, b, ldb); }
     info
 }
+
+// ---------------------------------------------------------------------------------------------
+// single precision: the inverse of a small symmetric positive definite matrix
+
+/// `sdot` with steps other than one (kernel/x86_64/sdot.c): pairs of products added in
+/// float, the pairs summed in double.
+fn sdot_strided(n: usize, x: &[f32], incx: usize, y: &[f32], incy: usize) -> f32 {
+    let mut dot = 0.0f64;
+    let n1 = n & !1;
+    let (mut ix, mut iy, mut i) = (0, 0, 0);
+    while i < n1 {
+        dot += (y[iy] * x[ix] + y[iy + incy] * x[ix + incx]) as f64;
+        ix += 2 * incx; iy += 2 * incy; i += 2;
+    }
+    while i < n { dot += (y[iy] * x[ix]) as f64; ix += incx; iy += incy; i += 1; }
+    dot as f32
+}
+
+/// The kernel of `saxpy` for unit steps, also for `alpha == 0`.
+fn saxpy_k(n: usize, alpha: f32, x: &[f32], y: &mut [f32]) {
+    let n1 = n & !31;
+    for i in 0..n1 { y[i] = alpha.mul_add(x[i], y[i]); }
+    for i in n1..n { y[i] += alpha * x[i]; }
+}
+
+/// The kernel of `sgemv('N')` when `x` is not contiguous (kernel/x86_64/sgemv_n_4.c): the
+/// columns go four at a time and then one at a time, where a contiguous `x` takes eight, four,
+/// two and one.
+fn sgemv_n_xstride(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
+    if m == 0 || n == 0 { return; }
+    let n4 = n & !3;
+    row_blocks(m, 4096, |r0, nb| {
+        let head = nb & 12;
+        for ii in 0..nb {
+            let i = r0 + ii;
+            let at = |j: usize| a[i + j * lda];
+            let mut yi = y[i];
+            let mut j = 0;
+            while j < n4 {
+                if ii < head {
+                    let t4 = at(j + 2).mul_add(x[j + 2], at(j).mul_add(x[j], 0.0));
+                    let t5 = at(j + 3).mul_add(x[j + 3], at(j + 1).mul_add(x[j + 1], 0.0));
+                    yi += (t5 + t4) * alpha;
+                } else {
+                    let mut acc = 0.0f32;
+                    for k in 0..4 { acc = at(j + k).mul_add(x[j + k], acc); }
+                    yi = alpha.mul_add(acc, yi);
+                }
+                j += 4;
+            }
+            while j < n { yi += at(j) * (x[j] * alpha); j += 1; }
+            y[i] = yi;
+        }
+    });
+    let m3 = m & 3;
+    let r0 = m - m3;
+    for r in 0..m3 {
+        let mut temp = 0.0f32;
+        for j in 0..n { temp += a[r0 + r + j * lda] * x[j]; }
+        y[r0 + r] += alpha * temp;
+    }
+}
+
+/// `spotrf('L', n, A, n)` for `n <= 32`, where OpenBLAS factorises column by column
+/// (lapack/potf2/potf2_L.c). Returns `info` (the order of the minor that is not positive, or 0).
+pub fn spotrf_lower_small(n: usize, a: &mut [f32], lda: usize) -> usize {
+    assert!(n <= 32, "spotrf_lower_small is the unblocked factorisation, for n <= 32");
+    let mut xrow = vec![0.0f32; n];
+    for j in 0..n {
+        let d = if lda == 1 || j == 0 { 0.0 } else { sdot_strided(j, &a[j..], lda, &a[j..], lda) };
+        let ajj = a[j + j * lda] - d;
+        if ajj <= 0.0 || ajj.is_nan() { a[j + j * lda] = ajj; return j + 1; }
+        let ajj = ajj.sqrt();
+        a[j + j * lda] = ajj;
+        let i = n - j - 1;
+        if i > 0 {
+            if j > 0 {
+                for k in 0..j { xrow[k] = a[j + k * lda]; }
+                let (left, right) = a.split_at_mut(j * lda);
+                sgemv_n_xstride(i, j, -1.0, &left[j + 1..], lda, &xrow[..j], &mut right[j + 1..j + 1 + i]);
+            }
+            let s = 1.0f32 / ajj;
+            for v in a[j + 1 + j * lda..n + j * lda].iter_mut() { *v *= s; }
+        }
+    }
+    0
+}
+
+/// `spotri('L', n, A, n)` after [`spotrf_lower_small`], for `n <= 32`: the inverse of the
+/// triangle column by column (lapack/trti2/trti2_L.c with driver/level2/trmv_L.c), then the
+/// product of the inverse with its transpose (lapack/lauu2/lauu2_L.c). The lower triangle
+/// holds the result.
+pub fn spotri_lower_small(n: usize, a: &mut [f32], lda: usize) -> usize {
+    assert!(n <= 32, "spotri_lower_small is for n <= 32");
+    // strti2
+    let mut x = vec![0.0f32; n];
+    for j in (0..n).rev() {
+        if a[j + j * lda] == 0.0 { return j + 1; }
+        let ajj = 1.0f32 / a[j + j * lda];
+        a[j + j * lda] = ajj;
+        let m = n - j - 1;
+        if m > 0 {
+            // x := L22 x, from the bottom (strmv, lower, no transpose, non-unit)
+            x[..m].copy_from_slice(&a[j + 1 + j * lda..n + j * lda]);
+            for i in 0..m {
+                let d = m - 1 - i;
+                let col = &a[(j + 1 + d) * lda + j + 1..];
+                if i > 0 {
+                    let xd = x[d];
+                    let (_, tail) = x.split_at_mut(d + 1);
+                    saxpy_k(i, xd, &col[d + 1..d + 1 + i], &mut tail[..i]);
+                }
+                x[d] *= col[d];
+            }
+            for (v, s) in a[j + 1 + j * lda..n + j * lda].iter_mut().zip(&x[..m]) { *v = *s * -ajj; }
+        }
+    }
+    // slauu2
+    let mut yrow = vec![0.0f32; n];
+    for i in 0..n {
+        let aii = a[i + i * lda];
+        for k in 0..=i { a[i + k * lda] *= aii; }
+        if i < n - 1 {
+            let m = n - i - 1;
+            let col: Vec<f32> = a[i + 1 + i * lda..n + i * lda].to_vec();
+            let d = sdot(&col, &col);
+            a[i + i * lda] += d;
+            if i > 0 {
+                for k in 0..i { yrow[k] = a[i + k * lda]; }
+                sgemv_t(m, i, 1.0, &a[i + 1..], lda, &col, &mut yrow[..i]);
+                for k in 0..i { a[i + k * lda] = yrow[k]; }
+            }
+        }
+    }
+    0
+}

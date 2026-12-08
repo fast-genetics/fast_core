@@ -275,3 +275,29 @@ fn dgesv() {
         w
     });
 }
+
+#[test]
+fn spotrf_and_spotri_small() {
+    replay("spotrf", 100, |c| {
+        let (n, inv) = (c.u("n"), c.u("inverse"));
+        let ul = c.c("uplo") as u8;
+        let stored: Vec<u64> = c.line.split_once('|').unwrap().1.split_whitespace().map(|w| u64::from_str_radix(w, 16).unwrap()).collect();
+        if n > 32 || ul != b'L' { return stored; }
+        let mut g = c.gen();
+        let gm = g.dv(n * n);
+        // the matrix of the key: G'G / n (G scaled by 1/256) plus the identity, in double, rounded to float
+        let mut a = vec![0.0f32; n * n];
+        for i in 0..n { for j in 0..n {
+            let mut v = 0.0f64;
+            for k in 0..n { v += gm[k + i * n] / 256.0 * (gm[k + j * n] / 256.0); }
+            a[i + j * n] = (v / n as f64 + if i == j { 1.0 } else { 0.0 }) as f32;
+        } }
+        let mut info = ob::spotrf_lower_small(n, &mut a, n);
+        if inv == 1 && info == 0 { info = ob::spotri_lower_small(n, &mut a, n); }
+        assert_eq!(info, c.u("info"));
+        // the routine leaves the upper triangle as it was: compare the lower triangle only
+        let mut w = fw(&a);
+        for j in 0..n { for i in 0..j { w[i + j * n] = stored[i + j * n]; } }
+        w
+    });
+}
