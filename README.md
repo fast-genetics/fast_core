@@ -30,6 +30,9 @@ which order, and how each tool moves onto it is in
 | `fast_mpfr` | `crates/mpfr` | numbers of a fixed precision (2 to 128 bits) with correct rounding, as MPFR 4.2.1 gives them with rounding to nearest and its default exponent range: `+`, `-`, `*`, `/` between two numbers and with a double as Rmpfr does them, `exp`, `log`, comparisons, the conversion to double. Not a port of MPFR's code: a correctly rounded result is one number, computed here from exact integers and intervals | 41,062 results of Rmpfr 0.9-5 on MPFR 4.2.1 (`validation/mpfr/make_key.R`; 334,942 with its larger counts) |
 | `fast_eigen` | `crates/eigen` | Eigen's dense kernels in the order of operations of Eigen 3.3.9 compiled for x86-64 with SSE2 and no FMA (`v339`): `sum`, `dot`, `prod`, `maxCoeff` of contiguous vectors (packets of two) and of rows and diagonals (one at a time), Eigen's vector `exp`, products of plain matrices (coefficient-based and blocked), a row times a matrix times the row, the Cholesky factorisation (unblocked and blocked) and the triangular solve with a matrix (up to 120 rows: above, Eigen's own results depend on the processor's cache size) | 10,770 results of Eigen 3.3.9 itself, built with R's flags (`validation/eigen/make_key.sh`) |
 
+What each crate is checked against, which tools rest on it and what of its original is not
+here: [docs/VALIDATION.md](docs/VALIDATION.md).
+
 Each crate's tests compare every bit of every number with the stored output of the original
 (R's own fixtures leave out the sign and payload of a NaN, which R does not show, but keep
 NA apart from NaN). Every number in the fixtures is written with all its bits.
@@ -68,6 +71,8 @@ susie_fast's `src/panel.rs` (commit `7eed6d0`) and `fast_dcdflib` from
   off (`NPY_DISABLE_CPU_FEATURES`), so that its `exp` is the C library's.
 * pandas 2.3.3 with numpy 2.4.3 and Python 3.13, the conda-forge build for Linux x86-64
   (`pandas-2.3.3-py313h08cd8bf_2`), without bottleneck, numexpr and pyarrow.
+* OpenBLAS 0.3.30 with its Haswell kernel (`OPENBLAS_CORETYPE=Haswell`) through RcppArmadillo
+  15.0, for `fast_openblas`; Matrix 1.7-4, for `fast_rstats::matrixmarket`.
 * The 80-bit results: the x87 unit of an x86-64 processor (`validation/f80/gen.c`).
 
 `container/original/Dockerfile` describes this installation.
