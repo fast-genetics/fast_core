@@ -217,3 +217,43 @@ fn sgemm() {
         fw(&cc)
     });
 }
+
+/// The triangular matrix of the key: random entries, the diagonal pushed away from zero, and
+/// for a unit diagonal the rest scaled down.
+fn tri(g: &mut Gen, n: usize, unit: bool) -> Vec<f64> {
+    let mut a = g.dv(n * n);
+    tri_fix(&mut a, n, unit);
+    a
+}
+fn tri_fix(a: &mut [f64], n: usize, unit: bool) {
+    for i in 0..n { let d = a[i + i * n]; a[i + i * n] = (if d < 0.0 { -1.0 } else { 1.0 }) * (4.0 + d.abs()); }
+    if unit { for (i, v) in a.iter_mut().enumerate() { if i % (n + 1) != 0 { *v /= 64.0 * n as f64; } } }
+}
+
+#[test]
+fn dtrsv() {
+    replay("dtrsv", 240, |c| {
+        let n = c.u("n");
+        let (ul, tr, di) = (c.c("uplo") as u8, c.c("trans") as u8, c.c("diag") as u8);
+        let mut g = c.gen();
+        let mut a = g.dv(n * n);
+        let mut x = g.dv(n);
+        tri_fix(&mut a, n, di == b'U');
+        ob::dtrsv(ul, tr, di, n, &a, n, &mut x);
+        dw(&x)
+    });
+}
+
+#[test]
+fn dtrsm() {
+    replay("dtrsm", 800, |c| {
+        let (m, n) = (c.u("m"), c.u("n"));
+        let (ul, tr, di) = (c.c("uplo") as u8, c.c("trans") as u8, c.c("diag") as u8);
+        let mut g = c.gen();
+        let mut a = g.dv(m * m);
+        let mut b = g.dv(m * n);
+        tri_fix(&mut a, m, di == b'U');
+        ob::dtrsm_left(ul, tr, di, m, n, 1.0, &a, m, &mut b, m);
+        dw(&b)
+    });
+}

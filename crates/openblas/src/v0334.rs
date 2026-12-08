@@ -75,6 +75,13 @@ pub fn ddot(n: usize, x: &[f64], incx: usize, y: &[f64], incy: usize) -> f64 {
 /// The interface returns at once for `alpha == 0`.
 pub fn daxpy(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: usize) {
     if n == 0 || alpha == 0.0 { return; }
+    daxpy_k(n, alpha, x, incx, y, incy)
+}
+
+/// The kernel behind [`daxpy`], as the other routines of the library call it: also for
+/// `alpha == 0`.
+fn daxpy_k(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: usize) {
+    if n == 0 { return; }
     if incx == 1 && incy == 1 {
         let n1 = n & !15;
         for i in 0..n1 { y[i] = fma(alpha, x[i], y[i]); }
@@ -511,4 +518,213 @@ pub fn sgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a
             }
         }
     });
+}
+
+// ---------------------------------------------------------------------------------------------
+// trsv
+
+/// The block size of the level-2 triangular routines (`DTB_ENTRIES`).
+const DTB: usize = 64;
+
+/// `dtrsv(uplo, trans, diag, n, A, lda, x, 1)`: solve `op(A) x = b` in place, for a triangular
+/// `A` (driver/level2/trsv_L.c and trsv_U.c). In blocks of 64: within a block column by
+/// column with [`daxpy`]'s kernel (no transpose) or [`ddot`] (transpose), and the rest of the
+/// matrix through the kernels of [`dgemv`] with `alpha = -1`. `uplo` is `b'U'` or `b'L'`,
+/// `trans` `b'N'` or `b'T'`, `diag` `b'U'` (unit) or `b'N'`.
+pub fn dtrsv(uplo: u8, trans: u8, diag: u8, n: usize, a: &[f64], lda: usize, x: &mut [f64]) {
+    if n == 0 { return; }
+    let unit = diag == b'U';
+    let (upper, tr) = (uplo == b'U', trans != b'N');
+    match (tr, upper) {
+        (false, false) => {
+            let mut is = 0;
+            while is < n {
+                let min_i = (n - is).min(DTB);
+                for i in 0..min_i {
+                    let d = is + i;
+                    if !unit { x[d] /= a[d + d * lda]; }
+                    if i < min_i - 1 {
+                        let len = min_i - i - 1;
+                        let (head, tail) = x.split_at_mut(d + 1);
+                        daxpy_k(len, -head[d], &a[d + 1 + d * lda..d + 1 + d * lda + len], 1, &mut tail[..len], 1);
+                    }
+                }
+                if n - is > min_i {
+                    let (head, tail) = x.split_at_mut(is + min_i);
+                    dgemv_n(n - is - min_i, min_i, -1.0, &a[is + min_i + is * lda..], lda, &head[is..], tail);
+                }
+                is += DTB;
+            }
+        }
+        (false, true) => {
+            let mut is = n;
+            while is > 0 {
+                let min_i = is.min(DTB);
+                for i in 0..min_i {
+                    let d = is - i - 1;
+                    if !unit { x[d] /= a[d + d * lda]; }
+                    if i < min_i - 1 {
+                        let len = min_i - i - 1;
+                        let (head, tail) = x.split_at_mut(d);
+                        daxpy_k(len, -tail[0], &a[d - len + d * lda..d + d * lda], 1, &mut head[d - len..], 1);
+                    }
+                }
+                if is > min_i {
+                    let (head, tail) = x.split_at_mut(is - min_i);
+                    dgemv_n(is - min_i, min_i, -1.0, &a[(is - min_i) * lda..], lda, &tail[..min_i], head);
+                }
+                is = is.saturating_sub(DTB);
+            }
+        }
+        (true, true) => {
+            let mut is = 0;
+            while is < n {
+                let min_i = (n - is).min(DTB);
+                if is > 0 {
+                    let (head, tail) = x.split_at_mut(is);
+                    dgemv_t(is, min_i, -1.0, &a[is * lda..], lda, head, tail);
+                }
+                for i in 0..min_i {
+                    let d = is + i;
+                    if i > 0 { x[d] -= ddot(i, &a[is + d * lda..is + d * lda + i], 1, &x[is..is + i], 1); }
+                    if !unit { x[d] /= a[d + d * lda]; }
+                }
+                is += DTB;
+            }
+        }
+        (true, false) => {
+            let mut is = n;
+            while is > 0 {
+                let min_i = is.min(DTB);
+                if n > is {
+                    let (head, tail) = x.split_at_mut(is);
+                    dgemv_t(n - is, min_i, -1.0, &a[is + (is - min_i) * lda..], lda, tail, &mut head[is - min_i..]);
+                }
+                for i in 0..min_i {
+                    let d = is - i - 1;
+                    if i > 0 { x[d] -= ddot(i, &a[d + 1 + d * lda..d + 1 + d * lda + i], 1, &x[d + 1..d + 1 + i], 1); }
+                    if !unit { x[d] /= a[d + d * lda]; }
+                }
+                is = is.saturating_sub(DTB);
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// trsm
+
+/// One accumulated product of the gemm kernel for `C -= A X` inside the triangular routines:
+/// the terms in the order given, fused; with `four` (a group of four rows in a single column)
+/// in four accumulators, as [`dgemm`] describes.
+#[inline]
+fn chain_d(len: usize, four: bool, mut term: impl FnMut(usize) -> (f64, f64)) -> f64 {
+    if four {
+        let l8 = len & !7;
+        let mut acc = [0.0f64; 4];
+        for l in 0..l8 { let (p, q) = term(l); acc[l & 3] = fma(p, q, acc[l & 3]); }
+        for l in l8..len { let (p, q) = term(l); acc[0] = fma(p, q, acc[0]); }
+        (acc[0] + acc[1]) + (acc[2] + acc[3])
+    } else {
+        let mut acc = 0.0f64;
+        for l in 0..len { let (p, q) = term(l); acc = fma(p, q, acc); }
+        acc
+    }
+}
+
+/// `dtrsm('L', uplo, trans, diag, m, n, alpha, A, lda, B, ldb)`: solve `op(A) X = alpha B` in
+/// place, for a triangular `A`, with one thread (driver/level3/trsm_L.c with the generic
+/// kernels kernel/generic/trsm_kernel_LT.c and trsm_kernel_LN.c and the gemm kernel).
+///
+/// `B` is scaled by `alpha` first. The triangle is taken in diagonal blocks of 256 (from the
+/// top for a forward solve, from the bottom for a backward one). Within a block the rows go
+/// in groups of four (then two, then one; a backward solve takes the odd rows at the bottom
+/// first): a group first receives the product with the rows of the block already solved, one
+/// fused accumulator per element as in [`dgemm`] (with its four accumulators for a group of
+/// four rows in the last of an odd number of columns), and is then solved row by row, each
+/// value times the reciprocal of the diagonal element and the rows of the group after it
+/// updated with a product and a difference. After a block the rest of `B` receives the
+/// product with the block's solved rows, again as [`dgemm`] with `alpha = -1`.
+#[allow(clippy::too_many_arguments)]
+pub fn dtrsm_left(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, b: &mut [f64], ldb: usize) {
+    if m == 0 || n == 0 { return; }
+    if alpha != 1.0 {
+        beta_step(m, n, alpha, b, ldb);
+        if alpha == 0.0 { return; }
+    }
+    let unit = diag == b'U';
+    let tr = trans != b'N';
+    // the element (i, l) of op(A)
+    let at = |i: usize, l: usize| if tr { a[l + i * lda] } else { a[i + l * lda] };
+    // forward when op(A) is lower triangular
+    let forward = (uplo == b'L') != tr;
+    const Q: usize = 256;
+    const P: usize = 512;
+    let last_odd = |j: usize| n & 1 == 1 && j == n - 1;
+    // the groups of rows of a block of `len` rows, in the order the kernel takes them: (first row, rows)
+    let groups = |len: usize| -> Vec<(usize, usize)> {
+        let mut v = Vec::new();
+        if forward {
+            let mut r = 0;
+            while r + 4 <= len { v.push((r, 4)); r += 4; }
+            if len & 2 != 0 { v.push((r, 2)); r += 2; }
+            if len & 1 != 0 { v.push((r, 1)); }
+        } else {
+            if len & 1 != 0 { v.push((len - 1, 1)); }
+            if len & 2 != 0 { v.push(((len & !1) - 2, 2)); }
+            let mut r = len & !3;
+            while r >= 4 { r -= 4; v.push((r, 4)); }
+        }
+        v
+    };
+    let mut done = 0;
+    while done < m {
+        let min_l = (m - done).min(Q);
+        let ls = if forward { done } else { m - done - min_l };
+        let inv: Vec<f64> = (0..min_l).map(|d| if unit { 1.0 } else { 1.0 / at(ls + d, ls + d) }).collect();
+        let gs = groups(min_l);
+        for j in 0..n {
+            let col = &mut b[j * ldb..j * ldb + m];
+            for &(g0, r) in &gs {
+                // the rows of the block already solved: before the group (forward) or after it
+                let (from, len) = if forward { (0, g0) } else { (g0 + r, min_l - g0 - r) };
+                if len > 0 {
+                    for i in g0..g0 + r {
+                        let acc = chain_d(len, r == 4 && last_odd(j), |l| (at(ls + i, ls + from + l), col[ls + from + l]));
+                        col[ls + i] += -1.0 * acc;
+                    }
+                }
+                if forward {
+                    for i in g0..g0 + r {
+                        let bb = col[ls + i] * inv[i];
+                        col[ls + i] = bb;
+                        for k in i + 1..g0 + r { col[ls + k] -= bb * at(ls + k, ls + i); }
+                    }
+                } else {
+                    for i in (g0..g0 + r).rev() {
+                        let bb = col[ls + i] * inv[i];
+                        col[ls + i] = bb;
+                        for k in g0..i { col[ls + k] -= bb * at(ls + k, ls + i); }
+                    }
+                }
+            }
+        }
+        // the rows not yet solved receive the product with this block
+        let (r_from, r_to) = if forward { (ls + min_l, m) } else { (0, ls) };
+        let mut is = r_from;
+        while is < r_to {
+            let min_i = (r_to - is).min(P);
+            let i4 = min_i & !3;
+            for j in 0..n {
+                let col = &mut b[j * ldb..j * ldb + m];
+                for ii in 0..min_i {
+                    let i = is + ii;
+                    let acc = chain_d(min_l, ii < i4 && last_odd(j), |l| (at(i, ls + l), col[ls + l]));
+                    col[i] += -1.0 * acc;
+                }
+            }
+            is += min_i;
+        }
+        done += min_l;
+    }
 }
