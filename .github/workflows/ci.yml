@@ -44,6 +44,32 @@ jobs:
             echo "new=true" >> "$GITHUB_OUTPUT"; echo "v$v has no release yet"
             if [ ! -f "docs/releases/v$v.md" ]; then echo "::error::version $v has no release notes (docs/releases/v$v.md)"; exit 1; fi
           fi
+  keys:
+    # A released routine never changes a bit, so a key file that the last release holds may
+    # gain lines and never loses or changes one. Every file under crates/*/tests that is not
+    # a script is compared with the last release. The tools raise their pin on the strength
+    # of this (CONTRIBUTING.md of fast-genetics/skills, "Raising a pin").
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No line of a released key is removed or changed
+        run: |
+          last=$(git tag --list 'v*' --sort=-v:refname --merged HEAD | head -1)
+          if [ -z "$last" ]; then echo "no release yet"; exit 0; fi
+          # modified or deleted files only (a new file is a new key); a modified text file
+          # counts when it lost a line, a binary one always; a crate that left the repository
+          # whole (as plink and plink2 did for plink_fast) took its keys with it
+          bad=$(git diff --numstat --no-renames --diff-filter=MD "$last" HEAD -- ':(glob)crates/*/tests/**' \
+            | awk '$2 != "0"' | grep -vE '\.(rs|R|py|sh|c|md)$' \
+            | while IFS=$'\t' read -r a d f; do c=${f#crates/}; [ -d "crates/${c%%/*}" ] && printf '%s\t%s\t%s\n' "$a" "$d" "$f"; done || true)
+          if [ -n "$bad" ]; then
+            echo "::error::key files of $last lost or changed lines (added, removed, file):"; echo "$bad"
+            echo "A released routine never changes a bit: add a routine beside the old one, with a key of its own."
+            exit 1
+          fi
+          echo "every key file of $last is unchanged or only longer"
   test:
     strategy:
       fail-fast: false
@@ -99,7 +125,7 @@ jobs:
     # platform, the merge commit is tagged vX.Y.Z and released with the notes of
     # docs/releases/vX.Y.Z.md. So a pull request that raises the version and adds its notes is
     # released by merging it.
-    needs: [version, test, platforms]
+    needs: [version, keys, test, platforms]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.new == 'true'
     runs-on: ubuntu-24.04
     permissions:
@@ -112,3 +138,14 @@ jobs:
         run: |
           v=${{ needs.version.outputs.version }}
           gh release create "v$v" --target "$GITHUB_SHA" --title "fast_core $v" --notes-file "docs/releases/v$v.md"
+  bump:
+    # After the release: a pull request in every repository of the organisation that pins an
+    # older tag of fast_core (the tags and Cargo.lock; its own CI then runs its bundled key).
+    # Without the organisation's secret BUMP_TOKEN it says so and does nothing.
+    needs: [version, release]
+    uses: fast-genetics/.github/.github/workflows/bump-dependents.yml@main
+    with:
+      repository: fast_core
+      version: ${{ needs.version.outputs.version }}
+    secrets:
+      BUMP_TOKEN: ${{ secrets.BUMP_TOKEN }}
