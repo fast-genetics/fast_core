@@ -86,7 +86,8 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
   ([CONTRIBUTING.md, "Raising a pin"](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md#raising-a-pin)).
 * **A key file that a release holds may gain lines and never loses or changes one.** CI
   (`keys` in `ci.yml`) compares every file under `crates/*/tests` that is not a script with
-  the last release and fails on a removed or changed line. A key that is wrong is not
+  the last release and fails on a removed or changed line (a crate that leaves the
+  repository whole, as `plink` and `plink2` did, takes its keys with it). A key that is wrong is not
   corrected in place: the routine it belongs to gets a successor with a key of its own.
 * **After a release**, CI (`bump` in `ci.yml`) opens a pull request in every repository of
   the organisation that pins an older tag (the workflow `bump-dependents` of
