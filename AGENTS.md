@@ -75,8 +75,23 @@ The pinned originals are in the README; `container/original/Dockerfile` installs
   `abs`, `floor` and the like are). Use `fast_libm` (`use fast_libm::Glibc;` gives
   `x.glibc_exp()` and so on), and port a missing function there with its key. Where NA and
   NaN can meet in double arithmetic, use `fast_base::x86`.
-* A released routine is never changed. A fix or another version of the original is a new
+* A released routine never changes a bit. A fix or another version of the original is a new
   routine beside the old one, with its own key, in a new release.
+* **Rewriting a released routine** (to be faster, to share code with another) is allowed
+  only with a test, in the same pull request, that runs the old form and the new one on
+  fresh random inputs and compares every bit; the old form stays in the tests as the
+  reference, and the release notes name the test. The stored key is not enough for a
+  rewrite: it holds the inputs somebody thought of. The tools rest on this: they raise
+  their pin on the strength of their bundled key alone
+  ([CONTRIBUTING.md, "Raising a pin"](https://github.com/fast-genetics/skills/blob/main/CONTRIBUTING.md#raising-a-pin)).
+* **A key file that a release holds may gain lines and never loses or changes one.** CI
+  (`keys` in `ci.yml`) compares every file under `crates/*/tests` that is not a script with
+  the last release and fails on a removed or changed line. A key that is wrong is not
+  corrected in place: the routine it belongs to gets a successor with a key of its own.
+* **After a release**, CI (`bump` in `ci.yml`) opens a pull request in every repository of
+  the organisation that pins an older tag (the workflow `bump-dependents` of
+  fast-genetics/.github). It needs the organisation's secret `BUMP_TOKEN`; without it the job
+  says so and does nothing.
 * **Adding a routine:** with its answer key: the script that makes it against the pinned
   original, committed next to the fixture, and a test that compares every bit. Only
   synthetic or public data.
