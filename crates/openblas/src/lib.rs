@@ -10,3 +10,4 @@
 //! use that kernel on any processor that has AVX2.
 pub mod v0330;
 pub mod v0334;
+pub mod v039;
