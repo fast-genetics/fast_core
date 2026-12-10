@@ -11,6 +11,7 @@
 //! is the call each function here makes. A vector is `n` elements with a positive step from
 //! the start of its slice.
 use fast_openblas::v039 as ob;
+use fast_openblas::v039::level3 as l3;
 
 /// `gsl_blas_ddot(X, Y, &result)`.
 pub fn ddot(n: usize, x: &[f64], incx: usize, y: &[f64], incy: usize) -> f64 { ob::ddot(n, x, incx, y, incy) }
@@ -39,4 +40,28 @@ pub fn dger(m: usize, n: usize, alpha: f64, x: &[f64], incx: usize, y: &[f64], i
     let xs: Vec<f64> = (0..m).map(|i| x[i * incx]).collect();
     let ys: Vec<f64> = (0..n).map(|i| y[i * incy]).collect();
     ob::dger(n, m, alpha, &ys, &xs, a, tda);
+}
+
+/// The triangle OpenBLAS works on: the other one, since it sees the transpose.
+fn flip(uplo: u8) -> u8 { if uplo == b'U' { b'L' } else { b'U' } }
+
+/// `gsl_blas_dsyr(Uplo, alpha, X, A)`: `A += alpha x x'` in the upper (`b'U'`) or lower
+/// triangle of the `n` x `n` matrix.
+pub fn dsyr(uplo: u8, n: usize, alpha: f64, x: &[f64], incx: usize, a: &mut [f64], tda: usize) {
+    l3::dsyr(flip(uplo), n, alpha, x, incx, a, tda);
+}
+
+/// `gsl_blas_dsyr2(Uplo, alpha, X, Y, A)`: `A += alpha (x y' + y x')` in one triangle.
+#[allow(clippy::too_many_arguments)]
+pub fn dsyr2(uplo: u8, n: usize, alpha: f64, x: &[f64], incx: usize, y: &[f64], incy: usize, a: &mut [f64], tda: usize) {
+    l3::dsyr2(flip(uplo), n, alpha, x, incx, y, incy, a, tda);
+}
+
+/// `gsl_blas_dsyrk(Uplo, Trans, alpha, A, beta, C)`: `C = alpha A A' + beta C` (`b'N'`, `a`
+/// of `n` x `k`) or `alpha A' A + beta C` (`b'T'`, `a` of `k` x `n`) in one triangle of the
+/// `n` x `n` matrix `c`.
+#[allow(clippy::too_many_arguments)]
+pub fn dsyrk(uplo: u8, trans: u8, n: usize, k: usize, alpha: f64, a: &[f64], tda_a: usize, beta: f64, c: &mut [f64], tda_c: usize) {
+    let t = if trans == b'N' { b'T' } else { b'N' };
+    l3::dsyrk(flip(uplo), t, n, k, alpha, a, tda_a, beta, c, tda_c);
 }

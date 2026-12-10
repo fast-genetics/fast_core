@@ -15,8 +15,8 @@
 //! above it, it splits the matrix in two and recurses with level 3 BLAS.
 use super::Status;
 use fast_libm::Glibc;
-use fast_openblas::v0334 as ob34;
 use fast_openblas::v039 as ob;
+use fast_openblas::v039::level3 as l3;
 
 /// `CROSSOVER` of linalg/recurse.h: up to this order the level 2 code runs.
 pub const CROSSOVER: usize = 24;
@@ -24,7 +24,6 @@ pub const CROSSOVER: usize = 24;
 const DBL_MIN: f64 = 2.2250738585072014e-308;
 
 /// `GSL_LINALG_SPLIT(n)`: the order of the first part.
-#[allow(dead_code)]
 fn split(n: usize) -> usize { if n >= 16 { (n + 8) / 16 * 8 } else { n / 2 } }
 
 /// A vector of `n` elements with the step `inc` from `a[off]`, gathered.
@@ -32,6 +31,16 @@ fn gather(a: &[f64], off: usize, n: usize, inc: usize) -> Vec<f64> { (0..n).map(
 fn scatter(a: &mut [f64], off: usize, inc: usize, v: &[f64]) { for (i, x) in v.iter().enumerate() { a[off + i * inc] = *x; } }
 /// The words from `a[off]` that a vector of `n` elements with the step `inc` spans, copied.
 fn span(a: &[f64], off: usize, n: usize, inc: usize) -> Vec<f64> { if n == 0 { Vec::new() } else { a[off..off + (n - 1) * inc + 1].to_vec() } }
+
+/// The `rows` x `cols` block at `a[off]`, copied with its step.
+fn region(a: &[f64], off: usize, rows: usize, cols: usize, tda: usize) -> Vec<f64> { if rows == 0 || cols == 0 { Vec::new() } else { a[off..off + (rows - 1) * tda + cols].to_vec() } }
+/// `apply_pivots`: row `i` of the block of `cols` columns at `a[off]` exchanged with row
+/// `ipiv[i]`, in turn.
+fn swap_rows(a: &mut [f64], off: usize, cols: usize, tda: usize, ipiv: &[usize]) {
+    for (i, &pi) in ipiv.iter().enumerate() {
+        if pi != i { for c in 0..cols { a.swap(off + i * tda + c, off + pi * tda + c); } }
+    }
+}
 
 /// `LU_decomp_L2` on the `m` x `n` block at `a[o]`: the level 2 factorisation with partial
 /// pivoting (`idamax` on the column, `dswap` of the rows, `dscal` of the column by the
@@ -68,7 +77,20 @@ fn lu_l2(a: &mut [f64], o: usize, m: usize, n: usize, tda: usize, ipiv: &mut [us
 /// `LU_decomp_L3` on the `m` x `n` block at `a[o]` (`m >= n`).
 fn lu_l3(a: &mut [f64], o: usize, m: usize, n: usize, tda: usize, ipiv: &mut [usize]) {
     if n <= CROSSOVER { return lu_l2(a, o, m, n, tda, ipiv); }
-    panic!("fast_gsl::v26::linalg: the recursion above the order {CROSSOVER} is not ported yet");
+    let (n1, n2, m2) = (split(n), n - split(n), m - split(n));
+    let (a12, a21, a22) = (o + n1, o + n1 * tda, o + n1 * tda + n1);
+    let (p1, p2) = ipiv.split_at_mut(n1);
+    lu_l3(a, o, m, n1, tda, p1);
+    swap_rows(a, a12, n2, tda, p1);
+    // A12 = A11^-1 A12
+    let t = region(a, o, n1, n1, tda);
+    l3::dtrsm_right(b'U', b'N', b'U', n2, n1, 1.0, &t, tda, &mut a[a12..], tda);
+    // A22 -= A21 A12
+    let (x, y) = (region(a, a12, n1, n2, tda), region(a, a21, m2, n1, tda));
+    ob::dgemm(b'N', b'N', n2, m2, n1, -1.0, &x, tda, &y, tda, 1.0, &mut a[a22..], tda);
+    lu_l3(a, a22, m2, n2, tda, p2);
+    swap_rows(a, a21, n1, tda, p2);
+    for v in p2.iter_mut() { *v += n1; }
 }
 
 /// `gsl_linalg_LU_decomp(A, p, &signum)` for a square matrix: `A` becomes its factors (the
@@ -121,7 +143,22 @@ fn tri_inverse_l2(upper: bool, unit: bool, t: &mut [f64], o: usize, n: usize, td
 /// `triangular_inverse_L3`.
 fn tri_inverse_l3(upper: bool, unit: bool, t: &mut [f64], o: usize, n: usize, tda: usize) {
     if n <= CROSSOVER { return tri_inverse_l2(upper, unit, t, o, n, tda); }
-    panic!("fast_gsl::v26::linalg: the recursion above the order {CROSSOVER} is not ported yet");
+    let (n1, n2) = (split(n), n - split(n));
+    let (t12, t21, t22) = (o + n1, o + n1 * tda, o + n1 * tda + n1);
+    let diag = if unit { b'U' } else { b'N' };
+    tri_inverse_l3(upper, unit, t, o, n1, tda);
+    let t11c = region(t, o, n1, n1, tda);
+    let t22c = region(t, t22, n2, n2, tda);
+    if upper {
+        // T12 = -T11 T12, then T12 = T12 T22^-1
+        ob::dtrmm_right(b'L', b'N', diag, n2, n1, -1.0, &t11c, tda, &mut t[t12..], tda);
+        ob::dtrsm_left(b'L', b'N', diag, n2, n1, 1.0, &t22c, tda, &mut t[t12..], tda);
+    } else {
+        // T21 = -T21 T11, then T21 = T22^-1 T21
+        l3::dtrmm_left(b'U', b'N', diag, n1, n2, -1.0, &t11c, tda, &mut t[t21..], tda);
+        l3::dtrsm_right(b'U', b'N', diag, n1, n2, 1.0, &t22c, tda, &mut t[t21..], tda);
+    }
+    tri_inverse_l3(upper, unit, t, t22, n2, tda);
 }
 
 /// `triangular_mult_L2(CblasUpper, A)` on the block of order `n` at `a[o]`: the product of
@@ -156,7 +193,17 @@ fn tri_ul_l2(a: &mut [f64], o: usize, n: usize, tda: usize) {
 /// `triangular_mult_L3(CblasUpper, A)`.
 fn tri_ul_l3(a: &mut [f64], o: usize, n: usize, tda: usize) {
     if n <= CROSSOVER { return tri_ul_l2(a, o, n, tda); }
-    panic!("fast_gsl::v26::linalg: the recursion above the order {CROSSOVER} is not ported yet");
+    let (n1, n2) = (split(n), n - split(n));
+    let (a12, a21, a22) = (o + n1, o + n1 * tda, o + n1 * tda + n1);
+    tri_ul_l3(a, o, n1, tda);
+    // A11 += A12 A21
+    let (x, y) = (region(a, a12, n1, n2, tda), region(a, a21, n2, n1, tda));
+    ob::dgemm(b'N', b'N', n1, n1, n2, 1.0, &y, tda, &x, tda, 1.0, &mut a[o..], tda);
+    // A12 = A12 L22, A21 = U22 A21
+    let t = region(a, a22, n2, n2, tda);
+    l3::dtrmm_left(b'U', b'N', b'U', n2, n1, 1.0, &t, tda, &mut a[a12..], tda);
+    ob::dtrmm_right(b'L', b'N', b'N', n1, n2, 1.0, &t, tda, &mut a[a21..], tda);
+    tri_ul_l3(a, a22, n2, tda);
 }
 
 /// `gsl_linalg_LU_invert(LU, p, inverse)`: the inverse of the matrix whose factors
@@ -198,8 +245,8 @@ pub fn lu_svx(lu: &[f64], n: usize, tda: usize, p: &[usize], x: &mut [f64]) -> S
     if singular(lu, n, tda) { return Status::Edom; }
     let b = x[..n].to_vec();
     for i in 0..n { x[i] = b[p[i]]; }
-    ob34::dtrsv(b'U', b'T', b'U', n, lu, tda, x);
-    ob34::dtrsv(b'L', b'T', b'N', n, lu, tda, x);
+    l3::dtrsv(b'U', b'T', b'U', n, lu, tda, x, 1);
+    l3::dtrsv(b'L', b'T', b'N', n, lu, tda, x, 1);
     Status::Success
 }
 
@@ -260,7 +307,16 @@ fn chol_l2(a: &mut [f64], o: usize, n: usize, tda: usize) -> bool {
 /// `cholesky_decomp_L3`.
 fn chol_l3(a: &mut [f64], o: usize, n: usize, tda: usize) -> bool {
     if n <= CROSSOVER { return chol_l2(a, o, n, tda); }
-    panic!("fast_gsl::v26::linalg: the recursion above the order {CROSSOVER} is not ported yet");
+    let (n1, n2) = (split(n), n - split(n));
+    let (a21, a22) = (o + n1 * tda, o + n1 * tda + n1);
+    if !chol_l3(a, o, n1, tda) { return false; }
+    // A21 = A21 L11^-T
+    let t = region(a, o, n1, n1, tda);
+    ob::dtrsm_left(b'U', b'T', b'N', n1, n2, 1.0, &t, tda, &mut a[a21..], tda);
+    // A22 -= A21 A21'
+    let x = region(a, a21, n2, n1, tda);
+    l3::dsyrk(b'U', b'T', n2, n1, -1.0, &x, tda, 1.0, &mut a[a22..], tda);
+    chol_l3(a, a22, n2, tda)
 }
 
 /// `gsl_linalg_cholesky_decomp1(A)`: the Cholesky factor of the symmetric matrix whose lower

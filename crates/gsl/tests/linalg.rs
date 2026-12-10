@@ -76,3 +76,7 @@ fn chol_case(c: &Case) -> Vec<u64> {
 fn lu() { replay("lu", 800, lu_case); }
 #[test]
 fn cholesky() { replay("chol", 800, chol_case); }
+#[test]
+fn lu_recursive() { replay("lu_l3", 270, lu_case); }
+#[test]
+fn cholesky_recursive() { replay("chol_l3", 270, chol_case); }

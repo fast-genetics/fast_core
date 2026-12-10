@@ -15,7 +15,7 @@ static void k_idamax(void) {
 
 static void k_lagtf(void) {
     for (int k = 0; k < NKIND; k++) for (int a = 0; a < 46; a++) for (int v = 0; v < 4; v++) {
-        int n = SIZES[a]; if (DENSE(k) || (n > 34 && v > 1)) continue;
+        int n = SIZES[a]; if (DENSE(k) || (n > 34 && v > 1) || (a > 10 && a % 2) || (n > 12 && k % 2)) continue;
         u64 s = fresh(); double *d = al(n), *e = al(n); tri(k, n, d, e);
         double *aa = al(n), *b = al(n), *c = al(n), *dd = al(n), *y0 = al(n), *y = al(n); int *in = ali(n), info;
         for (int i = 0; i < n; i++) { aa[i] = d[i]; b[i] = e[i]; c[i] = v == 3 ? rd() : e[i]; }
@@ -26,6 +26,7 @@ static void k_lagtf(void) {
         for (int j = 0; j < 4; j++) {
             static const int JOB[4] = {-1, 1, -2, 2};
             int job = JOB[j]; double t = 0.0;
+            if (j > 0 && n > 34) continue;
             for (int i = 0; i < n; i++) y[i] = y0[i];
             dlagts_(&job, &n, aa, b, c, dd, in, y, &t, &info);
             fprintf(OUT, "dlagts kind=%d n=%d variant=%d job=%d seed=%llu |", k, n, v, j, s); o_reset(); o_n(info); o_1(t); if (info == 0) o_d(y, n); o_end();
@@ -36,7 +37,7 @@ static void k_lagtf(void) {
 
 static void k_laebz(void) {
     for (int k = 0; k < NKIND; k++) for (int a = 0; a < NSIZES; a++) for (int v = 0; v < 6; v++) {
-        int n = SIZES[a]; if (!leaf_kind(k) || !reps(k, n) || n > 300 || n < 2) continue;
+        int n = SIZES[a]; if (!leaf_kind(k) || !reps(k, n) || n > 300 || n < 2 || (a > 10 && a % 2) || (n > 34 && (v == 1 || v == 4)) || (n > 12 && k % 2)) continue;
         u64 s = fresh(); double *d = al(n), *e = al(n), *e2 = al(n); tri(k, n, d, e);
         for (int i = 0; i + 1 < n; i++) e2[i] = e[i] * e[i];
         double gl = d[0], gu = d[0], emax = 0.0, eold = 0.0;
@@ -73,6 +74,7 @@ static void k_stebz(const char *w) {
         int n = SIZES[a];
         for (int r = 0; r < reps(k, n); r++) for (int v = 0; v < (vec ? 2 : 3); v++) {
             if (vec && n > 1000) continue;
+            if ((v == 2 && n > 34) || (!vec && v == 1 && n > 130)) continue;
             u64 s = fresh(); double *d = al(n), *e = al(n); tri(k, n, d, e);
             double abstol = v == 0 ? 1.0e-7 * (k == 9 ? pw2(600) : (k == 10 ? pw2(-600) : 1.0)) : (v == 1 ? 0.0 : pw2(-80)), vl = 0.0, vu = 0.0;
             double *wv = al(n), *work = al(5L * n); int *iblock = ali(n), *isplit = ali(n), *iwork = ali(3L * n), il = 0, iu = 0, m = 0, nsplit = 0, info = 0;

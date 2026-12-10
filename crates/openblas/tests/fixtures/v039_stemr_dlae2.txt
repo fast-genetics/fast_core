@@ -1,0 +1,1441 @@
+# OpenBLAS core Haswell, one thread
+dlae2 variant=0 seed=1 | 3fd97d6dce1891ff 3f994b5a373e14e7
+dlaev2 variant=0 seed=1 | 3fd97d6dce1891ff 3f994b5a373e14e7 3fbb6f57bb94d71b 3fefd0d269fef40e
+dlae2 variant=0 seed=2 | 4047f5514b5d63ba 3fd5e94d80cac7a7
+dlaev2 variant=0 seed=2 | 4047f5514b5d63ba 3fd5e94d80cac7a7 bfeff349c1c7b37f 3fac830d24cd9efa
+dlae2 variant=0 seed=3 | 40350042e9c7358e 4024d170cac5431f
+dlaev2 variant=0 seed=3 | 40350042e9c7358e 4024d170cac5431f bf97f1f248b6c349 3feffdc28dbab9fe
+dlae2 variant=0 seed=4 | 401ef3dbc6d9c7a5 c018e3c73980c5cb
+dlaev2 variant=0 seed=4 | 401ef3dbc6d9c7a5 c018e3c73980c5cb bf508e4b098555cb 3feffffeede782e4
+dlae2 variant=0 seed=5 | c06a8e170f3258eb 4065445d716b595f
+dlaev2 variant=0 seed=5 | c06a8e170f3258eb 4065445d716b595f 3fe5529f6ff0f393 3fe7dc612c3abcd8
+dlae2 variant=0 seed=6 | 401695877c69d684 3fdf131bea3d5d14
+dlaev2 variant=0 seed=6 | 401695877c69d684 3fdf131bea3d5d14 bfefff2384704eaf 3f8db250389db966
+dlae2 variant=0 seed=7 | 40630961688d07e9 4055d1e563565dc4
+dlaev2 variant=0 seed=7 | 40630961688d07e9 4055d1e563565dc4 bf3da5113992fcfe 3fefffffc912fa6c
+dlae2 variant=0 seed=8 | 403d3009d47b2bb2 bfa933a121014e70
+dlaev2 variant=0 seed=8 | 403d3009d47b2bb2 bfa933a121014e70 bfeffe1f26b2adbe 3f95ed5070fc27ba
+dlae2 variant=0 seed=9 | c00acda1bf9165d7 400908b19f097006
+dlaev2 variant=0 seed=9 | c00acda1bf9165d7 400908b19f097006 bfe6f6b251df0e62 3fe6493e0d4e6721
+dlae2 variant=0 seed=10 | c042b516b2e6c3f5 3f9f2432f5bdd4da
+dlaev2 variant=0 seed=10 | c042b516b2e6c3f5 3f9f2432f5bdd4da bfeffefec08a369f bf9009d856d454ab
+dlae2 variant=0 seed=11 | 401b5c851a27d3be c01a541d2c80d54a
+dlaev2 variant=0 seed=11 | 401b5c851a27d3be c01a541d2c80d54a bf4256d9336674c4 3fefffffabeaff19
+dlae2 variant=0 seed=12 | c03d69836d57bb92 3fb90c8a96007250
+dlaev2 variant=0 seed=12 | c03d69836d57bb92 3fb90c8a96007250 3fd01adb6aeacd60 3feef863f9832d00
+dlae2 variant=0 seed=13 | c011f5f80f725aa9 3fffbe0249df24fa
+dlaev2 variant=0 seed=13 | c011f5f80f725aa9 3fffbe0249df24fa bfe984826eb3d6e2 3fe34f32189cb9ed
+dlae2 variant=0 seed=14 | c07b80ef4883f584 bfaef133e414c5cf
+dlaev2 variant=0 seed=14 | c07b80ef4883f584 bfaef133e414c5cf bfefffff838fe9c8 3f464f727b9bf6b2
+dlae2 variant=0 seed=15 | c00ed84cefa825ee 4000a7d9db98ac57
+dlaev2 variant=0 seed=15 | c00ed84cefa825ee 4000a7d9db98ac57 bf99823d158710e4 3feffd7533f5f018
+dlae2 variant=0 seed=16 | c03d676996328c1c 3fd3c206555b8605
+dlaev2 variant=0 seed=16 | c03d676996328c1c 3fd3c206555b8605 bfeffffe793ead20 3f53c47c7de64da2
+dlae2 variant=0 seed=17 | 4074cd592f1950b6 c05fbbbd58935033
+dlaev2 variant=0 seed=17 | 4074cd592f1950b6 c05fbbbd58935033 bfe0d368c6e60f93 3feb3825f008c4c2
+dlae2 variant=0 seed=18 | c038706a02cfbe72 3ff3db01861a75b3
+dlaev2 variant=0 seed=18 | c038706a02cfbe72 3ff3db01861a75b3 bf89b801079d2cae 3fefff5aa13774d0
+dlae2 variant=0 seed=19 | c03483099ac7d0c8 4004da8922646f74
+dlaev2 variant=0 seed=19 | c03483099ac7d0c8 4004da8922646f74 3fd0740f46df4b31 3feeeca8e861741a
+dlae2 variant=0 seed=20 | bff87734361dbfd8 3fd6ae5aeb2fe688
+dlaev2 variant=0 seed=20 | bff87734361dbfd8 3fd6ae5aeb2fe688 3fdb53fe1efa1f29 3fecef9f9c9ef116
+dlae2 variant=0 seed=21 | 407ff72208e4ec41 3ff7193ee36dd90a
+dlaev2 variant=0 seed=21 | 407ff72208e4ec41 3ff7193ee36dd90a 3f73fd1d727dd4ec 3fefffe7072c1e34
+dlae2 variant=0 seed=22 | bfc99cd93610c631 3fc8b55179f99eee
+dlaev2 variant=0 seed=22 | bfc99cd93610c631 3fc8b55179f99eee 3f87f44a732ab8f0 3fefff708b1ec425
+dlae2 variant=0 seed=23 | 406734b341dded09 bfc1f26bb50311ac
+dlaev2 variant=0 seed=23 | 406734b341dded09 bfc1f26bb50311ac bfeff9afc456387e 3fa418ea7150cea6
+dlae2 variant=0 seed=24 | bfdef0db5d4359d0 bfafe8b7217924ee
+dlaev2 variant=0 seed=24 | bfdef0db5d4359d0 bfafe8b7217924ee 3f90878298cd20da 3feffeeec3635d41
+dlae2 variant=0 seed=25 | 406902804505f8f2 bfefaa3b85835988
+dlaev2 variant=0 seed=25 | 406902804505f8f2 bfefaa3b85835988 3ef967db6deffde0 3fefffffffd7a8d0
+dlae2 variant=0 seed=26 | c051d4988e16155b 4051d1fd6d8acd61
+dlaev2 variant=0 seed=26 | c051d4988e16155b 4051d1fd6d8acd61 3fe6a05dc3b62258 3fe6a0df088fb4f0
+dlae2 variant=0 seed=27 | c068b8d43c6f8ee2 4021af96a3dd2d05
+dlaev2 variant=0 seed=27 | c068b8d43c6f8ee2 4021af96a3dd2d05 bfef4e82d3eed3ea bfca801252227c46
+dlae2 variant=0 seed=28 | 405f07cd108ecade 405676db9bd59952
+dlaev2 variant=0 seed=28 | 405f07cd108ecade 405676db9bd59952 bfb1be98dee752e8 3fefec4c0bdf0110
+dlae2 variant=0 seed=29 | 4067c362cdcc34ec c0673444f64e5b38
+dlaev2 variant=0 seed=29 | 4067c362cdcc34ec c0673444f64e5b38 bfe82a55393e436c bfe4fa1dc68c4842
+dlae2 variant=0 seed=30 | c07907b7ee34fc04 bfcdcd6ca2b6ca8e
+dlaev2 variant=0 seed=30 | c07907b7ee34fc04 bfcdcd6ca2b6ca8e bfeffffdcb547b7a 3f57c34585f79d68
+dlae2 variant=0 seed=31 | 403009ab41fd39d5 c02fc56a45a3539d
+dlaev2 variant=0 seed=31 | 403009ab41fd39d5 c02fc56a45a3539d bfe6b24204336409 3fe68eecfde455ef
+dlae2 variant=0 seed=32 | c042ec3ee79fc01b 4036b6ae8260b644
+dlaev2 variant=0 seed=32 | c042ec3ee79fc01b 4036b6ae8260b644 bfd76ea16354b2d2 3fedc72fbdd366fc
+dlae2 variant=0 seed=33 | c0570efdc9b2a3df 4042f2fed3cbb327
+dlaev2 variant=0 seed=33 | c0570efdc9b2a3df 4042f2fed3cbb327 bfeb2959f1a30c26 3fe0eb4141c986c2
+dlae2 variant=0 seed=34 | c0403d6f4b2d8e78 3fb121cb7b30309c
+dlaev2 variant=0 seed=34 | c0403d6f4b2d8e78 3fb121cb7b30309c bfeffffbd77a3dd5 bf605041b1065cfe
+dlae2 variant=0 seed=35 | 407846817dc529ca c05941461d745f62
+dlaev2 variant=0 seed=35 | 407846817dc529ca c05941461d745f62 3f1eff92b19d4b93 3feffffffc3f1a78
+dlae2 variant=0 seed=36 | c0513546adaffd86 bfe7ea662a417a16
+dlaev2 variant=0 seed=36 | c0513546adaffd86 bfe7ea662a417a16 3fb0d00dd97668e6 3fefee506fbeb44f
+dlae2 variant=0 seed=37 | 3ff65c7944cbdc34 3fe17065c0abae47
+dlaev2 variant=0 seed=37 | 3ff65c7944cbdc34 3fe17065c0abae47 3f887aedf633c595 3fefff6a2cb7cc1a
+dlae2 variant=0 seed=38 | c02d33fd8ee60b64 402d3004bb74a4cd
+dlaev2 variant=0 seed=38 | c02d33fd8ee60b64 402d3004bb74a4cd bfe69e6660d611bd 3fe6a2d6347aa537
+dlae2 variant=0 seed=39 | bff9e4bfe9a51ce1 3ff086727622f4f9
+dlaev2 variant=0 seed=39 | bff9e4bfe9a51ce1 3ff086727622f4f9 bfe8e95af5c553bb bfe415cf3071160e
+dlae2 variant=0 seed=40 | 40558f49acc76ec4 c0552ae6fa894538
+dlaev2 variant=0 seed=40 | 40558f49acc76ec4 c0552ae6fa894538 bfe6bc40072674f7 bfe684dade6af43f
+dlae2 variant=0 seed=41 | c07d5c64cb10657c bfecc31ca99389e4
+dlaev2 variant=0 seed=41 | c07d5c64cb10657c bfecc31ca99389e4 bfefffffffeff4ea bef0058abce23d60
+dlae2 variant=0 seed=42 | 3fdc99944f767c3e bfc5818c4df46193
+dlaev2 variant=0 seed=42 | 3fdc99944f767c3e bfc5818c4df46193 bfe736c0771abe6d bfe6067d55a7fa22
+dlae2 variant=0 seed=43 | c031398f783f0d1c 402d4c0246650681
+dlaev2 variant=0 seed=43 | c031398f783f0d1c 402d4c0246650681 bfe72d4cdceac7d3 bfe6106f3ac24da4
+dlae2 variant=0 seed=44 | 406ca11dcf76bfea bfcc7df241fd3466
+dlaev2 variant=0 seed=44 | 406ca11dcf76bfea bfcc7df241fd3466 bfefffffff8b98c2 bf0593fc814640d5
+dlae2 variant=0 seed=45 | bfdacc25f67a1154 bf6e420558d2c580
+dlaev2 variant=0 seed=45 | bfdacc25f67a1154 bf6e420558d2c580 3fe067fe04fb276b 3feb796a48bc04e9
+dlae2 variant=0 seed=46 | c069a5c105dc3d09 4037f6bb17cc4750
+dlaev2 variant=0 seed=46 | c069a5c105dc3d09 4037f6bb17cc4750 bfefffffff833642 3f06577abd94f6e6
+dlae2 variant=0 seed=47 | 403a8af83e97795a bfd03d499fabcf9e
+dlaev2 variant=0 seed=47 | 403a8af83e97795a bfd03d499fabcf9e bfef66e18e135d48 3fc8a1e070bbefd9
+dlae2 variant=0 seed=48 | 4001a97ceb557d53 bfffe8f06e7f9ef6
+dlaev2 variant=0 seed=48 | 4001a97ceb557d53 bfffe8f06e7f9ef6 bfe6dc972e934fa6 bfe66404ff671522
+dlae2 variant=0 seed=49 | c058c8f5dd803bcf 40566a547b1e72e1
+dlaev2 variant=0 seed=49 | c058c8f5dd803bcf 40566a547b1e72e1 bfe6d00e7342b5e8 3fe670ca1301a36a
+dlae2 variant=0 seed=50 | 40732e2a24c88501 c038322389b0918d
+dlaev2 variant=0 seed=50 | 40732e2a24c88501 c038322389b0918d bfeecbe477f033e6 bfd1631d29187ecb
+dlae2 variant=0 seed=51 | 404ecbdeeb4ac89e bfafb679cf06d322
+dlaev2 variant=0 seed=51 | 404ecbdeeb4ac89e bfafb679cf06d322 bfeffb4058fb8d70 bfa16e3a4d3dbbd5
+dlae2 variant=0 seed=52 | c0280961ccf0b13d bf8bc1868d78a28b
+dlaev2 variant=0 seed=52 | c0280961ccf0b13d bf8bc1868d78a28b bf4e0d9bdbd028d8 3fefffff1e33acb5
+dlae2 variant=0 seed=53 | 4020478d751cf708 400da25b522b921e
+dlaev2 variant=0 seed=53 | 4020478d751cf708 400da25b522b921e bfef6b97d5f2dad8 bfc840fdf8422dd9
+dlae2 variant=0 seed=54 | bfe5058f5d3d67b4 3fad1ae712f519cc
+dlaev2 variant=0 seed=54 | bfe5058f5d3d67b4 3fad1ae712f519cc bfc86a9ff45ccffd 3fef6993daaf6aec
+dlae2 variant=0 seed=55 | 4063097b8edd5e3e bfcd656ce7b53173
+dlaev2 variant=0 seed=55 | 4063097b8edd5e3e bfcd656ce7b53173 3fa2c523f5df073e 3feffa7e4337be35
+dlae2 variant=0 seed=56 | 406ac9aed8c9c5e0 bffd9962e27efa24
+dlaev2 variant=0 seed=56 | 406ac9aed8c9c5e0 bffd9962e27efa24 bf3da21f50e2751c 3fefffffc91de392
+dlae2 variant=0 seed=57 | c033b87c234fd4e4 4033ae251fa031be
+dlaev2 variant=0 seed=57 | c033b87c234fd4e4 4033ae251fa031be bfe7291062b21a99 bfe614e18b9bf7eb
+dlae2 variant=0 seed=58 | c0616c350be9a494 405360d5a92b1e68
+dlaev2 variant=0 seed=58 | c0616c350be9a494 405360d5a92b1e68 bfefffffdf2178d4 bf36eec45d0eb165
+dlae2 variant=0 seed=59 | c06486a7c486d93e bf9739bbcc964a2c
+dlaev2 variant=0 seed=59 | c06486a7c486d93e bf9739bbcc964a2c bfeffff5a910705b bf69b9626e8dee4a
+dlae2 variant=0 seed=60 | 404affd588150995 bfd2aa72e88b7b14
+dlaev2 variant=0 seed=60 | 404affd588150995 bfd2aa72e88b7b14 bfb2082780f967b1 3fefeba72af5791d
+dlae2 variant=1 seed=61 | 4051e5365cc86e01 3f9979e9f527a848
+dlaev2 variant=1 seed=61 | 4051e5365cc86e01 3f9979e9f527a848 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=62 | bfd664faa1bc95f7 3f8ea1f3c962feb1
+dlaev2 variant=1 seed=62 | bfd664faa1bc95f7 3f8ea1f3c962feb1 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=63 | c042b6e1b5ac640f bff89d8019a67c61
+dlaev2 variant=1 seed=63 | c042b6e1b5ac640f bff89d8019a67c61 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=64 | 4045dd4d4ebfda1f 3ff0be268bec559a
+dlaev2 variant=1 seed=64 | 4045dd4d4ebfda1f 3ff0be268bec559a bff0000000000000 8000000000000000
+dlae2 variant=1 seed=65 | 40441a7d6e5af519 c0291ffd92438819
+dlaev2 variant=1 seed=65 | 40441a7d6e5af519 c0291ffd92438819 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=66 | c06ef6f109600f87 4008045a6b7e42ee
+dlaev2 variant=1 seed=66 | c06ef6f109600f87 4008045a6b7e42ee 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=67 | 404667ae5e64bfd1 401504c81fc8f874
+dlaev2 variant=1 seed=67 | 404667ae5e64bfd1 401504c81fc8f874 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=68 | c0721f729026f2f7 3fce5463a0432b5e
+dlaev2 variant=1 seed=68 | c0721f729026f2f7 3fce5463a0432b5e 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=69 | 402e1bbda06428ae bfaf7d9422ca7ed1
+dlaev2 variant=1 seed=69 | 402e1bbda06428ae bfaf7d9422ca7ed1 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=70 | bffba99bd2c74bf3 3fe8d6d2fd1f877f
+dlaev2 variant=1 seed=70 | bffba99bd2c74bf3 3fe8d6d2fd1f877f bff0000000000000 0000000000000000
+dlae2 variant=1 seed=71 | c025a0794b524e70 400df6f7e0f6ed65
+dlaev2 variant=1 seed=71 | c025a0794b524e70 400df6f7e0f6ed65 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=72 | 3ff69e7710a6d0ca 3f766da75775ae6a
+dlaev2 variant=1 seed=72 | 3ff69e7710a6d0ca 3f766da75775ae6a bff0000000000000 8000000000000000
+dlae2 variant=1 seed=73 | 4010ff7684a1b069 bf7705b50a1f3f7d
+dlaev2 variant=1 seed=73 | 4010ff7684a1b069 bf7705b50a1f3f7d 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=74 | c03ba0a98b7eb9ff 3f7e5332b665b040
+dlaev2 variant=1 seed=74 | c03ba0a98b7eb9ff 3f7e5332b665b040 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=75 | bfbcf99066b0bba2 bf95453a0c0d4dc5
+dlaev2 variant=1 seed=75 | bfbcf99066b0bba2 bf95453a0c0d4dc5 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=76 | 3fd83a212f81959c bf8708d0f334b319
+dlaev2 variant=1 seed=76 | 3fd83a212f81959c bf8708d0f334b319 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=77 | c03836c3ef87eb35 3fe6e4462d6143b7
+dlaev2 variant=1 seed=77 | c03836c3ef87eb35 3fe6e4462d6143b7 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=78 | bfe44fe0edd2cc51 3f7bde738eff9150
+dlaev2 variant=1 seed=78 | bfe44fe0edd2cc51 3f7bde738eff9150 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=79 | 407296c04e82bda5 bf7b845199e3e472
+dlaev2 variant=1 seed=79 | 407296c04e82bda5 bf7b845199e3e472 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=80 | c06d9e0b9ae71099 c04e173722e281eb
+dlaev2 variant=1 seed=80 | c06d9e0b9ae71099 c04e173722e281eb bff0000000000000 0000000000000000
+dlae2 variant=1 seed=81 | bfcb223bc6ef0379 bf8cdef2a778eb43
+dlaev2 variant=1 seed=81 | bfcb223bc6ef0379 bf8cdef2a778eb43 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=82 | bfc7bcee38e7ec9a 3fc0231c1810d575
+dlaev2 variant=1 seed=82 | bfc7bcee38e7ec9a 3fc0231c1810d575 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=83 | 40796b0d880b50e2 3ffb4cdf86bcd000
+dlaev2 variant=1 seed=83 | 40796b0d880b50e2 3ffb4cdf86bcd000 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=84 | 407ef0886edb039c 3ff58823ed950354
+dlaev2 variant=1 seed=84 | 407ef0886edb039c 3ff58823ed950354 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=85 | 3fff729302926724 3feeb70d884067f4
+dlaev2 variant=1 seed=85 | 3fff729302926724 3feeb70d884067f4 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=86 | 406cff3400319d25 3f7eeda25013c598
+dlaev2 variant=1 seed=86 | 406cff3400319d25 3f7eeda25013c598 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=87 | bfec6ac3d1c4b6d8 bf7e6428568ce4f9
+dlaev2 variant=1 seed=87 | bfec6ac3d1c4b6d8 bf7e6428568ce4f9 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=88 | c07bc18613021b2d bfede7372b6f46a0
+dlaev2 variant=1 seed=88 | c07bc18613021b2d bfede7372b6f46a0 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=89 | 406c05798145b109 3ff0cea972432c66
+dlaev2 variant=1 seed=89 | 406c05798145b109 3ff0cea972432c66 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=90 | c07e515544bea31e bf783023a257b1ba
+dlaev2 variant=1 seed=90 | c07e515544bea31e bf783023a257b1ba bff0000000000000 0000000000000000
+dlae2 variant=1 seed=91 | 3ffbee7545b3d258 3fad5891e74772de
+dlaev2 variant=1 seed=91 | 3ffbee7545b3d258 3fad5891e74772de bff0000000000000 8000000000000000
+dlae2 variant=1 seed=92 | 3fdf6ddd738cc1a6 3f9573f00c280e41
+dlaev2 variant=1 seed=92 | 3fdf6ddd738cc1a6 3f9573f00c280e41 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=93 | 4073043ce8e37746 406a33b955becefb
+dlaev2 variant=1 seed=93 | 4073043ce8e37746 406a33b955becefb 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=94 | c04da22d943ed81f 400a24af9662fd94
+dlaev2 variant=1 seed=94 | c04da22d943ed81f 400a24af9662fd94 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=95 | 405971c39cd30760 401d355b7c64c06a
+dlaev2 variant=1 seed=95 | 405971c39cd30760 401d355b7c64c06a bff0000000000000 8000000000000000
+dlae2 variant=1 seed=96 | c00ec9f23e05498e 3fbb2b93379b8973
+dlaev2 variant=1 seed=96 | c00ec9f23e05498e 3fbb2b93379b8973 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=97 | 4012a0ada58f3ba7 3f7683b059697192
+dlaev2 variant=1 seed=97 | 4012a0ada58f3ba7 3f7683b059697192 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=98 | c04052b5046a39b7 bf71ab0654d25dfb
+dlaev2 variant=1 seed=98 | c04052b5046a39b7 bf71ab0654d25dfb bff0000000000000 0000000000000000
+dlae2 variant=1 seed=99 | bfd39e0187536f80 3fbe7ffa592e3618
+dlaev2 variant=1 seed=99 | bfd39e0187536f80 3fbe7ffa592e3618 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=100 | c01a3ab59f093d64 3fcb0f84a10ed9e9
+dlaev2 variant=1 seed=100 | c01a3ab59f093d64 3fcb0f84a10ed9e9 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=101 | bfeb3fa97d81dc35 bf7d80a9e912fd6f
+dlaev2 variant=1 seed=101 | bfeb3fa97d81dc35 bf7d80a9e912fd6f 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=102 | 402abcf1014b0b0f bfa82e0252262713
+dlaev2 variant=1 seed=102 | 402abcf1014b0b0f bfa82e0252262713 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=103 | 400a11a47ea2d24a 4004c62a6e4ee4cd
+dlaev2 variant=1 seed=103 | 400a11a47ea2d24a 4004c62a6e4ee4cd bff0000000000000 8000000000000000
+dlae2 variant=1 seed=104 | 40351f840b8d3c02 bfdba9845b8c96bc
+dlaev2 variant=1 seed=104 | 40351f840b8d3c02 bfdba9845b8c96bc bff0000000000000 8000000000000000
+dlae2 variant=1 seed=105 | c0616f6a9b800458 c01edaf5cb620d6e
+dlaev2 variant=1 seed=105 | c0616f6a9b800458 c01edaf5cb620d6e 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=106 | 3ffd8b21b6fb3abc bfabe296cb9e9309
+dlaev2 variant=1 seed=106 | 3ffd8b21b6fb3abc bfabe296cb9e9309 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=107 | bfb17d17450790ac bf8652dad7401b09
+dlaev2 variant=1 seed=107 | bfb17d17450790ac bf8652dad7401b09 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=108 | c06015a11ccb9daf 3fff1e5d09bbfc3b
+dlaev2 variant=1 seed=108 | c06015a11ccb9daf 3fff1e5d09bbfc3b bff0000000000000 0000000000000000
+dlae2 variant=1 seed=109 | bfdf898e5f02b060 bfc6aeb16ab71d8f
+dlaev2 variant=1 seed=109 | bfdf898e5f02b060 bfc6aeb16ab71d8f bff0000000000000 0000000000000000
+dlae2 variant=1 seed=110 | 407c04a37236c214 bfd737e102f4b59d
+dlaev2 variant=1 seed=110 | 407c04a37236c214 bfd737e102f4b59d 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=111 | bfec8c7f5e843662 bfdbaff432b590b6
+dlaev2 variant=1 seed=111 | bfec8c7f5e843662 bfdbaff432b590b6 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=112 | bfd1f99b875f2db6 bf8a323ec0ad88ec
+dlaev2 variant=1 seed=112 | bfd1f99b875f2db6 bf8a323ec0ad88ec 8000000000000000 3ff0000000000000
+dlae2 variant=1 seed=113 | 404bfe2f24fc5336 40353a46bdc696f8
+dlaev2 variant=1 seed=113 | 404bfe2f24fc5336 40353a46bdc696f8 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=114 | c074ee2f596d43b1 c00d78ff39c6fac2
+dlaev2 variant=1 seed=114 | c074ee2f596d43b1 c00d78ff39c6fac2 bff0000000000000 0000000000000000
+dlae2 variant=1 seed=115 | 405584b42bb72cb4 c04ce22d9e11950b
+dlaev2 variant=1 seed=115 | 405584b42bb72cb4 c04ce22d9e11950b bff0000000000000 8000000000000000
+dlae2 variant=1 seed=116 | bfb45359bd11d4a8 bfae2dcce9bcda4f
+dlaev2 variant=1 seed=116 | bfb45359bd11d4a8 bfae2dcce9bcda4f bff0000000000000 0000000000000000
+dlae2 variant=1 seed=117 | 40615a5be9180a78 3fc132f793b58df2
+dlaev2 variant=1 seed=117 | 40615a5be9180a78 3fc132f793b58df2 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=118 | 40116a3c9d5aa8bc bf76dcc4049650cd
+dlaev2 variant=1 seed=118 | 40116a3c9d5aa8bc bf76dcc4049650cd 0000000000000000 3ff0000000000000
+dlae2 variant=1 seed=119 | 404dc5b5754d9309 bfe1410a7dd405d0
+dlaev2 variant=1 seed=119 | 404dc5b5754d9309 bfe1410a7dd405d0 bff0000000000000 8000000000000000
+dlae2 variant=1 seed=120 | 4034e4577589c1ff 4016cfc714461ec5
+dlaev2 variant=1 seed=120 | 4034e4577589c1ff 4016cfc714461ec5 bff0000000000000 8000000000000000
+dlae2 variant=2 seed=121 | c061c9d94ea1359e 4061b996459896a7
+dlaev2 variant=2 seed=121 | c061c9d94ea1359e 4061b996459896a7 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=122 | bfef19f8cd583f54 3fed27946ef247a1
+dlaev2 variant=2 seed=122 | bfef19f8cd583f54 3fed27946ef247a1 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=123 | bfbb6cbee2d82717 bfb3f3ab72942acb
+dlaev2 variant=2 seed=123 | bfbb6cbee2d82717 bfb3f3ab72942acb 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=124 | c051f5d433f3c91e c01bdef3419c5c1a
+dlaev2 variant=2 seed=124 | c051f5d433f3c91e c01bdef3419c5c1a 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=125 | bfca4755d38cb1bd bfc7fb6b5b398ac5
+dlaev2 variant=2 seed=125 | bfca4755d38cb1bd bfc7fb6b5b398ac5 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=126 | 3fe789e65c17ae03 3fe6ac98582dcf0b
+dlaev2 variant=2 seed=126 | 3fe789e65c17ae03 3fe6ac98582dcf0b 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=127 | 406d21c8b0b9afb2 406cfe47438ee592
+dlaev2 variant=2 seed=127 | 406d21c8b0b9afb2 406cfe47438ee592 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=128 | 407c0218c1fc7333 c07c012e9df51017
+dlaev2 variant=2 seed=128 | 407c0218c1fc7333 c07c012e9df51017 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=129 | 406867ac6fa55886 c0552bdfbdb738b8
+dlaev2 variant=2 seed=129 | 406867ac6fa55886 c0552bdfbdb738b8 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=130 | bfe04514d76dd94c 3fded758e42b3f64
+dlaev2 variant=2 seed=130 | bfe04514d76dd94c 3fded758e42b3f64 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=131 | 4065cc9630e08985 4065c791cb533a4c
+dlaev2 variant=2 seed=131 | 4065cc9630e08985 4065c791cb533a4c 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=132 | 3fe622753651fde0 3fe425e813b72d7d
+dlaev2 variant=2 seed=132 | 3fe622753651fde0 3fe425e813b72d7d bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=133 | 4032cc9ea2de981e 3ffe7b3b750ab890
+dlaev2 variant=2 seed=133 | 4032cc9ea2de981e 3ffe7b3b750ab890 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=134 | c037eb75a8fa9563 4037702011684b62
+dlaev2 variant=2 seed=134 | c037eb75a8fa9563 4037702011684b62 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=135 | bfe006e6d145251e 3fdee76205e2f4f3
+dlaev2 variant=2 seed=135 | bfe006e6d145251e 3fdee76205e2f4f3 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=136 | 3fef238f3d0fe0f6 3fbc3bb7a9054644
+dlaev2 variant=2 seed=136 | 3fef238f3d0fe0f6 3fbc3bb7a9054644 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=137 | 402988cc58a4e2dd bff65c97f307dea2
+dlaev2 variant=2 seed=137 | 402988cc58a4e2dd bff65c97f307dea2 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=138 | c045d16f1cd011fd 4045bf5a87dfce3d
+dlaev2 variant=2 seed=138 | c045d16f1cd011fd 4045bf5a87dfce3d 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=139 | bfc44873657672d0 bf9ec42ef017ca2a
+dlaev2 variant=2 seed=139 | bfc44873657672d0 bf9ec42ef017ca2a 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=140 | c04d51a4929a04f7 403288d4f0b94eaa
+dlaev2 variant=2 seed=140 | c04d51a4929a04f7 403288d4f0b94eaa 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=141 | 4013815a47abde6b c008b205e20f1b65
+dlaev2 variant=2 seed=141 | 4013815a47abde6b c008b205e20f1b65 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=142 | c0653c2faa1d18de c062aff031ad1d82
+dlaev2 variant=2 seed=142 | c0653c2faa1d18de c062aff031ad1d82 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=143 | c073ea9b222f1497 c073e8b041c22537
+dlaev2 variant=2 seed=143 | c073ea9b222f1497 c073e8b041c22537 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=144 | 403435d9ace03690 403147d3d3dd2eaa
+dlaev2 variant=2 seed=144 | 403435d9ace03690 403147d3d3dd2eaa bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=145 | 406567968b2e66ff 4063b85a17219f3b
+dlaev2 variant=2 seed=145 | 406567968b2e66ff 4063b85a17219f3b 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=146 | c030d2cec9ee83c6 c030cf69321a7386
+dlaev2 variant=2 seed=146 | c030d2cec9ee83c6 c030cf69321a7386 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=147 | c07253b1f4cbc25e 40721f532e2131e0
+dlaev2 variant=2 seed=147 | c07253b1f4cbc25e 40721f532e2131e0 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=148 | c073227bdb64fff7 c068f70bf0ca1efa
+dlaev2 variant=2 seed=148 | c073227bdb64fff7 c068f70bf0ca1efa 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=149 | c009b592688d3e1e c00977797b614ae4
+dlaev2 variant=2 seed=149 | c009b592688d3e1e c00977797b614ae4 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=150 | c03ce277b2e7ab82 c03cb8ce6ccbefc2
+dlaev2 variant=2 seed=150 | c03ce277b2e7ab82 c03cb8ce6ccbefc2 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=151 | 3fdb6bd861b5efb9 3fdac6bc41b128b3
+dlaev2 variant=2 seed=151 | 3fdb6bd861b5efb9 3fdac6bc41b128b3 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=152 | bfec2ce6fdc0acf8 bfdb15fe853ee7b9
+dlaev2 variant=2 seed=152 | bfec2ce6fdc0acf8 bfdb15fe853ee7b9 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=153 | 402137b6a2bb47dd c0212e8c7248b737
+dlaev2 variant=2 seed=153 | 402137b6a2bb47dd c0212e8c7248b737 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=154 | 40122261faf174a8 401215daa13d43e0
+dlaev2 variant=2 seed=154 | 40122261faf174a8 401215daa13d43e0 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=155 | 4073aca2bd50bdbb 407388d91ab5e90a
+dlaev2 variant=2 seed=155 | 4073aca2bd50bdbb 407388d91ab5e90a bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=156 | c04ad24f6994b79d c04a669f0b5826f3
+dlaev2 variant=2 seed=156 | c04ad24f6994b79d c04a669f0b5826f3 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=157 | 3fc7d0c8f96437f0 3fafa293688e9ba4
+dlaev2 variant=2 seed=157 | 3fc7d0c8f96437f0 3fafa293688e9ba4 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=158 | 403cc6ba14ccd723 4038ec1535fc1dcf
+dlaev2 variant=2 seed=158 | 403cc6ba14ccd723 4038ec1535fc1dcf 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=159 | 40329b13ba93b931 40316b9e1e5cf54f
+dlaev2 variant=2 seed=159 | 40329b13ba93b931 40316b9e1e5cf54f bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=160 | 3fd57ff8ee5fedc0 bfc172384d186010
+dlaev2 variant=2 seed=160 | 3fd57ff8ee5fedc0 bfc172384d186010 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=161 | bf944b5f4c143c69 3f7fcb6e59077ece
+dlaev2 variant=2 seed=161 | bf944b5f4c143c69 3f7fcb6e59077ece 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=162 | 4086938880bf32c0 c06ffc69145bb3ac
+dlaev2 variant=2 seed=162 | 4086938880bf32c0 c06ffc69145bb3ac bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=163 | bf91ea1926f185d7 3f81461dd422858a
+dlaev2 variant=2 seed=163 | bf91ea1926f185d7 3f81461dd422858a 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=164 | c0614e2cba273650 c0614dd6633b74c0
+dlaev2 variant=2 seed=164 | c0614e2cba273650 c0614dd6633b74c0 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=2 seed=165 | 3fd2443778ad6895 bfd19c564ff7095b
+dlaev2 variant=2 seed=165 | 3fd2443778ad6895 bfd19c564ff7095b 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=166 | c0351e2e1c75460f 4035192d8b4623b5
+dlaev2 variant=2 seed=166 | c0351e2e1c75460f 4035192d8b4623b5 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=167 | 4053e2b1212a3546 40262b39db219a94
+dlaev2 variant=2 seed=167 | 4053e2b1212a3546 40262b39db219a94 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=168 | 404d1bf4dfb4de55 404c9fdf17961603
+dlaev2 variant=2 seed=168 | 404d1bf4dfb4de55 404c9fdf17961603 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=169 | c00647e34efd97ba c004e4f246395b20
+dlaev2 variant=2 seed=169 | c00647e34efd97ba c004e4f246395b20 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=170 | 3fb9601afc7c3aba 3f9775dfd1436ccc
+dlaev2 variant=2 seed=170 | 3fb9601afc7c3aba 3f9775dfd1436ccc bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=171 | 401b6ad433415b16 c01765c774109426
+dlaev2 variant=2 seed=171 | 401b6ad433415b16 c01765c774109426 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=172 | 3ffeefba42f11a19 bffdb76b87a2596d
+dlaev2 variant=2 seed=172 | 3ffeefba42f11a19 bffdb76b87a2596d 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=173 | 406569794c53d47d 4063a5bd41353a1b
+dlaev2 variant=2 seed=173 | 406569794c53d47d 4063a5bd41353a1b bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=174 | 406ebcc10d623d0d c06a5765a325df42
+dlaev2 variant=2 seed=174 | 406ebcc10d623d0d c06a5765a325df42 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=175 | 406b533e837d5a70 c06b4212ba4a95b8
+dlaev2 variant=2 seed=175 | 406b533e837d5a70 c06b4212ba4a95b8 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=176 | 3f83e61b5499f7d1 3f4248c4ddde3380
+dlaev2 variant=2 seed=176 | 3f83e61b5499f7d1 3f4248c4ddde3380 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=177 | 3fda2c61823383db bfd6bdf69c6b66bb
+dlaev2 variant=2 seed=177 | 3fda2c61823383db bfd6bdf69c6b66bb bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=178 | 3fc57b7ccef1bb8f bfbf781893ae57b1
+dlaev2 variant=2 seed=178 | 3fc57b7ccef1bb8f bfbf781893ae57b1 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=179 | 40152784eb4b53c9 c014b9fda225f1ed
+dlaev2 variant=2 seed=179 | 40152784eb4b53c9 c014b9fda225f1ed bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=2 seed=180 | 3fbb66e7ea4ce386 3fb8dd5a2b3de1e6
+dlaev2 variant=2 seed=180 | 3fbb66e7ea4ce386 3fb8dd5a2b3de1e6 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=3 seed=181 | 407e7f12a0ab1bb1 c07e7f12a0ab1bb1
+dlaev2 variant=3 seed=181 | 407e7f12a0ab1bb1 c07e7f12a0ab1bb1 bf5ebde085fb3ae2 3feffffc4ef254cc
+dlae2 variant=3 seed=182 | 3fec2e2db53b1986 bfec2e2db53b1986
+dlaev2 variant=3 seed=182 | 3fec2e2db53b1986 bfec2e2db53b1986 bfe6cb31517e17bb 3fe675bac896fd52
+dlae2 variant=3 seed=183 | 4068df2725682035 c068df2725682035
+dlaev2 variant=3 seed=183 | 4068df2725682035 c068df2725682035 bfe72668cef774fd bfe617a9fd56048f
+dlae2 variant=3 seed=184 | 400a79f79be8fcee c00a79f79be8fcee
+dlaev2 variant=3 seed=184 | 400a79f79be8fcee c00a79f79be8fcee bf681b6fd17e6ff1 3feffff6eb5f15f1
+dlae2 variant=3 seed=185 | 3fb09fcc077748d3 bfb09fcc077748d3
+dlaev2 variant=3 seed=185 | 3fb09fcc077748d3 bfb09fcc077748d3 3fe408ce71368d7d 3fe8f3d134ed36dd
+dlae2 variant=3 seed=186 | 4003975bf308339d c003975bf308339d
+dlaev2 variant=3 seed=186 | 4003975bf308339d c003975bf308339d bfe6b4ac154f4ca2 3fe68c7ee225c59d
+dlae2 variant=3 seed=187 | 4079a035b770f569 c079a035b770f569
+dlaev2 variant=3 seed=187 | 4079a035b770f569 c079a035b770f569 bfefffffffea671e 3ef296d0ae996bed
+dlae2 variant=3 seed=188 | 40092b89487a2217 c0092b89487a2217
+dlaev2 variant=3 seed=188 | 40092b89487a2217 c0092b89487a2217 bfb504873d91a51e 3fefe458286030cf
+dlae2 variant=3 seed=189 | 40617b3f3b44dfd6 c0617b3f3b44dfd6
+dlaev2 variant=3 seed=189 | 40617b3f3b44dfd6 c0617b3f3b44dfd6 3f4425ac051ca932 3fefffff9a85e460
+dlae2 variant=3 seed=190 | 4013dd3bfbfbb122 c013dd3bfbfbb122
+dlaev2 variant=3 seed=190 | 4013dd3bfbfbb122 c013dd3bfbfbb122 bfe6a564f99b49f5 bfe69bd6d1241da8
+dlae2 variant=3 seed=191 | 4016d446f726beb4 c016d446f726beb4
+dlaev2 variant=3 seed=191 | 4016d446f726beb4 c016d446f726beb4 bf79fd238d3e1edf 3fefffd5c93019dd
+dlae2 variant=3 seed=192 | 407ca4dd56b45ef9 c07ca4dd56b45ef9
+dlaev2 variant=3 seed=192 | 407ca4dd56b45ef9 c07ca4dd56b45ef9 bfcc88a02469f8b8 3fef31dd1273329b
+dlae2 variant=3 seed=193 | 406cb50b13f0ff88 c06cb50b13f0ff88
+dlaev2 variant=3 seed=193 | 406cb50b13f0ff88 c06cb50b13f0ff88 bfefff85a871948e bf861f104d1cefbd
+dlae2 variant=3 seed=194 | 403860c270569528 c03860c270569528
+dlaev2 variant=3 seed=194 | 403860c270569528 c03860c270569528 3fe69cafdb013893 3fe6a48c43350c2b
+dlae2 variant=3 seed=195 | 405dc7acc683c1e6 c05dc7acc683c1e6
+dlaev2 variant=3 seed=195 | 405dc7acc683c1e6 c05dc7acc683c1e6 bfeab62900ac1ecc 3fe19eec612816d9
+dlae2 variant=3 seed=196 | 405f01e2d65fee15 c05f01e2d65fee15
+dlaev2 variant=3 seed=196 | 405f01e2d65fee15 c05f01e2d65fee15 bfe72c50d5a23c36 3fe61177ec195442
+dlae2 variant=3 seed=197 | 407e83aec5f8faaa c07e83aec5f8faaa
+dlaev2 variant=3 seed=197 | 407e83aec5f8faaa c07e83aec5f8faaa bfe7209c4e6546f7 3fe61dbbf656f8de
+dlae2 variant=3 seed=198 | 3fb00057173e7913 bfb00057173e7913
+dlaev2 variant=3 seed=198 | 3fb00057173e7913 bfb00057173e7913 bfeb9c17f36966f7 3fe02d5dda9cd3da
+dlae2 variant=3 seed=199 | 405c549ad7fdf419 c05c549ad7fdf419
+dlaev2 variant=3 seed=199 | 405c549ad7fdf419 c05c549ad7fdf419 bfeffffe05d51716 bf567f87aaf8278b
+dlae2 variant=3 seed=200 | 40648769389dd573 c0648769389dd573
+dlaev2 variant=3 seed=200 | 40648769389dd573 c0648769389dd573 3fc33b5b6cc7b231 3fefa3018b21b4ac
+dlae2 variant=3 seed=201 | 402030a6c87aa36c c02030a6c87aa36c
+dlaev2 variant=3 seed=201 | 402030a6c87aa36c c02030a6c87aa36c 3fe65223f284fa41 3fe6ee0c484fa690
+dlae2 variant=3 seed=202 | 3f934329bb965d8c bf934329bb965d8c
+dlaev2 variant=3 seed=202 | 3f934329bb965d8c bf934329bb965d8c bfe9757403fa3b6c 3fe36307b5f23e4b
+dlae2 variant=3 seed=203 | 4014132808e7447e c014132808e7447e
+dlaev2 variant=3 seed=203 | 4014132808e7447e c014132808e7447e bfefffcefbc13a36 3f7c012bc187a815
+dlae2 variant=3 seed=204 | 40204c13423c243e c0204c13423c243e
+dlaev2 variant=3 seed=204 | 40204c13423c243e c0204c13423c243e 3fe65117d11953ba 3fe6ef113eb3a05a
+dlae2 variant=3 seed=205 | 40581e61c12bbe01 c0581e61c12bbe01
+dlaev2 variant=3 seed=205 | 40581e61c12bbe01 c0581e61c12bbe01 bfef8d90084eae1d bfc551faa8324ab5
+dlae2 variant=3 seed=206 | 405a7529e6c2f4bd c05a7529e6c2f4bd
+dlaev2 variant=3 seed=206 | 405a7529e6c2f4bd c05a7529e6c2f4bd bf094e640f002119 3fefffffff5fe61e
+dlae2 variant=3 seed=207 | 3fd9808d11b71e84 bfd9808d11b71e84
+dlaev2 variant=3 seed=207 | 3fd9808d11b71e84 bfd9808d11b71e84 bfecdb3526dc4035 3fdba9d0c153ef4b
+dlae2 variant=3 seed=208 | 4065bdeaa8fbabc9 c065bdeaa8fbabc9
+dlaev2 variant=3 seed=208 | 4065bdeaa8fbabc9 c065bdeaa8fbabc9 bfe6b9d026a77283 bfe6875079786a9d
+dlae2 variant=3 seed=209 | 406aff2b7e153de9 c06aff2b7e153de9
+dlaev2 variant=3 seed=209 | 406aff2b7e153de9 c06aff2b7e153de9 bfe6a07d0f9a2a2d 3fe6a0bfbd332e51
+dlae2 variant=3 seed=210 | 407c08e24cae97fa c07c08e24cae97fa
+dlaev2 variant=3 seed=210 | 407c08e24cae97fa c07c08e24cae97fa bfe6a0fa1a032453 bfe6a042b187ab19
+dlae2 variant=3 seed=211 | 4025493708da7ccb c025493708da7ccb
+dlaev2 variant=3 seed=211 | 4025493708da7ccb c025493708da7ccb bfefffffe93b881e bf33160abb3e9386
+dlae2 variant=3 seed=212 | 40495175f49555f4 c0495175f49555f4
+dlaev2 variant=3 seed=212 | 40495175f49555f4 c0495175f49555f4 bfe67bf7ea40dab6 3fe6c509e4e2fa21
+dlae2 variant=3 seed=213 | 402b11bd28a5682e c02b11bd28a5682e
+dlaev2 variant=3 seed=213 | 402b11bd28a5682e c02b11bd28a5682e 3fe568f1c85b3e44 3fe7c85bd474c631
+dlae2 variant=3 seed=214 | 3fd2532aebd4ff88 bfd2532aebd4ff88
+dlaev2 variant=3 seed=214 | 3fd2532aebd4ff88 bfd2532aebd4ff88 bfe64ddeb71b03f0 3fe6f233b45d205a
+dlae2 variant=3 seed=215 | 4052e58875765f22 c052e58875765f22
+dlaev2 variant=3 seed=215 | 4052e58875765f22 c052e58875765f22 bf3463cc615c6dc8 3fefffffe6041287
+dlae2 variant=3 seed=216 | 404d82be945b85b1 c04d82be945b85b1
+dlaev2 variant=3 seed=216 | 404d82be945b85b1 c04d82be945b85b1 3fe68b0f538f9cec 3fe6b6190272ce4d
+dlae2 variant=3 seed=217 | 4050437f105c7013 c050437f105c7013
+dlaev2 variant=3 seed=217 | 4050437f105c7013 c050437f105c7013 bfe6a0d23769f331 3fe6a06a951ddb1a
+dlae2 variant=3 seed=218 | 3fdd3b7417423d35 bfdd3b7417423d35
+dlaev2 variant=3 seed=218 | 3fdd3b7417423d35 bfdd3b7417423d35 bfcecda36c347d49 3fef0f40827583fb
+dlae2 variant=3 seed=219 | 3fee46ffc7c7e6eb bfee46ffc7c7e6eb
+dlaev2 variant=3 seed=219 | 3fee46ffc7c7e6eb bfee46ffc7c7e6eb bf958de5c64ea900 3feffe2f5c7947a6
+dlae2 variant=3 seed=220 | 3fbc6c2f83506c45 bfbc6c2f83506c45
+dlaev2 variant=3 seed=220 | 3fbc6c2f83506c45 bfbc6c2f83506c45 3fd2acdaf76ffb16 3fee9b7a6f3b2b24
+dlae2 variant=3 seed=221 | 400bae9bf5a08606 c00bae9bf5a08606
+dlaev2 variant=3 seed=221 | 400bae9bf5a08606 c00bae9bf5a08606 3fe6914240cef8e5 3fe6aff02603920b
+dlae2 variant=3 seed=222 | 4062f5eb7c3be654 c062f5eb7c3be654
+dlaev2 variant=3 seed=222 | 4062f5eb7c3be654 c062f5eb7c3be654 bfe5511d5d35ba46 3fe7ddba17d5ba97
+dlae2 variant=3 seed=223 | 3fffb339d80663e3 bfffb339d80663e3
+dlaev2 variant=3 seed=223 | 3fffb339d80663e3 bfffb339d80663e3 bfef5a5e0bdfd194 bfc99bf695e7d2ea
+dlae2 variant=3 seed=224 | 3fd4b85555a14fde bfd4b85555a14fde
+dlaev2 variant=3 seed=224 | 3fd4b85555a14fde bfd4b85555a14fde 3fe3fe6987024d08 3fe8fc261c6de62a
+dlae2 variant=3 seed=225 | 405eab98aa0ab4a1 c05eab98aa0ab4a1
+dlaev2 variant=3 seed=225 | 405eab98aa0ab4a1 c05eab98aa0ab4a1 3f273f2eeeef4b92 3feffffff78e57e2
+dlae2 variant=3 seed=226 | 4022bfc4c945a7bd c022bfc4c945a7bd
+dlaev2 variant=3 seed=226 | 4022bfc4c945a7bd c022bfc4c945a7bd 3fe68933318a5e4d 3fe6b7f17781f969
+dlae2 variant=3 seed=227 | 4001fe99085c21d8 c001fe99085c21d8
+dlaev2 variant=3 seed=227 | 4001fe99085c21d8 c001fe99085c21d8 bfeff4feadf5a581 3faa87c1fcda27f4
+dlae2 variant=3 seed=228 | 404033e7129455bc c04033e7129455bc
+dlaev2 variant=3 seed=228 | 404033e7129455bc c04033e7129455bc bfecff4723b0068e 3fdb114d859dd895
+dlae2 variant=3 seed=229 | 40268853d13f4e4c c0268853d13f4e4c
+dlaev2 variant=3 seed=229 | 40268853d13f4e4c c0268853d13f4e4c bfefff98eba94311 bf844e2c195e3144
+dlae2 variant=3 seed=230 | 3ffe069b568c902a bffe069b568c902a
+dlaev2 variant=3 seed=230 | 3ffe069b568c902a bffe069b568c902a bfdfbef6a7e5b525 3febc927c9caf519
+dlae2 variant=3 seed=231 | 4051c65a3135c6c3 c051c65a3135c6c3
+dlaev2 variant=3 seed=231 | 4051c65a3135c6c3 c051c65a3135c6c3 bfefffff7ecc0f32 bf46bbc5eb14d397
+dlae2 variant=3 seed=232 | 4019c1bafcf80995 c019c1bafcf80995
+dlaev2 variant=3 seed=232 | 4019c1bafcf80995 c019c1bafcf80995 bfe6a45efec99c8b bfe69cdd2ece91e3
+dlae2 variant=3 seed=233 | 406c46db7789d051 c06c46db7789d051
+dlaev2 variant=3 seed=233 | 406c46db7789d051 c06c46db7789d051 bfe6a1814b780a8b 3fe69fbb78a2ea01
+dlae2 variant=3 seed=234 | 4047b191d982d66e c047b191d982d66e
+dlaev2 variant=3 seed=234 | 4047b191d982d66e c047b191d982d66e 3f50d8925270095b 3feffffee4367989
+dlae2 variant=3 seed=235 | 4054fe09ff7f0e5d c054fe09ff7f0e5d
+dlaev2 variant=3 seed=235 | 4054fe09ff7f0e5d c054fe09ff7f0e5d 3f60f5d28c786e11 3feffffb8166363d
+dlae2 variant=3 seed=236 | 3ffafedd00d71c65 bffafedd00d71c65
+dlaev2 variant=3 seed=236 | 3ffafedd00d71c65 bffafedd00d71c65 bfe9909b54054cf3 3fe33f2b0f325960
+dlae2 variant=3 seed=237 | 40167596d5008226 c0167596d5008226
+dlaev2 variant=3 seed=237 | 40167596d5008226 c0167596d5008226 bfe6c64f11c57e1e 3fe67aae89fdcc1a
+dlae2 variant=3 seed=238 | 3fc930a92468ffc5 bfc930a92468ffc5
+dlaev2 variant=3 seed=238 | 3fc930a92468ffc5 bfc930a92468ffc5 3fd1bec97cdad4d2 3feebecf1f434c83
+dlae2 variant=3 seed=239 | 3fe641a5f07b7843 bfe641a5f07b7843
+dlaev2 variant=3 seed=239 | 3fe641a5f07b7843 bfe641a5f07b7843 3fc7e323ee568afd 3fef7015e3120386
+dlae2 variant=3 seed=240 | 403625db16275304 c03625db16275304
+dlaev2 variant=3 seed=240 | 403625db16275304 c03625db16275304 3fe688a4f437583c 3fe6b87e8cb96d9b
+dlae2 variant=4 seed=241 | 40322c3e3af0d642 c0322c3e3af0d642
+dlaev2 variant=4 seed=241 | 40322c3e3af0d642 c0322c3e3af0d642 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=242 | 3f981dfb63eb8291 bf981dfb63eb8291
+dlaev2 variant=4 seed=242 | 3f981dfb63eb8291 bf981dfb63eb8291 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=243 | 4043f21ec36870c0 c043f21ec36870c0
+dlaev2 variant=4 seed=243 | 4043f21ec36870c0 c043f21ec36870c0 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=244 | 3fae3a660a10798f bfae3a660a10798f
+dlaev2 variant=4 seed=244 | 3fae3a660a10798f bfae3a660a10798f 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=245 | 3f922e05c1684eae bf922e05c1684eae
+dlaev2 variant=4 seed=245 | 3f922e05c1684eae bf922e05c1684eae bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=246 | 3fca251e4f72ba65 bfca251e4f72ba65
+dlaev2 variant=4 seed=246 | 3fca251e4f72ba65 bfca251e4f72ba65 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=247 | 402e84d9259819ee c02e84d9259819ee
+dlaev2 variant=4 seed=247 | 402e84d9259819ee c02e84d9259819ee bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=248 | 401b7a4b98f42bae c01b7a4b98f42bae
+dlaev2 variant=4 seed=248 | 401b7a4b98f42bae c01b7a4b98f42bae bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=249 | 3fa21d73d9e2f611 bfa21d73d9e2f611
+dlaev2 variant=4 seed=249 | 3fa21d73d9e2f611 bfa21d73d9e2f611 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=250 | 4031fe2d1e72cdcb c031fe2d1e72cdcb
+dlaev2 variant=4 seed=250 | 4031fe2d1e72cdcb c031fe2d1e72cdcb 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=251 | 404d84c77a59dde2 c04d84c77a59dde2
+dlaev2 variant=4 seed=251 | 404d84c77a59dde2 c04d84c77a59dde2 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=252 | 4070a962d419a8c0 c070a962d419a8c0
+dlaev2 variant=4 seed=252 | 4070a962d419a8c0 c070a962d419a8c0 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=253 | 3fad870e84a2b0c1 bfad870e84a2b0c1
+dlaev2 variant=4 seed=253 | 3fad870e84a2b0c1 bfad870e84a2b0c1 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=254 | 4052765fdfd1995e c052765fdfd1995e
+dlaev2 variant=4 seed=254 | 4052765fdfd1995e c052765fdfd1995e 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=255 | 4015ab2cb4e123eb c015ab2cb4e123eb
+dlaev2 variant=4 seed=255 | 4015ab2cb4e123eb c015ab2cb4e123eb bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=256 | 4037800daac74373 c037800daac74373
+dlaev2 variant=4 seed=256 | 4037800daac74373 c037800daac74373 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=257 | 3f7c8eee8f51c422 bf7c8eee8f51c422
+dlaev2 variant=4 seed=257 | 3f7c8eee8f51c422 bf7c8eee8f51c422 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=258 | 400e74defc8e1f0a c00e74defc8e1f0a
+dlaev2 variant=4 seed=258 | 400e74defc8e1f0a c00e74defc8e1f0a bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=259 | 4028623de779cb0a c028623de779cb0a
+dlaev2 variant=4 seed=259 | 4028623de779cb0a c028623de779cb0a bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=260 | 4059bf0498362901 c059bf0498362901
+dlaev2 variant=4 seed=260 | 4059bf0498362901 c059bf0498362901 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=261 | 3f820ed6df40e6a3 bf820ed6df40e6a3
+dlaev2 variant=4 seed=261 | 3f820ed6df40e6a3 bf820ed6df40e6a3 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=262 | 405f3f1b74981b5c c05f3f1b74981b5c
+dlaev2 variant=4 seed=262 | 405f3f1b74981b5c c05f3f1b74981b5c bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=263 | 4057476966c8dfc6 c057476966c8dfc6
+dlaev2 variant=4 seed=263 | 4057476966c8dfc6 c057476966c8dfc6 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=264 | 3fcd86f02959243c bfcd86f02959243c
+dlaev2 variant=4 seed=264 | 3fcd86f02959243c bfcd86f02959243c 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=265 | 407d717564952c49 c07d717564952c49
+dlaev2 variant=4 seed=265 | 407d717564952c49 c07d717564952c49 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=266 | 404bfa1b1c830449 c04bfa1b1c830449
+dlaev2 variant=4 seed=266 | 404bfa1b1c830449 c04bfa1b1c830449 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=267 | 404f82b98a7eb74c c04f82b98a7eb74c
+dlaev2 variant=4 seed=267 | 404f82b98a7eb74c c04f82b98a7eb74c bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=268 | 3fa2818d2a66572c bfa2818d2a66572c
+dlaev2 variant=4 seed=268 | 3fa2818d2a66572c bfa2818d2a66572c 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=269 | 4079e143c678990b c079e143c678990b
+dlaev2 variant=4 seed=269 | 4079e143c678990b c079e143c678990b 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=270 | 3fdc57d19e9846de bfdc57d19e9846de
+dlaev2 variant=4 seed=270 | 3fdc57d19e9846de bfdc57d19e9846de 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=271 | 3fd6a77807e1554b bfd6a77807e1554b
+dlaev2 variant=4 seed=271 | 3fd6a77807e1554b bfd6a77807e1554b bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=272 | 406c319b23d639e1 c06c319b23d639e1
+dlaev2 variant=4 seed=272 | 406c319b23d639e1 c06c319b23d639e1 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=273 | 407511eb850cead4 c07511eb850cead4
+dlaev2 variant=4 seed=273 | 407511eb850cead4 c07511eb850cead4 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=274 | 3fac46a65a162fff bfac46a65a162fff
+dlaev2 variant=4 seed=274 | 3fac46a65a162fff bfac46a65a162fff 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=275 | 3fc53f11464a8081 bfc53f11464a8081
+dlaev2 variant=4 seed=275 | 3fc53f11464a8081 bfc53f11464a8081 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=276 | 3fd603d813b3d736 bfd603d813b3d736
+dlaev2 variant=4 seed=276 | 3fd603d813b3d736 bfd603d813b3d736 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=277 | 404036ff5c37cfb9 c04036ff5c37cfb9
+dlaev2 variant=4 seed=277 | 404036ff5c37cfb9 c04036ff5c37cfb9 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=278 | 3fe9f9660061d18a bfe9f9660061d18a
+dlaev2 variant=4 seed=278 | 3fe9f9660061d18a bfe9f9660061d18a bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=279 | 404a9331edcd4561 c04a9331edcd4561
+dlaev2 variant=4 seed=279 | 404a9331edcd4561 c04a9331edcd4561 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=280 | 3f7812fceb71e0f4 bf7812fceb71e0f4
+dlaev2 variant=4 seed=280 | 3f7812fceb71e0f4 bf7812fceb71e0f4 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=281 | 3f70fbefdd70ad7d bf70fbefdd70ad7d
+dlaev2 variant=4 seed=281 | 3f70fbefdd70ad7d bf70fbefdd70ad7d 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=282 | 3fbb7335cc77dd65 bfbb7335cc77dd65
+dlaev2 variant=4 seed=282 | 3fbb7335cc77dd65 bfbb7335cc77dd65 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=283 | 3fb0420f512a2b50 bfb0420f512a2b50
+dlaev2 variant=4 seed=283 | 3fb0420f512a2b50 bfb0420f512a2b50 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=284 | 3f7d735017b6d66e bf7d735017b6d66e
+dlaev2 variant=4 seed=284 | 3f7d735017b6d66e bf7d735017b6d66e bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=285 | 3fa5cd9d88acfbb4 bfa5cd9d88acfbb4
+dlaev2 variant=4 seed=285 | 3fa5cd9d88acfbb4 bfa5cd9d88acfbb4 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=286 | 3fb2881ff1fb8e33 bfb2881ff1fb8e33
+dlaev2 variant=4 seed=286 | 3fb2881ff1fb8e33 bfb2881ff1fb8e33 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=287 | 3f850ce479e2b366 bf850ce479e2b366
+dlaev2 variant=4 seed=287 | 3f850ce479e2b366 bf850ce479e2b366 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=288 | 4068a0efe8c5d59a c068a0efe8c5d59a
+dlaev2 variant=4 seed=288 | 4068a0efe8c5d59a c068a0efe8c5d59a 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=289 | 4056b421b0e49a0a c056b421b0e49a0a
+dlaev2 variant=4 seed=289 | 4056b421b0e49a0a c056b421b0e49a0a bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=290 | 3fec06067ff1f56e bfec06067ff1f56e
+dlaev2 variant=4 seed=290 | 3fec06067ff1f56e bfec06067ff1f56e 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=291 | 4033debf23d8014e c033debf23d8014e
+dlaev2 variant=4 seed=291 | 4033debf23d8014e c033debf23d8014e 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=292 | 3f9e62263380b4f9 bf9e62263380b4f9
+dlaev2 variant=4 seed=292 | 3f9e62263380b4f9 bf9e62263380b4f9 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=293 | 4036c2e30ca43d42 c036c2e30ca43d42
+dlaev2 variant=4 seed=293 | 4036c2e30ca43d42 c036c2e30ca43d42 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=294 | 4070291082a7bc36 c070291082a7bc36
+dlaev2 variant=4 seed=294 | 4070291082a7bc36 c070291082a7bc36 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=295 | 3fdffeb3178581f6 bfdffeb3178581f6
+dlaev2 variant=4 seed=295 | 3fdffeb3178581f6 bfdffeb3178581f6 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=296 | 3f88d029b2eb9488 bf88d029b2eb9488
+dlaev2 variant=4 seed=296 | 3f88d029b2eb9488 bf88d029b2eb9488 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=297 | 4035cdc5a8cbb510 c035cdc5a8cbb510
+dlaev2 variant=4 seed=297 | 4035cdc5a8cbb510 c035cdc5a8cbb510 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=298 | 402cc02615c6ddc0 c02cc02615c6ddc0
+dlaev2 variant=4 seed=298 | 402cc02615c6ddc0 c02cc02615c6ddc0 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=299 | 3fe4fce1b0e4e4fe bfe4fce1b0e4e4fe
+dlaev2 variant=4 seed=299 | 3fe4fce1b0e4e4fe bfe4fce1b0e4e4fe 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=4 seed=300 | 403208ef47bee663 c03208ef47bee663
+dlaev2 variant=4 seed=300 | 403208ef47bee663 c03208ef47bee663 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=5 seed=301 | c04b407c8140aace 3f71e65b8b0bfea8
+dlaev2 variant=5 seed=301 | c04b407c8140aace 3f71e65b8b0bfea8 bff0000000000000 3c546233bd73f883
+dlae2 variant=5 seed=302 | bff7d9d9381c205d 3fc034a9aa3a2436
+dlaev2 variant=5 seed=302 | bff7d9d9381c205d 3fc034a9aa3a2436 bff0000000000000 bbf8f9c457974c38
+dlae2 variant=5 seed=303 | 3ff9ef8135313157 3f9c4e47ab93e7d2
+dlaev2 variant=5 seed=303 | 3ff9ef8135313157 3f9c4e47ab93e7d2 3caf874906bb1488 3ff0000000000000
+dlae2 variant=5 seed=304 | c01ece74906befa8 3fcac062ecb76817
+dlaev2 variant=5 seed=304 | c01ece74906befa8 3fcac062ecb76817 bff0000000000000 bc3527204d0e7793
+dlae2 variant=5 seed=305 | c077e8deb66045c4 c06abf21177dece6
+dlaev2 variant=5 seed=305 | c077e8deb66045c4 c06abf21177dece6 bff0000000000000 bb73c57118ff0244
+dlae2 variant=5 seed=306 | c053edd5a6eb2adf bfe24ffda950126f
+dlaev2 variant=5 seed=306 | c053edd5a6eb2adf bfe24ffda950126f 3b4e084a24b469aa 3ff0000000000000
+dlae2 variant=5 seed=307 | 3fb8ed47f397bb02 bf9a024e4076f82d
+dlaev2 variant=5 seed=307 | 3fb8ed47f397bb02 bf9a024e4076f82d 3c4ecf6cc994c85b 3ff0000000000000
+dlae2 variant=5 seed=308 | c0213ef899cb726a 3f958240790026c4
+dlaev2 variant=5 seed=308 | c0213ef899cb726a 3f958240790026c4 bff0000000000000 bbebbe2b1b747188
+dlae2 variant=5 seed=309 | c047ddf3fdeb99ba c03323b22ab385e3
+dlaev2 variant=5 seed=309 | c047ddf3fdeb99ba c03323b22ab385e3 bff0000000000000 3b64d22278c293e3
+dlae2 variant=5 seed=310 | bfe2e3b0fe5970a9 bf8cf4b042a136a1
+dlaev2 variant=5 seed=310 | bfe2e3b0fe5970a9 bf8cf4b042a136a1 3c8f2ee50fd59543 3ff0000000000000
+dlae2 variant=5 seed=311 | 3fee6bdba9b2e5a7 bf74e8ce74c69376
+dlaev2 variant=5 seed=311 | 3fee6bdba9b2e5a7 bf74e8ce74c69376 bc6c7c7e480e9e43 3ff0000000000000
+dlae2 variant=5 seed=312 | bfd84c7da9ac336c bfaef23e01cffc7f
+dlaev2 variant=5 seed=312 | bfd84c7da9ac336c bfaef23e01cffc7f 3cb14e632690a890 3ff0000000000000
+dlae2 variant=5 seed=313 | 4040d65a4f1bae40 3fffa418bea3d031
+dlaev2 variant=5 seed=313 | 4040d65a4f1bae40 3fffa418bea3d031 3b863d8ebd53971d 3ff0000000000000
+dlae2 variant=5 seed=314 | 3fe91f7a9f878c1d bf77daf905cb2988
+dlaev2 variant=5 seed=314 | 3fe91f7a9f878c1d bf77daf905cb2988 bff0000000000000 bcaa5113fcaf3980
+dlae2 variant=5 seed=315 | 404f64d9bd948466 40152e39acbdb490
+dlaev2 variant=5 seed=315 | 404f64d9bd948466 40152e39acbdb490 bff0000000000000 bc1af1617b79b3dd
+dlae2 variant=5 seed=316 | 402764d372e73da5 3f7fce211845ee1c
+dlaev2 variant=5 seed=316 | 402764d372e73da5 3f7fce211845ee1c bbc11b1b9cf49047 3ff0000000000000
+dlae2 variant=5 seed=317 | bf8005c678d11695 bf7f7b2e080bde01
+dlaev2 variant=5 seed=317 | bf8005c678d11695 bf7f7b2e080bde01 bff0000000000000 3cfc2537fefc7a74
+dlae2 variant=5 seed=318 | 406c6e62a66d0ac3 402709c1988fd2b2
+dlaev2 variant=5 seed=318 | 406c6e62a66d0ac3 402709c1988fd2b2 bff0000000000000 bbf1504c6b9d4f6d
+dlae2 variant=5 seed=319 | c057dd6431a8ccd1 bfc19aafdfb52b85
+dlaev2 variant=5 seed=319 | c057dd6431a8ccd1 bfc19aafdfb52b85 bff0000000000000 bc4e71ca863415ae
+dlae2 variant=5 seed=320 | 407de775787e6db7 c04547c20496b8f9
+dlaev2 variant=5 seed=320 | 407de775787e6db7 c04547c20496b8f9 bc0d753cb8ebbfcf 3ff0000000000000
+dlae2 variant=5 seed=321 | 3feb7b58b3da785c 3f96cd5ed1a51c79
+dlaev2 variant=5 seed=321 | 3feb7b58b3da785c 3f96cd5ed1a51c79 bcb0ef41c66b21d5 3ff0000000000000
+dlae2 variant=5 seed=322 | 3fefe40e53be40fc bfb4ef6223a0c5b3
+dlaev2 variant=5 seed=322 | 3fefe40e53be40fc bfb4ef6223a0c5b3 bbfa242b605e0124 3ff0000000000000
+dlae2 variant=5 seed=323 | c05f8134958bcbab 3fa96f7aefc1e59f
+dlaev2 variant=5 seed=323 | c05f8134958bcbab 3fa96f7aefc1e59f bff0000000000000 3b46a1c4231c9250
+dlae2 variant=5 seed=324 | bffe26bb224e5d62 3f8dbfbca30e4203
+dlaev2 variant=5 seed=324 | bffe26bb224e5d62 3f8dbfbca30e4203 3ba6b44d0df75c2f 3ff0000000000000
+dlae2 variant=5 seed=325 | 4054cae8f9b9603b bf7423b978e7cefc
+dlaev2 variant=5 seed=325 | 4054cae8f9b9603b bf7423b978e7cefc bff0000000000000 3b93985c040dd838
+dlae2 variant=5 seed=326 | 4001c0a3b56ea096 3fd7ec1763ee04ce
+dlaev2 variant=5 seed=326 | 4001c0a3b56ea096 3fd7ec1763ee04ce 3c1099ca73b283bf 3ff0000000000000
+dlae2 variant=5 seed=327 | c0641866c403a1bb 3f956096df1a5a16
+dlaev2 variant=5 seed=327 | c0641866c403a1bb 3f956096df1a5a16 bff0000000000000 3b51e6227423743d
+dlae2 variant=5 seed=328 | 405b433a702a9102 bfc1b9a1838450dd
+dlaev2 variant=5 seed=328 | 405b433a702a9102 bfc1b9a1838450dd bff0000000000000 3b7615a4ec3bf49d
+dlae2 variant=5 seed=329 | bffb14394d374f4f 3fa12c7d24086ada
+dlaev2 variant=5 seed=329 | bffb14394d374f4f 3fa12c7d24086ada bff0000000000000 3c073bf9ec6adb51
+dlae2 variant=5 seed=330 | bfba749a76289c90 bfb7ee0ddec32ef1
+dlaev2 variant=5 seed=330 | bfba749a76289c90 bfb7ee0ddec32ef1 bd12b05188690d62 3ff0000000000000
+dlae2 variant=5 seed=331 | 402481364e93dfe0 3fad2a7b4b6fd1a0
+dlaev2 variant=5 seed=331 | 402481364e93dfe0 3fad2a7b4b6fd1a0 bc41dad938385882 3ff0000000000000
+dlae2 variant=5 seed=332 | 40759704178563ba c0038b6e61fb56e5
+dlaev2 variant=5 seed=332 | 40759704178563ba c0038b6e61fb56e5 3c14060a960bd2ec 3ff0000000000000
+dlae2 variant=5 seed=333 | c07a7d9f95a119c9 3fe5991ccce2d344
+dlaev2 variant=5 seed=333 | c07a7d9f95a119c9 3fe5991ccce2d344 bb80c4483dff3ce9 3ff0000000000000
+dlae2 variant=5 seed=334 | 4072ec47e963f6bf 40400bb2cbbc1783
+dlaev2 variant=5 seed=334 | 4072ec47e963f6bf 40400bb2cbbc1783 bb82dcd76c5d23f2 3ff0000000000000
+dlae2 variant=5 seed=335 | c06eafbf8854328e 3fcd0e947156246b
+dlaev2 variant=5 seed=335 | c06eafbf8854328e 3fcd0e947156246b bbf229510a539cb4 3ff0000000000000
+dlae2 variant=5 seed=336 | 4022f7318d6da692 c00f6dc22ad23e53
+dlaev2 variant=5 seed=336 | 4022f7318d6da692 c00f6dc22ad23e53 bff0000000000000 3bb1ffe6a51bc4d4
+dlae2 variant=5 seed=337 | 4015c41130755f8b 3f8d60f967c0a85f
+dlaev2 variant=5 seed=337 | 4015c41130755f8b 3f8d60f967c0a85f 3c377df2e79b1163 3ff0000000000000
+dlae2 variant=5 seed=338 | bfd75fe45d72603d 3f7905708cfdc65e
+dlaev2 variant=5 seed=338 | bfd75fe45d72603d 3f7905708cfdc65e 3cc980a6aff6a581 3ff0000000000000
+dlae2 variant=5 seed=339 | c05d319b3da80f57 3fc606286f150ae4
+dlaev2 variant=5 seed=339 | c05d319b3da80f57 3fc606286f150ae4 bff0000000000000 bb49d0f8c27aa9e3
+dlae2 variant=5 seed=340 | bfd63532f21bafed 3fc9136957357c92
+dlaev2 variant=5 seed=340 | bfd63532f21bafed 3fc9136957357c92 bff0000000000000 bc7dd266d741fb3c
+dlae2 variant=5 seed=341 | 405cbb8c5931ef80 403d9a2491798194
+dlaev2 variant=5 seed=341 | 405cbb8c5931ef80 403d9a2491798194 bff0000000000000 bc51e77dba5aed59
+dlae2 variant=5 seed=342 | c0744308abed4143 3fb394e7fa1e98b2
+dlaev2 variant=5 seed=342 | c0744308abed4143 3fb394e7fa1e98b2 bff0000000000000 3b44fc97232fa773
+dlae2 variant=5 seed=343 | 3fe910552f46d26e 3fe166e54ea75fe1
+dlaev2 variant=5 seed=343 | 3fe910552f46d26e 3fe166e54ea75fe1 bff0000000000000 bc265f156ae83507
+dlae2 variant=5 seed=344 | 4042f393ec29b9e0 3fecd2a91070aa51
+dlaev2 variant=5 seed=344 | 4042f393ec29b9e0 3fecd2a91070aa51 bff0000000000000 3b5d8b34003468ea
+dlae2 variant=5 seed=345 | c07033e26092ae39 c0515f0df2edc4e5
+dlaev2 variant=5 seed=345 | c07033e26092ae39 c0515f0df2edc4e5 3b47530e19bd164b 3ff0000000000000
+dlae2 variant=5 seed=346 | c00cadd32f7c3732 c000fe5721b27ecf
+dlaev2 variant=5 seed=346 | c00cadd32f7c3732 c000fe5721b27ecf 3bcd692c4a9f67b3 3ff0000000000000
+dlae2 variant=5 seed=347 | bfeabe30385289b3 bf8d4a4a0e0f32a1
+dlaev2 variant=5 seed=347 | bfeabe30385289b3 bf8d4a4a0e0f32a1 3bcea01ae648caa2 3ff0000000000000
+dlae2 variant=5 seed=348 | c0621c6282e87bc5 400c3903b27cee24
+dlaev2 variant=5 seed=348 | c0621c6282e87bc5 400c3903b27cee24 bba4edca086306cf 3ff0000000000000
+dlae2 variant=5 seed=349 | 3ff188033e70cf57 3f7d5524c01f3300
+dlaev2 variant=5 seed=349 | 3ff188033e70cf57 3f7d5524c01f3300 bff0000000000000 bbd0dbe97dfe44a0
+dlae2 variant=5 seed=350 | c035e8d589c77149 bfa83095f7d5f00d
+dlaev2 variant=5 seed=350 | c035e8d589c77149 bfa83095f7d5f00d 3b91acaf3edeb45a 3ff0000000000000
+dlae2 variant=5 seed=351 | 4077adae2a6dd8dd bff398c5aabcf900
+dlaev2 variant=5 seed=351 | 4077adae2a6dd8dd bff398c5aabcf900 3bba9342783876d2 3ff0000000000000
+dlae2 variant=5 seed=352 | c061c6dbb7e0bd0e c03791a480d2e390
+dlaev2 variant=5 seed=352 | c061c6dbb7e0bd0e c03791a480d2e390 bff0000000000000 bbff624c82b89620
+dlae2 variant=5 seed=353 | c05b487706bc679b 402ee60559b36a6d
+dlaev2 variant=5 seed=353 | c05b487706bc679b 402ee60559b36a6d bbb3dfd82266bec1 3ff0000000000000
+dlae2 variant=5 seed=354 | bffc16875371a5d9 3f967ee4cc349fa7
+dlaev2 variant=5 seed=354 | bffc16875371a5d9 3f967ee4cc349fa7 bff0000000000000 3caee683ddbaf01c
+dlae2 variant=5 seed=355 | 406abcc5fa4a029f c0005821317b0872
+dlaev2 variant=5 seed=355 | 406abcc5fa4a029f c0005821317b0872 bbd2bb1fe9863283 3ff0000000000000
+dlae2 variant=5 seed=356 | c04521c345a8a6c5 3ffd8a903c145821
+dlaev2 variant=5 seed=356 | c04521c345a8a6c5 3ffd8a903c145821 3c0e01eab3bfb9f2 3ff0000000000000
+dlae2 variant=5 seed=357 | c00b6d41f01c3def bf7d450302a35bdb
+dlaev2 variant=5 seed=357 | c00b6d41f01c3def bf7d450302a35bdb bff0000000000000 bc6bb8f555a7d1c4
+dlae2 variant=5 seed=358 | c00dd2f500cc6a39 bf72da7f62b84a9e
+dlaev2 variant=5 seed=358 | c00dd2f500cc6a39 bf72da7f62b84a9e bff0000000000000 3c6e83b19cca2824
+dlae2 variant=5 seed=359 | 3fd6ac272678f7a0 3fb5f0dbaccb184e
+dlaev2 variant=5 seed=359 | 3fd6ac272678f7a0 3fb5f0dbaccb184e bff0000000000000 bbe2170aef576ac7
+dlae2 variant=5 seed=360 | 3fbbf38238ec09c0 bfb0457220747b61
+dlaev2 variant=5 seed=360 | 3fbbf38238ec09c0 bfb0457220747b61 bff0000000000000 3ca315d49140dc08
+dlae2 variant=6 seed=361 | 5fa3f57734c8bf9e 5eb2ec5f38176665
+dlaev2 variant=6 seed=361 | 5fa3f57734c8bf9e 5eb2ec5f38176665 bff0000000000000 a0965991f23f8ce5
+dlae2 variant=6 seed=362 | 5f9b32ff65c4dd6b 5f3449a0a15377a0
+dlaev2 variant=6 seed=362 | 5f9b32ff65c4dd6b 5f3449a0a15377a0 20c066f4dc494cca 3ff0000000000000
+dlae2 variant=6 seed=363 | dfbcec115543cb40 df8dcd512442713d
+dlaev2 variant=6 seed=363 | dfbcec115543cb40 df8dcd512442713d 9fb86a4d5e106c49 3ff0000000000000
+dlae2 variant=6 seed=364 | dfaca22405713f3c 5f6f1bcf5d605279
+dlaev2 variant=6 seed=364 | dfaca22405713f3c 5f6f1bcf5d605279 bff0000000000000 205b1efbe40c424f
+dlae2 variant=6 seed=365 | df47ee27acf29dcd dec45a273c8575b4
+dlaev2 variant=6 seed=365 | df47ee27acf29dcd dec45a273c8575b4 bff0000000000000 2113c12371ffce76
+dlae2 variant=6 seed=366 | dfa353af3961cec8 def79bacaef94e56
+dlaev2 variant=6 seed=366 | dfa353af3961cec8 def79bacaef94e56 bff0000000000000 a0305b07d6a3c558
+dlae2 variant=6 seed=367 | 5f5cdb0f3bd0a9ae 5f181a64d8b885b3
+dlaev2 variant=6 seed=367 | 5f5cdb0f3bd0a9ae 5f181a64d8b885b3 2103cffdeeade109 3ff0000000000000
+dlae2 variant=6 seed=368 | 5f20f21d3c948275 df164939dc274e98
+dlaev2 variant=6 seed=368 | 5f20f21d3c948275 df164939dc274e98 bff0000000000000 a0ad132690010031
+dlae2 variant=6 seed=369 | dee43a34b92e2f03 5ebebe62f6861c02
+dlaev2 variant=6 seed=369 | dee43a34b92e2f03 5ebebe62f6861c02 bff0000000000000 211e32c3a5472cfa
+dlae2 variant=6 seed=370 | df6d2c811a227980 5ec3801e634d32f2
+dlaev2 variant=6 seed=370 | df6d2c811a227980 5ec3801e634d32f2 a0a13d9a3529183c 3ff0000000000000
+dlae2 variant=6 seed=371 | 5f12c5fc1a488f8c deedfe6b75740eb1
+dlaev2 variant=6 seed=371 | 5f12c5fc1a488f8c deedfe6b75740eb1 bff0000000000000 20df378d2a24c78e
+dlae2 variant=6 seed=372 | dfb205b6764a7bc7 df018ac9a6c55ac1
+dlaev2 variant=6 seed=372 | dfb205b6764a7bc7 df018ac9a6c55ac1 2037f5e8ef85165b 3ff0000000000000
+dlae2 variant=6 seed=373 | dfb7b010a5d3ce2f 5f46103ed69c555b
+dlaev2 variant=6 seed=373 | dfb7b010a5d3ce2f 5f46103ed69c555b bff0000000000000 9fb806ce8e80ee0a
+dlae2 variant=6 seed=374 | 5f82f7bad83ca306 5ec333f92718ecb8
+dlaev2 variant=6 seed=374 | 5f82f7bad83ca306 5ec333f92718ecb8 2052f1f53d8c8776 3ff0000000000000
+dlae2 variant=6 seed=375 | 5f90b51f2121735e 5f7a6b2457d9076f
+dlaev2 variant=6 seed=375 | 5f90b51f2121735e 5f7a6b2457d9076f bff0000000000000 2024c2fce6880675
+dlae2 variant=6 seed=376 | 5fbe9e28fb6cf97b df52d4be72e93a2a
+dlaev2 variant=6 seed=376 | 5fbe9e28fb6cf97b df52d4be72e93a2a 1fb71bb88784281c 3ff0000000000000
+dlae2 variant=6 seed=377 | 5f809664459a0f39 df06adb3c3b7941f
+dlaev2 variant=6 seed=377 | 5f809664459a0f39 df06adb3c3b7941f bff0000000000000 a0e9f1624d2a149f
+dlae2 variant=6 seed=378 | 5f60d1bddb15837c 5ed0f23a5f7b426a
+dlaev2 variant=6 seed=378 | 5f60d1bddb15837c 5ed0f23a5f7b426a bff0000000000000 200bdb5b7c40ac27
+dlae2 variant=6 seed=379 | 5f1a8b4578258c56 5ee755228793e4f8
+dlaev2 variant=6 seed=379 | 5f1a8b4578258c56 5ee755228793e4f8 2097bcf2738a67f3 3ff0000000000000
+dlae2 variant=6 seed=380 | 5fa15ac1dcfaf04a 5f70c754a7367fb1
+dlaev2 variant=6 seed=380 | 5fa15ac1dcfaf04a 5f70c754a7367fb1 1fc5fe065581ebe8 3ff0000000000000
+dlae2 variant=6 seed=381 | 5f8fafd80fcc1366 deb02f230d8d02f0
+dlaev2 variant=6 seed=381 | 5f8fafd80fcc1366 deb02f230d8d02f0 a050a58af81eaf31 3ff0000000000000
+dlae2 variant=6 seed=382 | df2d91948060faea 5f06c3c8fd98cb28
+dlaev2 variant=6 seed=382 | df2d91948060faea 5f06c3c8fd98cb28 bff0000000000000 a0e3234a4e93d551
+dlae2 variant=6 seed=383 | 5faed051ee03d0db 5f9e63c330a771e9
+dlaev2 variant=6 seed=383 | 5faed051ee03d0db 5f9e63c330a771e9 bff0000000000000 a0b767391c1cf612
+dlae2 variant=6 seed=384 | df5a53ba6bc285ee 5f3b5c9e2a37d54e
+dlaev2 variant=6 seed=384 | df5a53ba6bc285ee 5f3b5c9e2a37d54e bff0000000000000 2024c0bb71a5ad48
+dlae2 variant=6 seed=385 | 5fb35e36c59d0e21 5f31d93519ebfc1a
+dlaev2 variant=6 seed=385 | 5fb35e36c59d0e21 5f31d93519ebfc1a bff0000000000000 9fc21be2c95daf68
+dlae2 variant=6 seed=386 | df723a4e30393ed8 df3fd75858d4cd86
+dlaev2 variant=6 seed=386 | df723a4e30393ed8 df3fd75858d4cd86 bff0000000000000 a0ee4247c4409655
+dlae2 variant=6 seed=387 | df18d3fe4c7e0202 df057659da8b1099
+dlaev2 variant=6 seed=387 | df18d3fe4c7e0202 df057659da8b1099 a07272475c5cfefe 3ff0000000000000
+dlae2 variant=6 seed=388 | df1783ef2a44d266 df06082894d83bf5
+dlaev2 variant=6 seed=388 | df1783ef2a44d266 df06082894d83bf5 a069726a39d3c88b 3ff0000000000000
+dlae2 variant=6 seed=389 | 5f8aae4cfe7a3e1b 5ee44f2f6d95f557
+dlaev2 variant=6 seed=389 | 5f8aae4cfe7a3e1b 5ee44f2f6d95f557 200f45774560f17d 3ff0000000000000
+dlae2 variant=6 seed=390 | dfab2981b720950a debb6e96436a89c1
+dlaev2 variant=6 seed=390 | dfab2981b720950a debb6e96436a89c1 bff0000000000000 9fe46076a7cf6161
+dlae2 variant=6 seed=391 | 5f8446ee3d02a310 5f39d408e89d8cd3
+dlaev2 variant=6 seed=391 | 5f8446ee3d02a310 5f39d408e89d8cd3 bff0000000000000 a0e792c89eadbac3
+dlae2 variant=6 seed=392 | 5fb441b3f253e1b8 dee7dae9c45c5267
+dlaev2 variant=6 seed=392 | 5fb441b3f253e1b8 dee7dae9c45c5267 bff0000000000000 205cf9f8d98ebc93
+dlae2 variant=6 seed=393 | 5f727fd015943619 5f03078fd1eb8eb2
+dlaev2 variant=6 seed=393 | 5f727fd015943619 5f03078fd1eb8eb2 20b477f3144298e2 3ff0000000000000
+dlae2 variant=6 seed=394 | 5fb15a6b36523a1f df39c57c3d483841
+dlaev2 variant=6 seed=394 | 5fb15a6b36523a1f df39c57c3d483841 20055baa29befb14 3ff0000000000000
+dlae2 variant=6 seed=395 | df412af4426800e8 5ef295e2b2fd87b7
+dlaev2 variant=6 seed=395 | df412af4426800e8 5ef295e2b2fd87b7 bff0000000000000 a0e732788bd92035
+dlae2 variant=6 seed=396 | 5fadff498fbf674f dfaa81771560bb7d
+dlaev2 variant=6 seed=396 | 5fadff498fbf674f dfaa81771560bb7d bff0000000000000 20a6d182c89744c6
+dlae2 variant=6 seed=397 | 5f114c13288e0bcb 5f0d541cd3b3d922
+dlaev2 variant=6 seed=397 | 5f114c13288e0bcb 5f0d541cd3b3d922 2115b63c4fb5af50 3ff0000000000000
+dlae2 variant=6 seed=398 | 5fb2bb52ae5679ab 5ec0e718a3a522bf
+dlaev2 variant=6 seed=398 | 5fb2bb52ae5679ab 5ec0e718a3a522bf bff0000000000000 1fb78669e4e18105
+dlae2 variant=6 seed=399 | dfb818ae309b1f2b 5ed633191c265b3c
+dlaev2 variant=6 seed=399 | dfb818ae309b1f2b 5ed633191c265b3c bff0000000000000 2022c86da595bf6e
+dlae2 variant=6 seed=400 | 5f99d97792842cc7 5f47d7dd7ac48246
+dlaev2 variant=6 seed=400 | 5f99d97792842cc7 5f47d7dd7ac48246 bff0000000000000 2017ab7e9c91de88
+dlae2 variant=6 seed=401 | 5f58623cb45ca9fa ded44dd8574db992
+dlaev2 variant=6 seed=401 | 5f58623cb45ca9fa ded44dd8574db992 bff0000000000000 a01ab049dafdaf75
+dlae2 variant=6 seed=402 | 5f4b9fd8eea3ac67 5ec9613c7335663e
+dlaev2 variant=6 seed=402 | 5f4b9fd8eea3ac67 5ec9613c7335663e bff0000000000000 a0dc674ea3cb816d
+dlae2 variant=6 seed=403 | 5f2e3f9849ad35ea 5f15772f0db96f9c
+dlaev2 variant=6 seed=403 | 5f2e3f9849ad35ea 5f15772f0db96f9c bff0000000000000 20b19d06be9e68a5
+dlae2 variant=6 seed=404 | dfb3223139236ab6 5f3b53513fee5669
+dlaev2 variant=6 seed=404 | dfb3223139236ab6 5f3b53513fee5669 bff0000000000000 a074dcdb254fdf0a
+dlae2 variant=6 seed=405 | df4623ccd5001049 5edca63619bde6ab
+dlaev2 variant=6 seed=405 | df4623ccd5001049 5edca63619bde6ab 2097939c87883191 3ff0000000000000
+dlae2 variant=6 seed=406 | 5fb6b4cbc16d5693 df70fd011919679a
+dlaev2 variant=6 seed=406 | 5fb6b4cbc16d5693 df70fd011919679a 208796c2670b0447 3ff0000000000000
+dlae2 variant=6 seed=407 | dfb2ac347ed6c5c6 df0db176cf277830
+dlaev2 variant=6 seed=407 | dfb2ac347ed6c5c6 df0db176cf277830 bff0000000000000 a09f34015b220ee4
+dlae2 variant=6 seed=408 | df1ccbe1612c7fc2 5ef391dff84a4417
+dlaev2 variant=6 seed=408 | df1ccbe1612c7fc2 5ef391dff84a4417 bff0000000000000 207471ecd006ec4b
+dlae2 variant=6 seed=409 | 5f8e5e58cbf2f89b 5f4619034668095d
+dlaev2 variant=6 seed=409 | 5f8e5e58cbf2f89b 5f4619034668095d bff0000000000000 a0bd3326d7417ae4
+dlae2 variant=6 seed=410 | 5f5f3d48b09f1fa9 df24042da61fd5a7
+dlaev2 variant=6 seed=410 | 5f5f3d48b09f1fa9 df24042da61fd5a7 a001059a3f4d4332 3ff0000000000000
+dlae2 variant=6 seed=411 | 5f12cfce57cc7d35 5ed3dec669cb008f
+dlaev2 variant=6 seed=411 | 5f12cfce57cc7d35 5ed3dec669cb008f a0e3e1abb6a07b6c 3ff0000000000000
+dlae2 variant=6 seed=412 | 5f786500596818de 5f07e7369f644d4d
+dlaev2 variant=6 seed=412 | 5f786500596818de 5f07e7369f644d4d bff0000000000000 a0e951eb91c66ee2
+dlae2 variant=6 seed=413 | df6e432f26e8a5b2 5ef097cbd905d0a5
+dlaev2 variant=6 seed=413 | df6e432f26e8a5b2 5ef097cbd905d0a5 bff0000000000000 9ffece77384b9fb1
+dlae2 variant=6 seed=414 | df7770a4e78329c5 5f191a5d46eebd25
+dlaev2 variant=6 seed=414 | df7770a4e78329c5 5f191a5d46eebd25 bff0000000000000 a0563dbf7e087aa5
+dlae2 variant=6 seed=415 | 5fa7c404148769cb 5f89f5c9b4f9d476
+dlaev2 variant=6 seed=415 | 5fa7c404148769cb 5f89f5c9b4f9d476 bff0000000000000 a0b8340b4754c2db
+dlae2 variant=6 seed=416 | df935c101d0e0750 5f62860c8a5bf571
+dlaev2 variant=6 seed=416 | df935c101d0e0750 5f62860c8a5bf571 bff0000000000000 a0676917ae96c415
+dlae2 variant=6 seed=417 | df59882ddf39a05b dec3224f469e88f4
+dlaev2 variant=6 seed=417 | df59882ddf39a05b dec3224f469e88f4 a03cbe61007f9cca 3ff0000000000000
+dlae2 variant=6 seed=418 | dfb82608b48eb515 df7e23f642910189
+dlaev2 variant=6 seed=418 | dfb82608b48eb515 df7e23f642910189 209269ea37deb6cd 3ff0000000000000
+dlae2 variant=6 seed=419 | 5fb838e3997744d8 5fa97055d9b0efc0
+dlaev2 variant=6 seed=419 | 5fb838e3997744d8 5fa97055d9b0efc0 bff0000000000000 a0b10ee7e54036a9
+dlae2 variant=6 seed=420 | df1df8ad2a4d5990 def473f1a1faa1a8
+dlaev2 variant=6 seed=420 | df1df8ad2a4d5990 def473f1a1faa1a8 20b4c6579fc50a17 3ff0000000000000
+dlae2 variant=7 seed=421 | 1ae4281ecaec48d2 1a05e78a1259313a
+dlaev2 variant=7 seed=421 | 1ae4281ecaec48d2 1a05e78a1259313a bfeffffffef23b8a 3f106cb27be2ed9b
+dlae2 variant=7 seed=422 | 1ab6e10cf74825ca 9a9042f2055eda6d
+dlaev2 variant=7 seed=422 | 1ab6e10cf74825ca 9a9042f2055eda6d bfeffffff80d962e 3f268d5f52aef24d
+dlae2 variant=7 seed=423 | 1ad4d3ac5327aa2e 9ac1f510c81f8a6f
+dlaev2 variant=7 seed=423 | 1ad4d3ac5327aa2e 9ac1f510c81f8a6f 3fe19368229ee912 3feabdbe4f32fd4f
+dlae2 variant=7 seed=424 | 9af4ca590db35a00 1af382b57a6c90d2
+dlaev2 variant=7 seed=424 | 9af4ca590db35a00 1af382b57a6c90d2 bfe643fca36f6450 3fe6fbcade90373f
+dlae2 variant=7 seed=425 | 9aed3973e31787e8 1adc042aac57aa70
+dlaev2 variant=7 seed=425 | 9aed3973e31787e8 1adc042aac57aa70 bfe20575cb490dd6 3fea7167c8ecf297
+dlae2 variant=7 seed=426 | 1aa831253fb98462 9a7e161407ad19f8
+dlaev2 variant=7 seed=426 | 1aa831253fb98462 9a7e161407ad19f8 bfedd5a5b5d1cdcb bfd724986b833b9e
+dlae2 variant=7 seed=427 | 9a6aa6ab39fad870 9a64dec7b69e3231
+dlaev2 variant=7 seed=427 | 9a6aa6ab39fad870 9a64dec7b69e3231 bfc9748e8cadf4b5 3fef5c5f6e48b279
+dlae2 variant=7 seed=428 | 1af3a88185a0023e 9a3e558dc509e114
+dlaev2 variant=7 seed=428 | 1af3a88185a0023e 9a3e558dc509e114 3f94bb928e8fa424 3feffe521c62b6c4
+dlae2 variant=7 seed=429 | 1af65fb316a72dac 9ab3fbeb5b537a85
+dlaev2 variant=7 seed=429 | 1af65fb316a72dac 9ab3fbeb5b537a85 bfef1caeb7d99b5b 3fcdf1b668760ab1
+dlae2 variant=7 seed=430 | 9ac33293e0f196e0 9a641692477f4f45
+dlaev2 variant=7 seed=430 | 9ac33293e0f196e0 9a641692477f4f45 bfa9425adecca817 3feff6065630520d
+dlae2 variant=7 seed=431 | 1a96905949c1de98 9a61e023d9c94aec
+dlaev2 variant=7 seed=431 | 1a96905949c1de98 9a61e023d9c94aec bfeed872543bfdc4 bfd10930b516232b
+dlae2 variant=7 seed=432 | 1a86236568331cb8 9a8424a25a28d282
+dlaev2 variant=7 seed=432 | 1a86236568331cb8 9a8424a25a28d282 bfd30696f6f1f20b 3fee8da64e579d6d
+dlae2 variant=7 seed=433 | 1ad46ea8081274be 9a91a30235064480
+dlaev2 variant=7 seed=433 | 1ad46ea8081274be 9a91a30235064480 bfef27bb52e2fe10 3fcd37a4e8e96aec
+dlae2 variant=7 seed=434 | 1a659099ac341280 9a1b18dc2aeb5707
+dlaev2 variant=7 seed=434 | 1a659099ac341280 9a1b18dc2aeb5707 bfeff63b0c2d0b4a 3fa8ff4f6e90e42f
+dlae2 variant=7 seed=435 | 1a8e82184cf95ae6 1a4aa5bf4b29d7a6
+dlaev2 variant=7 seed=435 | 1a8e82184cf95ae6 1a4aa5bf4b29d7a6 3f5fa9c8a0146231 3feffffc15709162
+dlae2 variant=7 seed=436 | 1af79582613ea123 1a5d14abac928faa
+dlaev2 variant=7 seed=436 | 1af79582613ea123 1a5d14abac928faa bf47872b3735a866 3fefffff759bb633
+dlae2 variant=7 seed=437 | 9ae90a1faa5c4526 1a6a54608b896ddd
+dlaev2 variant=7 seed=437 | 9ae90a1faa5c4526 1a6a54608b896ddd bf313150436b31c0 3fefffffed869d6f
+dlae2 variant=7 seed=438 | 1b019cfbb2c00ab8 9af93c441d9f6161
+dlaev2 variant=7 seed=438 | 1b019cfbb2c00ab8 9af93c441d9f6161 bfe86cdf43b73609 3fe4ac7d87f07a03
+dlae2 variant=7 seed=439 | 1ad33d8c9ab1e223 9ad33af028bcf4d6
+dlaev2 variant=7 seed=439 | 1ad33d8c9ab1e223 9ad33af028bcf4d6 3fe6a05ab0b47c11 3fe6a0e21b7f6062
+dlae2 variant=7 seed=440 | 9ac42dc84701e000 1a8a0415950a540e
+dlaev2 variant=7 seed=440 | 9ac42dc84701e000 1a8a0415950a540e bfd1ae94feef9134 3feec1248fa60574
+dlae2 variant=7 seed=441 | 9a78c9ebef346938 1a78bff9bef75f84
+dlaev2 variant=7 seed=441 | 9a78c9ebef346938 1a78bff9bef75f84 bfe5cfe4ac2b8bb9 3fe76a1496c6607e
+dlae2 variant=7 seed=442 | 1ae7c8962199f838 9ad8c6bbfbc9e1f7
+dlaev2 variant=7 seed=442 | 1ae7c8962199f838 9ad8c6bbfbc9e1f7 bfef598e22c29b23 3fc9abda1eac983a
+dlae2 variant=7 seed=443 | 1ade0f6179bae97c 1a80cd73420eaa25
+dlaev2 variant=7 seed=443 | 1ade0f6179bae97c 1a80cd73420eaa25 bfeffffff4b4a708 3f2ae2b85f0f1d94
+dlae2 variant=7 seed=444 | 9a6de423bb3ab504 1a51961dc9c7a8a0
+dlaev2 variant=7 seed=444 | 9a6de423bb3ab504 1a51961dc9c7a8a0 3faa2d3178480127 3feff5495cc85acd
+dlae2 variant=7 seed=445 | 9a9ad4f31cb88430 1a9a1d845141677c
+dlaev2 variant=7 seed=445 | 9a9ad4f31cb88430 1a9a1d845141677c bfe6afb236c256f8 3fe691808397c240
+dlae2 variant=7 seed=446 | 9a9a4050dc5d687f 9a997750bdb155ab
+dlaev2 variant=7 seed=446 | 9a9a4050dc5d687f 9a997750bdb155ab bfe92ab373a93852 bfe3c3b0c5208f5b
+dlae2 variant=7 seed=447 | 9a6dce327659420a 1a4a2aacbbbd2b46
+dlaev2 variant=7 seed=447 | 9a6dce327659420a 1a4a2aacbbbd2b46 bfeffccb87624fcb 3f9ca41ce60b8d80
+dlae2 variant=7 seed=448 | 9ae1f7142e9f635b 1a4b4f5e177f0fde
+dlaev2 variant=7 seed=448 | 9ae1f7142e9f635b 1a4b4f5e177f0fde bfeffffdea2d9d4d bf571ac5aa0e6e9a
+dlae2 variant=7 seed=449 | 1ac9d9afa8d64720 1a2a9f229f265399
+dlaev2 variant=7 seed=449 | 1ac9d9afa8d64720 1a2a9f229f265399 bfeffff50380e2c9 3f6a843647cb7b1e
+dlae2 variant=7 seed=450 | 9ae9c2ce7f2aa25b 1ae3d0c681c500c8
+dlaev2 variant=7 seed=450 | 9ae9c2ce7f2aa25b 1ae3d0c681c500c8 bfe519c08396a00b 3fe80eba8c52d230
+dlae2 variant=7 seed=451 | 1aaaa831693fe76b 9a94e81b915f6273
+dlaev2 variant=7 seed=451 | 1aaaa831693fe76b 9a94e81b915f6273 bf8a4bbc9180c4e0 3fefff531fffa35a
+dlae2 variant=7 seed=452 | 1af69641cd894c1c 9a8ec191ebc2599e
+dlaev2 variant=7 seed=452 | 1af69641cd894c1c 9a8ec191ebc2599e bfeff0104699be0d bfafebbb1a115587
+dlae2 variant=7 seed=453 | 9abdd79d36c61ab0 1abae3b8b1bbd03a
+dlaev2 variant=7 seed=453 | 9abdd79d36c61ab0 1abae3b8b1bbd03a bfe60845bff93242 3fe7350f49ab224c
+dlae2 variant=7 seed=454 | 9ac3f2acb3dc594e 1ac3da6048e7caad
+dlaev2 variant=7 seed=454 | 9ac3f2acb3dc594e 1ac3da6048e7caad 3fe69d0fea852f0c 3fe6a42c53739930
+dlae2 variant=7 seed=455 | 9aadc91494370bd0 9a841eae89fc5a4b
+dlaev2 variant=7 seed=455 | 9aadc91494370bd0 9a841eae89fc5a4b bfeff9fad72c61f5 bfa3a00ccff51ba8
+dlae2 variant=7 seed=456 | 9a9e19638bf78644 1a644f2f77661a6e
+dlaev2 variant=7 seed=456 | 9a9e19638bf78644 1a644f2f77661a6e bfec9dc46183d8a5 bfdca4aaac5fe220
+dlae2 variant=7 seed=457 | 9aa90c784de0be5f 1a52acd0cc02439a
+dlaev2 variant=7 seed=457 | 9aa90c784de0be5f 1a52acd0cc02439a bf81a9c9901b7cdd 3fefffb20048b80b
+dlae2 variant=7 seed=458 | 1a7b917afa73c178 9a64595596b4ec1f
+dlaev2 variant=7 seed=458 | 1a7b917afa73c178 9a64595596b4ec1f bfe9994cf41a56fe bfe333996389491b
+dlae2 variant=7 seed=459 | 1abad08e614d089c 99fd5022ffb3be3f
+dlaev2 variant=7 seed=459 | 1abad08e614d089c 99fd5022ffb3be3f bf594510ed3044ef 3feffffd816ff6a9
+dlae2 variant=7 seed=460 | 9a6a6083a91e45ca 9a46ab837b3956c7
+dlaev2 variant=7 seed=460 | 9a6a6083a91e45ca 9a46ab837b3956c7 bfeff27acc53c3d9 bfad6762b8ff74e4
+dlae2 variant=7 seed=461 | 9a5dffbe75def7ec 9a27f1d257718fa1
+dlaev2 variant=7 seed=461 | 9a5dffbe75def7ec 9a27f1d257718fa1 bf8d444c7cbd8496 3fefff29da5034df
+dlae2 variant=7 seed=462 | 1aa8aa89893c80f1 9a783468b060dfea
+dlaev2 variant=7 seed=462 | 1aa8aa89893c80f1 9a783468b060dfea bfeec92a535b266d bfd17663df5b2627
+dlae2 variant=7 seed=463 | 1ac72d3476c57080 9abe8d5a1006ef2e
+dlaev2 variant=7 seed=463 | 1ac72d3476c57080 9abe8d5a1006ef2e bfe4342d94cce0cb 3fe8d0c01d15496b
+dlae2 variant=7 seed=464 | 9ac452a3f2cfda5d 1ac447dc3a420bdb
+dlaev2 variant=7 seed=464 | 9ac452a3f2cfda5d 1ac447dc3a420bdb bfe69d3706362624 3fe6a40543c78b7b
+dlae2 variant=7 seed=465 | 9ada83e4c6d4b37f 1ada5be50d6b5c6f
+dlaev2 variant=7 seed=465 | 9ada83e4c6d4b37f 1ada5be50d6b5c6f bfe6a55332f958b2 3fe69be89f3b53cc
+dlae2 variant=7 seed=466 | 9aeae1289880a0f1 1aeab57cdb2ac947
+dlaev2 variant=7 seed=466 | 9aeae1289880a0f1 1aeab57cdb2ac947 bfe697bb37063471 3fe6a97e19b4b099
+dlae2 variant=7 seed=467 | 9ac45af7d4fb68d6 9a3b293c74a117b6
+dlaev2 variant=7 seed=467 | 9ac45af7d4fb68d6 9a3b293c74a117b6 3f57fdba2cc7ce24 3feffffdc06cfe39
+dlae2 variant=7 seed=468 | 1adbf586a3a038df 1adb3c8a6a389648
+dlaev2 variant=7 seed=468 | 1adbf586a3a038df 1adb3c8a6a389648 bf7a21e17c687abc 3fefffd5517ef63c
+dlae2 variant=7 seed=469 | 1aaff6c8cbbfaf3f 9aaeea5deca5aa18
+dlaev2 variant=7 seed=469 | 1aaff6c8cbbfaf3f 9aaeea5deca5aa18 bfe6723e38e03e61 3fe6cea04829d395
+dlae2 variant=7 seed=470 | 1aa7be958a43a3d6 9a9de4ae43fd3a9c
+dlaev2 variant=7 seed=470 | 1aa7be958a43a3d6 9a9de4ae43fd3a9c bfe8714be07bd88f 3fe4a7424211b04f
+dlae2 variant=7 seed=471 | 9ade46756a413a49 1ade2e05cd7dbeae
+dlaev2 variant=7 seed=471 | 9ade46756a413a49 1ade2e05cd7dbeae bfe69d191f2de91a 3fe6a42321ab4aa2
+dlae2 variant=7 seed=472 | 9a80e90a14d0bcd5 1a809de423d1fcdf
+dlaev2 variant=7 seed=472 | 9a80e90a14d0bcd5 1a809de423d1fcdf 3fe68eaf688460b2 3fe6b27f390ec746
+dlae2 variant=7 seed=473 | 9ab3b44bef3943a3 1a717754a2b24b0c
+dlaev2 variant=7 seed=473 | 9ab3b44bef3943a3 1a717754a2b24b0c bfeffc21024a2019 3f9f79ee3a19943d
+dlae2 variant=7 seed=474 | 9ad9b60e7a439dba 1ad9ab286c593e5d
+dlaev2 variant=7 seed=474 | 9ad9b60e7a439dba 1ad9ab286c593e5d bfe69e56a9962995 3fe6a2e5e89b10cf
+dlae2 variant=7 seed=475 | 9abb1ba4ac7b4b43 1a62ffa68b9d1bc3
+dlaev2 variant=7 seed=475 | 9abb1ba4ac7b4b43 1a62ffa68b9d1bc3 bfefef579294550d 3fb0513d7d1b74b8
+dlae2 variant=7 seed=476 | 9adaad8ca455997c 1a461b66be4a1214
+dlaev2 variant=7 seed=476 | 9adaad8ca455997c 1a461b66be4a1214 3f98b26fd8a02e6c 3feffd9df7f0fe3c
+dlae2 variant=7 seed=477 | 1abb874c23967a28 1ab65230918b79bb
+dlaev2 variant=7 seed=477 | 1abb874c23967a28 1ab65230918b79bb bfc6f94fdf8849c9 3fef7af85a7de57f
+dlae2 variant=7 seed=478 | 9af18972a5592496 1ae2e7b7a8fc5e33
+dlaev2 variant=7 seed=478 | 9af18972a5592496 1ae2e7b7a8fc5e33 3fe30ab9a66f82ba 3fe9b7c2ff7aff3f
+dlae2 variant=7 seed=479 | 9a1d9f2099fa0d3c 99e147948bc693c2
+dlaev2 variant=7 seed=479 | 9a1d9f2099fa0d3c 99e147948bc693c2 bfec0c543d54e765 bfdecf237733d07c
+dlae2 variant=7 seed=480 | 9af1a1a93f9a86cd 1a76ef497c96299a
+dlaev2 variant=7 seed=480 | 9af1a1a93f9a86cd 1a76ef497c96299a 3fb1740574ce9f02 3fefecf07ddfa41f
+dlae2 variant=8 seed=481 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=481 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=482 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=482 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=483 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=483 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=484 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=484 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=485 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=485 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=486 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=486 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=487 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=487 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=488 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=488 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=489 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=489 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=490 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=490 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=491 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=491 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=492 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=492 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=493 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=493 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=494 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=494 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=495 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=495 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=496 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=496 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=497 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=497 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=498 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=498 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=499 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=499 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=500 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=500 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=501 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=501 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=502 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=502 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=503 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=503 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=504 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=504 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=505 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=505 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=506 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=506 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=507 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=507 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=508 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=508 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=509 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=509 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=510 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=510 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=511 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=511 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=512 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=512 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=513 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=513 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=514 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=514 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=515 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=515 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=516 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=516 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=517 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=517 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=518 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=518 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=519 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=519 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=520 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=520 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=521 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=521 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=522 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=522 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=523 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=523 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=524 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=524 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=525 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=525 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=526 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=526 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=527 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=527 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=528 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=528 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=529 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=529 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=530 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=530 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=531 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=531 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=532 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=532 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=533 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=533 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=534 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=534 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=535 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=535 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=536 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=536 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=537 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=537 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=538 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=538 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=539 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=539 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=8 seed=540 | 0000000000000000 8000000000000000
+dlaev2 variant=8 seed=540 | 0000000000000000 8000000000000000 8000000000000000 3ff0000000000000
+dlae2 variant=9 seed=541 | bfc1a241f8a23568 bfc1a23eefef6031
+dlaev2 variant=9 seed=541 | bfc1a241f8a23568 bfc1a23eefef6031 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=542 | 3f9983487f231872 3f9983487f01a1e4
+dlaev2 variant=9 seed=542 | 3f9983487f231872 3f9983487f01a1e4 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=543 | c05fbefb3affff8f c05fbefb3750c223
+dlaev2 variant=9 seed=543 | c05fbefb3affff8f c05fbefb3750c223 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=544 | bfeee02389b4a7bd bfeee0238835f011
+dlaev2 variant=9 seed=544 | bfeee02389b4a7bd bfeee0238835f011 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=545 | bfe83abada718873 bfe83abada701445
+dlaev2 variant=9 seed=545 | bfe83abada718873 bfe83abada701445 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=546 | 402681060929f21d 4026810609299d33
+dlaev2 variant=9 seed=546 | 402681060929f21d 4026810609299d33 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=547 | 4061bc3625bd128c 4061bc3625bc2174
+dlaev2 variant=9 seed=547 | 4061bc3625bd128c 4061bc3625bc2174 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=548 | 3ffb256f4335c2e0 3ffb256f4327ae50
+dlaev2 variant=9 seed=548 | 3ffb256f4335c2e0 3ffb256f4327ae50 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=549 | 3fe5c3621b04609f 3fe5c3621a6af659
+dlaev2 variant=9 seed=549 | 3fe5c3621b04609f 3fe5c3621a6af659 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=550 | 3f8dae3219b3fdde 3f8dae3219366476
+dlaev2 variant=9 seed=550 | 3f8dae3219b3fdde 3f8dae3219366476 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=551 | 40283839227abbc5 4028383904b4859b
+dlaev2 variant=9 seed=551 | 40283839227abbc5 4028383904b4859b 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=552 | c0459a6859928673 c0459a6859927ac9
+dlaev2 variant=9 seed=552 | c0459a6859928673 c0459a6859927ac9 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=553 | c039b36b8e3ca82e c039b36b8e3c8942
+dlaev2 variant=9 seed=553 | c039b36b8e3ca82e c039b36b8e3c8942 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=554 | 3ff7888816ebd075 3ff7888816e1a945
+dlaev2 variant=9 seed=554 | 3ff7888816ebd075 3ff7888816e1a945 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=555 | bffde4d532a0b30d bffde4d52f07dd53
+dlaev2 variant=9 seed=555 | bffde4d532a0b30d bffde4d52f07dd53 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=556 | 3fb5df74bb8beaf5 3fb5df74ba9fc91f
+dlaev2 variant=9 seed=556 | 3fb5df74bb8beaf5 3fb5df74ba9fc91f 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=557 | c00f37af444c0560 c00f37af4351251e
+dlaev2 variant=9 seed=557 | c00f37af444c0560 c00f37af4351251e 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=558 | c048c9fcea6f3b28 c048c9fcea6f26b8
+dlaev2 variant=9 seed=558 | c048c9fcea6f3b28 c048c9fcea6f26b8 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=559 | c00fa189b26addac c00fa1898df0200c
+dlaev2 variant=9 seed=559 | c00fa189b26addac c00fa1898df0200c 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=560 | c06a4394f970eaee c06a4394f970e7b0
+dlaev2 variant=9 seed=560 | c06a4394f970eaee c06a4394f970e7b0 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=561 | 3ff6d60fa243f81e 3ff6d60f14a5fb88
+dlaev2 variant=9 seed=561 | 3ff6d60fa243f81e 3ff6d60f14a5fb88 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=562 | c056359629672d64 c0563596296429b0
+dlaev2 variant=9 seed=562 | c056359629672d64 c0563596296429b0 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=563 | 4051a680f8e411cb 4051a680f6611299
+dlaev2 variant=9 seed=563 | 4051a680f8e411cb 4051a680f6611299 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=564 | 3fd11be7094806fd 3fd11be708ea496d
+dlaev2 variant=9 seed=564 | 3fd11be7094806fd 3fd11be708ea496d bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=565 | bff41fe637e7fd41 bff41fe6370b9b19
+dlaev2 variant=9 seed=565 | bff41fe637e7fd41 bff41fe6370b9b19 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=566 | c03a068e6e866799 c03a068e6d517379
+dlaev2 variant=9 seed=566 | c03a068e6e866799 c03a068e6d517379 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=567 | c00b1a9a699c72b8 c00b1a9a69989390
+dlaev2 variant=9 seed=567 | c00b1a9a699c72b8 c00b1a9a69989390 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=568 | 402f3c06a088dba8 402f3c069f4655f0
+dlaev2 variant=9 seed=568 | 402f3c06a088dba8 402f3c069f4655f0 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=569 | 3f77841a619f5e4f 3f77841a604b7783
+dlaev2 variant=9 seed=569 | 3f77841a619f5e4f 3f77841a604b7783 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=570 | 3f9dbf28a9ddc67a 3f9dbf283d450978
+dlaev2 variant=9 seed=570 | 3f9dbf28a9ddc67a 3f9dbf283d450978 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=571 | c01b3d9515f94c2e c01b3d9515f8b4d4
+dlaev2 variant=9 seed=571 | c01b3d9515f94c2e c01b3d9515f8b4d4 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=572 | 3fff09019e1ec163 3fff09019e1c95c9
+dlaev2 variant=9 seed=572 | 3fff09019e1ec163 3fff09019e1c95c9 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=573 | c078e68e70df6707 c078e68e70df5e91
+dlaev2 variant=9 seed=573 | c078e68e70df6707 c078e68e70df5e91 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=574 | bf86a87d91ffef53 bf86a87d8cb6214d
+dlaev2 variant=9 seed=574 | bf86a87d91ffef53 bf86a87d8cb6214d 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=575 | bfd0c74ba0e9c9b9 bfd0c74b9e7c9ed9
+dlaev2 variant=9 seed=575 | bfd0c74ba0e9c9b9 bfd0c74b9e7c9ed9 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=576 | 3fd6b1fc4d10a978 3fd6b1fc4c7d61d4
+dlaev2 variant=9 seed=576 | 3fd6b1fc4d10a978 3fd6b1fc4c7d61d4 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=577 | bfdd694c1856dbfc bfdd694c182cb150
+dlaev2 variant=9 seed=577 | bfdd694c1856dbfc bfdd694c182cb150 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=578 | c07a7a012fef58e0 c07a7a012fef3974
+dlaev2 variant=9 seed=578 | c07a7a012fef58e0 c07a7a012fef3974 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=579 | bfc3f30ef455b4f1 bfc3f30ed2983307
+dlaev2 variant=9 seed=579 | bfc3f30ef455b4f1 bfc3f30ed2983307 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=580 | 3fad90309c51c213 3fad90307eef2833
+dlaev2 variant=9 seed=580 | 3fad90309c51c213 3fad90307eef2833 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=581 | c071059b5742d9d4 c071059b57243a38
+dlaev2 variant=9 seed=581 | c071059b5742d9d4 c071059b57243a38 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=582 | 40677d2e6b2fe77a 40677d2e6b2fe148
+dlaev2 variant=9 seed=582 | 40677d2e6b2fe77a 40677d2e6b2fe148 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=583 | 3ff4977ad9f330c6 3ff4977ac87806d6
+dlaev2 variant=9 seed=583 | 3ff4977ad9f330c6 3ff4977ac87806d6 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=584 | 3fd271e25aca76f4 3fd271e0e6eada6e
+dlaev2 variant=9 seed=584 | 3fd271e25aca76f4 3fd271e0e6eada6e bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=585 | c071dca5f715c350 c071dca5f715aa5e
+dlaev2 variant=9 seed=585 | c071dca5f715c350 c071dca5f715aa5e 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=586 | 3febd169a21d4562 3febd168de991085
+dlaev2 variant=9 seed=586 | 3febd169a21d4562 3febd168de991085 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=587 | 405cb104ba2a8fb3 405cb104b88c4acb
+dlaev2 variant=9 seed=587 | 405cb104ba2a8fb3 405cb104b88c4acb 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=588 | c06eb6cad24cd4eb c06eb6cad24cd397
+dlaev2 variant=9 seed=588 | c06eb6cad24cd4eb c06eb6cad24cd397 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=589 | c0612ed9cd077c27 c0612ed9cc088cf3
+dlaev2 variant=9 seed=589 | c0612ed9cd077c27 c0612ed9cc088cf3 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=590 | 406fb862e53a91b6 406fb862e53a82ac
+dlaev2 variant=9 seed=590 | 406fb862e53a91b6 406fb862e53a82ac 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=591 | 40775062190a11e6 4077506218f353a0
+dlaev2 variant=9 seed=591 | 40775062190a11e6 4077506218f353a0 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=592 | bf7292088616ecb7 bf729163c085e253
+dlaev2 variant=9 seed=592 | bf7292088616ecb7 bf729163c085e253 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=593 | 3f76949759fa7442 3f769440d5fc95be
+dlaev2 variant=9 seed=593 | 3f76949759fa7442 3f769440d5fc95be bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=594 | bfb277a84fd19529 bfb277a84e5bc671
+dlaev2 variant=9 seed=594 | bfb277a84fd19529 bfb277a84e5bc671 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=595 | 4076c8af1ec8e95e 4076c8af1ec31dd8
+dlaev2 variant=9 seed=595 | 4076c8af1ec8e95e 4076c8af1ec31dd8 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=596 | bf736daa8ce2893c bf736daa14677091
+dlaev2 variant=9 seed=596 | bf736daa8ce2893c bf736daa14677091 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=597 | c07af3e25bfac949 c07af3e25bf9aa39
+dlaev2 variant=9 seed=597 | c07af3e25bfac949 c07af3e25bf9aa39 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=598 | c032372539e9c1bd c032372539e9a2f3
+dlaev2 variant=9 seed=598 | c032372539e9c1bd c032372539e9a2f3 3fe6a09e667f3bcc bfe6a09e667f3bcc
+dlae2 variant=9 seed=599 | 3ffccb32132a9aa0 3ffccb321328c7a8
+dlaev2 variant=9 seed=599 | 3ffccb32132a9aa0 3ffccb321328c7a8 bfe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=9 seed=600 | 3fce82bc8444d204 3fce82bc8417e9fa
+dlaev2 variant=9 seed=600 | 3fce82bc8444d204 3fce82bc8417e9fa 3fe6a09e667f3bcc 3fe6a09e667f3bcc
+dlae2 variant=10 seed=601 | bfb3e34f65840704 3f96b8333e29ac9f
+dlaev2 variant=10 seed=601 | bfb3e34f65840704 3f96b8333e29ac9f bfde2a3b5f563a22 3fec3900662e8ace
+dlae2 variant=10 seed=602 | c07bc5f44bd391df 3ef6e72d52fcfebc
+dlaev2 variant=10 seed=602 | c07bc5f44bd391df 3ef6e72d52fcfebc 3f2d0f25292f491f 3feffffff2ce42b9
+dlae2 variant=10 seed=603 | bfd17011f784a5ae 3f998187d0050f61
+dlaev2 variant=10 seed=603 | bfd17011f784a5ae 3f998187d0050f61 3fd285c37896ffbc 3feea16a25fabeac
+dlae2 variant=10 seed=604 | 4062db19afd0a670 bf5e2c790170becb
+dlaev2 variant=10 seed=604 | 4062db19afd0a670 bf5e2c790170becb 3f6c9fa15dfce26c 3feffff332c216d7
+dlae2 variant=10 seed=605 | 406b07a9dfe06115 c06a4035226ee99e
+dlaev2 variant=10 seed=605 | 406b07a9dfe06115 c06a4035226ee99e 3fe6761c29729b44 3fe6cad15c250355
+dlae2 variant=10 seed=606 | 4032f9d60811a5c1 bf84e75ead16e712
+dlaev2 variant=10 seed=606 | 4032f9d60811a5c1 bf84e75ead16e712 bf97be1e954a9836 3feffdcc35e93958
+dlae2 variant=10 seed=607 | 40488113b4933520 bfb000d922f73439
+dlaev2 variant=10 seed=607 | 40488113b4933520 bfb000d922f73439 bfa2463e2e1f92d7 3feffac7c2f2d7cf
+dlae2 variant=10 seed=608 | 405e2773f8633538 c016093e0937ba35
+dlaev2 variant=10 seed=608 | 405e2773f8633538 c016093e0937ba35 bfcac0597d333773 3fef4b17f68f424a
+dlae2 variant=10 seed=609 | c07a6eea8b5fb3ab 3fe1bd001938a5db
+dlaev2 variant=10 seed=609 | c07a6eea8b5fb3ab 3fe1bd001938a5db bfa2861a20215e44 3feffaa3054239a8
+dlae2 variant=10 seed=610 | 406ded8105a9849c c0245c1136bc0cdc
+dlaev2 variant=10 seed=610 | 406ded8105a9849c c0245c1136bc0cdc bfc9d98855d51f8d 3fef573577e92c45
+dlae2 variant=10 seed=611 | 401e6deb01b453cc bf1293b8a6076230
+dlaev2 variant=10 seed=611 | 401e6deb01b453cc bf1293b8a6076230 bf6900bb82b1740f 3feffff63b6c021a
+dlae2 variant=10 seed=612 | 3fb6f2c2c949f39e bf9d524de59dbdbd
+dlaev2 variant=10 seed=612 | 3fb6f2c2c949f39e bf9d524de59dbdbd bfdf7d7a95166a09 3febdbc29d5507f9
+dlae2 variant=10 seed=613 | 3fbd4d873070c648 bfa9936635d29e52
+dlaev2 variant=10 seed=613 | 3fbd4d873070c648 bfa9936635d29e52 bfe1a3662310415f 3feab334a4b779d5
+dlae2 variant=10 seed=614 | c026ee01cbd060c4 40219313f606455a
+dlaev2 variant=10 seed=614 | c026ee01cbd060c4 40219313f606455a 3fe5141e5cb3db5d 3fe813aa47033ba0
+dlae2 variant=10 seed=615 | 403a1da430f5adc4 c03a04d18b0f444e
+dlaev2 variant=10 seed=615 | 403a1da430f5adc4 c03a04d18b0f444e 3fe69b3abd3ccbc1 3fe6a600c775c43f
+dlae2 variant=10 seed=616 | 3fd71d90f84c496c bfc4800ef74cb949
+dlaev2 variant=10 seed=616 | 3fd71d90f84c496c bfc4800ef74cb949 bfe1bc82ef9b6f72 3feaa28cb72db126
+dlae2 variant=10 seed=617 | c040dcc6b7b42966 403fab89219662aa
+dlaev2 variant=10 seed=617 | c040dcc6b7b42966 403fab89219662aa bfe644e36b500e2e 3fe6faeb438673cb
+dlae2 variant=10 seed=618 | 405a1b97c5dc789a c058f6fccd3960b8
+dlaev2 variant=10 seed=618 | 405a1b97c5dc789a c058f6fccd3960b8 3fe65f6ef3d17a82 3fe6e11423c8857d
+dlae2 variant=10 seed=619 | 4056f1a3693948c3 c056eb3a20d21ecb
+dlaev2 variant=10 seed=619 | 4056f1a3693948c3 c056eb3a20d21ecb bfe69f09769991bc 3fe6a2333a182d9a
+dlae2 variant=10 seed=620 | 4038b585462503c6 bf3d4912e6a27d9b
+dlaev2 variant=10 seed=620 | 4038b585462503c6 bf3d4912e6a27d9b bf716b2adb8d0b5a 3fefffed09718163
+dlae2 variant=10 seed=621 | 40314c80a92c4190 c03138ff361944a8
+dlaev2 variant=10 seed=621 | 40314c80a92c4190 c03138ff361944a8 bfe69a38fee1343d 3fe6a701ffc72196
+dlae2 variant=10 seed=622 | bfe80e34e2e513a7 3fe79f242a8d4cdf
+dlaev2 variant=10 seed=622 | bfe80e34e2e513a7 3fe79f242a8d4cdf bfe68633f143e66f 3fe6baea28cfe082
+dlae2 variant=10 seed=623 | c05b50749b7e513d 3f50edb9bde95852
+dlaev2 variant=10 seed=623 | c05b50749b7e513d 3f50edb9bde95852 3f69312b2f65cfed 3feffff6156ef366
+dlae2 variant=10 seed=624 | 4064a32e6f5212b5 c0640fd91c299674
+dlaev2 variant=10 seed=624 | 4064a32e6f5212b5 c0640fd91c299674 bfe677844efbe849 3fe6c96e5b2f4ede
+dlae2 variant=10 seed=625 | 3fe96f9ca0d5dab2 bf2e0c71f4c878bf
+dlaev2 variant=10 seed=625 | 3fe96f9ca0d5dab2 bf2e0c71f4c878bf bf916348a4bfc1f2 3feffed1a4446842
+dlae2 variant=10 seed=626 | 4046deb127203ba2 c0314177dba78351
+dlaev2 variant=10 seed=626 | 4046deb127203ba2 c0314177dba78351 3fe0bf7a3f0c5d74 3feb446e08b4864c
+dlae2 variant=10 seed=627 | 3ff4ec3379a0d10a bfae0b154de4392f
+dlaev2 variant=10 seed=627 | 3ff4ec3379a0d10a bfae0b154de4392f bfca869b6eb69b9f 3fef4e2a449ce6ea
+dlae2 variant=10 seed=628 | 401a9362f3121441 c01867033d359898
+dlaev2 variant=10 seed=628 | 401a9362f3121441 c01867033d359898 3fe623cbdec5c238 3fe71acebb78d750
+dlae2 variant=10 seed=629 | c04c4d4f4648b5dd 3fe756d566b6cd57
+dlaev2 variant=10 seed=629 | c04c4d4f4648b5dd 3fe756d566b6cd57 3fbcdfb2f52864c1 3fefcbba24405701
+dlae2 variant=10 seed=630 | 402d46c6e3c75565 c01eb833c15660b2
+dlaev2 variant=10 seed=630 | 402d46c6e3c75565 c01eb833c15660b2 3fe2c57fba322670 3fe9ea7575fb4155
+dlae2 variant=10 seed=631 | bfe1ee692e9c115e 3fe1ae87d2031b26
+dlaev2 variant=10 seed=631 | bfe1ee692e9c115e 3fe1ae87d2031b26 bfe68c4a0fb02b91 3fe6b4e089d3a0f2
+dlae2 variant=10 seed=632 | 4014e3c1f933bf85 bfafa83c014cf1d2
+dlaev2 variant=10 seed=632 | 4014e3c1f933bf85 bfafa83c014cf1d2 3fbbb11200b2c93d 3fefcfeea18cdd79
+dlae2 variant=10 seed=633 | c07df1612e1820c6 407dbd3b22e85376
+dlaev2 variant=10 seed=633 | c07df1612e1820c6 407dbd3b22e85376 3fe696b984e4e735 3fe6aa7ef6756f88
+dlae2 variant=10 seed=634 | 401ec9f2f80f680d c01ebdcecae5d15c
+dlaev2 variant=10 seed=634 | 401ec9f2f80f680d c01ebdcecae5d15c 3fe69e62c87b73ec 3fe6a2d9cc204bb7
+dlae2 variant=10 seed=635 | c0055742b795ed9f 3ffe635569327afa
+dlaev2 variant=10 seed=635 | c0055742b795ed9f 3ffe635569327afa 3fe4a2e6504da5c5 3fe874fa27f746b1
+dlae2 variant=10 seed=636 | c01bce836d2a8e54 3ee705261ebc95f5
+dlaev2 variant=10 seed=636 | c01bce836d2a8e54 3ee705261ebc95f5 3f549685b72e4bae 3feffffe58228f70
+dlae2 variant=10 seed=637 | c02139270e54e6eb 40213409724c393a
+dlaev2 variant=10 seed=637 | c02139270e54e6eb 40213409724c393a bfe69eeff4d2a329 3fe6a24cb831d14c
+dlae2 variant=10 seed=638 | c046aa6f0e9b4b06 40468bea8d37b868
+dlaev2 variant=10 seed=638 | c046aa6f0e9b4b06 40468bea8d37b868 3fe698fa257e7053 3fe6a84013b6b7f2
+dlae2 variant=10 seed=639 | 4068e2f308f498ee bf999bcccb105ffb
+dlaev2 variant=10 seed=639 | 4068e2f308f498ee bf999bcccb105ffb 3f86f3af2450164f 3fefff7c4c6cedc5
+dlae2 variant=10 seed=640 | 4079495f636c852d c061d79cc238a098
+dlaev2 variant=10 seed=640 | 4079495f636c852d c061d79cc238a098 3fe0577a4966b5cc 3feb834024d5beb6
+dlae2 variant=10 seed=641 | c04d77c56835f0d1 3fe54bcfa695b5bb
+dlaev2 variant=10 seed=641 | c04d77c56835f0d1 3fe54bcfa695b5bb bfbb0d20be6f55d0 3fefd222c8a555ce
+dlae2 variant=10 seed=642 | 403f3e0d1946ffed beb02ba0fd53c03b
+dlaev2 variant=10 seed=642 | 403f3e0d1946ffed beb02ba0fd53c03b bf27059248e29a48 3feffffff7b7fe5e
+dlae2 variant=10 seed=643 | 401d3b928866646e bfbd3c64af32b0ba
+dlaev2 variant=10 seed=643 | 401d3b928866646e bfbd3c64af32b0ba bfbfc12de8b7e568 3fefc0bbc71d6e35
+dlae2 variant=10 seed=644 | bfb2ed680b5978bb 3fa3537be479dd5a
+dlaev2 variant=10 seed=644 | bfb2ed680b5978bb 3fa3537be479dd5a 3fe29a85459982bd 3fea0960b9610f7d
+dlae2 variant=10 seed=645 | c01a9082ab727971 3f00ca3ae1b8b7b7
+dlaev2 variant=10 seed=645 | c01a9082ab727971 3f00ca3ae1b8b7b7 bf61fd31c5093b79 3feffffaf1937b6b
+dlae2 variant=10 seed=646 | 406d259c4f85fe3c c06d1fad863c89d1
+dlaev2 variant=10 seed=646 | 406d259c4f85fe3c c06d1fad863c89d1 3fe69f777c98719c 3fe6a1c541630a45
+dlae2 variant=10 seed=647 | 402dfb5ef46c5013 bf557b843c9148de
+dlaev2 variant=10 seed=647 | 402dfb5ef46c5013 bf557b843c9148de 3f8327132a34c7b6 3fefffa44ac8cfa1
+dlae2 variant=10 seed=648 | bfe2e6275b1600ab 3fd3bd232cfd2bee
+dlaev2 variant=10 seed=648 | bfe2e6275b1600ab 3fd3bd232cfd2bee bfe2be3043398bc6 3fe9efbf6fefe8cc
+dlae2 variant=10 seed=649 | c017d638ddbc3652 3ff8ae1d641e3318
+dlaev2 variant=10 seed=649 | c017d638ddbc3652 3ff8ae1d641e3318 bfdd0565bf032909 3fec855c80b0eda6
+dlae2 variant=10 seed=650 | 40088b05f93be49a bfd717b1f7f989eb
+dlaev2 variant=10 seed=650 | 40088b05f93be49a bfd717b1f7f989eb 3fd4c2f8e99c266f 3fee44f9e4c1c975
+dlae2 variant=10 seed=651 | 40167f26439dbfef c0129e16514712de
+dlaev2 variant=10 seed=651 | 40167f26439dbfef c0129e16514712de bfe58894c9c956f7 3fe7abba8f10c446
+dlae2 variant=10 seed=652 | c00ef098bd946fa0 400e450aa61b1884
+dlaev2 variant=10 seed=652 | c00ef098bd946fa0 400e450aa61b1884 3fe680d26d096a9b 3fe6c03defadd381
+dlae2 variant=10 seed=653 | c00b3e7b95f3345e 3fc928d35f4c4441
+dlaev2 variant=10 seed=653 | c00b3e7b95f3345e 3fc928d35f4c4441 bfcde68d786b7cf0 3fef1d5a711ff153
+dlae2 variant=10 seed=654 | 404e4778a678cff7 c04dabf7965546ec
+dlaev2 variant=10 seed=654 | 404e4778a678cff7 c04dabf7965546ec bfe68332a91e652d 3fe6bde4143d8c06
+dlae2 variant=10 seed=655 | bfde3b89cffd546b 3fade3d191b349a8
+dlaev2 variant=10 seed=655 | bfde3b89cffd546b 3fade3d191b349a8 3fd539b7e54d3a3e 3fee305c06d80726
+dlae2 variant=10 seed=656 | c065927a90e7e55c 3ecdfd674beaebd8
+dlaev2 variant=10 seed=656 | c065927a90e7e55c 3ecdfd674beaebd8 3f22dd7a1a734874 3feffffffa706ce1
+dlae2 variant=10 seed=657 | 4078834721b61dd2 c0787353f29eb317
+dlaev2 variant=10 seed=657 | 4078834721b61dd2 c0787353f29eb317 3fe69cee9e71d70c 3fe6a44d94e0deca
+dlae2 variant=10 seed=658 | c0204b24bc4d08a4 401e66bc5a0f5d1f
+dlaev2 variant=10 seed=658 | c0204b24bc4d08a4 401e66bc5a0f5d1f 3fe63b3a25314732 3fe7044413cae5ec
+dlae2 variant=10 seed=659 | c059d1a7d79e926e 3eaf212dc6b4b380
+dlaev2 variant=10 seed=659 | c059d1a7d79e926e 3eaf212dc6b4b380 bf18d883f5ba3aff 3feffffffd96b024
+dlae2 variant=10 seed=660 | bfcded05c561d410 3fcc53125274d44d
+dlaev2 variant=10 seed=660 | bfcded05c561d410 3fcc53125274d44d 3fe65070e0318f84 3fe6efb3ad0dbc03
+dlae2 variant=11 seed=661 | 402c39e43c8320f1 402a0823d1593c09
+dlaev2 variant=11 seed=661 | 402c39e43c8320f1 402a0823d1593c09 bfed906bcf328d47 3fd87de2a6aea961
+dlae2 variant=11 seed=662 | 405917fac7dba5de 40253e8504b2fb81
+dlaev2 variant=11 seed=662 | 405917fac7dba5de 40253e8504b2fb81 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=663 | c08c54880a5bc386 406370a706d26707
+dlaev2 variant=11 seed=663 | c08c54880a5bc386 406370a706d26707 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=664 | 3fd9b366c95676ad 3fd2a2039f0c26bb
+dlaev2 variant=11 seed=664 | 3fd9b366c95676ad 3fd2a2039f0c26bb bfed906bcf328d46 3fd87de2a6aea963
+dlae2 variant=11 seed=665 | c0722fbc609378da c012e3ddffae6620
+dlaev2 variant=11 seed=665 | c0722fbc609378da c012e3ddffae6620 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=666 | 404962c903d960a2 c03353538bab30cf
+dlaev2 variant=11 seed=666 | 404962c903d960a2 c03353538bab30cf 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=667 | 406d94b5725f93ae c04448cdaa5851f8
+dlaev2 variant=11 seed=667 | 406d94b5725f93ae c04448cdaa5851f8 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=668 | 40813b4d3b37f922 c057a7b5c0c97f51
+dlaev2 variant=11 seed=668 | 40813b4d3b37f922 c057a7b5c0c97f51 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=669 | c08128d03ff83be6 4059dc61dd9f06c2
+dlaev2 variant=11 seed=669 | c08128d03ff83be6 4059dc61dd9f06c2 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=670 | 3fbb5a0e5d5d7cac 3fab52f415dec100
+dlaev2 variant=11 seed=670 | 3fbb5a0e5d5d7cac 3fab52f415dec100 bfed906bcf328d46 3fd87de2a6aea963
+dlae2 variant=11 seed=671 | 406d9e8b792c8c03 406ca5ad7fa29b5f
+dlaev2 variant=11 seed=671 | 406d9e8b792c8c03 406ca5ad7fa29b5f bfed906bcf328d44 3fd87de2a6aea96d
+dlae2 variant=11 seed=672 | c07ee256ac96c91e c07eb7e83d8ca9ec
+dlaev2 variant=11 seed=672 | c07ee256ac96c91e c07eb7e83d8ca9ec bfed906bcf328d55 3fd87de2a6aea915
+dlae2 variant=11 seed=673 | c0746681b6139fe1 c071ecd942090b5d
+dlaev2 variant=11 seed=673 | c0746681b6139fe1 c071ecd942090b5d bfed906bcf328d47 3fd87de2a6aea95d
+dlae2 variant=11 seed=674 | bfd0b28e697a9f28 bfcc0e9cf1363343
+dlaev2 variant=11 seed=674 | bfd0b28e697a9f28 bfcc0e9cf1363343 3fd87de2a6aea961 3fed906bcf328d47
+dlae2 variant=11 seed=675 | c07a4ecb6e3ba46d c07a4cfde14e2472
+dlaev2 variant=11 seed=675 | c07a4ecb6e3ba46d c07a4cfde14e2472 bfed906bcf328ae6 3fd87de2a6aeb4d6
+dlae2 variant=11 seed=676 | c0809f4ca9230e0c 4056c67fae22dc83
+dlaev2 variant=11 seed=676 | c0809f4ca9230e0c 4056c67fae22dc83 3fd87de2a6aea963 3fed906bcf328d46
+dlae2 variant=11 seed=677 | 40349ae21a14ff56 c00c639b83731ef9
+dlaev2 variant=11 seed=677 | 40349ae21a14ff56 c00c639b83731ef9 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=678 | c0522f5d2894622b c041d2b42f52538d
+dlaev2 variant=11 seed=678 | c0522f5d2894622b c041d2b42f52538d 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=679 | 401737b13fe4773e c0043d2322d72f8c
+dlaev2 variant=11 seed=679 | 401737b13fe4773e c0043d2322d72f8c 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=680 | c041329b8db48d4c c040a517212b28ca
+dlaev2 variant=11 seed=680 | c041329b8db48d4c c040a517212b28ca bfed906bcf328d47 3fd87de2a6aea961
+dlae2 variant=11 seed=681 | 405c80ddfaa7a931 c033715b33d4c6a9
+dlaev2 variant=11 seed=681 | 405c80ddfaa7a931 c033715b33d4c6a9 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=682 | 407013136ef66acd 406fdb64b10e9639
+dlaev2 variant=11 seed=682 | 407013136ef66acd 406fdb64b10e9639 bfed906bcf328d41 3fd87de2a6aea97e
+dlae2 variant=11 seed=683 | 40807dbbe280fee2 c0569f286bd4769b
+dlaev2 variant=11 seed=683 | 40807dbbe280fee2 c0569f286bd4769b 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=684 | 40129f94b890d524 3f9606f88eafa0a0
+dlaev2 variant=11 seed=684 | 40129f94b890d524 3f9606f88eafa0a0 3fd87de2a6aea963 3fed906bcf328d46
+dlae2 variant=11 seed=685 | 407ddebdfc78d348 c0653ed45fdcae2c
+dlaev2 variant=11 seed=685 | 407ddebdfc78d348 c0653ed45fdcae2c 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=686 | 3ffb2a797e2c1074 3fd6932f61190bf8
+dlaev2 variant=11 seed=686 | 3ffb2a797e2c1074 3fd6932f61190bf8 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=687 | 4042043d15774885 4041fb14cbafe375
+dlaev2 variant=11 seed=687 | 4042043d15774885 4041fb14cbafe375 bfed906bcf328cd7 3fd87de2a6aeab7e
+dlae2 variant=11 seed=688 | 40328140fe9a1e29 c0095c96a6278e17
+dlaev2 variant=11 seed=688 | 40328140fe9a1e29 c0095c96a6278e17 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=689 | bff723736245b990 bff35d10267452c8
+dlaev2 variant=11 seed=689 | bff723736245b990 bff35d10267452c8 3fd87de2a6aea96a 3fed906bcf328d46
+dlae2 variant=11 seed=690 | bfd1b9a8580d3a76 bfc62b7288bf504f
+dlaev2 variant=11 seed=690 | bfd1b9a8580d3a76 bfc62b7288bf504f 3fd87de2a6aea964 3fed906bcf328d46
+dlae2 variant=11 seed=691 | 400d101455207992 4004e495a8fb5ac6
+dlaev2 variant=11 seed=691 | 400d101455207992 4004e495a8fb5ac6 bfed906bcf328d46 3fd87de2a6aea962
+dlae2 variant=11 seed=692 | c00e961c1c06b94f c00e0d745599b99d
+dlaev2 variant=11 seed=692 | c00e961c1c06b94f c00e0d745599b99d 3fd87de2a6aea976 3fed906bcf328d42
+dlae2 variant=11 seed=693 | 407af99f33c0f31a c05285098edaad8f
+dlaev2 variant=11 seed=693 | 407af99f33c0f31a c05285098edaad8f 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=694 | 405760e6ef55a304 40575c3844c457db
+dlaev2 variant=11 seed=694 | 405760e6ef55a304 40575c3844c457db bfed906bcf328da0 3fd87de2a6aea7ac
+dlae2 variant=11 seed=695 | 4022a6f6e45929ed bffaff22f4208047
+dlaev2 variant=11 seed=695 | 4022a6f6e45929ed bffaff22f4208047 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=696 | 3feb2be4cc2ea8c1 3fe34a57efc2ee08
+dlaev2 variant=11 seed=696 | 3feb2be4cc2ea8c1 3fe34a57efc2ee08 bfed906bcf328d46 3fd87de2a6aea962
+dlae2 variant=11 seed=697 | 3fd1e79cff7fa662 bf7b1b7fa72c4260
+dlaev2 variant=11 seed=697 | 3fd1e79cff7fa662 bf7b1b7fa72c4260 bfed906bcf328d46 3fd87de2a6aea962
+dlae2 variant=11 seed=698 | 408ec868be887b87 c0651e07e0f8a6ea
+dlaev2 variant=11 seed=698 | 408ec868be887b87 c0651e07e0f8a6ea 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=699 | bfa2ec5e38dfe227 bf7a62db84bc051a
+dlaev2 variant=11 seed=699 | bfa2ec5e38dfe227 bf7a62db84bc051a 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=700 | c007a6b6e1477c1a c0076cdae2d12d99
+dlaev2 variant=11 seed=700 | c007a6b6e1477c1a c0076cdae2d12d99 3fd87de2a6aea939 3fed906bcf328d4e
+dlae2 variant=11 seed=701 | 40602a4816d73ca2 c03e665fb18c8590
+dlaev2 variant=11 seed=701 | 40602a4816d73ca2 c03e665fb18c8590 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=702 | 40620fe5e0eb346b c038bd2dd0b1b637
+dlaev2 variant=11 seed=702 | 40620fe5e0eb346b c038bd2dd0b1b637 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=703 | 404d0a38276e6243 404cfd6f1acad161
+dlaev2 variant=11 seed=703 | 404d0a38276e6243 404cfd6f1acad161 bfed906bcf328d88 3fd87de2a6aea81e
+dlae2 variant=11 seed=704 | 40555558dc6a71e1 405549103c104599
+dlaev2 variant=11 seed=704 | 40555558dc6a71e1 405549103c104599 3fd87de2a6aeab13 3fed906bcf328ced
+dlae2 variant=11 seed=705 | 3ff594e57ec00fc0 3fe1cba2cbc4473c
+dlaev2 variant=11 seed=705 | 3ff594e57ec00fc0 3fe1cba2cbc4473c bfed906bcf328d46 3fd87de2a6aea962
+dlae2 variant=11 seed=706 | 3ffd74eb1cd19edc bfd5855948ffc90f
+dlaev2 variant=11 seed=706 | 3ffd74eb1cd19edc bfd5855948ffc90f 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=707 | 40827486a99efe94 4074df8130a79bb8
+dlaev2 variant=11 seed=707 | 40827486a99efe94 4074df8130a79bb8 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=708 | 40750c3525228a1c 406f34039fb90868
+dlaev2 variant=11 seed=708 | 40750c3525228a1c 406f34039fb90868 bfed906bcf328d46 3fd87de2a6aea962
+dlae2 variant=11 seed=709 | c019da2fec155440 3ff22122a5c258f6
+dlaev2 variant=11 seed=709 | c019da2fec155440 3ff22122a5c258f6 3fd87de2a6aea963 3fed906bcf328d46
+dlae2 variant=11 seed=710 | c07801d2b3fff695 c06b840da536c26a
+dlaev2 variant=11 seed=710 | c07801d2b3fff695 c06b840da536c26a 3fd87de2a6aea964 3fed906bcf328d46
+dlae2 variant=11 seed=711 | 40100e7100c12d5c 400f16d646a792c8
+dlaev2 variant=11 seed=711 | 40100e7100c12d5c 400f16d646a792c8 3fd87de2a6aea957 3fed906bcf328d49
+dlae2 variant=11 seed=712 | 40265ec6a0b803ea c001a59acc020a56
+dlaev2 variant=11 seed=712 | 40265ec6a0b803ea c001a59acc020a56 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=713 | 4073651339d153ee 403873ac2371e836
+dlaev2 variant=11 seed=713 | 4073651339d153ee 403873ac2371e836 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=714 | c02a4d1bc2237386 40021b3a69a3d415
+dlaev2 variant=11 seed=714 | c02a4d1bc2237386 40021b3a69a3d415 3fd87de2a6aea963 3fed906bcf328d46
+dlae2 variant=11 seed=715 | c0598f55b3916ac6 40317f5da393c196
+dlaev2 variant=11 seed=715 | c0598f55b3916ac6 40317f5da393c196 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=716 | c0067b10ce4880f8 c0064bed0aa0c7ac
+dlaev2 variant=11 seed=716 | c0067b10ce4880f8 c0064bed0aa0c7ac 3fd87de2a6aea9a6 3fed906bcf328d38
+dlae2 variant=11 seed=717 | 406cf58a0021f2a2 406cf2c317277850
+dlaev2 variant=11 seed=717 | 406cf58a0021f2a2 406cf2c317277850 bfed906bcf328d41 3fd87de2a6aea97e
+dlae2 variant=11 seed=718 | 40454c43036d0a16 40454985c75df99a
+dlaev2 variant=11 seed=718 | 40454c43036d0a16 40454985c75df99a 3fd87de2a6aea41f 3fed906bcf328e5e
+dlae2 variant=11 seed=719 | 407734edcb014295 c053fe88e7ebd88c
+dlaev2 variant=11 seed=719 | 407734edcb014295 c053fe88e7ebd88c 3fd87de2a6aea962 3fed906bcf328d46
+dlae2 variant=11 seed=720 | 404643c7695e3c03 403d29d23043f58b
+dlaev2 variant=11 seed=720 | 404643c7695e3c03 403d29d23043f58b 3fd87de2a6aea964 3fed906bcf328d46

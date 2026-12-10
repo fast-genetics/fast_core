@@ -28,5 +28,5 @@ for p in chisq_q chisq_qinv chisq_qinv_hi fdist_q gaussian_p ugaussian_qinv \
          sf_gamma_inc_q sf_gamma_inc_p sf_exprel_n_cf sf_exp_err; do part gen_cdf.c $p; done
 for p in brent newton test_interval test_delta; do part gen_roots.c $p; done
 for p in eigen_symm libm_hypot; do part gen_eigen.c $p; done
-for p in lu chol; do part gen_linalg.c $p; done
-for p in blas_ddot blas_daxpy blas_dgemv blas_dgemm blas_dger; do part gen_blas.c $p; done
+for p in lu lu_l3 chol chol_l3; do part gen_linalg.c $p; done
+for p in blas_ddot blas_daxpy blas_dgemv blas_dgemm blas_dger blas_dsyr blas_dsyr2 blas_dsyrk; do part gen_blas.c $p; done

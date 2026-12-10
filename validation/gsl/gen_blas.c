@@ -5,7 +5,8 @@
 // binary runs them (GSL 2.6 hands its row-major matrices to the CBLAS interface of OpenBLAS
 // 0.3.9). validation/pinned_gemma/inject.sh runs this file inside the binary.
 //
-// Parts: blas_ddot, blas_daxpy, blas_dgemv, blas_dgemm, blas_dger. crates/gsl/tests/blas.rs
+// Parts: blas_ddot, blas_daxpy, blas_dgemv, blas_dgemm, blas_dger, blas_dsyr, blas_dsyr2,
+// blas_dsyrk. crates/gsl/tests/blas.rs
 // repeats the inputs.
 #include "key.h"
 typedef struct { size_t size; double *data; } gsl_block;
@@ -16,8 +17,11 @@ extern int gsl_blas_ddot(const gsl_vector *, const gsl_vector *, double *);
 extern int gsl_blas_daxpy(double, const gsl_vector *, gsl_vector *);
 extern int gsl_blas_dgemv(int, double, const gsl_matrix *, const gsl_vector *, double, gsl_vector *);
 extern int gsl_blas_dgemm(int, int, double, const gsl_matrix *, const gsl_matrix *, double, gsl_matrix *);
+extern int gsl_blas_dsyr(int, double, const gsl_vector *, gsl_matrix *);
+extern int gsl_blas_dsyr2(int, double, const gsl_vector *, const gsl_vector *, gsl_matrix *);
+extern int gsl_blas_dsyrk(int, int, double, const gsl_matrix *, double, gsl_matrix *);
 extern int gsl_blas_dger(double, const gsl_vector *, const gsl_vector *, gsl_matrix *);
-enum { NoTrans = 111, Trans = 112 };
+enum { NoTrans = 111, Trans = 112, Upper = 121, Lower = 122 };
 
 // the words a vector of n elements with the step inc spans
 static long sp(int n, int inc) { return n > 0 ? (long)(n - 1) * inc + 1 : 1; }
@@ -107,6 +111,37 @@ static void ger(void) {
     }
 }
 
+// dsyr (two = 0) and dsyr2 (two = 1) on the n x n matrix
+static void syr(int two) {
+    static const int S[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 15, 16, 17, 24, 31, 32, 33, 64, 65, 100, 257};
+    for (int a = 0; a < 21; a++) for (int u = 0; u < 2; u++) for (int st = 0; st < 4; st++) for (int v = 0; v < 4; v++) {
+        int n = S[a], tda = n + (st == 3 ? 2 : 0), ix = IX[st], iy = IY[st];
+        u64 s = fresh();
+        double *A = dv((long)n * tda), *x = dv(sp(n, ix)), *y = dv(sp(n, iy)), al = fac(v);
+        if (v == 1 && n > 2) { x[0] = 0.0; x[(long)(n - 1) * ix] = -0.0; }
+        gsl_matrix mA = {n, n, tda, A, 0, 0}; gsl_vector vx = {n, ix, x, 0, 0}, vy = {n, iy, y, 0, 0};
+        if (two) gsl_blas_dsyr2(u ? Upper : Lower, al, &vx, &vy, &mA); else gsl_blas_dsyr(u ? Upper : Lower, al, &vx, &mA);
+        fprintf(OUT, "%s uplo=%c n=%d tda=%d incx=%d incy=%d variant=%d seed=%llu |", two ? "dsyr2" : "dsyr", u ? 'U' : 'L', n, tda, ix, iy, v, s); wv(A, (long)n * tda); emit();
+        free(A); free(x); free(y);
+    }
+}
+
+static void syrk(void) {
+    static const int NS[] = {1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 64, 65, 100, 257, 520};
+    static const int KS[] = {1, 2, 3, 4, 5, 8, 9, 17, 33, 100, 300};
+    for (int a = 0; a < 19; a++) for (int b = 0; b < 11; b++) for (int u = 0; u < 2; u++) for (int t = 0; t < 2; t++) {
+        int n = NS[a], k = KS[b], v = (a + b + u + t) % 4, pad = v == 3 ? 2 : 0;
+        if (n > 100 && k > 33 && (u ^ t)) continue;
+        int ar = t ? k : n, ac = t ? n : k;
+        u64 s = fresh();
+        double *A = dv((long)ar * (ac + pad)), *C = dv((long)n * (n + pad)), al = fac(v), be = fac((v + n) % 4);
+        gsl_matrix mA = {ar, ac, ac + pad, A, 0, 0}, mC = {n, n, n + pad, C, 0, 0};
+        gsl_blas_dsyrk(u ? Upper : Lower, t ? Trans : NoTrans, al, &mA, be, &mC);
+        fprintf(OUT, "dsyrk uplo=%c trans=%c n=%d k=%d pad=%d variant=%d seed=%llu |", u ? 'U' : 'L', t ? 'T' : 'N', n, k, pad, v, s); wv(C, (long)n * (n + pad)); emit();
+        free(A); free(C);
+    }
+}
+
 void entry(void) __attribute__((section(".text.entry")));
 void entry(void) {
     key_open();
@@ -117,5 +152,8 @@ void entry(void) {
     else if (streq(PART, "blas_dgemv")) gemv();
     else if (streq(PART, "blas_dgemm")) gemm();
     else if (streq(PART, "blas_dger")) ger();
+    else if (streq(PART, "blas_dsyr")) syr(0);
+    else if (streq(PART, "blas_dsyr2")) syr(1);
+    else if (streq(PART, "blas_dsyrk")) syrk();
     inj_close();
 }

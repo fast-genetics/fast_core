@@ -74,3 +74,35 @@ fn dger() {
         dw(&a)
     });
 }
+
+fn syr(part: &str, two: bool) {
+    replay(part, 600, |c| {
+        let (n, tda, ix, iy, v) = (c.u("n"), c.u("tda"), c.u("incx"), c.u("incy"), c.u("variant"));
+        let u = c.s("uplo").as_bytes()[0];
+        let mut g = c.gen();
+        let (mut a, mut x, y) = (g.dv(n * tda), g.dv(sp(n, ix)), g.dv(sp(n, iy)));
+        let al = fac(&mut g, v);
+        if v == 1 && n > 2 { x[0] = 0.0; x[(n - 1) * ix] = -0.0; }
+        if two { blas::dsyr2(u, n, al, &x, ix, &y, iy, &mut a, tda); } else { blas::dsyr(u, n, al, &x, ix, &mut a, tda); }
+        dw(&a)
+    });
+}
+#[test]
+fn dsyr() { syr("blas_dsyr", false); }
+#[test]
+fn dsyr2() { syr("blas_dsyr2", true); }
+
+#[test]
+fn dsyrk() {
+    replay("blas_dsyrk", 700, |c| {
+        let (n, k, pad, v) = (c.u("n"), c.u("k"), c.u("pad"), c.u("variant"));
+        let (u, t) = (c.s("uplo").as_bytes()[0], c.s("trans").as_bytes()[0]);
+        let (ar, ac) = if t == b'T' { (k, n) } else { (n, k) };
+        let mut g = c.gen();
+        let (a, mut cc) = (g.dv(ar * (ac + pad)), g.dv(n * (n + pad)));
+        let al = fac(&mut g, v);
+        let be = fac(&mut g, (v + n) % 4);
+        blas::dsyrk(u, t, n, k, al, &a, ac + pad, be, &mut cc, n + pad);
+        dw(&cc)
+    });
+}

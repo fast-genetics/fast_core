@@ -1,0 +1,256 @@
+# OpenBLAS core Haswell, one thread
+daxpyx n=1 incx=3 incy=1 seed=1 | 404063847f1fb242
+daxpyx n=1 incx=1 incy=2 seed=2 | 3fd79ecba7850050 3fdf5a74c9f4d30b
+daxpyx n=1 incx=3 incy=5 seed=3 | 40a676317cfeeaa1 c0744fd6d2e9ae17 40209ec9e149cdb9 401cfe440f75293f 401f0645f7b712ef
+daxpyx n=1 incx=4 incy=4 seed=4 | 40a84941f4a12ee3 bfea084379b0d652 3fcf85d724744bcb 4027345348178ddc
+daxpyx n=1 incx=7 incy=2 seed=5 | 401046c119253d18 c016553f82787d7c
+daxpyx n=2 incx=3 incy=1 seed=6 | c04b0ff5f5c53b24 403d96822ce953c5
+daxpyx n=2 incx=1 incy=2 seed=7 | c07329f72d868190 3ff445c6309309b8 c0109fa5b4497e92 bff0b256e8744c50
+daxpyx n=2 incx=3 incy=5 seed=8 | 40b3ff6a13b9651c bfdfc6143522e8f2 bfc88530cb741f39 405fbef86e6a9fe5 4011016e80c9add4 c081aa971b5db755 bf83756de8902be2 406eea9930dc33e0 3f7b2a5d78ca7fdd c022e27f945128c7
+daxpyx n=2 incx=4 incy=4 seed=9 | bfd80dcf74d54de9 bf850391919a4a69 3fe917bfb6235b66 c01db810431036f2 402e1e3d57463920 bffac63a1e25d4f1 bf9a06c20902f0e9 402293675e546726
+daxpyx n=2 incx=7 incy=2 seed=10 | c01af5226a8f96d7 4042d6fda4307a1e c03cdb912ef62239 40111e70f31ca4c1
+daxpyx n=3 incx=3 incy=1 seed=11 | c05dff4ab3eafd7d c06ac37e9ae32beb 407fe826e23b645b
+daxpyx n=3 incx=1 incy=2 seed=12 | 40501ace83b104a9 c006499ec7bb4df0 408421ed5e9e5560 bfc7275e960f45e7 408f45aba1a22fb0 4028af3cfb6f0fb0
+daxpyx n=3 incx=3 incy=5 seed=13 | h:04fb56fe8eff586c
+daxpyx n=3 incx=4 incy=4 seed=14 | c0adefecd85536bf bfacfbba9ae01a4f c01b21672e3a42b5 bf814c95f248691d c024045d5d3e4339 c03b64e1bd7a8dd9 3fc8dc19067d2a36 bfe5f988904e5db1 3fb088487920695a 3fe43b338e3e7d0b 400f3db9f0ff1afd 3fd0ab92361a0372
+daxpyx n=3 incx=7 incy=2 seed=15 | c00ac20428020c0c bf9fb56a2e59b7e4 402062c976527ea9 c015f8e88410a73e 4067f56254d0de6f 3ff082646f71079c
+daxpyx n=4 incx=3 incy=1 seed=16 | bffa0d526d088957 c069a4cf200436f0 3fbcee63205eb0d9 4012c783ae315641
+daxpyx n=4 incx=1 incy=2 seed=17 | 40270d793cb14523 403c270e5db2e1f4 3ffa795842bef793 3fba1a59181fbcda c015df9970424f02 c05aab3e5dfa3b3a c05e52ec5534d5f9 4003813dff5c11a5
+daxpyx n=4 incx=3 incy=5 seed=18 | h:3ab33c793bf23420
+daxpyx n=4 incx=4 incy=4 seed=19 | h:3de0d181b80c34c6
+daxpyx n=4 incx=7 incy=2 seed=20 | bf90516ca4571b51 bfb834d428f5af01 3ffc0251f42899a0 3f872b8f1d60846d c08017d094354931 c078a9815d2a19ab c0769b0493f4bab6 3fe4d2e926bfdb15
+daxpyx n=5 incx=3 incy=1 seed=21 | bff04b752c4f6087 bfb09fceb9d02562 c0750bdf6b462953 4043fda382d6270b c00c0b74a839dd17
+daxpyx n=5 incx=1 incy=2 seed=22 | 401414dd27e913e2 406f7bb23bffcaf5 bf87836d505c510b 407e756d7cd38437 3fa11e7d22ac2651 3f9aa04013de9887 c056a314db7021fe 3f80f82b8a251b67 3fe56d66d0b6c6d3 bf9d021d107cc66b
+daxpyx n=5 incx=3 incy=5 seed=23 | h:8edaffbf526cfa26
+daxpyx n=5 incx=4 incy=4 seed=24 | h:3c3d7fecd3e5faed
+daxpyx n=5 incx=7 incy=2 seed=25 | bfdcbfade0a1515e 3fb9189d15247d70 c0444219ddf230be 40641b6f75eb3527 bff8182479b66812 402e16b4e59b0e87 c0490fa5c0b81e20 3fdd52ad3a42877c c05d02e69b5ac4dc bfab63d1227f3023
+daxpyx n=6 incx=3 incy=1 seed=26 | bff58b3ae6ea6c36 c0c3610bef00d92e 40802efc1d0ee83d 40256251188ac459 40b7c70c3e3aea1a c021968dd06bfcac
+daxpyx n=6 incx=1 incy=2 seed=27 | 406ee1d6d956e587 c072f94381bd86fe 4062acc774a39738 c0100bd291088680 4040f2d38f2f55f6 402c0e0dc581fd9e 4043fca6f3d2c11d bf7cf02482e7fdcf c006836b68b91a21 bfedd6e954565c05 bfdd6dcd1aa247c9 c025c45e67d9ced6
+daxpyx n=6 incx=3 incy=5 seed=28 | h:2f21b131a4a68536
+daxpyx n=6 incx=4 incy=4 seed=29 | h:c9b5dba2b1eee13c
+daxpyx n=6 incx=7 incy=2 seed=30 | 4029fb58a0ce399c 400765e3f9c1d183 3fd88695a9e49016 bff060b1a71a40c0 c05dc05dab43e78a c0330a723215a180 c07a2961089ff59f 3fc7330c0dcb75a4 bfd6f5b5ab6f569c 40288855eecd0cc5 406c478b9e4e1f5f 4075fced03088259
+daxpyx n=7 incx=3 incy=1 seed=31 | 40793e7f202e91a3 c00aeba20259712e 40426338e419b23e c07d800cc9ab170b bfdc6d14b49d9498 4007d18fae79d30f c069d58f3901bd10
+daxpyx n=7 incx=1 incy=2 seed=32 | h:fb3000fcc5f955ff
+daxpyx n=7 incx=3 incy=5 seed=33 | h:64f19497bf65b7f2
+daxpyx n=7 incx=4 incy=4 seed=34 | h:8f2f940dcc900144
+daxpyx n=7 incx=7 incy=2 seed=35 | h:5d4accc1fc0f7c7c
+daxpyx n=8 incx=3 incy=1 seed=36 | c04e9033e859c400 409ba88be7802c6a c0228681432f0534 4028be6bd8cbec75 408b38251d849ce6 c0228f86bcd918df bfd40301184f01aa c07d6870c59d733f
+daxpyx n=8 incx=1 incy=2 seed=37 | h:f7d99590aab1157c
+daxpyx n=8 incx=3 incy=5 seed=38 | h:d4d744271eb0ae8e
+daxpyx n=8 incx=4 incy=4 seed=39 | h:fdfee0790523f881
+daxpyx n=8 incx=7 incy=2 seed=40 | h:279c13a24c720887
+daxpyx n=9 incx=3 incy=1 seed=41 | c0a4a7b0b04b9e12 3ff347bda69ed089 40116d5d36076fe6 c055cce524a41ce8 bfab204c3706259e c0a337745962f695 c0323ba28bc1a53c 4014f3cb1e802aba c072d06b8f36113a
+daxpyx n=9 incx=1 incy=2 seed=42 | h:c56f44b5254cd833
+daxpyx n=9 incx=3 incy=5 seed=43 | h:77d59494ed4d1ed4
+daxpyx n=9 incx=4 incy=4 seed=44 | h:c1a572241c2870da
+daxpyx n=9 incx=7 incy=2 seed=45 | h:06e40a53f2e420cf
+daxpyx n=10 incx=3 incy=1 seed=46 | 4059f24d3f5b1b03 bfb0b0a23551d544 405030d2fb4ed0ff 4049766c5579f4b4 c042038a52640c26 40593a5f234c14b9 c031de939e739b95 c02e3139e2759765 bfe11a3c70c4fc1b 405b36fc8f7dd97f
+daxpyx n=10 incx=1 incy=2 seed=47 | h:86fd1c0f22fb3f0e
+daxpyx n=10 incx=3 incy=5 seed=48 | h:883a12c8dc8e843a
+daxpyx n=10 incx=4 incy=4 seed=49 | h:77a4ce53bae6c948
+daxpyx n=10 incx=7 incy=2 seed=50 | h:d72d33616f93473c
+daxpyx n=11 incx=3 incy=1 seed=51 | 40a620b10292482a bfed62e2ae5e14d5 c03d4ad97f3e8b3c 40b6b145037d9190 3ffb3bdef7b1b900 c09c5b12930c0e4f 40c18b240f7f231f c0cd1a4ef8320998 c0523469d845d761 40b2918a8e68ed5c 40647e05f7b937ce
+daxpyx n=11 incx=1 incy=2 seed=52 | h:eded575d8d9baffe
+daxpyx n=11 incx=3 incy=5 seed=53 | h:6c8bee157c4363d3
+daxpyx n=11 incx=4 incy=4 seed=54 | h:b6804e661ad94ee8
+daxpyx n=11 incx=7 incy=2 seed=55 | h:afc8442490721068
+daxpyx n=12 incx=3 incy=1 seed=56 | 3f9718e60d872527 bfc1dc98db2aa692 bfdedde3ff6b108f 3fad4ee5ed449321 4076a02cf9ae10ab 400cfb705716e2a5 3feb1580a7189d4e bfd544c2f5f4a337 3fbd7f120655728a c010ed5da985be20 40329dbeeb0e2a4b 3fb60777171808ee
+daxpyx n=12 incx=1 incy=2 seed=57 | h:bdea2f1876a42a15
+daxpyx n=12 incx=3 incy=5 seed=58 | h:24ec3cd783c7234e
+daxpyx n=12 incx=4 incy=4 seed=59 | h:9005b7d020e92374
+daxpyx n=12 incx=7 incy=2 seed=60 | h:a93d9a47774bcce4
+daxpyx n=13 incx=3 incy=1 seed=61 | h:9bb134461e89c67a
+daxpyx n=13 incx=1 incy=2 seed=62 | h:49ee8fd56db73d96
+daxpyx n=13 incx=3 incy=5 seed=63 | h:319f9f61de38a6b9
+daxpyx n=13 incx=4 incy=4 seed=64 | h:033daea002242f1e
+daxpyx n=13 incx=7 incy=2 seed=65 | h:4350a25cbcc50cae
+daxpyx n=14 incx=3 incy=1 seed=66 | h:8c0bfc8539d9c082
+daxpyx n=14 incx=1 incy=2 seed=67 | h:818bb240cacaff37
+daxpyx n=14 incx=3 incy=5 seed=68 | h:f1e5ddc18ae5a281
+daxpyx n=14 incx=4 incy=4 seed=69 | h:2646c591301cdd53
+daxpyx n=14 incx=7 incy=2 seed=70 | h:01a5e5b645bfce7b
+daxpyx n=15 incx=3 incy=1 seed=71 | h:a40a612d7b5d1d44
+daxpyx n=15 incx=1 incy=2 seed=72 | h:6bc5bdc774206948
+daxpyx n=15 incx=3 incy=5 seed=73 | h:9086d5901ae19b2a
+daxpyx n=15 incx=4 incy=4 seed=74 | h:c4ce6fd24e445437
+daxpyx n=15 incx=7 incy=2 seed=75 | h:5239d0295f9d6ec8
+daxpyx n=16 incx=3 incy=1 seed=76 | h:b8f3d2b29d4256d5
+daxpyx n=16 incx=1 incy=2 seed=77 | h:0ce63ea3201ccb3a
+daxpyx n=16 incx=3 incy=5 seed=78 | h:214a942fc4754bcc
+daxpyx n=16 incx=4 incy=4 seed=79 | h:f26e1b275a10a08c
+daxpyx n=16 incx=7 incy=2 seed=80 | h:8c955a4764d74d0d
+daxpyx n=17 incx=3 incy=1 seed=81 | h:2f91b786160a5a7a
+daxpyx n=17 incx=1 incy=2 seed=82 | h:f6e2df6df2af3013
+daxpyx n=17 incx=3 incy=5 seed=83 | h:95439467804c97b4
+daxpyx n=17 incx=4 incy=4 seed=84 | h:65aaab5ad9dcd45f
+daxpyx n=17 incx=7 incy=2 seed=85 | h:ddb6240538adf6c9
+daxpyx n=18 incx=3 incy=1 seed=86 | h:646284e5bfe8f85b
+daxpyx n=18 incx=1 incy=2 seed=87 | h:5c33ee82514ae52c
+daxpyx n=18 incx=3 incy=5 seed=88 | h:1875293f6558fab8
+daxpyx n=18 incx=4 incy=4 seed=89 | h:13c08a593dc5831e
+daxpyx n=18 incx=7 incy=2 seed=90 | h:69cd1d4b3d8113d1
+daxpyx n=19 incx=3 incy=1 seed=91 | h:a1a9495ccf724c62
+daxpyx n=19 incx=1 incy=2 seed=92 | h:f13451f881eababa
+daxpyx n=19 incx=3 incy=5 seed=93 | h:75b5ccf086582c6f
+daxpyx n=19 incx=4 incy=4 seed=94 | h:865783906efa9278
+daxpyx n=19 incx=7 incy=2 seed=95 | h:c46794de281c05da
+daxpyx n=20 incx=3 incy=1 seed=96 | h:5580a244e331c414
+daxpyx n=20 incx=1 incy=2 seed=97 | h:1000741169fde131
+daxpyx n=20 incx=3 incy=5 seed=98 | h:7cadcbe9ba552fc8
+daxpyx n=20 incx=4 incy=4 seed=99 | h:b922a6f8a9146847
+daxpyx n=20 incx=7 incy=2 seed=100 | h:ee5fe4ab67fcba85
+daxpyx n=23 incx=3 incy=1 seed=101 | h:275bfe386a24f29d
+daxpyx n=23 incx=1 incy=2 seed=102 | h:0312ef0ca6ad3aef
+daxpyx n=23 incx=3 incy=5 seed=103 | h:9a4a395b7823925f
+daxpyx n=23 incx=4 incy=4 seed=104 | h:c1a059e4c0506961
+daxpyx n=23 incx=7 incy=2 seed=105 | h:45d39c9777bd8d44
+daxpyx n=24 incx=3 incy=1 seed=106 | h:cd5e1c150ef76692
+daxpyx n=24 incx=1 incy=2 seed=107 | h:7bb43612be72d382
+daxpyx n=24 incx=3 incy=5 seed=108 | h:e0f1578206e98091
+daxpyx n=24 incx=4 incy=4 seed=109 | h:043fe4ac29a053b3
+daxpyx n=24 incx=7 incy=2 seed=110 | h:33f925d44b731e7d
+daxpyx n=25 incx=3 incy=1 seed=111 | h:e34ae92a39c636b7
+daxpyx n=25 incx=1 incy=2 seed=112 | h:0e571f797211984e
+daxpyx n=25 incx=3 incy=5 seed=113 | h:5dd9e9f8c019dfdb
+daxpyx n=25 incx=4 incy=4 seed=114 | h:dab14695321aa5be
+daxpyx n=25 incx=7 incy=2 seed=115 | h:7c1202dae79e4030
+daxpyx n=31 incx=3 incy=1 seed=116 | h:b27a6d89a615b2b1
+daxpyx n=31 incx=1 incy=2 seed=117 | h:0ae63c2957e00473
+daxpyx n=31 incx=3 incy=5 seed=118 | h:a7e1a13dfa3e39a5
+daxpyx n=31 incx=4 incy=4 seed=119 | h:6db97cc9d55bb9b9
+daxpyx n=31 incx=7 incy=2 seed=120 | h:e38695ed2220f2c4
+daxpyx n=32 incx=3 incy=1 seed=121 | h:b24f794446fed601
+daxpyx n=32 incx=1 incy=2 seed=122 | h:93d706952b2ea4cc
+daxpyx n=32 incx=3 incy=5 seed=123 | h:21967854387a12c9
+daxpyx n=32 incx=4 incy=4 seed=124 | h:57462a7bb18c42f6
+daxpyx n=32 incx=7 incy=2 seed=125 | h:365d4e6856464325
+daxpyx n=33 incx=3 incy=1 seed=126 | h:373a7ff766249fd5
+daxpyx n=33 incx=1 incy=2 seed=127 | h:684feb02c9aa237f
+daxpyx n=33 incx=3 incy=5 seed=128 | h:88c6b8115a112904
+daxpyx n=33 incx=4 incy=4 seed=129 | h:81a87c4d88647482
+daxpyx n=33 incx=7 incy=2 seed=130 | h:0c29cb0e5faf9915
+daxpyx n=34 incx=3 incy=1 seed=131 | h:680cf6148e65e452
+daxpyx n=34 incx=1 incy=2 seed=132 | h:d0353cc81659ba57
+daxpyx n=34 incx=3 incy=5 seed=133 | h:d63247a9e3b25410
+daxpyx n=34 incx=4 incy=4 seed=134 | h:2554d469e881a604
+daxpyx n=34 incx=7 incy=2 seed=135 | h:175a3a9d557be151
+daxpyx n=35 incx=3 incy=1 seed=136 | h:f0e47fedb6f03baa
+daxpyx n=35 incx=1 incy=2 seed=137 | h:240462b4116d5551
+daxpyx n=35 incx=3 incy=5 seed=138 | h:5e7136cd852a06d5
+daxpyx n=35 incx=4 incy=4 seed=139 | h:d8a38069faf0ca32
+daxpyx n=35 incx=7 incy=2 seed=140 | h:9afd97a1d5030805
+daxpyx n=47 incx=3 incy=1 seed=141 | h:cbb8f1981cf5d85a
+daxpyx n=47 incx=1 incy=2 seed=142 | h:60e986e759eb97cc
+daxpyx n=47 incx=3 incy=5 seed=143 | h:a4360095a9b5368f
+daxpyx n=47 incx=4 incy=4 seed=144 | h:3434e4237b804e4d
+daxpyx n=47 incx=7 incy=2 seed=145 | h:4c6ea66bcb899a74
+daxpyx n=48 incx=3 incy=1 seed=146 | h:acdc5fb2bafaa67b
+daxpyx n=48 incx=1 incy=2 seed=147 | h:ecf013a70e26a621
+daxpyx n=48 incx=3 incy=5 seed=148 | h:5361d6f80cca82c8
+daxpyx n=48 incx=4 incy=4 seed=149 | h:853b0d49065f08ee
+daxpyx n=48 incx=7 incy=2 seed=150 | h:d153cf38efa23800
+daxpyx n=49 incx=3 incy=1 seed=151 | h:6abfd82a9ba2bd84
+daxpyx n=49 incx=1 incy=2 seed=152 | h:90e4b3cb6d650f17
+daxpyx n=49 incx=3 incy=5 seed=153 | h:7417f7a4b0b7bf73
+daxpyx n=49 incx=4 incy=4 seed=154 | h:e95364963b1edd04
+daxpyx n=49 incx=7 incy=2 seed=155 | h:5a8c174ba19f60f9
+daxpyx n=63 incx=3 incy=1 seed=156 | h:adbb8d64998eac57
+daxpyx n=63 incx=1 incy=2 seed=157 | h:9e0ee73d561c0e53
+daxpyx n=63 incx=3 incy=5 seed=158 | h:5fc3ca71a8b1a817
+daxpyx n=63 incx=4 incy=4 seed=159 | h:6c3009b6ed12629f
+daxpyx n=63 incx=7 incy=2 seed=160 | h:33e2a3c036efb14c
+daxpyx n=64 incx=3 incy=1 seed=161 | h:0516349aa95d88e1
+daxpyx n=64 incx=1 incy=2 seed=162 | h:ca2c7cbb10c14c64
+daxpyx n=64 incx=3 incy=5 seed=163 | h:a0cc1847a8fd5cea
+daxpyx n=64 incx=4 incy=4 seed=164 | h:32102d3f5b0bc21e
+daxpyx n=64 incx=7 incy=2 seed=165 | h:53961e7d0b609095
+daxpyx n=65 incx=3 incy=1 seed=166 | h:1cac01f9ab2f1c99
+daxpyx n=65 incx=1 incy=2 seed=167 | h:c43962716ad2b214
+daxpyx n=65 incx=3 incy=5 seed=168 | h:c6cdb80424109e0c
+daxpyx n=65 incx=4 incy=4 seed=169 | h:f550513f196f8110
+daxpyx n=65 incx=7 incy=2 seed=170 | h:b6f31cdda2d8603b
+daxpyx n=66 incx=3 incy=1 seed=171 | h:4a936af3f9e50778
+daxpyx n=66 incx=1 incy=2 seed=172 | h:c94603adff7ed5a0
+daxpyx n=66 incx=3 incy=5 seed=173 | h:ad56dc8b714b48e0
+daxpyx n=66 incx=4 incy=4 seed=174 | h:2a6458aa46f7fc25
+daxpyx n=66 incx=7 incy=2 seed=175 | h:ca77596d8cacd657
+daxpyx n=67 incx=3 incy=1 seed=176 | h:975f7e749866ccd3
+daxpyx n=67 incx=1 incy=2 seed=177 | h:c834e09e191525c8
+daxpyx n=67 incx=3 incy=5 seed=178 | h:1309f098e45986c8
+daxpyx n=67 incx=4 incy=4 seed=179 | h:188ba915ab139878
+daxpyx n=67 incx=7 incy=2 seed=180 | h:21b6b24cdafd8ec0
+daxpyx n=95 incx=3 incy=1 seed=181 | h:1df80e3e714dc6bb
+daxpyx n=95 incx=1 incy=2 seed=182 | h:798c4934debfc6bf
+daxpyx n=95 incx=3 incy=5 seed=183 | h:7a840b7c9173db4c
+daxpyx n=95 incx=4 incy=4 seed=184 | h:68033dae76959b1b
+daxpyx n=95 incx=7 incy=2 seed=185 | h:700c5aa6a442f603
+daxpyx n=96 incx=3 incy=1 seed=186 | h:703b353713cead23
+daxpyx n=96 incx=1 incy=2 seed=187 | h:9d934e9c4ce9b555
+daxpyx n=96 incx=3 incy=5 seed=188 | h:6ab9f3db94a7c3d0
+daxpyx n=96 incx=4 incy=4 seed=189 | h:a2894f222ea174de
+daxpyx n=96 incx=7 incy=2 seed=190 | h:693e3c5d5137d2ec
+daxpyx n=97 incx=3 incy=1 seed=191 | h:274c4a5700eda005
+daxpyx n=97 incx=1 incy=2 seed=192 | h:10e2e3cd4c8d650b
+daxpyx n=97 incx=3 incy=5 seed=193 | h:34da121aeb50e75e
+daxpyx n=97 incx=4 incy=4 seed=194 | h:a0a8ee16e8771166
+daxpyx n=97 incx=7 incy=2 seed=195 | h:4ae060b4483f636b
+daxpyx n=100 incx=3 incy=1 seed=196 | h:3b5ec9bce912b8e2
+daxpyx n=100 incx=1 incy=2 seed=197 | h:7db9a8ec0a0e4579
+daxpyx n=100 incx=3 incy=5 seed=198 | h:7f127c214948431c
+daxpyx n=100 incx=4 incy=4 seed=199 | h:393f2154eab0fd04
+daxpyx n=100 incx=7 incy=2 seed=200 | h:5481b6f4d3c80994
+daxpyx n=127 incx=3 incy=1 seed=201 | h:62cf7d273eb83b6a
+daxpyx n=127 incx=1 incy=2 seed=202 | h:280b6994b1fd9552
+daxpyx n=127 incx=3 incy=5 seed=203 | h:783c9e1a3937a0dc
+daxpyx n=127 incx=4 incy=4 seed=204 | h:e899ef191f6ac877
+daxpyx n=127 incx=7 incy=2 seed=205 | h:afc2b62fef16d2fa
+daxpyx n=128 incx=3 incy=1 seed=206 | h:28fdd68011b62939
+daxpyx n=128 incx=1 incy=2 seed=207 | h:44e19a8a5b631455
+daxpyx n=128 incx=3 incy=5 seed=208 | h:33021a30e286f4ac
+daxpyx n=128 incx=4 incy=4 seed=209 | h:b59ecb9b1d6793ed
+daxpyx n=128 incx=7 incy=2 seed=210 | h:7f7d95e93fa54083
+daxpyx n=129 incx=3 incy=1 seed=211 | h:2a1dce18e178192e
+daxpyx n=129 incx=1 incy=2 seed=212 | h:e7db18bbeab0c4fd
+daxpyx n=129 incx=3 incy=5 seed=213 | h:290fab4e276121e7
+daxpyx n=129 incx=4 incy=4 seed=214 | h:ee569938d0a8b183
+daxpyx n=129 incx=7 incy=2 seed=215 | h:d9c050ceeb542895
+daxpyx n=255 incx=3 incy=1 seed=216 | h:1f629d56fecca3bf
+daxpyx n=255 incx=1 incy=2 seed=217 | h:4b315a6b4798986c
+daxpyx n=255 incx=3 incy=5 seed=218 | h:84dbff878faf67d0
+daxpyx n=255 incx=4 incy=4 seed=219 | h:87db74a9be3f71da
+daxpyx n=255 incx=7 incy=2 seed=220 | h:b4b9b7e64a48f942
+daxpyx n=256 incx=3 incy=1 seed=221 | h:e8ac991cbaf4750b
+daxpyx n=256 incx=1 incy=2 seed=222 | h:c718a482910fbb85
+daxpyx n=256 incx=3 incy=5 seed=223 | h:b1742b86691f8ef6
+daxpyx n=256 incx=4 incy=4 seed=224 | h:350caa29318a78e0
+daxpyx n=256 incx=7 incy=2 seed=225 | h:12433c3f698df234
+daxpyx n=257 incx=3 incy=1 seed=226 | h:1a71634bd6bf916a
+daxpyx n=257 incx=1 incy=2 seed=227 | h:1e0d5ba2a7f28fbf
+daxpyx n=257 incx=3 incy=5 seed=228 | h:3ed17cedb13a8cff
+daxpyx n=257 incx=4 incy=4 seed=229 | h:495edf0b6ec8a4cf
+daxpyx n=257 incx=7 incy=2 seed=230 | h:10f5e1d638ffc0ad
+daxpyx n=1000 incx=3 incy=1 seed=231 | h:0b135457f9591ba7
+daxpyx n=1000 incx=1 incy=2 seed=232 | h:39f45ed39f4a6e6f
+daxpyx n=1000 incx=3 incy=5 seed=233 | h:b14eaa29a803fe41
+daxpyx n=1000 incx=4 incy=4 seed=234 | h:056471e6ab25c2b9
+daxpyx n=1000 incx=7 incy=2 seed=235 | h:b7fc801d5c3ab478
+daxpyx n=1023 incx=3 incy=1 seed=236 | h:10b337bf0f5347f0
+daxpyx n=1023 incx=1 incy=2 seed=237 | h:5b3a480e09c34f9a
+daxpyx n=1023 incx=3 incy=5 seed=238 | h:47e61b0cba64fcde
+daxpyx n=1023 incx=4 incy=4 seed=239 | h:04e5e0adab047f2c
+daxpyx n=1023 incx=7 incy=2 seed=240 | h:921a9ea996887e2b
+daxpyx n=1024 incx=3 incy=1 seed=241 | h:e1b5bb787381932b
+daxpyx n=1024 incx=1 incy=2 seed=242 | h:c210fe6eb84954ab
+daxpyx n=1024 incx=3 incy=5 seed=243 | h:1d6cfd04c42c0792
+daxpyx n=1024 incx=4 incy=4 seed=244 | h:7ff6ca8ef4ef821d
+daxpyx n=1024 incx=7 incy=2 seed=245 | h:1bfbaf11edc0e9cd
+daxpyx n=1025 incx=3 incy=1 seed=246 | h:962f6c8b782c4ef3
+daxpyx n=1025 incx=1 incy=2 seed=247 | h:b0da53d8e57e7157
+daxpyx n=1025 incx=3 incy=5 seed=248 | h:fd085ef9e5962f45
+daxpyx n=1025 incx=4 incy=4 seed=249 | h:9dbc46989e8c23a6
+daxpyx n=1025 incx=7 incy=2 seed=250 | h:12f3f4456173fc1f
+daxpyx n=4099 incx=3 incy=1 seed=251 | h:affd7f5ccfc1cbda
+daxpyx n=4099 incx=1 incy=2 seed=252 | h:d5290e18530c3e76
+daxpyx n=4099 incx=3 incy=5 seed=253 | h:daa3ff6ce80192bf
+daxpyx n=4099 incx=4 incy=4 seed=254 | h:068077598db77d18
+daxpyx n=4099 incx=7 incy=2 seed=255 | h:2cd9d87ccfcdf01d

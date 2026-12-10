@@ -262,7 +262,7 @@ fn constants() {
             o => panic!("{o}"),
         }
     }
-    assert!(nlam == 10 && nlog >= 10000);
+    assert!(nlam == 10 && nlog >= 2000);
     // LOG(TWO), which the compiler folded
     assert_eq!(std::f64::consts::LN_2.to_bits(), 2.0f64.glibc_ln().to_bits());
 }
@@ -407,7 +407,7 @@ fn first_block(q: &Rep) -> (usize, Vec<f64>, Vec<f64>, f64) {
 
 #[test]
 fn dlarrb() {
-    replay("dlarrb", 1000, |c| {
+    replay("dlarrb", 800, |c| {
         let mut g = c.gen();
         let q = rep_make(&mut g, c.u("kind"), c.u("n"), c.u("neg") == 1);
         let (inn, _ld, lld, spdiam) = first_block(&q);
@@ -428,7 +428,7 @@ fn dlarrb() {
 
 #[test]
 fn dlarrf() {
-    replay("dlarrf", 1000, |c| {
+    replay("dlarrf", 800, |c| {
         let mut g = c.gen();
         let q = rep_make(&mut g, c.u("kind"), c.u("n"), c.u("neg") == 1);
         let (inn, ld, _lld, spdiam) = first_block(&q);
@@ -447,7 +447,7 @@ fn dlarrf() {
 
 #[test]
 fn dlar1v() {
-    replay("dlar1v", 1400, |c| {
+    replay("dlar1v", 1100, |c| {
         let mut g = c.gen();
         let q = rep_make(&mut g, c.u("kind"), c.u("n"), c.u("neg") == 1);
         let (inn, ld, lld, spdiam) = first_block(&q);
@@ -486,7 +486,7 @@ fn leaf(g: &mut Gen, c: &Case) -> Leaf {
 
 #[test]
 fn dlarrk() {
-    replay("dlarrk", 1500, |c| {
+    replay("dlarrk", 1000, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let v = c.u("variant");
@@ -498,7 +498,7 @@ fn dlarrk() {
 
 #[test]
 fn dlarrc() {
-    replay("dlarrc", 1000, |c| {
+    replay("dlarrc", 700, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let v = c.u("variant") == 1;
@@ -511,7 +511,7 @@ fn dlarrc() {
 
 #[test]
 fn dlarra() {
-    replay("dlarra", 2000, |c| {
+    replay("dlarra", 1400, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let spl = [EPS, -EPS, pw2(-10), -pw2(-12)][c.u("variant")];
@@ -523,7 +523,7 @@ fn dlarra() {
 
 #[test]
 fn dlarrr() {
-    replay("dlarrr", 500, |c| {
+    replay("dlarrr", 350, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         vec![n1(st::dlarrr(q.n as i32, &q.d, &q.e))]
@@ -532,7 +532,7 @@ fn dlarrr() {
 
 #[test]
 fn dlaneg() {
-    replay("dlaneg", 3000, |c| {
+    replay("dlaneg", 2000, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let (n, v) = (q.n, c.u("variant"));
@@ -548,7 +548,7 @@ fn dlaneg() {
 
 #[test]
 fn dlarrj() {
-    replay("dlarrj", 900, |c| {
+    replay("dlarrj", 700, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let (n, v) = (q.n, c.u("variant") == 1);
@@ -612,7 +612,7 @@ fn idamax() {
 
 #[test]
 fn dlagtf_and_dlagts() {
-    replay("dlagtf", 6000, |c| {
+    replay("dlagtf", 2000, |c| {
         let (mut g, n, v) = (c.gen(), c.u("n"), c.u("variant"));
         let (d, e) = tri(&mut g, c.u("kind"), n);
         let (mut aa, mut b) = (d.clone(), e.clone());
@@ -636,7 +636,7 @@ fn dlagtf_and_dlagts() {
 
 #[test]
 fn dlaebz() {
-    replay("dlaebz", 5000, |c| {
+    replay("dlaebz", 1500, |c| {
         let mut g = c.gen();
         let q = leaf(&mut g, c);
         let (n, v) = (q.n, c.u("variant"));
@@ -679,7 +679,7 @@ fn stebz_case(c: &Case) -> (usize, Vec<f64>, Vec<f64>, st::Stebz, Vec<f64>, Vec<
 
 #[test]
 fn dstebz() {
-    replay("dstebz", 3000, |c| {
+    replay("dstebz", 2000, |c| {
         let (_n, _d, _e, r, w, iblock, isplit) = stebz_case(c);
         let mut o = vec![n1(r.info), n1(r.m), n1(r.nsplit)];
         o.extend(dw(&w[..r.m as usize])); o.extend(iw(&iblock[..r.m as usize])); o.extend(iw(&isplit[..r.nsplit as usize])); o

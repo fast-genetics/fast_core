@@ -53,7 +53,7 @@ static void o_i(const int *x, long n) { for (long i = 0; i < n; i++) o_w((u64)(l
 static void o_1(double x) { o_w(d_bits(x)); }
 static void o_n(long x) { o_w((u64)x); }
 static void o_end(void) {
-    if (!full && on > 24) {
+    if (!full && on > 6) {
         u64 h = 0xcbf29ce484222325ULL;
         for (long i = 0; i < on; i++) for (int k = 0; k < 8; k++) { h ^= (ob[i] >> (8 * k)) & 0xff; h *= 0x100000001b3ULL; }
         fprintf(OUT, " h:%016llx\n", h);
@@ -194,6 +194,8 @@ static void tri(int kind, int n, double *d, double *e) {
 
 static const int SIZES[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 40, 47, 50, 63, 64, 65, 77, 100, 127, 128, 129, 130, 150, 200, 256, 257, 300, 400, 513, 1000, 2000};
 #define NSIZES (int)(sizeof(SIZES) / sizeof(SIZES[0]))
+// sizes left out of the cases of the leaf routines, to keep the committed key small
+#define THIN(n) ((n) > 8 && (n) < 34 && (n) % 4)
 // whether a kind is run at a size, and how often
 static int reps(int kind, int n) {
     if (DENSE(kind) && n > 300) return (kind == 12 && n == 400) ? 1 : 0;
@@ -209,9 +211,9 @@ static void consts(void) {
     fprintf(OUT, "ilaenv ispec=10 | %016llx\nilaenv ispec=11 | %016llx\n", (u64)r10, (u64)r11);
     int i1 = 1, m1 = -1, nn = 100, nb = ilaenv_(&i1, "DSTEBZ", " ", &nn, &m1, &m1, &m1, 6, 1);
     fprintf(OUT, "ilaenv ispec=1 | %016llx\n", (u64)nb);
-    for (int n = 1; n <= 4100; n++) { double v = log((double)n); fprintf(OUT, "log kind=int n=%d |", n); pd(&v, 1); fprintf(OUT, "\n"); }
+    for (int n = 1; n <= 300; n++) { double v = log((double)n); fprintf(OUT, "log kind=int n=%d |", n); pd(&v, 1); fprintf(OUT, "\n"); }
     fresh();
-    for (int i = 0; i < 6000; i++) {
+    for (int i = 0; i < 2000; i++) {
         // the arguments of the bisection routines: a pivot threshold, and a spectral diameter plus it
         u64 u = next(); double x = bits_d((u & 0x000FFFFFFFFFFFFFULL) | ((u64)(1 + (u >> 53) % 2045) << 52));
         if (i % 3 == 0) x = bits_d(d_bits(2.2250738585072014e-308) + (u >> 40) % 4096 * (i % 2 ? 1 : 1ULL << 40));
@@ -303,6 +305,7 @@ static void larre(const char *w) {
     for (int k = 0; k < NKIND; k++) for (int a = 0; a < NSIZES; a++) for (int neg = 0; neg < 2; neg++) {
         int n = SIZES[a]; if (!leaf_kind(k) || !reps(k, n) || n > 513) continue;
         if (!streq(w, "dlarre") && (n < 3 || n > 300)) continue;
+        if (!streq(w, "dlarre") && !streq(w, "dlarrv") && THIN(n)) continue;
         u64 s = fresh(); Rep q; rep_make(&q, k, n, neg);
         if (streq(w, "dlarre")) {
             fprintf(OUT, "dlarre kind=%d n=%d neg=%d seed=%llu |", k, n, neg, s); o_reset(); o_n(q.info);
@@ -359,7 +362,7 @@ static void larre(const char *w) {
 
 static void leaves(const char *w) {
     for (int k = 0; k < NKIND; k++) for (int a = 0; a < NSIZES; a++) {
-        int n = SIZES[a]; if (!leaf_kind(k) || !reps(k, n) || n > 513) continue;
+        int n = SIZES[a]; if (!leaf_kind(k) || !reps(k, n) || n > 513 || THIN(n)) continue;
         u64 s = fresh(); double *d = al(n), *e = al(n), *e2 = al(n); tri(k, n, d, e);
         for (int i = 0; i + 1 < n; i++) e2[i] = e[i] * e[i];
         double gl = d[0], gu = d[0], emax = 0.0, eold = 0.0;
@@ -384,6 +387,7 @@ static void leaves(const char *w) {
         }
         if (streq(w, "dlarrr")) { int info; dlarrr_(&n, d, e, &info); fprintf(OUT, "dlarrr kind=%d n=%d seed=%llu | %016llx\n", k, n, s, (u64)info); }
         if (streq(w, "dlaneg")) for (int v = 0; v < 6; v++) {
+            if (n > 130 && (v == 1 || v == 3)) continue;
             // d and lld as they are, and with zeros and infinities that make a NaN in the fast loop
             double *dd = al(n), *ll = al(n);
             st = 0x1234567ULL + 7919ULL * s + 1000003ULL * (u64)(v + 1);

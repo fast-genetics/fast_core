@@ -56,7 +56,7 @@ static void tr3(int solve, char sd) {
             if (!keep || d != u) continue;
         }
         if (na > 33 && ot > 33 && na <= 100 && d != t) continue;
-        if (na <= 17 && (ot == 25 || ot == 64 || ot == 5) && d != u) continue;
+        if (na <= 17 && (ot == 25 || ot == 64 || ot == 5 || ot == 17) && d != u) continue;
         if (na > 100 && (ot == 2 || ot == 4 || ot == 7) && d != u) continue;
         int m = sd == 'R' ? ot : na, n = sd == 'R' ? na : ot;
         int v = (a + b + u + t + d) % 3;
@@ -157,7 +157,7 @@ static void iamax(void) {
     for (int a = 0; a < NNS; a++) for (int c = 0; c < 4; c++) for (int k = 0; k < 6; k++) for (int off = 0; off < 2; off++) {
         int n = NS[a], ix = INC[c];
         if (n > 300 && (c > 1 || k > 3)) continue;
-        if (off && c > 1) continue;
+        if ((off && c > 1) || (c == 3 && k > 1)) continue;
         u64 s = fresh();
         double *x0 = dv((long)n * ix + 1), *x = x0 + off;
         // kind 0: random; 1: the largest value twice more, with either sign; 2: all zeros of
@@ -181,7 +181,7 @@ void entry(void) {
     if (streq(w, "dtrsmr")) tr3(1, 'R');
     else if (streq(w, "dtrsml")) tr3(1, 'L');
     else if (streq(w, "dtrmml")) tr3(0, 'L');
-    else if (streq(w, "dtrmmr")) tr3(0, 'R');
+    else if (streq(w, "dtrmmr")) tr3(0, 'R');   // not among the committed keys: the right side is keyed as dtrmm by gen_v039.c
     else if (streq(w, "dsyrk")) syrk();
     else if (streq(w, "dsyr")) syr(0);
     else if (streq(w, "dsyr2x")) syr(1);
