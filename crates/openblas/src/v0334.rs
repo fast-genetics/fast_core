@@ -80,7 +80,7 @@ pub fn daxpy(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: 
 
 /// The kernel behind [`daxpy`], as the other routines of the library call it: also for
 /// `alpha == 0`.
-fn daxpy_k(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: usize) {
+pub(crate) fn daxpy_k(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: usize) {
     if n == 0 { return; }
     if incx == 1 && incy == 1 {
         let n1 = n & !15;
@@ -122,7 +122,7 @@ pub fn dnrm2(n: usize, x: &[f64], incx: usize) -> f64 {
 
 /// The row blocks of the gemv kernels: at most `nbmax` rows each (a multiple of four), over
 /// the first `m & -4` rows. Calls `f(first row, rows)` for each.
-fn row_blocks(m: usize, nbmax: usize, mut f: impl FnMut(usize, usize)) {
+pub(crate) fn row_blocks(m: usize, nbmax: usize, mut f: impl FnMut(usize, usize)) {
     let m3 = m & 3;
     let mut m1 = (m & !3) as isize;
     let m2 = (m & (nbmax - 1)) - m3;
@@ -224,7 +224,7 @@ gemv_impl!(f32, sgemv, sgemv_n, sgemv_t, stail_n, stail_t, false);
 /// fours: the columns four at a time, `y += alpha * ((a0 x0 + a2 x2) + (a1 x1 + a3 x3))` with
 /// the second product of each bracket and the last step fused; then two columns
 /// (`y += alpha * (a0 x0 + a1 x1)`, the last step fused), then one (`y += a * (x alpha)`).
-fn dgemv_n(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+pub(crate) fn dgemv_n(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let mb = m & !3;
     let n4 = n & !3;
     for i in 0..mb {

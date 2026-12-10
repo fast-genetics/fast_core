@@ -1,0 +1,161 @@
+# GSL 2.6 over OpenBLAS 0.3.9 (Haswell, 1 thread) and glibc 2.31 in GEMMA 0.98.5 (static): libm_hypot
+hypot range=0 n=2048 seed=1 | h:3b26e813d6e84320
+hypot range=0 n=2048 seed=2 | h:8f4080c1867ff6ca
+hypot range=0 n=2048 seed=3 | h:6227c8fbccf8bc95
+hypot range=0 n=2048 seed=4 | h:992e0a2a0c6aeede
+hypot range=0 n=2048 seed=5 | h:0843c498f1730cbb
+hypot range=0 n=2048 seed=6 | h:a615a353fa74c063
+hypot range=0 n=2048 seed=7 | h:9ce594689b780947
+hypot range=0 n=2048 seed=8 | h:0d05ca3913588d1a
+hypot range=0 n=2048 seed=9 | h:be831063d1fc6d38
+hypot range=0 n=2048 seed=10 | h:684095d76f933ff6
+hypot range=0 n=2048 seed=11 | h:bfeba3349fcdac4a
+hypot range=0 n=2048 seed=12 | h:5077e01a9e613b59
+hypot range=0 n=2048 seed=13 | h:6199e9d41af258f8
+hypot range=0 n=2048 seed=14 | h:4f95645f3a02f57f
+hypot range=0 n=2048 seed=15 | h:43f1c7747751789a
+hypot range=0 n=2048 seed=16 | h:7d363c1e9b0d8c19
+hypot range=1 n=2048 seed=17 | h:4df957d21ed3cdec
+hypot range=1 n=2048 seed=18 | h:e44cf7e82ee83d3d
+hypot range=1 n=2048 seed=19 | h:5703d5fe15e8a573
+hypot range=1 n=2048 seed=20 | h:9ab993d72c94f537
+hypot range=1 n=2048 seed=21 | h:63182b5cbed7b5f7
+hypot range=1 n=2048 seed=22 | h:bf0cdba34c4a6e55
+hypot range=1 n=2048 seed=23 | h:7d9b7b57149382ac
+hypot range=1 n=2048 seed=24 | h:9fe45e22202bc133
+hypot range=1 n=2048 seed=25 | h:5fd3f427912eab02
+hypot range=1 n=2048 seed=26 | h:e01b3ee6522a638e
+hypot range=1 n=2048 seed=27 | h:634903af6e2d8fa3
+hypot range=1 n=2048 seed=28 | h:a8e79398d2b8562c
+hypot range=1 n=2048 seed=29 | h:6d1cc1dac5a0514d
+hypot range=1 n=2048 seed=30 | h:1df1e6928745b1c6
+hypot range=1 n=2048 seed=31 | h:e891039aa57cb7d6
+hypot range=1 n=2048 seed=32 | h:98f59d583e63ca58
+hypot range=2 n=2048 seed=33 | h:ac0eba495b556733
+hypot range=2 n=2048 seed=34 | h:446bcc09aed12fd2
+hypot range=2 n=2048 seed=35 | h:01f90b74ff8f0b89
+hypot range=2 n=2048 seed=36 | h:a58c5646041146fc
+hypot range=2 n=2048 seed=37 | h:31fa19f0eb85f444
+hypot range=2 n=2048 seed=38 | h:3909d03e62f05a18
+hypot range=2 n=2048 seed=39 | h:2f126b1835c31db1
+hypot range=2 n=2048 seed=40 | h:7c2d62a944894bac
+hypot range=2 n=2048 seed=41 | h:a60cb366cd4b8ece
+hypot range=2 n=2048 seed=42 | h:cf10bd200eec6ee8
+hypot range=2 n=2048 seed=43 | h:97909e4fe215ac8b
+hypot range=2 n=2048 seed=44 | h:5e8a4cccd39934f4
+hypot range=2 n=2048 seed=45 | h:2cd005c8b6bd4991
+hypot range=2 n=2048 seed=46 | h:f24bc7902dbd06f8
+hypot range=2 n=2048 seed=47 | h:73b1cb284d1999fc
+hypot range=2 n=2048 seed=48 | h:ac8c7eb6f37405da
+hypot range=3 n=2048 seed=49 | h:5d4ebd619cc7121a
+hypot range=3 n=2048 seed=50 | h:450f613b38313685
+hypot range=3 n=2048 seed=51 | h:c75a8f92900b6911
+hypot range=3 n=2048 seed=52 | h:2fe45f00824c20bf
+hypot range=3 n=2048 seed=53 | h:96892fa23c3c93c3
+hypot range=3 n=2048 seed=54 | h:2733fca2edba0e10
+hypot range=3 n=2048 seed=55 | h:9293c57dfd5d1d78
+hypot range=3 n=2048 seed=56 | h:ff05bef43c8ed014
+hypot range=3 n=2048 seed=57 | h:9c75ae234eec67b2
+hypot range=3 n=2048 seed=58 | h:59bc38537350baac
+hypot range=3 n=2048 seed=59 | h:433a93f45b434c08
+hypot range=3 n=2048 seed=60 | h:b2359d970ee55d4a
+hypot range=3 n=2048 seed=61 | h:97c8d2b8101e6835
+hypot range=3 n=2048 seed=62 | h:0b09ba9ee2b7a390
+hypot range=3 n=2048 seed=63 | h:b995b824a2a9b918
+hypot range=3 n=2048 seed=64 | h:110277739b4c31e8
+hypot range=4 n=2048 seed=65 | h:2b208b86342cbb6a
+hypot range=4 n=2048 seed=66 | h:331ebea2f3d66fd3
+hypot range=4 n=2048 seed=67 | h:adc68f47bd32c63b
+hypot range=4 n=2048 seed=68 | h:f947d6379497ac68
+hypot range=4 n=2048 seed=69 | h:794bb56800fce423
+hypot range=4 n=2048 seed=70 | h:c0f7ded0d95bad36
+hypot range=4 n=2048 seed=71 | h:b42ea4c21bceca91
+hypot range=4 n=2048 seed=72 | h:63a6d251b0fdd339
+hypot range=4 n=2048 seed=73 | h:6204fe5d4f58d2c1
+hypot range=4 n=2048 seed=74 | h:c250f4c03839ef3b
+hypot range=4 n=2048 seed=75 | h:40d8994125d5101b
+hypot range=4 n=2048 seed=76 | h:4756b744d8f5bdfb
+hypot range=4 n=2048 seed=77 | h:a544db8489cabd39
+hypot range=4 n=2048 seed=78 | h:8fbf069a045acfea
+hypot range=4 n=2048 seed=79 | h:0cbdb2898c6edfca
+hypot range=4 n=2048 seed=80 | h:e582328663a68d9d
+hypot range=5 n=2048 seed=81 | h:9b32d6046f99af5d
+hypot range=5 n=2048 seed=82 | h:d8a731e6094615bd
+hypot range=5 n=2048 seed=83 | h:5b4e663bfce271c2
+hypot range=5 n=2048 seed=84 | h:1aaf3ed28f7bb8c0
+hypot range=5 n=2048 seed=85 | h:c967f96ae671f5a2
+hypot range=5 n=2048 seed=86 | h:f3a86d8a9c5e8e94
+hypot range=5 n=2048 seed=87 | h:c5e149e2c46f34b8
+hypot range=5 n=2048 seed=88 | h:eced05dd599bbd90
+hypot range=5 n=2048 seed=89 | h:0de17f5b9901cd36
+hypot range=5 n=2048 seed=90 | h:40b4934d7bf8571c
+hypot range=5 n=2048 seed=91 | h:b16104ae71e06ce5
+hypot range=5 n=2048 seed=92 | h:f761d1cc2196a8b2
+hypot range=5 n=2048 seed=93 | h:56e696e6f5f0d2cb
+hypot range=5 n=2048 seed=94 | h:45a4eb284b2d60e5
+hypot range=5 n=2048 seed=95 | h:474ca4320d237900
+hypot range=5 n=2048 seed=96 | h:eeb4ec4844259f62
+hypot range=6 n=2048 seed=97 | h:b4d6430726551795
+hypot range=6 n=2048 seed=98 | h:e6548e3829e3b07a
+hypot range=6 n=2048 seed=99 | h:2e110780b0884e68
+hypot range=6 n=2048 seed=100 | h:b6b2cfb51a45edec
+hypot range=6 n=2048 seed=101 | h:d34c244798cbed04
+hypot range=6 n=2048 seed=102 | h:ac4b1841fef35975
+hypot range=6 n=2048 seed=103 | h:48c4b715f1ac21ce
+hypot range=6 n=2048 seed=104 | h:06d5039341cabb8b
+hypot range=6 n=2048 seed=105 | h:56838bccc264bdcb
+hypot range=6 n=2048 seed=106 | h:d30d19a4c5fc5f50
+hypot range=6 n=2048 seed=107 | h:18f906288dc696a8
+hypot range=6 n=2048 seed=108 | h:2782477a92cb298d
+hypot range=6 n=2048 seed=109 | h:04c26d77cea581aa
+hypot range=6 n=2048 seed=110 | h:7ef1545e53abb6e9
+hypot range=6 n=2048 seed=111 | h:9f3e6aaa8f868d7b
+hypot range=6 n=2048 seed=112 | h:db59065c39a8bb4a
+hypot range=7 n=2048 seed=113 | h:32def782589cca7b
+hypot range=7 n=2048 seed=114 | h:4e18867b165ba564
+hypot range=7 n=2048 seed=115 | h:2f459dbcfbaa1afe
+hypot range=7 n=2048 seed=116 | h:62f737972cf865cb
+hypot range=7 n=2048 seed=117 | h:4a758181ffc36a21
+hypot range=7 n=2048 seed=118 | h:dbf924f90abd6e76
+hypot range=7 n=2048 seed=119 | h:1c8f800c25c17415
+hypot range=7 n=2048 seed=120 | h:5f59cc5fbe42c213
+hypot range=7 n=2048 seed=121 | h:dc86ab50954b72d1
+hypot range=7 n=2048 seed=122 | h:f39953d3853f44aa
+hypot range=7 n=2048 seed=123 | h:e0008b7b18fd7411
+hypot range=7 n=2048 seed=124 | h:d3ab5e896bb07d9d
+hypot range=7 n=2048 seed=125 | h:cc8189c3a8073074
+hypot range=7 n=2048 seed=126 | h:1d9ddb5f513227ac
+hypot range=7 n=2048 seed=127 | h:4c2447ff320555de
+hypot range=7 n=2048 seed=128 | h:cf9b178517900beb
+hypot range=8 n=2048 seed=129 | h:3f612a101288aea4 n:3f612a101288aea4
+hypot range=8 n=2048 seed=130 | h:dfbba0ba78eb796a n:dfbba0ba78eb796a
+hypot range=8 n=2048 seed=131 | h:5e8dd9c94d04dd17 n:5e8dd9c94d04dd17
+hypot range=8 n=2048 seed=132 | h:dfa1f7cf52a1f5f7 n:dfa1f7cf52a1f5f7
+hypot range=8 n=2048 seed=133 | h:642234efa409063e n:642234efa409063e
+hypot range=8 n=2048 seed=134 | h:a18efaaa6e051514 n:a18efaaa6e051514
+hypot range=8 n=2048 seed=135 | h:6c7233d0517036dc n:6c7233d0517036dc
+hypot range=8 n=2048 seed=136 | h:48948a12bb736b6d n:48948a12bb736b6d
+hypot range=8 n=2048 seed=137 | h:510d750012ab932e n:510d750012ab932e
+hypot range=8 n=2048 seed=138 | h:4580c7042a267aae n:4580c7042a267aae
+hypot range=8 n=2048 seed=139 | h:4b88b0374957fec7 n:4b88b0374957fec7
+hypot range=8 n=2048 seed=140 | h:c8a95cdc855c81e9 n:c8a95cdc855c81e9
+hypot range=8 n=2048 seed=141 | h:5376d39d73c48a34 n:5376d39d73c48a34
+hypot range=8 n=2048 seed=142 | h:27d1f6072f155ab4 n:27d1f6072f155ab4
+hypot range=8 n=2048 seed=143 | h:2ae64515bfdb2b2d n:2ae64515bfdb2b2d
+hypot range=8 n=2048 seed=144 | h:07c1840b5b22a8b7 n:07c1840b5b22a8b7
+hypot range=9 n=2048 seed=145 | h:f140a0141aa11ade
+hypot range=9 n=2048 seed=146 | h:12423af8986350e6
+hypot range=9 n=2048 seed=147 | h:815cc663a23c592c
+hypot range=9 n=2048 seed=148 | h:2d4c712e018f37ec
+hypot range=9 n=2048 seed=149 | h:bca0d55d484b180a
+hypot range=9 n=2048 seed=150 | h:f19b99d682f7275f
+hypot range=9 n=2048 seed=151 | h:5c6d4c7b5a10a9c8
+hypot range=9 n=2048 seed=152 | h:656f9239ea586493
+hypot range=9 n=2048 seed=153 | h:737c393f4b0f2ce9
+hypot range=9 n=2048 seed=154 | h:4c2152bcbb305e0b
+hypot range=9 n=2048 seed=155 | h:6fb7370a3f521402
+hypot range=9 n=2048 seed=156 | h:3ef21925c73fba19
+hypot range=9 n=2048 seed=157 | h:1c2421d8e0d7177a
+hypot range=9 n=2048 seed=158 | h:17a7f6e55e1f527b
+hypot range=9 n=2048 seed=159 | h:666c824a9037c26d
+hypot range=9 n=2048 seed=160 | h:2e35a1bfca5d371a

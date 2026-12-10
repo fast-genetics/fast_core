@@ -1,0 +1,12 @@
+[package]
+name = "fast_gsl"
+description = "Routines of the GNU Scientific Library 2.6 (distribution tails, root finders, small eigenvalue problems, LU and Cholesky) with every bit, as GEMMA calls them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_libm = { path = "../libm" }
+fast_openblas = { path = "../openblas" }

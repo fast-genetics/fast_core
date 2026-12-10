@@ -4,11 +4,12 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the reader for
 tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.14.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
+**State: `v0.15.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `dcdflib` (cojo_fast's p-value). `plink` and `plink2` were here up to 0.12.0 and
 are now in [plink_fast](https://github.com/fast-genetics/plink_fast) (issues 32 and 67). mr_fast
-is built on it; susie_fast and cojo_fast move with this release. The plan
+is built on it; susie_fast and cojo_fast moved with 0.12.0. 0.15.0 adds what a port of GEMMA rests
+on (`fast_openblas::v039`, `fast_gsl`, `fast_libm::v231`; fast-genetics/skills, issue 55). The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
@@ -48,10 +49,10 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | Crate | Holds | Its answer key |
 |---|---|---|
 | `crates/base` (`fast_base`) | R's values and NA, their text form with every bit, tables, the answer-key harness (`golden`), 80-bit arithmetic (`f80`) and its loops on the x87 unit (`ld`), x86-64's NaN results (`x86`), data.table's `fread` reading of numbers in two versions (`fread`) | `tests/f80_fixture.tsv`, from the x87 unit (`validation/f80/gen.c`); `tests/fixtures/fread_double.tsv`, from data.table 1.14.10 and 1.18.6.1 (`validation/fread/make_key.R`) |
-| `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos`, `lgamma` as built for x86-64 with FMA | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`) |
+| `crates/libm` (`fast_libm`) | glibc 2.39's `exp`, `log`, `log2`, `log10`, `pow`, `log1p`, `expm1`, `sin`, `cos`, `acos`, `lgamma` as built for x86-64 with FMA; `v231`: the `log1p` and `hypot` of glibc 2.31, which give other bits (for a program linked statically to that version) | `tests/libm_fixture.tsv`, from glibc itself (`validation/libm/gen.c`); `tests/v231_fixture.tsv`, from the glibc 2.31 inside the pinned GEMMA binary (`validation/libm/gen_v231.c`) |
 | `crates/rlib` (`fast_rlib`) | R's generator and `sample`, R's `src/nmath` (with `round` and `signif`) | `tests/fixtures/*.tsv`, made by `tests/fixtures/make_*.R` |
 | `crates/rstats` (`fast_rstats`) | R's statistics, `lm`, `density`, `optim`, the reference BLAS and LAPACK, `%*%`, `crossprod`, `isSymmetric` and `all.equal` of numbers; `text`: R's order of names, numbers as text, the rows of `merge()` | `tests/fixtures/*.txt`, made by `tests/fixtures/*_gen*.R` |
-| `crates/openblas` (`fast_openblas`) | OpenBLAS in the order of its Haswell kernels, one module per version of the library: `v0330` (`sdot`, Armadillo's `dot` of floats, the block forms with AVX2 and FMA beside a plain path) and `v0334` (level 1, `gemv`, `gemm`, `trsv`, `trsm`, `getrf`/`getrs`/`gesv`, small `spotrf`/`spotri`). A routine is added with a key from the library itself; another version or another core goes beside these under its own name | `tests/fixtures/arma_dot_haswell.tsv` (`sdot_fixture.R`); `tests/fixtures/v0334_*.txt`, made by `validation/openblas/make_key_v0334.sh` in the image that holds the library (long outputs as `h:` and a hash; `FAST_OPENBLAS_KEY=<dir>` reads full keys and names the first word that differs) |
+| `crates/openblas` (`fast_openblas`) | OpenBLAS in the order of its Haswell kernels, one module per version of the library: `v0330` (`sdot`, Armadillo's `dot` of floats, the block forms with AVX2 and FMA beside a plain path), `v0334` (level 1, `gemv`, `gemm`, `trsv`, `trsm`, `getrf`/`getrs`/`gesv`, small `spotrf`/`spotri`) and `v039` (OpenBLAS 0.3.9 on one thread: levels 1 to 3 as GSL 2.6 and LAPACK call them, with `level3`; of the LAPACK 3.9.0 it bundles `dsytrd` and `dormtr` in `dense`, `dstemr`, `dsterf`, `dstebz`, `dstein` in `stemr`, and `dsyevr` for all eigenvalues and vectors of the lower triangle in `syevr`). A routine is added with a key from the library itself; another version or another core goes beside these under its own name | `tests/fixtures/arma_dot_haswell.tsv` (`sdot_fixture.R`); `tests/fixtures/v0334_*.txt`, made by `validation/openblas/make_key_v0334.sh` in the image that holds the library (long outputs as `h:` and a hash; `FAST_OPENBLAS_KEY=<dir>` reads full keys and names the first word that differs); `tests/fixtures/v039_*.txt`, made by `validation/openblas/make_key_v039.sh` and `make_key_v039_stemr.sh` inside the static binary of GEMMA 0.98.5, which holds the library (`validation/pinned_gemma/inject.sh`) |
 | `crates/r_openblas` (`fast_r_openblas`) | R 4.5.2 over OpenBLAS 0.3.34: `qr`, `lm.fit`, `glm.fit`, matrix products, `solve`. For a tool whose original runs R linked to OpenBLAS; `fast_rstats` holds the same functions over the reference BLAS | `tests/fixtures/r_openblas_key.txt`, made by `validation/r_openblas/make_key.R` |
 | `crates/tabix` (`fast_tabix`) | windows of a bgzip-compressed, tabix-indexed table | `tests/fixtures/queries.tsv`, from htslib 1.19 (`validation/tabix/make_key.py`) |
 | `crates/dcdflib` (`fast_dcdflib`) | the chi-square tail with one degree of freedom, as GCTA calls DCDFLIB | `tests/pchisq1_fixture.tsv`, from GCTA's copy of DCDFLIB (`validation/dcdflib/make_key.sh`) |
@@ -61,8 +62,11 @@ compares `crates/libm` with this machine's glibc (it must be 2.39 on x86-64 with
 | `crates/mpfr` (`fast_mpfr`) | numbers of a fixed precision with correct rounding, as MPFR 4.2.1 and Rmpfr give them: sums, products, quotients, `exp`, `log`, comparisons, the conversion to double | `tests/mpfr_fixture.tsv`, from Rmpfr 0.9-5 (`validation/mpfr/make_key.R`) |
 | `crates/eigen` (`fast_eigen`) | Eigen 3.3.9's reductions, vector `exp`, dense products, Cholesky factorisation and triangular solve in their SSE2 order (`v339`), each also in a form that writes into buffers of the caller (`*_into`, `*_in_place`); a later Eigen or another build goes beside it under its own name | `tests/redux_fixture.tsv`, `tests/dense_fixture.tsv`, from Eigen itself (`validation/eigen/make_key.sh`) |
 | `crates/superlu` (`fast_superlu`) | SuperLU 7.0.1's `dgssv` as Armadillo's `spsolve()` calls it (COLAMD, pivot threshold 1, no equilibration, no refinement), over `fast_openblas::v0334` (`v701`); another version or other options go beside it under their own name | `tests/fixtures/dgssv_key.txt`, from SuperLU itself over OpenBLAS 0.3.34 (`validation/superlu/make_key.sh`; solutions of orders above 64 as `h:` and a hash; `FAST_SUPERLU_KEY=<dir>` reads the full key) |
+| `crates/gsl` (`fast_gsl`) | GSL 2.6 over OpenBLAS 0.3.9 (`v26`): the tails and quantiles `cdf` (`chisq_q`, `chisq_qinv`, `fdist_q`, `gaussian_p`, `ugaussian_qinv`) with the special functions under them (`sf`), the root solvers `brent` and `newton` (`roots`), `gsl_eigen_symm` (`eigen`), LU and Cholesky decomposition with solve, inverse and determinant (`linalg`), and `gsl_blas` on row-major matrices (`blas`). Another version of GSL or GSL over another BLAS goes beside it under its own name | `tests/fixtures/v26_*.txt`, made by `validation/gsl/make_key.sh` inside the static binary of GEMMA 0.98.5 (long outputs as `h:` and a hash, with `n:` and a second hash without the sign of NaNs where the output has one: off x86-64 the sign of a NaN made by an invalid operation is the processor's, and that hash is the one compared there; `FAST_GSL_KEY=<dir>` reads full keys) |
 
-The pinned originals are in the README; `container/original/Dockerfile` installs them.
+The pinned originals are in the README; `container/original/Dockerfile` installs them, except
+the static binary of GEMMA 0.98.5, which `validation/pinned_gemma/inject.sh` downloads and
+checks by its SHA-256.
 
 ## Rules for a change
 

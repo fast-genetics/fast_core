@@ -1,0 +1,1793 @@
+# GSL 2.6 in GEMMA 0.98.5 (static): newton
+newton kind=0 rep=0 seed=1 | h:75d5421606738e6f n:9dfba107c6a6f2ef
+newton kind=0 rep=1 seed=2 | h:50e6cc47cb86c180
+newton kind=0 rep=2 seed=3 | h:184973ef7583a69f n:fe3847800937cc9f
+newton kind=0 rep=3 seed=4 | h:7607b44bd55f3d6f n:23a63578c347f56f
+newton kind=0 rep=4 seed=5 | h:b42e4d3e1fdecf3c n:d8b1b36ed8d993bc
+newton kind=0 rep=5 seed=6 | h:91ddfc94698c85cb
+newton kind=0 rep=6 seed=7 | h:81ce18b4ebb0504a n:6ffab07a2fdb1f4a
+newton kind=0 rep=7 seed=8 | h:773d7618f275e144 n:012d6cbf879eb9c4
+newton kind=0 rep=8 seed=9 | h:bdb05f49c523060e n:3fe9e58b6f9e528e
+newton kind=0 rep=9 seed=10 | h:03a0ca3cc9f28091 n:61b747f91f427091
+newton kind=0 rep=10 seed=11 | h:08eff16a2291159d n:e5d5cca17591b19d
+newton kind=0 rep=11 seed=12 | h:9fbaf9537e07744a n:f3228f310f10cfca
+newton kind=0 rep=12 seed=13 | h:fc88fe0577ad887a n:4a42a887ca4a7e7a
+newton kind=0 rep=13 seed=14 | h:b852883c1dc42565 n:cb0fa150367b47e5
+newton kind=0 rep=14 seed=15 | h:7b3136e71b2905af n:28d3b77d3969362f
+newton kind=0 rep=15 seed=16 | h:36c490e8440efb83 n:5f801de1fc1d4203
+newton kind=0 rep=16 seed=17 | h:8418e15f3734cff6 n:c4f4d93113a8e4f6
+newton kind=0 rep=17 seed=18 | h:dea58371e2a7cab3 n:09f8bb71195fcb33
+newton kind=0 rep=18 seed=19 | h:3aa4683d9cf93615 n:d4781ca509917895
+newton kind=0 rep=19 seed=20 | h:033b8fe7a130e21e n:53847db2d1f1499e
+newton kind=0 rep=20 seed=21 | h:3a3c76c1803fe8b9 n:af030b77dc93c339
+newton kind=0 rep=21 seed=22 | h:c7de034365825d2f n:6804211ee64c352f
+newton kind=0 rep=22 seed=23 | h:27eb1890c71e3849 n:186e1270152dcf49
+newton kind=0 rep=23 seed=24 | h:e514df6552a38e70 n:4af2a4cc9ea10f70
+newton kind=0 rep=24 seed=25 | h:f02e0dc59657eadd n:795d53b12ac350dd
+newton kind=0 rep=25 seed=26 | h:89301830acc360e3 n:5b4d1683938d48e3
+newton kind=0 rep=26 seed=27 | h:ce3914a18ff9426b n:c29ca11696498e6b
+newton kind=0 rep=27 seed=28 | h:d25fa09205c87501
+newton kind=0 rep=28 seed=29 | h:4883b2dc3db3a6ac n:c0dd67505dfd042c
+newton kind=0 rep=29 seed=30 | h:18c5ace980dbefe6 n:93741f8e914bee66
+newton kind=0 rep=30 seed=31 | h:6f1a8a709d7e953f n:689d980ebb3c923f
+newton kind=0 rep=31 seed=32 | h:5c58b145d33fc383 n:20e633426d8ae483
+newton kind=0 rep=32 seed=33 | h:8749e7979f22a05f n:684b17c974b523df
+newton kind=0 rep=33 seed=34 | h:f44e53835c7567db n:d31b0d9fbbd8badb
+newton kind=0 rep=34 seed=35 | h:567021791dda3b73 n:a4e72d767c3a0973
+newton kind=0 rep=35 seed=36 | h:e743d4ba28bc2eb3
+newton kind=0 rep=36 seed=37 | h:b157d142f4205abb n:b1575142f41f813b
+newton kind=0 rep=37 seed=38 | h:db42dab9798fb4d0 n:d63fb48e1f0c6dd0
+newton kind=0 rep=38 seed=39 | h:ddb7c0cb12257800 n:5077b38d56641580
+newton kind=0 rep=39 seed=40 | h:c745669f80ce573e n:9161231127260d3e
+newton kind=0 rep=40 seed=41 | h:60019216fd821f2f n:90af17e1d7d172af
+newton kind=0 rep=41 seed=42 | h:05a3e0e9afd514a0 n:6d5dad6e499856a0
+newton kind=0 rep=42 seed=43 | h:c524266528fbb0b8 n:bfbf67fbc203a238
+newton kind=0 rep=43 seed=44 | h:a92ce8183b2d4e06 n:7458f2eff2b57f06
+newton kind=0 rep=44 seed=45 | h:dc52df34f02cef3c n:1b70187dc4e728bc
+newton kind=0 rep=45 seed=46 | h:46122803e0471f03 n:0802dd7a3ed8c883
+newton kind=0 rep=46 seed=47 | h:d373a6ccad847426 n:6624032ffdba51a6
+newton kind=0 rep=47 seed=48 | h:62f280c6850625c0 n:7c6f84619e568240
+newton kind=0 rep=48 seed=49 | h:fed25e50c9972ccc n:7fa33401c87f024c
+newton kind=0 rep=49 seed=50 | h:28a36cf0c67f372d n:331319eeeab000ad
+newton kind=0 rep=50 seed=51 | h:93b8f01b10f6358a n:93b9701b10f70f0a
+newton kind=0 rep=51 seed=52 | h:a5505f9a84068865 n:702c8a65092bcb65
+newton kind=0 rep=52 seed=53 | h:adb02ae445f07b48 n:6486a383f28652c8
+newton kind=0 rep=53 seed=54 | h:272896de8fe0d861 n:2b2af3fcd5452761
+newton kind=0 rep=54 seed=55 | h:9d0c9f81d77ecd1c n:ef6afe2504940c9c
+newton kind=0 rep=55 seed=56 | h:9ed236fcb1746081 n:1b1a72a233498601
+newton kind=0 rep=56 seed=57 | h:10ea504d992bba70 n:af8e2157515be270
+newton kind=0 rep=57 seed=58 | h:057c5795b11e9fd7 n:60350f408b1f6fd7
+newton kind=0 rep=58 seed=59 | h:2ae7c9c4131eb909 n:a4405d609f7d3989
+newton kind=0 rep=59 seed=60 | h:f4d26a50257cfc67 n:798d8ad58e713067
+newton kind=0 rep=60 seed=61 | h:3e115040d6cd3eb3 n:575e5fa2e68191b3
+newton kind=0 rep=61 seed=62 | h:bb03f2506142369b
+newton kind=0 rep=62 seed=63 | h:1e452f1eeeb64a88 n:6688c8ba75262a88
+newton kind=0 rep=63 seed=64 | h:95e013d3536435b7 n:9c2677a7e647e9b7
+newton kind=0 rep=64 seed=65 | h:6869d9492521d2d5 n:88e8f08fe5f789d5
+newton kind=0 rep=65 seed=66 | h:13f94b61525acea2 n:9e3880b1415f68a2
+newton kind=0 rep=66 seed=67 | h:34eba906d6412106 n:0accdcd8bd68b586
+newton kind=0 rep=67 seed=68 | h:20cc6258642acff1 n:20cbe2586429f671
+newton kind=0 rep=68 seed=69 | h:63fb6e800fce7fe3 n:48e8e43035a6ed63
+newton kind=0 rep=69 seed=70 | h:f3e0a6081794ca9f n:79874d557ddcdf1f
+newton kind=0 rep=70 seed=71 | h:d2ff5dfb00e78a8e n:5f591e16bb80598e
+newton kind=0 rep=71 seed=72 | h:46e55f64b5aa28f4 n:ad33ae72b3c7cbf4
+newton kind=0 rep=72 seed=73 | h:1d6840f09c70bf58 n:b61ff928347442d8
+newton kind=0 rep=73 seed=74 | h:5909c2767f646a04 n:1f83c95be51c0f84
+newton kind=0 rep=74 seed=75 | h:e766ee1ee9cd47c7 n:a37a3c2b2022a0c7
+newton kind=0 rep=75 seed=76 | h:888735ad980f8e27 n:8886b5ad980eb4a7
+newton kind=0 rep=76 seed=77 | h:85b84133d68d4df7 n:3b57a3258ea048f7
+newton kind=0 rep=77 seed=78 | h:98d001ec48555ad6 n:326286b3056e6fd6
+newton kind=0 rep=78 seed=79 | h:0606c58a0b168450
+newton kind=0 rep=79 seed=80 | h:027326ce72ab090f n:87980b778e51e90f
+newton kind=0 rep=80 seed=81 | h:9c51756ef3334f50
+newton kind=0 rep=81 seed=82 | h:d8d0fc7bf8bc8e91 n:e03881280dcf3011
+newton kind=0 rep=82 seed=83 | h:9fa01634fb523b76 n:0ada4801394cb276
+newton kind=0 rep=83 seed=84 | h:192297a030ed7546 n:d58034fef0540c46
+newton kind=0 rep=84 seed=85 | h:02236bfa5f7fb3e9 n:ceec1c34527597e9
+newton kind=0 rep=85 seed=86 | h:91266ae4359e9d6a n:d677c7ed11e7cc6a
+newton kind=0 rep=86 seed=87 | h:4d1b23b2f004f814
+newton kind=0 rep=87 seed=88 | h:7a338c0f99ea665a n:eb6b0cda6148345a
+newton kind=0 rep=88 seed=89 | h:d76147ebfa4ec64a n:5fc00cdc300b6c4a
+newton kind=0 rep=89 seed=90 | h:d32e2fba4df9c4b4 n:ec81ecb0ee946cb4
+newton kind=0 rep=90 seed=91 | h:cda73d3740fbee24
+newton kind=0 rep=91 seed=92 | h:2b7b336f36239f8a n:774317c78cb2c90a
+newton kind=0 rep=92 seed=93 | h:2822267e46246a57 n:8c58999a0659e257
+newton kind=0 rep=93 seed=94 | h:a7277b9f8c64a3cb n:82ead775a2516c4b
+newton kind=0 rep=94 seed=95 | h:22387befc24ed452 n:0a857a7e0b6ffad2
+newton kind=0 rep=95 seed=96 | h:9bcfa97b973b4524 n:09c60c446b251924
+newton kind=0 rep=96 seed=97 | h:29d3d2fa723496f0 n:b268c4e99d21f2f0
+newton kind=0 rep=97 seed=98 | h:a91fa0e2928facea n:8fbc6b746f6af36a
+newton kind=0 rep=98 seed=99 | h:8cb2c71f99441a13 n:4271c673e62d5b93
+newton kind=0 rep=99 seed=100 | h:aafe3a601ea54ec6 n:3c50e464634731c6
+newton kind=0 rep=100 seed=101 | h:2f99018d8a5fcd4e n:db7d92752e8608ce
+newton kind=0 rep=101 seed=102 | h:fd23df0bb7609420 n:352506c07f449fa0
+newton kind=0 rep=102 seed=103 | h:81e0726676edbe29 n:ebaacd20b14273a9
+newton kind=0 rep=103 seed=104 | h:8c85faa837c939ba n:8e5ba33bd07f8cba
+newton kind=0 rep=104 seed=105 | h:9b64b981b2dc0e29 n:cdf8ce6c3bf22929
+newton kind=0 rep=105 seed=106 | h:70b695a3d0316f4c n:0f58969dd1736ecc
+newton kind=0 rep=106 seed=107 | h:a36dd17087484249 n:b962e4041e269dc9
+newton kind=0 rep=107 seed=108 | h:aa18d9f7ef4300ac n:f975c3fe5b02262c
+newton kind=0 rep=108 seed=109 | h:33fb3b7c8d452bdf n:cac2587f24e2dedf
+newton kind=0 rep=109 seed=110 | h:89dd1cb7c031c06e n:0ce384e283cad6ee
+newton kind=0 rep=110 seed=111 | h:1976e9ab70c8aa77
+newton kind=0 rep=111 seed=112 | h:6051f7a50e393e56 n:abbc990cabf0c9d6
+newton kind=0 rep=112 seed=113 | h:5a04b98691920590 n:eb5c3a02f9c6c610
+newton kind=0 rep=113 seed=114 | h:d0a5319af0faa2c0 n:e1f494ff24349bc0
+newton kind=0 rep=114 seed=115 | h:e36fac700cf27aa7 n:87409e5bc6ba1427
+newton kind=0 rep=115 seed=116 | h:17fda3556cc1d194 n:cecd6e706bf99c94
+newton kind=0 rep=116 seed=117 | h:a40c570d0754f07f n:355a6a62e5c01bff
+newton kind=0 rep=117 seed=118 | h:44b6acc8b4f2994c
+newton kind=0 rep=118 seed=119 | h:4d6b5617bb8e0692 n:b669afbaed5bde92
+newton kind=0 rep=119 seed=120 | h:f23fbca5464338d4 n:802dfdc2b23fc1d4
+newton kind=0 rep=120 seed=121 | h:705945a17a8e1009
+newton kind=0 rep=121 seed=122 | h:c4832f67bebd2e79 n:9897e95fd27b76f9
+newton kind=0 rep=122 seed=123 | h:26aa48068e9948a6
+newton kind=0 rep=123 seed=124 | h:3627f5dc9e3dbe66
+newton kind=0 rep=124 seed=125 | h:b60d9fd61b51bff9 n:151653cb887dadf9
+newton kind=0 rep=125 seed=126 | h:3e879ab40fb55bbc n:6b65f5eb2c456f3c
+newton kind=0 rep=126 seed=127 | h:d0374f1cbed057ae n:fd67f850141cdb2e
+newton kind=0 rep=127 seed=128 | h:d1095155dd22a0de n:fbb19e0d4f16865e
+newton kind=0 rep=128 seed=129 | h:5d4f65856c47a981 n:ecd04521743ee081
+newton kind=0 rep=129 seed=130 | h:1e42bb9ed06afd41 n:7d9ca6581b863241
+newton kind=0 rep=130 seed=131 | h:cd8b39e7b9b6b329 n:7bceb76d146f5ea9
+newton kind=0 rep=131 seed=132 | h:d3c902a7d32c67d0 n:240a7517bac6df50
+newton kind=0 rep=132 seed=133 | h:1c7248add868bd59 n:7ca1f2b2cdc738d9
+newton kind=0 rep=133 seed=134 | h:0b48dfc51f6a5f35 n:7fe04d1360043835
+newton kind=0 rep=134 seed=135 | h:a2ab9ec90b66fbef n:90eecec998a372ef
+newton kind=0 rep=135 seed=136 | h:23622bcb176bace4
+newton kind=0 rep=136 seed=137 | h:06a10be30e8ad62d n:b67c2916f375052d
+newton kind=0 rep=137 seed=138 | h:8c3433bc84b4b9ae n:6a9291f628224bae
+newton kind=0 rep=138 seed=139 | h:e6b7289c6c09f2b9 n:215319074cc8dbb9
+newton kind=0 rep=139 seed=140 | h:a7a3f4ba873bf70d n:6795dac6d796a38d
+newton kind=0 rep=140 seed=141 | h:a1218ad30f671cfd n:eb13c10d584dce7d
+newton kind=0 rep=141 seed=142 | h:50326b1bf98cad6e n:07d3baeb2a21c2ee
+newton kind=0 rep=142 seed=143 | h:df27f2ff3b2c4c4d n:24a40ec5cba7034d
+newton kind=0 rep=143 seed=144 | h:b882f2eb6f960478 n:ee592e4c7fba22f8
+newton kind=0 rep=144 seed=145 | h:8ec9edeef1af1925 n:04b4586b626e45a5
+newton kind=0 rep=145 seed=146 | h:501717c9a9c3e10e n:d5122f3db10e958e
+newton kind=0 rep=146 seed=147 | h:3a4dead637799496
+newton kind=0 rep=147 seed=148 | h:6eb92c3af82835a7 n:33543d40c73245a7
+newton kind=0 rep=148 seed=149 | h:8517224d5255a160 n:b4843e158184f660
+newton kind=0 rep=149 seed=150 | h:2bf9f8b8bd5949cd n:4e5849403719c74d
+newton kind=0 rep=150 seed=151 | h:be15c589d3f12b1f n:231e240743c5ee9f
+newton kind=0 rep=151 seed=152 | h:e1ed65b87da5db5e n:ac4a2cae92d6f6de
+newton kind=0 rep=152 seed=153 | h:98b25191d1cad341
+newton kind=0 rep=153 seed=154 | h:6c62ec455801de67 n:6c636c455802b7e7
+newton kind=0 rep=154 seed=155 | h:7bf5f6b3d1e6fde3 n:54a213e33f8b1963
+newton kind=0 rep=155 seed=156 | h:dc812597a2e7687d n:0dd0dcf1fbadf2fd
+newton kind=0 rep=156 seed=157 | h:5381fdbaff43fbb5 n:9b4767666cf467b5
+newton kind=0 rep=157 seed=158 | h:92673bd07da44ed3
+newton kind=0 rep=158 seed=159 | h:5a35520fd8dc5f4e n:1f859f54275a964e
+newton kind=0 rep=159 seed=160 | h:3ada7bc997082cc0
+newton kind=0 rep=160 seed=161 | h:8fd8f63ae183cb5e n:34c492ef66fe80de
+newton kind=0 rep=161 seed=162 | h:3d22d78e349f3b1a n:ff5e46fc61ee719a
+newton kind=0 rep=162 seed=163 | h:b608ee0323175078 n:7255d8145f96ed78
+newton kind=0 rep=163 seed=164 | h:e67861fb200c4dca n:93478ecb6656a94a
+newton kind=0 rep=164 seed=165 | h:13a7045beaf19bfd n:e48abcb210dd747d
+newton kind=0 rep=165 seed=166 | h:143a322738a43f7f n:9fd5815593dc337f
+newton kind=0 rep=166 seed=167 | h:04f57f4a367a3dd8 n:bcb6b450b1ee98d8
+newton kind=0 rep=167 seed=168 | h:d9d117b7ab2a9d1c n:c193ff614a678e1c
+newton kind=0 rep=168 seed=169 | h:7ba89fdc4fa4f520 n:9f386a1c8f3dc720
+newton kind=0 rep=169 seed=170 | h:1254781dbf9727ec n:e1f58d9b9dd73c6c
+newton kind=0 rep=170 seed=171 | h:3cd8fd0c3c98ac99 n:d8b1bea11a8fca99
+newton kind=0 rep=171 seed=172 | h:a8a1c69ae352c864 n:62f6ee1857c0a1e4
+newton kind=0 rep=172 seed=173 | h:20e11b915c636ac0 n:91aabe4ef896b7c0
+newton kind=0 rep=173 seed=174 | h:9ee3ab7a9e0acc23 n:981b91ad95eb2523
+newton kind=0 rep=174 seed=175 | h:4501d9baaba9fbd9
+newton kind=0 rep=175 seed=176 | h:b97592c3240f8632 n:b4ad411701cb12b2
+newton kind=0 rep=176 seed=177 | h:f5c03904df78a212
+newton kind=0 rep=177 seed=178 | h:3f9dbf113ea1c3d2 n:95aa569fcbb187d2
+newton kind=0 rep=178 seed=179 | h:a79c48b0a046b539 n:a79cc8b0a0478eb9
+newton kind=0 rep=179 seed=180 | h:4409b051ed3bef6d n:aa9185d3bdf7a6ed
+newton kind=0 rep=180 seed=181 | h:a42979fa75e52880
+newton kind=0 rep=181 seed=182 | h:b82bc2cc225b1ae4 n:96cd42e6282c49e4
+newton kind=0 rep=182 seed=183 | h:f1a9e6805abe0436 n:eabb3315c3fc5436
+newton kind=0 rep=183 seed=184 | h:6043069b0e0ba970
+newton kind=0 rep=184 seed=185 | h:3c9e08557d587fe7 n:1dcda988a6698ee7
+newton kind=0 rep=185 seed=186 | h:0d8a7b02ad326a03 n:27fc64cae2249b83
+newton kind=0 rep=186 seed=187 | h:cc9aac6ca52615f8 n:4222d6a19668d7f8
+newton kind=0 rep=187 seed=188 | h:ddc4f1d48b6b6776 n:6f974a3164bd8d76
+newton kind=0 rep=188 seed=189 | h:b2b251c24f5a61b4 n:b5f9d9b6a98f98b4
+newton kind=0 rep=189 seed=190 | h:0354198661891d83 n:0c03dd8b5cc3b703
+newton kind=0 rep=190 seed=191 | h:0bd6cc567a3b3a61 n:663f318d42fc39e1
+newton kind=0 rep=191 seed=192 | h:e6a37e06e4027c7e n:ef542b504f07ea7e
+newton kind=0 rep=192 seed=193 | h:dbe95b11f31bcb82 n:105848be94ac4602
+newton kind=0 rep=193 seed=194 | h:fd23e998efc1ce36 n:0bb239e925b22db6
+newton kind=0 rep=194 seed=195 | h:78cf5202fec5db7c n:2166e653ebe08efc
+newton kind=0 rep=195 seed=196 | h:de47505c187b7622 n:447603091f5b0422
+newton kind=0 rep=196 seed=197 | h:66886401702ad5d2 n:959311e78e08a8d2
+newton kind=0 rep=197 seed=198 | h:440de7177155d2fd
+newton kind=0 rep=198 seed=199 | h:df0dca7748522d7e n:289c3575afd20d7e
+newton kind=0 rep=199 seed=200 | h:57885b8bd4d1f538 n:676c9f074c38fe38
+newton kind=0 rep=200 seed=201 | h:110d37c219b2ab7d n:408d49601d66b1fd
+newton kind=0 rep=201 seed=202 | h:116e172c9c3de9dc n:81f8dbff84faf25c
+newton kind=0 rep=202 seed=203 | h:da738ddeda85bd96 n:1ce51dfe3e900f16
+newton kind=0 rep=203 seed=204 | h:0637f3d7e0c1ebf7 n:185d3201b3000177
+newton kind=0 rep=204 seed=205 | h:9fe0d3b94595e996 n:4f882bf8e4935e96
+newton kind=0 rep=205 seed=206 | h:444a43408ba1a03b n:89801ce7a239efbb
+newton kind=0 rep=206 seed=207 | h:57e68a2788e325dc n:adf175eb2aedf95c
+newton kind=0 rep=207 seed=208 | h:2fe8440b80b708f3 n:11c2ab6eaa050773
+newton kind=0 rep=208 seed=209 | h:e1ec35d81780cd54 n:c2e7f0a5d10557d4
+newton kind=0 rep=209 seed=210 | h:6401b5e9746a8da4 n:0a506e3b08cdc0a4
+newton kind=0 rep=210 seed=211 | h:948a13493d2027ce n:b36a1840ea0a06ce
+newton kind=0 rep=211 seed=212 | h:0000c525fd723b2c n:2c56594cf3b3acac
+newton kind=0 rep=212 seed=213 | h:7902e5cc4b640630 n:8711223d0250ce30
+newton kind=0 rep=213 seed=214 | h:fa39c4a67f6b425c n:4b11636ae9c7575c
+newton kind=0 rep=214 seed=215 | h:8b20722bbef4d3d3 n:6af904e98a631c53
+newton kind=0 rep=215 seed=216 | h:79c9a3b74ccd1f2a n:7a7d8f4152ac122a
+newton kind=0 rep=216 seed=217 | h:8f6d8d0493b35175 n:b539bd2f523302f5
+newton kind=0 rep=217 seed=218 | h:19de54c4472a7c83 n:a688952747dd9283
+newton kind=0 rep=218 seed=219 | h:cefeb8acc091f8df n:7fe1cbf4fdd59cdf
+newton kind=0 rep=219 seed=220 | h:971bfff156cb2e23 n:a4cf3f22c9f2e9a3
+newton kind=0 rep=220 seed=221 | h:f359c6523054b9d9 n:abf775d4c08be4d9
+newton kind=0 rep=221 seed=222 | h:2047bc8c723c01d1
+newton kind=0 rep=222 seed=223 | h:04beb5ef45de48df n:492f76b4ff3af75f
+newton kind=0 rep=223 seed=224 | h:00f0473fa7d10442 n:83bdd5bb75eeecc2
+newton kind=0 rep=224 seed=225 | h:5ce48b6e5cd6eebf n:37d1eafef6294e3f
+newton kind=0 rep=225 seed=226 | h:e66b0cc2483a25ae n:cf6f2d77ced7862e
+newton kind=0 rep=226 seed=227 | h:70ee2b058a1123b3 n:79195520cab44b33
+newton kind=0 rep=227 seed=228 | h:7a979473f13ba4c3 n:ef434859018be343
+newton kind=0 rep=228 seed=229 | h:ab7092f1c02f03c3 n:10afc7bb3675c143
+newton kind=0 rep=229 seed=230 | h:91d15ed6312b4451
+newton kind=0 rep=230 seed=231 | h:deccd62323843623 n:36a40c0e146be2a3
+newton kind=0 rep=231 seed=232 | h:0f010c19369a582d n:4fd8e786b9bfc8ad
+newton kind=0 rep=232 seed=233 | h:c14f78670c83d76a n:ac0278441102deea
+newton kind=0 rep=233 seed=234 | h:dab57c44fd4c01e3 n:bd7ae0ade30a56e3
+newton kind=0 rep=234 seed=235 | h:00a2e4211a7a45fd
+newton kind=0 rep=235 seed=236 | h:0a31b069c85a097c n:235e5ff71cf1a9fc
+newton kind=0 rep=236 seed=237 | h:9160ebb5f1394e9a
+newton kind=0 rep=237 seed=238 | h:17909b0985033853 n:a9a69094ff12aad3
+newton kind=0 rep=238 seed=239 | h:358cfb229fc0fcd3
+newton kind=0 rep=239 seed=240 | h:49e0d1862331b574 n:8670315c4c612a74
+newton kind=0 rep=240 seed=241 | h:b2ef1ecfc6ebb989 n:1c49d55e1a2e7089
+newton kind=0 rep=241 seed=242 | h:fd0f5fccacf788f5 n:c15a06f72736fbf5
+newton kind=0 rep=242 seed=243 | h:4be8d25da7b352d8 n:2d83d47ff1bbe1d8
+newton kind=0 rep=243 seed=244 | h:af1d2eed94dfe846 n:a36d2673c16935c6
+newton kind=0 rep=244 seed=245 | h:8784b2f4a92fec44 n:bdc94d9e811dea44
+newton kind=0 rep=245 seed=246 | h:751d9fd421d6efa4 n:ec3f41c39fe3fd24
+newton kind=0 rep=246 seed=247 | h:00de50006b1e30b7
+newton kind=0 rep=247 seed=248 | h:42e5f0aa67331605 n:86cd7bbd0ed54f85
+newton kind=0 rep=248 seed=249 | h:d6dcfad30d750667 n:626be27fc9005ce7
+newton kind=0 rep=249 seed=250 | h:725617dfeee3b59e n:481cff719ca50b9e
+newton kind=0 rep=250 seed=251 | h:9b32648c2d4e0f61 n:4093166d921e9361
+newton kind=0 rep=251 seed=252 | h:bb2544480d1ac53d n:fa88dadc2af25dbd
+newton kind=0 rep=252 seed=253 | h:8c15a8d626fb3973 n:fc382c77bc4e2bf3
+newton kind=0 rep=253 seed=254 | h:a2a3472eef60696a n:5f529ef67a1279ea
+newton kind=0 rep=254 seed=255 | h:8880e3c60673f936 n:f2c4ea78a9f79236
+newton kind=0 rep=255 seed=256 | h:14ce9616610023b5 n:71bce1a0b964ce35
+newton kind=1 rep=0 seed=257 | h:490c53e1cc4a066b n:a37122618c5f8eeb
+newton kind=1 rep=1 seed=258 | h:9708baf7804b6eb0 n:e64b63d6b076f230
+newton kind=1 rep=2 seed=259 | h:fd82316b7a8c8093
+newton kind=1 rep=3 seed=260 | h:d1670100bd9dae06 n:9581b6d1d164ee86
+newton kind=1 rep=4 seed=261 | h:d358aeb47fb8fb66 n:4b44909a5b63ab66
+newton kind=1 rep=5 seed=262 | h:96f868a573d7a268 n:2120be52b5500c68
+newton kind=1 rep=6 seed=263 | h:619a8163cb7a8f7b
+newton kind=1 rep=7 seed=264 | h:eca09d89579d4d59 n:3f38990c8aa40bd9
+newton kind=1 rep=8 seed=265 | h:540ffe617e4055b6 n:a89d08a48598c7b6
+newton kind=1 rep=9 seed=266 | h:76f7310052edb566
+newton kind=1 rep=10 seed=267 | h:789dd882be76c406 n:fc2307386d951786
+newton kind=1 rep=11 seed=268 | h:b922f7c1b9701657 n:9a4a9ef0d6307d57
+newton kind=1 rep=12 seed=269 | h:4730c14afd78a9b8 n:0f919633521a32b8
+newton kind=1 rep=13 seed=270 | h:734d7339e76e0d9f n:d5301a8ba4476e1f
+newton kind=1 rep=14 seed=271 | h:671f037eaeb52622 n:59618d4b99da1da2
+newton kind=1 rep=15 seed=272 | h:53dbfd07bf6f9cc7 n:d59fcf812179eac7
+newton kind=1 rep=16 seed=273 | h:983dd59e46b241ec
+newton kind=1 rep=17 seed=274 | h:96112c9148267470 n:d155359167d50f70
+newton kind=1 rep=18 seed=275 | h:3b4511542ea563dc
+newton kind=1 rep=19 seed=276 | h:0f4bbb978bc709de n:20a95ce48669a3de
+newton kind=1 rep=20 seed=277 | h:ec24a5ec4b8a927e n:22727b6944e69bfe
+newton kind=1 rep=21 seed=278 | h:63552a835c416efa n:77c6d1ad847e6d7a
+newton kind=1 rep=22 seed=279 | h:97c9012460021f21
+newton kind=1 rep=23 seed=280 | h:0f9773c57cfe12a7 n:731044782bc9a8a7
+newton kind=1 rep=24 seed=281 | h:b15f045c3f38cc99 n:37eaf03ff2207899
+newton kind=1 rep=25 seed=282 | h:f917b727dade565b n:18aac842f9c490db
+newton kind=1 rep=26 seed=283 | h:0bf87a04595d8ab0 n:d60e46f8c451bdb0
+newton kind=1 rep=27 seed=284 | h:2420d8d568e653bf n:7206538a9621a0bf
+newton kind=1 rep=28 seed=285 | h:d7ceba85650e754f n:b71a4e29c55e98cf
+newton kind=1 rep=29 seed=286 | h:8037d209e554434b n:68985a2e40009ecb
+newton kind=1 rep=30 seed=287 | h:77a6ccf4ca0c9f68 n:6c4f8ad10fe453e8
+newton kind=1 rep=31 seed=288 | h:f74f099371cc43f3 n:f67a244205abe673
+newton kind=1 rep=32 seed=289 | h:3f9600ca233af0ef n:30d39af2340d1bef
+newton kind=1 rep=33 seed=290 | h:4fbe3e19afced6ff n:178e6f7925dd157f
+newton kind=1 rep=34 seed=291 | h:77ce76e8ae6c6b1e n:861558f79868029e
+newton kind=1 rep=35 seed=292 | h:d37102197aa3e4dc n:7b35fdb9cb36aadc
+newton kind=1 rep=36 seed=293 | h:3469742f9427d0cf n:54a6df285073b04f
+newton kind=1 rep=37 seed=294 | h:809dd580c1faf30c n:cdeda3236e8e4d8c
+newton kind=1 rep=38 seed=295 | h:f748bbac873f9005 n:4f966f7a9ac64485
+newton kind=1 rep=39 seed=296 | h:f02861c588eb24a9
+newton kind=1 rep=40 seed=297 | h:fde7ddf67b380520 n:050e6c137a2421a0
+newton kind=1 rep=41 seed=298 | h:ee57108b8508dadd n:ee57908b8509b45d
+newton kind=1 rep=42 seed=299 | h:58daf53bf3afbbce n:7b9884c66c95ebce
+newton kind=1 rep=43 seed=300 | h:daaa445616c331e4 n:35f77d6d44bdcee4
+newton kind=1 rep=44 seed=301 | h:293d3f2bd343770e n:6acf214049c0850e
+newton kind=1 rep=45 seed=302 | h:24cf5a2356c0f9d9 n:3aa17489f57485d9
+newton kind=1 rep=46 seed=303 | h:a0fc785e04062688 n:90bbd7b06e11ab88
+newton kind=1 rep=47 seed=304 | h:39b0d79cfe0d9e1a n:b9a65c511162d59a
+newton kind=1 rep=48 seed=305 | h:52ba5a7ae8c074ed n:1be76d549c35d4ed
+newton kind=1 rep=49 seed=306 | h:a8faf7d1b1e91193 n:dc66e80465be4913
+newton kind=1 rep=50 seed=307 | h:5d074e590bce621f n:3c30994ec2dbbd9f
+newton kind=1 rep=51 seed=308 | h:2962c227cfa0061e n:8cd6609c5505f49e
+newton kind=1 rep=52 seed=309 | h:d89ef1099acd5eea n:93ddcaa644efce6a
+newton kind=1 rep=53 seed=310 | h:98c6119b6002c6f2 n:ca86cef583ea5772
+newton kind=1 rep=54 seed=311 | h:254a4759b89a16d3 n:70c804c339502853
+newton kind=1 rep=55 seed=312 | h:f2c34b15a054036e n:6436c82cc76011ee
+newton kind=1 rep=56 seed=313 | h:3a678128a61f029f n:fd5906571719301f
+newton kind=1 rep=57 seed=314 | h:26d329bd946eb7d3 n:b9822d24a5091053
+newton kind=1 rep=58 seed=315 | h:d6b5333376fa5c1f n:143f1ed37ea6501f
+newton kind=1 rep=59 seed=316 | h:9c916ede3c19abbb
+newton kind=1 rep=60 seed=317 | h:c911d6b213832d8d n:0fd60697ee77930d
+newton kind=1 rep=61 seed=318 | h:65645ecfd323755a n:061b408e57ddac5a
+newton kind=1 rep=62 seed=319 | h:b36510d19101c063 n:0b9994a5034df1e3
+newton kind=1 rep=63 seed=320 | h:d147a25e052ade1e
+newton kind=1 rep=64 seed=321 | h:880961ab5981ff39 n:29e7e0321a016939
+newton kind=1 rep=65 seed=322 | h:0eb739c5e3f0ed84 n:ed93cd31fb1c5904
+newton kind=1 rep=66 seed=323 | h:305ebee4140fbf67
+newton kind=1 rep=67 seed=324 | h:9030d255b4d9a12d n:7069222ca96b862d
+newton kind=1 rep=68 seed=325 | h:81320386c5f11c10
+newton kind=1 rep=69 seed=326 | h:d98516c9f730e472
+newton kind=1 rep=70 seed=327 | h:99237bc1a6581e15 n:02f723ac2a5dc795
+newton kind=1 rep=71 seed=328 | h:0a55a7ff11ccd9c4 n:9faeeb6a724af9c4
+newton kind=1 rep=72 seed=329 | h:8a1e361cf2095a7b n:2acda8650ede69fb
+newton kind=1 rep=73 seed=330 | h:031f375feee35802 n:333868ffc4ad3302
+newton kind=1 rep=74 seed=331 | h:2c23d68bb622e6ba
+newton kind=1 rep=75 seed=332 | h:e54cb30cd8bbe6a7 n:d763536f3dcbe127
+newton kind=1 rep=76 seed=333 | h:108665f882db2b67 n:1a14a88e115fae67
+newton kind=1 rep=77 seed=334 | h:d2798ce3d2030e79 n:8edd9a1ebeedb8f9
+newton kind=1 rep=78 seed=335 | h:ec8e785a3421e399
+newton kind=1 rep=79 seed=336 | h:5340cfeca5fdc4d7 n:81d51808ee075457
+newton kind=1 rep=80 seed=337 | h:ea15f75dc823b3c3 n:8b438ed9a1169fc3
+newton kind=1 rep=81 seed=338 | h:07806203cc1c91a1 n:6ef2d98666871421
+newton kind=1 rep=82 seed=339 | h:cf686c968f28f125
+newton kind=1 rep=83 seed=340 | h:1ed76abce0c3925a n:040bf46c1e85f3da
+newton kind=1 rep=84 seed=341 | h:a8824e0ce31063bc n:56af0e7a22990d3c
+newton kind=1 rep=85 seed=342 | h:0e8b19e6764e8911 n:fd45f567ea06dc91
+newton kind=1 rep=86 seed=343 | h:75d0f52b00bc63ee n:8de6ef172e742c6e
+newton kind=1 rep=87 seed=344 | h:0307e09a3cc60573 n:3283ce06897e8273
+newton kind=1 rep=88 seed=345 | h:72de8b25715a853f n:d9610949bb0890bf
+newton kind=1 rep=89 seed=346 | h:d8e4ca3c506d6d8e n:79696f6b15a8d20e
+newton kind=1 rep=90 seed=347 | h:9c2cb3bae63e6e36 n:b831848c6746f136
+newton kind=1 rep=91 seed=348 | h:1de3f9f118aa68b4 n:27c5092001e7fe34
+newton kind=1 rep=92 seed=349 | h:06f0050212a12ee0 n:044846a293d70160
+newton kind=1 rep=93 seed=350 | h:0b17b4999348f37b n:e00a4374eda1147b
+newton kind=1 rep=94 seed=351 | h:c1f96bd270eb8b19 n:d8c517e7b5869e99
+newton kind=1 rep=95 seed=352 | h:767cfbf2f8831a95 n:f2d818fc5de90795
+newton kind=1 rep=96 seed=353 | h:3c13caf736993b4d n:9e272aede059ab4d
+newton kind=1 rep=97 seed=354 | h:88d60f48a044543e n:8bbe46132f58ef3e
+newton kind=1 rep=98 seed=355 | h:d16c5996efa643d6
+newton kind=1 rep=99 seed=356 | h:d0dc8ec0ae78fad4 n:1d064fcb8ec592d4
+newton kind=1 rep=100 seed=357 | h:31e431c5ecc203c9 n:c39d04353a380a49
+newton kind=1 rep=101 seed=358 | h:39d32cc0e1758eee n:73f4c99f440da7ee
+newton kind=1 rep=102 seed=359 | h:a5b008e5ed9cbc24 n:8b84299154600024
+newton kind=1 rep=103 seed=360 | h:5b6827cb3cd4db67 n:2130573c38cd8567
+newton kind=1 rep=104 seed=361 | h:2bf48a5a6f222813 n:7d785a31cc7b9113
+newton kind=1 rep=105 seed=362 | h:a9831d0c2291eb61 n:57b012caa2460f61
+newton kind=1 rep=106 seed=363 | h:383642fc41aca30a n:14739c65044aa88a
+newton kind=1 rep=107 seed=364 | h:423430c7587ddbad n:4bdf29e2f022d62d
+newton kind=1 rep=108 seed=365 | h:7e01b579fdb1f647 n:f94715085b6c9dc7
+newton kind=1 rep=109 seed=366 | h:a88f786eebc3f777 n:02f4e06c07aec7f7
+newton kind=1 rep=110 seed=367 | h:39645052373dadac n:21e03f7fce1a052c
+newton kind=1 rep=111 seed=368 | h:627b6ff3027c2af1 n:d9211b96653ee171
+newton kind=1 rep=112 seed=369 | h:bb041a0d3e123031 n:cdcd4715f154b131
+newton kind=1 rep=113 seed=370 | h:f4d12564d8b94c9c n:78a288ae4152ff1c
+newton kind=1 rep=114 seed=371 | h:e588ee98bf640b9a n:d6c7a9327cedd39a
+newton kind=1 rep=115 seed=372 | h:cb7e31e2a7552331 n:1c614d192b92e831
+newton kind=1 rep=116 seed=373 | h:93ec929120f66b1f n:0b35ab5eddba061f
+newton kind=1 rep=117 seed=374 | h:93c7af3f02888c22 n:368cfefbd1d879a2
+newton kind=1 rep=118 seed=375 | h:dd4b844dded6ac74 n:378bb6894250df74
+newton kind=1 rep=119 seed=376 | h:722790e623fa06d8 n:04f602d24569ccd8
+newton kind=1 rep=120 seed=377 | h:3f138bbb7d67b454 n:f0ad1ee6ecb55dd4
+newton kind=1 rep=121 seed=378 | h:57ea67605252960f n:518b6e88c93e248f
+newton kind=1 rep=122 seed=379 | h:2e7fb963c58f0608 n:dbe7c7173b2a1588
+newton kind=1 rep=123 seed=380 | h:d6a077c4dc02ab88 n:bab44f5cab8ebf08
+newton kind=1 rep=124 seed=381 | h:27075f386ff42d5b n:556287a555601adb
+newton kind=1 rep=125 seed=382 | h:3f19b956006124fc n:936c244a2b98437c
+newton kind=1 rep=126 seed=383 | h:c7a62ade7cc0bb13 n:596b2ee740b47213
+newton kind=1 rep=127 seed=384 | h:4dd87943e182cfe7 n:4e66fe3ed42245e7
+newton kind=1 rep=128 seed=385 | h:b61f94f04823f4ed n:ada892ef88960ded
+newton kind=1 rep=129 seed=386 | h:ce4a29e84bfa2e64
+newton kind=1 rep=130 seed=387 | h:b0ad80e185b7021c n:a6414734ad0f4e9c
+newton kind=1 rep=131 seed=388 | h:0233987f3117052c n:f28822cca4321aac
+newton kind=1 rep=132 seed=389 | h:433a551ef84ee763 n:367ee3e1986bba63
+newton kind=1 rep=133 seed=390 | h:0925b01e421ccc89 n:2aa5938e3e7beb09
+newton kind=1 rep=134 seed=391 | h:f38ebfed17e9907f n:0f60956e990c0eff
+newton kind=1 rep=135 seed=392 | h:bd4e5ed5c2aed8e7 n:ec3064ed55a6dde7
+newton kind=1 rep=136 seed=393 | h:eb1e218e58dd03ea n:60f936c7fb29956a
+newton kind=1 rep=137 seed=394 | h:8d5a4ed7699f7d2c n:9cb9558f9e641d2c
+newton kind=1 rep=138 seed=395 | h:1b07e372092f9276 n:a797877571aef8f6
+newton kind=1 rep=139 seed=396 | h:ee92d3700765baf8 n:13ccad9f634355f8
+newton kind=1 rep=140 seed=397 | h:46067d50c4f8d930 n:2f5fef7e98b6bdb0
+newton kind=1 rep=141 seed=398 | h:a6e01b50771c8dae n:700924f965c35cae
+newton kind=1 rep=142 seed=399 | h:30d11e74333fe82d n:df3ec590c5a6b32d
+newton kind=1 rep=143 seed=400 | h:7e5d76c7830ea72c n:41d3d4f5d2b3caac
+newton kind=1 rep=144 seed=401 | h:e99ca18ce13146bf n:2eeeee198bdbd6bf
+newton kind=1 rep=145 seed=402 | h:899d1448a33ddaae n:ac1ab8e0e5781dae
+newton kind=1 rep=146 seed=403 | h:0c1eea7bac3237fd n:4efda5adfd4e1afd
+newton kind=1 rep=147 seed=404 | h:98e6dd38a2b4d450
+newton kind=1 rep=148 seed=405 | h:821f70eb311dcde0 n:9d10efd1fd3bdfe0
+newton kind=1 rep=149 seed=406 | h:4cd3328b7eecb7f1 n:ae88983c247b4871
+newton kind=1 rep=150 seed=407 | h:8d52569a99b2ee7f
+newton kind=1 rep=151 seed=408 | h:50169e557f4fefce n:a8d5030c2d76fc4e
+newton kind=1 rep=152 seed=409 | h:ed58c6ca8d3008d4 n:57c3c6272fc10254
+newton kind=1 rep=153 seed=410 | h:f3ef572ceb0084c5 n:c28de94068e465c5
+newton kind=1 rep=154 seed=411 | h:ea01801b0cfafefa n:ea02001b0cfbd87a
+newton kind=1 rep=155 seed=412 | h:42014f2c86bcbb4b n:3c8f913af3da00cb
+newton kind=1 rep=156 seed=413 | h:ce50e45b837125e9
+newton kind=1 rep=157 seed=414 | h:1e016db5ce36935d n:6d6e4ea2a37b3fdd
+newton kind=1 rep=158 seed=415 | h:b57c2bbf334d9673 n:bd24fd61e25845f3
+newton kind=1 rep=159 seed=416 | h:0283b8858b56b531
+newton kind=1 rep=160 seed=417 | h:dd52eacd05ff2733 n:fd87c074f5af83b3
+newton kind=1 rep=161 seed=418 | h:bef0db8fff54cc05 n:572df1ad9cf27605
+newton kind=1 rep=162 seed=419 | h:2561f0cfb5ae9355 n:292d4f654dca9bd5
+newton kind=1 rep=163 seed=420 | h:aaa8f30952bca827 n:6043f6473b1fa827
+newton kind=1 rep=164 seed=421 | h:c44d76606c6d2ed7 n:aacbe4bdf17b58d7
+newton kind=1 rep=165 seed=422 | h:08194388e4523a18 n:06898883be848598
+newton kind=1 rep=166 seed=423 | h:cf18da25a3607756 n:db4b193ff71a2456
+newton kind=1 rep=167 seed=424 | h:1cb0129aa0f908db n:226d58e6dc2b055b
+newton kind=1 rep=168 seed=425 | h:997de95d5275757b n:358669ebde89d6fb
+newton kind=1 rep=169 seed=426 | h:39e5d11e18805ff3 n:ef12406e7d95d2f3
+newton kind=1 rep=170 seed=427 | h:4785c3279a35025a n:8cfec27b4f3840da
+newton kind=1 rep=171 seed=428 | h:9cd3a1d6229051be n:eefa6519f2a8903e
+newton kind=1 rep=172 seed=429 | h:a563a985a5c177a3 n:3d9c67dcf1e693a3
+newton kind=1 rep=173 seed=430 | h:17b14082eb2e179f n:a142d15663959e9f
+newton kind=1 rep=174 seed=431 | h:7dfee9979e7b9d78 n:1e2a201e3399e978
+newton kind=1 rep=175 seed=432 | h:a16cc7c6ede9ecd1 n:71d7da1f9b4a6251
+newton kind=1 rep=176 seed=433 | h:8ea3a98c7d88d0a8 n:ee2b0195624790a8
+newton kind=1 rep=177 seed=434 | h:5f3cd11a8a2f9812 n:c8e38fb2a6733312
+newton kind=1 rep=178 seed=435 | h:31cc937abaa0944a n:b02af1eea40ef5ca
+newton kind=1 rep=179 seed=436 | h:f103a7a563db0b32 n:7d1aa6ca685ed5b2
+newton kind=1 rep=180 seed=437 | h:503f5821d7bccbbf n:5332778507cfc1bf
+newton kind=1 rep=181 seed=438 | h:9ecb6165b99ba161 n:7fbdf72283ee3861
+newton kind=1 rep=182 seed=439 | h:34ace4f66a602876 n:e87974ad8761caf6
+newton kind=1 rep=183 seed=440 | h:b8eef021c50337ce
+newton kind=1 rep=184 seed=441 | h:ef6270991358a2e8 n:2532b69f3607a2e8
+newton kind=1 rep=185 seed=442 | h:f737b909846e9826 n:fcb40d161a7bc426
+newton kind=1 rep=186 seed=443 | h:b1dcca00034ec367
+newton kind=1 rep=187 seed=444 | h:8461387cac9ae011
+newton kind=1 rep=188 seed=445 | h:0ca45ae098435766 n:d619adb40052a866
+newton kind=1 rep=189 seed=446 | h:3977ef4d33ae8c14 n:0225634c7c778b94
+newton kind=1 rep=190 seed=447 | h:0742ed77397f4d06 n:b2400e46c63cf406
+newton kind=1 rep=191 seed=448 | h:81cb78fdeb56df47 n:2a2afe81d4d6ce47
+newton kind=1 rep=192 seed=449 | h:f62a59dee95f724d
+newton kind=1 rep=193 seed=450 | h:c4ccb1b04a4dec25 n:eb9fb6fccb472025
+newton kind=1 rep=194 seed=451 | h:0f296a56828513ec n:efcddaa3bae2d06c
+newton kind=1 rep=195 seed=452 | h:2d46f08f8c0e714a n:bf4035f9878a954a
+newton kind=1 rep=196 seed=453 | h:7f4513959a423532 n:268e0b79eac5c932
+newton kind=1 rep=197 seed=454 | h:7be057407e61cf9b n:5afb07a964e33b1b
+newton kind=1 rep=198 seed=455 | h:fc5938169111778e n:b0894a605b9bba0e
+newton kind=1 rep=199 seed=456 | h:54f8dd9806bcd92b n:9614069ebfbe44ab
+newton kind=1 rep=200 seed=457 | h:d3f9c597ead254c5 n:49cdc59fa427b0c5
+newton kind=1 rep=201 seed=458 | h:3a898f42f1d18857
+newton kind=1 rep=202 seed=459 | h:042707df7899debc
+newton kind=1 rep=203 seed=460 | h:1c3bd995c622e5b5 n:6040f889c0994d35
+newton kind=1 rep=204 seed=461 | h:71fa484b4787931f n:9897483b9d84c61f
+newton kind=1 rep=205 seed=462 | h:d50aef31ab819ae3 n:c860606ac1f13c63
+newton kind=1 rep=206 seed=463 | h:95b2b26eddbd9692 n:5f0d50fe5a516b12
+newton kind=1 rep=207 seed=464 | h:ae894e3beb524ed5 n:7fce2311c28369d5
+newton kind=1 rep=208 seed=465 | h:d9bb98892de92897 n:008ca90be3792f97
+newton kind=1 rep=209 seed=466 | h:20bfeeb3c86216de n:cb91a4302083b1de
+newton kind=1 rep=210 seed=467 | h:93056334aa901444 n:3d96f2b5d9fe2dc4
+newton kind=1 rep=211 seed=468 | h:8b5946f1aef79d8c n:28ae8e36949a360c
+newton kind=1 rep=212 seed=469 | h:3202cda90e93b7d2
+newton kind=1 rep=213 seed=470 | h:d929ea8b697789c8
+newton kind=1 rep=214 seed=471 | h:e6f10eb4fd443802 n:34ce4dfcc7a06882
+newton kind=1 rep=215 seed=472 | h:05202a2cd3f51b9f n:6ddae6f78ccff81f
+newton kind=1 rep=216 seed=473 | h:8f24ed4b8db49ca9 n:2467705ab7576929
+newton kind=1 rep=217 seed=474 | h:f0f7b76cc7364782 n:6466176e40ff9682
+newton kind=1 rep=218 seed=475 | h:a8a05d37921ee714 n:7bee0aa15d467694
+newton kind=1 rep=219 seed=476 | h:20f91690867d3e17 n:a651a2b9b4b8d297
+newton kind=1 rep=220 seed=477 | h:8a6513d70792b968 n:184b796fef86b468
+newton kind=1 rep=221 seed=478 | h:0c93684229217f17 n:ef0217b366eda797
+newton kind=1 rep=222 seed=479 | h:56cb85572852b3d6 n:9b2b25aea4fdcfd6
+newton kind=1 rep=223 seed=480 | h:6f02440ce70f880b n:e470ea6854631b0b
+newton kind=1 rep=224 seed=481 | h:63090a21f4385b39 n:1585d7966d759239
+newton kind=1 rep=225 seed=482 | h:844cc44f2a2d10d9 n:914f91359db268d9
+newton kind=1 rep=226 seed=483 | h:7f76385766598e99 n:9d480e45f8ebf499
+newton kind=1 rep=227 seed=484 | h:24fd5f6a5337d14b
+newton kind=1 rep=228 seed=485 | h:f46b2f4e76b5c2f2 n:af0a81d8bb4b43f2
+newton kind=1 rep=229 seed=486 | h:90b06b134ca11a93 n:c4b59b02ff03bd93
+newton kind=1 rep=230 seed=487 | h:9e820bb6977be4f4 n:4794ebdab83705f4
+newton kind=1 rep=231 seed=488 | h:f12dca8af5e12c5f n:71d7320c77df30df
+newton kind=1 rep=232 seed=489 | h:673e445028794acd n:065bb11cc4fec7cd
+newton kind=1 rep=233 seed=490 | h:008914f8629d810c n:55e23d44a5b4ec8c
+newton kind=1 rep=234 seed=491 | h:03dcee0c7fc8b5c9 n:a750da144ec05e49
+newton kind=1 rep=235 seed=492 | h:f495d5aae50a6bee n:5371138b8a16f6ee
+newton kind=1 rep=236 seed=493 | h:ac30e9b0481508b0
+newton kind=1 rep=237 seed=494 | h:4ba613e7c4ebae42 n:7c7adb3954b02e42
+newton kind=1 rep=238 seed=495 | h:22beabeb4ac01aba n:01e2761b74c86f3a
+newton kind=1 rep=239 seed=496 | h:470146e221804be4
+newton kind=1 rep=240 seed=497 | h:82cf22d1493a10f6 n:b0f4db19f2cebef6
+newton kind=1 rep=241 seed=498 | h:4cc12887fba2bcbf n:40d053211162ec3f
+newton kind=1 rep=242 seed=499 | h:3349340c89d3e5e3 n:5291b3b0bd96a863
+newton kind=1 rep=243 seed=500 | h:c60ce3bbd9e00638 n:71a4890c507caab8
+newton kind=1 rep=244 seed=501 | h:2a30b87f636b4775 n:15d78f495c420675
+newton kind=1 rep=245 seed=502 | h:9867496de65ba5b5
+newton kind=1 rep=246 seed=503 | h:e60058368ac257ab n:21b7819dcabe73ab
+newton kind=1 rep=247 seed=504 | h:b260fbceb975f142 n:d9e142a969039142
+newton kind=1 rep=248 seed=505 | h:8dea90083abbf6f7 n:def04090a976c7f7
+newton kind=1 rep=249 seed=506 | h:02869174d8f569db
+newton kind=1 rep=250 seed=507 | h:6a13e1f7ad01c23c n:6d218d40541e293c
+newton kind=1 rep=251 seed=508 | h:c9c5008cc6d72fa2 n:cd27cb9aa55aea22
+newton kind=1 rep=252 seed=509 | h:6159747ac78e9a53 n:0cbe2c2bd1f48d53
+newton kind=1 rep=253 seed=510 | h:0481c0ba80efc647 n:048240ba80f09fc7
+newton kind=1 rep=254 seed=511 | h:cfd30a3cd89c42d2 n:e5cd56b08fefc452
+newton kind=1 rep=255 seed=512 | h:cc0f3558b1a5ed3b n:535e05e64257c03b
+newton kind=2 rep=0 seed=513 | h:380da5b8990e3ab0
+newton kind=2 rep=1 seed=514 | h:0f5d64fc46be6e7f n:0a2ed7d1ec9096ff
+newton kind=2 rep=2 seed=515 | h:f33bcb03b471f2f0
+newton kind=2 rep=3 seed=516 | h:08b54ad36b50b89e n:1494d6826649151e
+newton kind=2 rep=4 seed=517 | h:ec7f888fd3fdccfc
+newton kind=2 rep=5 seed=518 | h:d15c9bf8fa4bfd70
+newton kind=2 rep=6 seed=519 | h:8eef87005433af54
+newton kind=2 rep=7 seed=520 | h:75efaa804cda737e
+newton kind=2 rep=8 seed=521 | h:48556dde4bc0715f n:6a8431109e0e7ddf
+newton kind=2 rep=9 seed=522 | h:5dd2f5b111f8f6dd n:8905cc05a996bf5d
+newton kind=2 rep=10 seed=523 | h:d9cd54844cbf110c n:ab809abd4706250c
+newton kind=2 rep=11 seed=524 | h:1e2b5cb380abaf38 n:606ab8341bcbd638
+newton kind=2 rep=12 seed=525 | h:d0cdf1b523e51ced
+newton kind=2 rep=13 seed=526 | h:f9783cf361be6b5f n:d9974570437c42df
+newton kind=2 rep=14 seed=527 | h:014bb5b11928d006 n:9429c48c581b3d86
+newton kind=2 rep=15 seed=528 | h:b87cdfdf1102ae48 n:b87c5fdf1101d4c8
+newton kind=2 rep=16 seed=529 | h:e87abcbe07bc751e
+newton kind=2 rep=17 seed=530 | h:f093e1ff80df6900 n:d0531ecbf92f6000
+newton kind=2 rep=18 seed=531 | h:e0a6ef68a3063b39
+newton kind=2 rep=19 seed=532 | h:2a5f8f862f8ae832 n:a2d48002eb9f91b2
+newton kind=2 rep=20 seed=533 | h:f19fe4309db384d2 n:dda0668ee3560b52
+newton kind=2 rep=21 seed=534 | h:626bbaf44dd4d400
+newton kind=2 rep=22 seed=535 | h:10d8d11d778af790 n:b58a93f8040b5f90
+newton kind=2 rep=23 seed=536 | h:781fb4cd7ccb822c n:945e0480a9e3742c
+newton kind=2 rep=24 seed=537 | h:d1dd6cc7f6a843d4 n:5978ac7ef8e0b3d4
+newton kind=2 rep=25 seed=538 | h:75feca96b23a92d5 n:6e99c0f5ce3724d5
+newton kind=2 rep=26 seed=539 | h:a802295f06e7f2b8 n:49a1a570c9c79db8
+newton kind=2 rep=27 seed=540 | h:041c87a981003981 n:de76100d3cf4c581
+newton kind=2 rep=28 seed=541 | h:31efdd99a16c9646 n:38ce3e95074a0946
+newton kind=2 rep=29 seed=542 | h:dbcb9ead8a6045b2 n:2c59053c242a81b2
+newton kind=2 rep=30 seed=543 | h:983f9a1d57a6fb34 n:1d9ed31568001bb4
+newton kind=2 rep=31 seed=544 | h:3a25acaa6c54d5c1 n:8673f39264e97f41
+newton kind=2 rep=32 seed=545 | h:0ae155f6fd8f0669 n:c0bb0be0cb395fe9
+newton kind=2 rep=33 seed=546 | h:04eb54c534886052 n:f71ee10f3f1656d2
+newton kind=2 rep=34 seed=547 | h:d009775bdab43797 n:cddae1afdd6a5397
+newton kind=2 rep=35 seed=548 | h:ac22b700c8743ffe n:4e0a6819b6515e7e
+newton kind=2 rep=36 seed=549 | h:64475139ca989012
+newton kind=2 rep=37 seed=550 | h:b9ec81e9728fefe5
+newton kind=2 rep=38 seed=551 | h:63ad76450facf1db n:880a0d22d8046bdb
+newton kind=2 rep=39 seed=552 | h:e7753a72789dcbb7 n:864e12b37a3f9e37
+newton kind=2 rep=40 seed=553 | h:a206a83c7e61f287
+newton kind=2 rep=41 seed=554 | h:33bac150bacfb54f
+newton kind=2 rep=42 seed=555 | h:6fb000e9abe29ae8 n:c91e428fdfd8b968
+newton kind=2 rep=43 seed=556 | h:d3bc8df9ed6301e0 n:761efa5e544289e0
+newton kind=2 rep=44 seed=557 | h:287d8d3e47dd1c6b
+newton kind=2 rep=45 seed=558 | h:3bdfca2f51805fdc n:ad516062794d375c
+newton kind=2 rep=46 seed=559 | h:e5c864df86426b1d
+newton kind=2 rep=47 seed=560 | h:4abad23e5e691d75
+newton kind=2 rep=48 seed=561 | h:0503e2d4acf649ae n:d8a6cea1744a8e2e
+newton kind=2 rep=49 seed=562 | h:cfcf3dd60a376589
+newton kind=2 rep=50 seed=563 | h:de8f75d162a68640
+newton kind=2 rep=51 seed=564 | h:2676181481b47a05 n:b31a51db717b0f85
+newton kind=2 rep=52 seed=565 | h:dd1b6cfe1485dc03
+newton kind=2 rep=53 seed=566 | h:c98bf05a52481f31 n:da1cba6bc1be1831
+newton kind=2 rep=54 seed=567 | h:d60a0585d9e6fbd4 n:c0049b7c5c4ef354
+newton kind=2 rep=55 seed=568 | h:177d560cc9abc011 n:bf53a1c28235af11
+newton kind=2 rep=56 seed=569 | h:5b6e20a768d40199 n:12101f17cecbc599
+newton kind=2 rep=57 seed=570 | h:4657167c610b7057 n:c62b323b6cbcbe57
+newton kind=2 rep=58 seed=571 | h:deaa27c67289f419
+newton kind=2 rep=59 seed=572 | h:aa7737f6b081e5ea
+newton kind=2 rep=60 seed=573 | h:7bf9e468b9b4c968 n:b37c8243d5265ee8
+newton kind=2 rep=61 seed=574 | h:a32c6745693483da n:4b521bbd06f2d0da
+newton kind=2 rep=62 seed=575 | h:73a8bee178d732a2 n:02a0617b15fd87a2
+newton kind=2 rep=63 seed=576 | h:8b7a2d264a86e6bc n:6ee318397dd43a3c
+newton kind=2 rep=64 seed=577 | h:f1823d447fea572c n:0ffa30df241ee4ac
+newton kind=2 rep=65 seed=578 | h:9112f008546628a5
+newton kind=2 rep=66 seed=579 | h:1006747dc2af7284 n:df1181a830ee5a84
+newton kind=2 rep=67 seed=580 | h:6d03098ad3a55d57 n:bffe3c9b1e192257
+newton kind=2 rep=68 seed=581 | h:6807e17a88659f63 n:17c412ddd0124963
+newton kind=2 rep=69 seed=582 | h:809bf419c8b9f338 n:1e8990234bf090b8
+newton kind=2 rep=70 seed=583 | h:9c76f08012cefaa4 n:d70a5005ac7c22a4
+newton kind=2 rep=71 seed=584 | h:8e28a350614028a1
+newton kind=2 rep=72 seed=585 | h:963b39c5963684e9
+newton kind=2 rep=73 seed=586 | h:493f10ab74265ff6 n:78ef2006d12a65f6
+newton kind=2 rep=74 seed=587 | h:10ba11e4d1f1b966 n:fc4193a6f442cce6
+newton kind=2 rep=75 seed=588 | h:4f7a0355357af085
+newton kind=2 rep=76 seed=589 | h:4230a4102b322ef4 n:21896afefa4fe274
+newton kind=2 rep=77 seed=590 | h:1d17a84083729e76 n:59c24d0f542c8ef6
+newton kind=2 rep=78 seed=591 | h:cee515fbffe26704 n:d7e26e270c725704
+newton kind=2 rep=79 seed=592 | h:a9a5957bb598ef24 n:68a0dcb56ca7bc24
+newton kind=2 rep=80 seed=593 | h:27a50b10ec138116 n:a632e3796bba0b16
+newton kind=2 rep=81 seed=594 | h:c65869a6a3a30170 n:e0984b52bd67f470
+newton kind=2 rep=82 seed=595 | h:b4aa992f4f2776b6 n:6477d612835eee36
+newton kind=2 rep=83 seed=596 | h:29bd5807a0a3bf87
+newton kind=2 rep=84 seed=597 | h:5bdaa019eda7451a n:0486b9ea4847109a
+newton kind=2 rep=85 seed=598 | h:26f6b22447a76c8c n:94c81ecd410a0a0c
+newton kind=2 rep=86 seed=599 | h:50ceb2e9a6ca277e
+newton kind=2 rep=87 seed=600 | h:d7bd7a76fd4713bc n:4d98be58ca50483c
+newton kind=2 rep=88 seed=601 | h:082bbd2be2b1718c n:799b5075f3fe9e0c
+newton kind=2 rep=89 seed=602 | h:9d618d58a92bbee0 n:bbd6a6b9f3b36c60
+newton kind=2 rep=90 seed=603 | h:540271ec6703ddc1 n:de094e9d5916b641
+newton kind=2 rep=91 seed=604 | h:6780493d102a978e n:4a5b1b4555bc5c8e
+newton kind=2 rep=92 seed=605 | h:28dbc8bae30129bf n:d6bec11784c2d63f
+newton kind=2 rep=93 seed=606 | h:baba1f038ef9f1c7 n:35704b1b9eec0fc7
+newton kind=2 rep=94 seed=607 | h:2cc911cae740e6cc n:09678fecbb8d1ccc
+newton kind=2 rep=95 seed=608 | h:8626100acf692dbc n:5cb1f7b06bbf76bc
+newton kind=2 rep=96 seed=609 | h:981f65d68e7767d5
+newton kind=2 rep=97 seed=610 | h:ab76e476f8f34d34
+newton kind=2 rep=98 seed=611 | h:e223bcccd803db6b
+newton kind=2 rep=99 seed=612 | h:6954808cbe38c1ea n:2c9a6e4ec4018f6a
+newton kind=2 rep=100 seed=613 | h:97d4d16cd0e18fa2 n:b49ce43813277622
+newton kind=2 rep=101 seed=614 | h:7e86fb1c0d7cfb3d n:1177c3b4b5752c3d
+newton kind=2 rep=102 seed=615 | h:ab59cf3892495f83 n:ab594f3892488603
+newton kind=2 rep=103 seed=616 | h:7daadff8bb43374b n:61512e98cc70c6cb
+newton kind=2 rep=104 seed=617 | h:84ae6766173c3c98 n:b62c2160fa3f7718
+newton kind=2 rep=105 seed=618 | h:b6b30c3d1815126c n:2f3ee8785a79cc6c
+newton kind=2 rep=106 seed=619 | h:c8cdcbfb9eadff16 n:70e72dd80a0fe216
+newton kind=2 rep=107 seed=620 | h:08294ae02644e3ad n:3e4c1b3b7300872d
+newton kind=2 rep=108 seed=621 | h:39d54982e7c2c648 n:45f8efd168b66d48
+newton kind=2 rep=109 seed=622 | h:d9bedff9372e96fa n:654d373ca7b53f7a
+newton kind=2 rep=110 seed=623 | h:2ad32d89c2587bd9 n:760d2d1e4a518b59
+newton kind=2 rep=111 seed=624 | h:1bcbdb01e52c9974
+newton kind=2 rep=112 seed=625 | h:913ba5e56956c5ab
+newton kind=2 rep=113 seed=626 | h:e92f70a9de113e01
+newton kind=2 rep=114 seed=627 | h:428f7f1ecf2a0e49 n:98c821df46dcee49
+newton kind=2 rep=115 seed=628 | h:f299de54d321ca90 n:66d83f058d2ab790
+newton kind=2 rep=116 seed=629 | h:d77be3e858636e51 n:961dccab3aa214d1
+newton kind=2 rep=117 seed=630 | h:ad169d42a47e957c n:7a9010e724193efc
+newton kind=2 rep=118 seed=631 | h:0126cbbfe96640e3 n:2b6d3ef86a4aeae3
+newton kind=2 rep=119 seed=632 | h:b3ed89a96e58c870 n:145d9dfe77302a70
+newton kind=2 rep=120 seed=633 | h:baad37c1a4216ea0 n:86dfe99a59dc68a0
+newton kind=2 rep=121 seed=634 | h:2f2b0bf5dd9c4e27
+newton kind=2 rep=122 seed=635 | h:3582956065446192 n:87ff4898cbd3c512
+newton kind=2 rep=123 seed=636 | h:45f90921d9bc71d2 n:c3aac27953312dd2
+newton kind=2 rep=124 seed=637 | h:f37be024b4f62e5e n:f37c6024b4f707de
+newton kind=2 rep=125 seed=638 | h:a2b169316e3bcc99
+newton kind=2 rep=126 seed=639 | h:a0dcc7643cdd77b6 n:54f2d7d6f8d3e836
+newton kind=2 rep=127 seed=640 | h:b1e0b7eae61b3520 n:87ec29d470ff5120
+newton kind=2 rep=128 seed=641 | h:fe12afa8f6828694 n:07d339e94c593994
+newton kind=2 rep=129 seed=642 | h:e0db3e48d0c5edf6 n:3ee577329c5ce7f6
+newton kind=2 rep=130 seed=643 | h:4eb37843795db812
+newton kind=2 rep=131 seed=644 | h:3bb46553ba008d66 n:d57251b8002fb066
+newton kind=2 rep=132 seed=645 | h:9fe2cf6cb389cc26 n:47b7d1967fe55926
+newton kind=2 rep=133 seed=646 | h:5c9935fe86bd52cb
+newton kind=2 rep=134 seed=647 | h:b42b2a70bcd3abec
+newton kind=2 rep=135 seed=648 | h:dbbc3420230fd6a1
+newton kind=2 rep=136 seed=649 | h:e17757695efcef8c n:6604d47ff7975d0c
+newton kind=2 rep=137 seed=650 | h:ec5af0478edf18ff
+newton kind=2 rep=138 seed=651 | h:181f70b83abc7efa
+newton kind=2 rep=139 seed=652 | h:2f96154d87b31e43 n:0a8a1b11ddfd7cc3
+newton kind=2 rep=140 seed=653 | h:bbd43b2d6d3ea0b3 n:1ca6109bf14f7433
+newton kind=2 rep=141 seed=654 | h:33511f97f1224c01 n:5c50e50a999be801
+newton kind=2 rep=142 seed=655 | h:2b0c8d1c4b34817b n:a2a051f5f7530a7b
+newton kind=2 rep=143 seed=656 | h:e8c87a8d3ae4c415 n:328dc458f8b1d215
+newton kind=2 rep=144 seed=657 | h:b654bcfed46bf1be n:e799af3d2f6bf1be
+newton kind=2 rep=145 seed=658 | h:6371d0bf9b524c1b n:7167af4a62bda31b
+newton kind=2 rep=146 seed=659 | h:71dcbb895bd05059 n:fe837c088b620159
+newton kind=2 rep=147 seed=660 | h:db6e2a877cdaebed
+newton kind=2 rep=148 seed=661 | h:2821dffac69bfac2 n:025040b633d77142
+newton kind=2 rep=149 seed=662 | h:0aa568e0bf5ba506 n:9e0d84dd8b504c86
+newton kind=2 rep=150 seed=663 | h:0953d782b8782ab9
+newton kind=2 rep=151 seed=664 | h:ed97cf652b782099
+newton kind=2 rep=152 seed=665 | h:9cc17e8eb9946b82 n:09f17ee6fee75d02
+newton kind=2 rep=153 seed=666 | h:09b4b3be91197ac9
+newton kind=2 rep=154 seed=667 | h:f2fbda8a58871704 n:66fbc36ef4906904
+newton kind=2 rep=155 seed=668 | h:edb767c2a974fc15 n:bebe2bd94b684a15
+newton kind=2 rep=156 seed=669 | h:29b33f1531a96180 n:dbd61ffe9a07ba80
+newton kind=2 rep=157 seed=670 | h:773e721031a560f4
+newton kind=2 rep=158 seed=671 | h:1cedc287de80a7c1
+newton kind=2 rep=159 seed=672 | h:081cb83345a02e68 n:0a7e2e308f395ee8
+newton kind=2 rep=160 seed=673 | h:d3074cda7744699d n:d9d243cdd1b2719d
+newton kind=2 rep=161 seed=674 | h:4872f981a8754aed n:e63f6020532b74ed
+newton kind=2 rep=162 seed=675 | h:1b9264706d3353eb n:e730dc843d1170eb
+newton kind=2 rep=163 seed=676 | h:754fdfbcf1b5bc84
+newton kind=2 rep=164 seed=677 | h:15a02d9806b864ee n:a3be3ae8f113e66e
+newton kind=2 rep=165 seed=678 | h:5c1235bb3ac11c4b n:a98fe78eb11d6a4b
+newton kind=2 rep=166 seed=679 | h:e173524df739aeed n:e172d24df738d56d
+newton kind=2 rep=167 seed=680 | h:bcd55573efc15866 n:ed57fc8ed372fee6
+newton kind=2 rep=168 seed=681 | h:d24d45221f7b33b1 n:fcf2f160bf534f31
+newton kind=2 rep=169 seed=682 | h:11ded4e2c9dee6c5 n:7de96baaca418d45
+newton kind=2 rep=170 seed=683 | h:978c0431d2a3fbe0 n:b780c55eb28981e0
+newton kind=2 rep=171 seed=684 | h:fe4726e96a470320 n:4fb378f7998476a0
+newton kind=2 rep=172 seed=685 | h:f3d9ac06616807ef n:6ed615bbc75347ef
+newton kind=2 rep=173 seed=686 | h:7c20640a39c22eba n:7f984f24123538ba
+newton kind=2 rep=174 seed=687 | h:93f1c4c955a31ac4
+newton kind=2 rep=175 seed=688 | h:5f1b165f270499e8
+newton kind=2 rep=176 seed=689 | h:fd9612d211208530
+newton kind=2 rep=177 seed=690 | h:253839219cfa4113
+newton kind=2 rep=178 seed=691 | h:6bfbb770348b380a n:f9bb9f73d562178a
+newton kind=2 rep=179 seed=692 | h:5ee1e10f11779de2
+newton kind=2 rep=180 seed=693 | h:f719383dd3f5cc7a n:fd38cc66c4f8207a
+newton kind=2 rep=181 seed=694 | h:c07217fd1e5a1412
+newton kind=2 rep=182 seed=695 | h:460e1589d99fd963
+newton kind=2 rep=183 seed=696 | h:3d5a1f40a18b049e n:8858a757e427279e
+newton kind=2 rep=184 seed=697 | h:3da9f7d59b00140d n:3d14b34599bceb8d
+newton kind=2 rep=185 seed=698 | h:fab995e54a08e637 n:c942053b941b88b7
+newton kind=2 rep=186 seed=699 | h:2fbf985fd85d8a96 n:b6e451453389ce96
+newton kind=2 rep=187 seed=700 | h:dc0c4afcce08a8c8 n:3a5262c1fcf632c8
+newton kind=2 rep=188 seed=701 | h:e6a817c5fe0d3a71
+newton kind=2 rep=189 seed=702 | h:ae84bebb8a18a032 n:ee06f34747bd01b2
+newton kind=2 rep=190 seed=703 | h:a0afb17e2b3f1528 n:97e38b0ba5070da8
+newton kind=2 rep=191 seed=704 | h:b62f1b021f22bbe7
+newton kind=2 rep=192 seed=705 | h:48ab4bd166b5ff90 n:a15d8ebbfea1a790
+newton kind=2 rep=193 seed=706 | h:c476c12fa5a1a2ca
+newton kind=2 rep=194 seed=707 | h:c4af8b40f7d4fa6e n:e9770d514be8206e
+newton kind=2 rep=195 seed=708 | h:60931989ed5dca28 n:7cf6d9ead7762128
+newton kind=2 rep=196 seed=709 | h:9af2cecc7d8ca8b5 n:6cb3d11d8213c5b5
+newton kind=2 rep=197 seed=710 | h:1e136851874d40f5 n:7b974afee801f875
+newton kind=2 rep=198 seed=711 | h:a33bf4579bd71eab n:f36cbeb89a37b3ab
+newton kind=2 rep=199 seed=712 | h:3fd3d3a300bd7704 n:3ae396fe4c46ec84
+newton kind=2 rep=200 seed=713 | h:5cccfc82f6aad326
+newton kind=2 rep=201 seed=714 | h:3ecaf4897fbd20e5
+newton kind=2 rep=202 seed=715 | h:c53e289522069376 n:e29f4539fd61c4f6
+newton kind=2 rep=203 seed=716 | h:b4f0601b477f0d69
+newton kind=2 rep=204 seed=717 | h:68013dd22a95f813
+newton kind=2 rep=205 seed=718 | h:eafd6630c29c6696 n:9def262143a74f16
+newton kind=2 rep=206 seed=719 | h:baad6cf9a733d834 n:c0acb0d58f662a34
+newton kind=2 rep=207 seed=720 | h:fa62b917798c36cb n:60d6f2eedcf49e4b
+newton kind=2 rep=208 seed=721 | h:2b2a9a709740f1d5 n:8c1e0a7dce433955
+newton kind=2 rep=209 seed=722 | h:cd2f301da1cf1530 n:09714c87a6f00b30
+newton kind=2 rep=210 seed=723 | h:8b55673ba2f0ecac n:5bf48997ea85382c
+newton kind=2 rep=211 seed=724 | h:5a1c926a76762087
+newton kind=2 rep=212 seed=725 | h:93951dd8ccf8c91e n:41dc7c372081e59e
+newton kind=2 rep=213 seed=726 | h:cf52bac6e566fdaa n:dca220f8d56248aa
+newton kind=2 rep=214 seed=727 | h:ae6fd1ec379f6bf8
+newton kind=2 rep=215 seed=728 | h:06551512ec374d29 n:90a03e8c0963cba9
+newton kind=2 rep=216 seed=729 | h:352fb4c13ba88a92
+newton kind=2 rep=217 seed=730 | h:ed0152a975ef52cc n:316f668e079622cc
+newton kind=2 rep=218 seed=731 | h:d3fb153ab8e72df3 n:fbf96f1bfbecfbf3
+newton kind=2 rep=219 seed=732 | h:49f700f0c4e80ef2 n:0ee8b1e4b593c072
+newton kind=2 rep=220 seed=733 | h:54b76c213c69b6da n:2144508eb746b45a
+newton kind=2 rep=221 seed=734 | h:7f2b56092465ab31
+newton kind=2 rep=222 seed=735 | h:1a4ff21db6d72ccc n:71ec0dc730a756cc
+newton kind=2 rep=223 seed=736 | h:e6b41826408cf975
+newton kind=2 rep=224 seed=737 | h:d20bddca22af5afa n:cc84762fa8c5f4fa
+newton kind=2 rep=225 seed=738 | h:7ddc539ecdb069b6
+newton kind=2 rep=226 seed=739 | h:805384ff22e5769e n:4cde4ebc71f2c09e
+newton kind=2 rep=227 seed=740 | h:044f439c41189090 n:970f6e3c37bbb890
+newton kind=2 rep=228 seed=741 | h:e5b251daf798296d
+newton kind=2 rep=229 seed=742 | h:af0c08cc1b396280 n:8bd01bbb5d371580
+newton kind=2 rep=230 seed=743 | h:320a2e993409bbc1 n:ec2114460d2e8841
+newton kind=2 rep=231 seed=744 | h:759f0cfc33ce1d4a n:8c5048e9188aa74a
+newton kind=2 rep=232 seed=745 | h:5ee337d7cb0681b4 n:a5049c5dba068934
+newton kind=2 rep=233 seed=746 | h:0317bd31435b0244 n:b8e782a6e6886644
+newton kind=2 rep=234 seed=747 | h:0b0bb08db83e76cd n:993c55db175c94cd
+newton kind=2 rep=235 seed=748 | h:9c9e5cea4f54d580 n:f644ea84c343a800
+newton kind=2 rep=236 seed=749 | h:e9e63e4a65e70241
+newton kind=2 rep=237 seed=750 | h:a8d07a29f38299ff
+newton kind=2 rep=238 seed=751 | h:6c32f9ed606eb358 n:d056984766a9db58
+newton kind=2 rep=239 seed=752 | h:4b9205bf053affd8 n:ff1337f33ed288d8
+newton kind=2 rep=240 seed=753 | h:5b63c53725fabde9 n:23f34a4c768f4de9
+newton kind=2 rep=241 seed=754 | h:c6c74cb7583c2efd n:c34e09076eb8ab7d
+newton kind=2 rep=242 seed=755 | h:c546646969c6ee76 n:b81000a03ef91576
+newton kind=2 rep=243 seed=756 | h:588db164f3674b39 n:faff3cb6d4de59b9
+newton kind=2 rep=244 seed=757 | h:ed7925730274b08c n:7b5e560108e7938c
+newton kind=2 rep=245 seed=758 | h:39971bb1f640b001 n:27656356236ea781
+newton kind=2 rep=246 seed=759 | h:1fdda83deb4bf3c2 n:736e1ca1b3998142
+newton kind=2 rep=247 seed=760 | h:de2cb628f2e35e2e n:e4a39ce1d336cbae
+newton kind=2 rep=248 seed=761 | h:cdbff890b783c7d1 n:b6bf67b718c04e51
+newton kind=2 rep=249 seed=762 | h:886ba311d3f9ad09
+newton kind=2 rep=250 seed=763 | h:94ead7b6de432fac n:d8262995a744872c
+newton kind=2 rep=251 seed=764 | h:1b0f59997f6e2321 n:65d7229273523ca1
+newton kind=2 rep=252 seed=765 | h:a74937bd2285dfb0
+newton kind=2 rep=253 seed=766 | h:3905e52f6a75bf40 n:e8919948dcc409c0
+newton kind=2 rep=254 seed=767 | h:2f6d3e5c0494fc7e n:783ae0f95cc8237e
+newton kind=2 rep=255 seed=768 | h:0b82f3773e99c927 n:6aa742216f4be227
+newton kind=3 rep=0 seed=769 | h:4524209466fc50c0 n:561d5109c0334ec0
+newton kind=3 rep=1 seed=770 | h:ba7d7f0abbbb8e81 n:ae65dbb2bd706001
+newton kind=3 rep=2 seed=771 | h:34817df1575a73cd n:e0f649664c2424cd
+newton kind=3 rep=3 seed=772 | h:129c7701a047ed87 n:b6ddf1fc1b959b87
+newton kind=3 rep=4 seed=773 | h:acab7235de9afd98 n:fe51f868366cef18
+newton kind=3 rep=5 seed=774 | h:1d15fa76ce46ea8b n:7cfdcdfe8613d68b
+newton kind=3 rep=6 seed=775 | h:4795a64cbef1e3a4 n:dffddf9e8f947a24
+newton kind=3 rep=7 seed=776 | h:415c13da8bc15f88 n:0b83ee4898868388
+newton kind=3 rep=8 seed=777 | h:d88cf9f2892620e0 n:ff8e36ce73849b60
+newton kind=3 rep=9 seed=778 | h:7cbe78804400b4ec n:7c1c10b3de40f36c
+newton kind=3 rep=10 seed=779 | h:5239964363661f80 n:379b8e5e69878380
+newton kind=3 rep=11 seed=780 | h:9a15fcc2c21d8cdd n:e4262beedcbeeedd
+newton kind=3 rep=12 seed=781 | h:91fbb3eee0c141a1 n:3aa2af2b968be121
+newton kind=3 rep=13 seed=782 | h:62529d9fe88b295e n:54ff887b2db9b6de
+newton kind=3 rep=14 seed=783 | h:796a1481cdc270d3
+newton kind=3 rep=15 seed=784 | h:a554244fe5b2730e n:bd58b9154822410e
+newton kind=3 rep=16 seed=785 | h:86c541cd06cc1bf6 n:36af95a73ae4eb76
+newton kind=3 rep=17 seed=786 | h:ec45cf929c28a2b2 n:993070cc2ecce5b2
+newton kind=3 rep=18 seed=787 | h:c210b1fec3dd256f n:807c0996fe2c6a6f
+newton kind=3 rep=19 seed=788 | h:0bba603e2f82ab2a n:7bd1f677fcf2f9aa
+newton kind=3 rep=20 seed=789 | h:b35f9f35fee9093a n:241e7a29671d673a
+newton kind=3 rep=21 seed=790 | h:766364fbdd675228 n:cb50ddb90feab4a8
+newton kind=3 rep=22 seed=791 | h:0345e91bad763ac2 n:e0db7e1c26e33ac2
+newton kind=3 rep=23 seed=792 | h:cb00f79ec2709181 n:7b34443f33868301
+newton kind=3 rep=24 seed=793 | h:ac0e697b01cb794f n:9a693fbf75bcdecf
+newton kind=3 rep=25 seed=794 | h:63abfe5e3d7178d6 n:cc6e33dc7deeb456
+newton kind=3 rep=26 seed=795 | h:4eaa90fa4161865f
+newton kind=3 rep=27 seed=796 | h:65456b9d1518e4ac n:eb811294087fb62c
+newton kind=3 rep=28 seed=797 | h:e3e483c7c2e126f5 n:1462ee9af0c5b175
+newton kind=3 rep=29 seed=798 | h:61b476a45d764f4f n:dd1556f2d2f9adcf
+newton kind=3 rep=30 seed=799 | h:6980bd2f4e8f4175
+newton kind=3 rep=31 seed=800 | h:39891505c445e031 n:39889505c44506b1
+newton kind=3 rep=32 seed=801 | h:adbd459b9a456304 n:fe6a88adf4465084
+newton kind=3 rep=33 seed=802 | h:f750b6390068d29d n:e4f982cf40a1de1d
+newton kind=3 rep=34 seed=803 | h:ccf6b36f9f747bb9
+newton kind=3 rep=35 seed=804 | h:2870b78492e44756
+newton kind=3 rep=36 seed=805 | h:2a351fa560dc01dd n:dc7beebae86738dd
+newton kind=3 rep=37 seed=806 | h:534187e3c7107cae n:e9f35252936cfd2e
+newton kind=3 rep=38 seed=807 | h:5be580a00eb8420e n:9940f2dac3c6750e
+newton kind=3 rep=39 seed=808 | h:a4c1377e0b28c0fd n:7f80029999a5ce7d
+newton kind=3 rep=40 seed=809 | h:e054298af8227675 n:d6695ca9b64244f5
+newton kind=3 rep=41 seed=810 | h:2e08cd8ded5815eb
+newton kind=3 rep=42 seed=811 | h:3698d4d98ea435aa
+newton kind=3 rep=43 seed=812 | h:ce43879d35cb5e71 n:30371aa500b0cf71
+newton kind=3 rep=44 seed=813 | h:e27ddfe0780df0a9
+newton kind=3 rep=45 seed=814 | h:8ebc4dd8d0d36c19 n:e85ff00985ba1719
+newton kind=3 rep=46 seed=815 | h:79d34c8ad3c3aab9
+newton kind=3 rep=47 seed=816 | h:b6119db45cf577fd n:6c5ec07a7e00897d
+newton kind=3 rep=48 seed=817 | h:ec98c3bd5475d282 n:3bfdf45190964402
+newton kind=3 rep=49 seed=818 | h:5df862495a715ef2 n:aa7bca57f71ef3f2
+newton kind=3 rep=50 seed=819 | h:3346ba0e7ac48d2a n:22b70ee07c701daa
+newton kind=3 rep=51 seed=820 | h:ebdb7ca7dc3de449
+newton kind=3 rep=52 seed=821 | h:5a1572b89c87282c n:7b4e2708dcd8042c
+newton kind=3 rep=53 seed=822 | h:33ee543b96364b38 n:775d0e3f22becdb8
+newton kind=3 rep=54 seed=823 | h:e9e789ec3b29eb6a n:8ee83a77198af66a
+newton kind=3 rep=55 seed=824 | h:649a146b3dcff3c8 n:a92a14ceb0b1c548
+newton kind=3 rep=56 seed=825 | h:4b25a8026114eaf0 n:7b7118a6412c0070
+newton kind=3 rep=57 seed=826 | h:08394e33c6703b88 n:6cea2d2a23766088
+newton kind=3 rep=58 seed=827 | h:793dca088075a775
+newton kind=3 rep=59 seed=828 | h:34034b0b64a5f848 n:b10d6d73975f4248
+newton kind=3 rep=60 seed=829 | h:d41ba49234dc01e3 n:d41c249234dcdb63
+newton kind=3 rep=61 seed=830 | h:c609d79021b4f3ee n:b787e9792e242cee
+newton kind=3 rep=62 seed=831 | h:6fd42d8c4da83f61 n:dce38144e1ea89e1
+newton kind=3 rep=63 seed=832 | h:f040006c396b3d86
+newton kind=3 rep=64 seed=833 | h:34864e22c697ec24 n:36744f1c44dccc24
+newton kind=3 rep=65 seed=834 | h:6f9fc0747d37aaf0 n:7e01de77c79080f0
+newton kind=3 rep=66 seed=835 | h:49cd5c8815a6fa24 n:f89552a91600e2a4
+newton kind=3 rep=67 seed=836 | h:d855977a0d0859c7 n:81e13c4e7a928447
+newton kind=3 rep=68 seed=837 | h:da99b02d9c331999 n:890b1ad99fe41e19
+newton kind=3 rep=69 seed=838 | h:d74348d34aa6aeb5 n:4301c67dd93564b5
+newton kind=3 rep=70 seed=839 | h:16d43cb09f0f99f6 n:8321307f3b7c4c76
+newton kind=3 rep=71 seed=840 | h:90464acb2089f970
+newton kind=3 rep=72 seed=841 | h:e3b5c48c4e80b97d n:be53f055798478fd
+newton kind=3 rep=73 seed=842 | h:b2902e48f8cdc6ec n:e41c754d336ef5ec
+newton kind=3 rep=74 seed=843 | h:b37a16d84e4222a5 n:306dea3fe777c325
+newton kind=3 rep=75 seed=844 | h:ddcdc5f4361362c0 n:dc87f5e2545c83c0
+newton kind=3 rep=76 seed=845 | h:86bce4aad55f71f2 n:4d73837387830c72
+newton kind=3 rep=77 seed=846 | h:4e475c9dfd5b42e2 n:d12491e178e8d662
+newton kind=3 rep=78 seed=847 | h:93a7e6994646ccbb n:31a15795c44a6bbb
+newton kind=3 rep=79 seed=848 | h:150d174dd47f585b n:6e1c3822a9f878db
+newton kind=3 rep=80 seed=849 | h:da16b92ea74a229c
+newton kind=3 rep=81 seed=850 | h:b13df4ab1cb58814 n:749561c0add10494
+newton kind=3 rep=82 seed=851 | h:2d91edc4917ff5a2 n:4d93a058b38fd622
+newton kind=3 rep=83 seed=852 | h:3fa19a8f5a8f7a73 n:f468a8b291bdddf3
+newton kind=3 rep=84 seed=853 | h:547db0fd737cdd05 n:1987f2cfb5d80d05
+newton kind=3 rep=85 seed=854 | h:e3e2bf947bec3aa0 n:eeecfe2e69dcb120
+newton kind=3 rep=86 seed=855 | h:e1b89bc4bd6d04f4 n:c0546ded8500bb74
+newton kind=3 rep=87 seed=856 | h:c90b62134b36cd7a n:18e866c1dcbf3e7a
+newton kind=3 rep=88 seed=857 | h:8046bc234a536e76 n:96f5875d94d6c9f6
+newton kind=3 rep=89 seed=858 | h:a8b1a8db8f9c4638 n:216fede0c7236bb8
+newton kind=3 rep=90 seed=859 | h:2e47049220bdb28d n:60a8ed57742c000d
+newton kind=3 rep=91 seed=860 | h:5e7e279fe98a9be5 n:0452e2010c6afb65
+newton kind=3 rep=92 seed=861 | h:50b016be4f2a02f5 n:93a9952c14075af5
+newton kind=3 rep=93 seed=862 | h:8e545a207c59124d n:4eada9d3ddbee94d
+newton kind=3 rep=94 seed=863 | h:0e698e4844964330 n:458fdf0a76aeffb0
+newton kind=3 rep=95 seed=864 | h:ca2ecf6a81411924 n:92eb63372ff3b524
+newton kind=3 rep=96 seed=865 | h:2fb12bf847849cf7
+newton kind=3 rep=97 seed=866 | h:2aeb57ca09ad10b8 n:1387ba61196d6038
+newton kind=3 rep=98 seed=867 | h:c89db664e219b6bc n:6ff927ad0312fdbc
+newton kind=3 rep=99 seed=868 | h:9d5b8317488bc53f
+newton kind=3 rep=100 seed=869 | h:88ea96702477de1f n:95e2c70a11390b1f
+newton kind=3 rep=101 seed=870 | h:97b9cae7db0f4635 n:00d3edb1b4d98cb5
+newton kind=3 rep=102 seed=871 | h:e557f283eeae6c80 n:0334991b9ca36600
+newton kind=3 rep=103 seed=872 | h:d470b25e2ba6e4b9 n:2382d2fee2e30439
+newton kind=3 rep=104 seed=873 | h:4ae958daf2ebccfd n:126485d15d73e27d
+newton kind=3 rep=105 seed=874 | h:80c3836b305a4003 n:f59f736133a00483
+newton kind=3 rep=106 seed=875 | h:884582790bd75dc1 n:1f1f2a5462c563c1
+newton kind=3 rep=107 seed=876 | h:42691084d349cb87 n:34a4926364acf207
+newton kind=3 rep=108 seed=877 | h:8c87c38a69a50b61 n:194df5a5da5c43e1
+newton kind=3 rep=109 seed=878 | h:6b9108987d90c1d5 n:b74669c57a12ce55
+newton kind=3 rep=110 seed=879 | h:63019b87916014f6 n:021ea46af12ed476
+newton kind=3 rep=111 seed=880 | h:0a8901b4b95719ed n:d8743f627d3e93ed
+newton kind=3 rep=112 seed=881 | h:ac3a10628a4465f0 n:643696093bedd5f0
+newton kind=3 rep=113 seed=882 | h:424f3899ad11ccbb n:796e3d6dee10813b
+newton kind=3 rep=114 seed=883 | h:63d6d7b3ed5ab45a n:ddcf9c995a38d25a
+newton kind=3 rep=115 seed=884 | h:6f2949b73892adb9 n:2d14954be405fd39
+newton kind=3 rep=116 seed=885 | h:5df184f702f038db n:62107d69e758eb5b
+newton kind=3 rep=117 seed=886 | h:c27079c33e10db86 n:8ffc283ed92dd906
+newton kind=3 rep=118 seed=887 | h:1d43643283d8e559
+newton kind=3 rep=119 seed=888 | h:4f77731de028b4de n:4bb6cd358391cf5e
+newton kind=3 rep=120 seed=889 | h:b5005fa11926076f n:3ebccc083298786f
+newton kind=3 rep=121 seed=890 | h:6b21af3229b17e6a n:edf8d47958832a6a
+newton kind=3 rep=122 seed=891 | h:f91e45a9edfb75ef n:5f47da8e510b426f
+newton kind=3 rep=123 seed=892 | h:70a2c4252b2a09ad n:0d7752a511ad25ad
+newton kind=3 rep=124 seed=893 | h:8356ae87781dd847 n:e5f648005d646047
+newton kind=3 rep=125 seed=894 | h:b039ef52c7de6456
+newton kind=3 rep=126 seed=895 | h:8158c910662032a6 n:15a54a2f09559da6
+newton kind=3 rep=127 seed=896 | h:ae8671de62ee2dc5 n:fc9456f2efb0fe45
+newton kind=3 rep=128 seed=897 | h:b02a583693a75be7 n:36b61e9aa2bac367
+newton kind=3 rep=129 seed=898 | h:56e53546e481827b
+newton kind=3 rep=130 seed=899 | h:11d4f4cc10cf46d5 n:836f3e5dff673355
+newton kind=3 rep=131 seed=900 | h:c80014d97bc0d7f7 n:af4aed99370b9477
+newton kind=3 rep=132 seed=901 | h:906247361ae44923 n:b89effcd26eadf23
+newton kind=3 rep=133 seed=902 | h:831182c16421a174 n:509d294a4f47fff4
+newton kind=3 rep=134 seed=903 | h:d369e398402f8214 n:b846ff28f9504614
+newton kind=3 rep=135 seed=904 | h:481f25b71b62ddc1 n:827fa38a80220dc1
+newton kind=3 rep=136 seed=905 | h:4bc27b698b37e165 n:b36d6e7f734c6ae5
+newton kind=3 rep=137 seed=906 | h:a94333f3a9056894 n:98e72a13f2448e14
+newton kind=3 rep=138 seed=907 | h:1efa03923003f3d6 n:441898f191af85d6
+newton kind=3 rep=139 seed=908 | h:70e97b083ac32e01 n:5d37e09be2b06901
+newton kind=3 rep=140 seed=909 | h:cb4bd950b8def0ce n:2456e8e81cd4424e
+newton kind=3 rep=141 seed=910 | h:0825fe91ff557564 n:b173401169c80ce4
+newton kind=3 rep=142 seed=911 | h:9083a4959f39b24f n:1fe974326ac7ce4f
+newton kind=3 rep=143 seed=912 | h:a005d3e5a1bb7e00 n:6f0ba20b7b1e0c00
+newton kind=3 rep=144 seed=913 | h:ba9b5e7f9c1360ff n:4367164d9da0117f
+newton kind=3 rep=145 seed=914 | h:b1d5ea719d0fb753 n:098d8c6777e88d53
+newton kind=3 rep=146 seed=915 | h:5449911f92805ce8 n:061d3cdec452c368
+newton kind=3 rep=147 seed=916 | h:2c649aab23b42610 n:9f4953dcfde5ef90
+newton kind=3 rep=148 seed=917 | h:2e129a95098723fd n:94e72ff84c72fefd
+newton kind=3 rep=149 seed=918 | h:f6e91db8bde81326 n:4960addcee5a8426
+newton kind=3 rep=150 seed=919 | h:cc55c04bc623bbe5 n:7de9c76aed8873e5
+newton kind=3 rep=151 seed=920 | h:2508ae99b63a5117 n:49eeac1a2ad0f517
+newton kind=3 rep=152 seed=921 | h:8ee8335e92a15d3f n:38408bb52495b73f
+newton kind=3 rep=153 seed=922 | h:2bc640f1cde341fa
+newton kind=3 rep=154 seed=923 | h:00ad00519880f61b n:3999c914d645a21b
+newton kind=3 rep=155 seed=924 | h:ea342ba232f2f503 n:37d596682058ba03
+newton kind=3 rep=156 seed=925 | h:8cc65e9d511bef89
+newton kind=3 rep=157 seed=926 | h:09d8be34d85593e0 n:848cd75f8c883860
+newton kind=3 rep=158 seed=927 | h:eda6c534c50af972
+newton kind=3 rep=159 seed=928 | h:eccbdff71cc06b8d n:eccb5ff71cbf920d
+newton kind=3 rep=160 seed=929 | h:f5d9da336e4d72c1 n:aaf2ff666a50f5c1
+newton kind=3 rep=161 seed=930 | h:235d8cf630ad9a46 n:b230add195b3b746
+newton kind=3 rep=162 seed=931 | h:73a2dd4e0cdce6e2 n:bcde4fd91bd90762
+newton kind=3 rep=163 seed=932 | h:ea30de50ac4d5a17 n:10dff216b17f7e17
+newton kind=3 rep=164 seed=933 | h:20adeb894bfd62fd n:20ad6b894bfc897d
+newton kind=3 rep=165 seed=934 | h:c27e0fc4c4fa2d98 n:3027b15df55e8198
+newton kind=3 rep=166 seed=935 | h:8a7ba834a8f84189 n:a373085689885c09
+newton kind=3 rep=167 seed=936 | h:e5d768b9654aae3f n:bb0310a4c90bf1bf
+newton kind=3 rep=168 seed=937 | h:1f561f0ebb0934a0 n:f902d986789dc320
+newton kind=3 rep=169 seed=938 | h:77d4cf7d59173998 n:319c2051b1453398
+newton kind=3 rep=170 seed=939 | h:8dab7b275c4e1a2a n:ebcf1be03ca4862a
+newton kind=3 rep=171 seed=940 | h:9b2aa5f6d8a63f76 n:f2a3bad485a8e0f6
+newton kind=3 rep=172 seed=941 | h:024ffe2e3a2dae02 n:024f7e2e3a2cd482
+newton kind=3 rep=173 seed=942 | h:d7748423925abaf3 n:ccd9ca31773baa73
+newton kind=3 rep=174 seed=943 | h:2ab942c758adc493 n:79f5585642d72593
+newton kind=3 rep=175 seed=944 | h:d2bba5d29046f5d1 n:df1da63f397c8b51
+newton kind=3 rep=176 seed=945 | h:c3e6529d14767031 n:e43cdd89135c9931
+newton kind=3 rep=177 seed=946 | h:c2a2908f2d38cdf9 n:63459755bd6a9bf9
+newton kind=3 rep=178 seed=947 | h:ed2ee5dd94a4157d n:9f736c81594f32fd
+newton kind=3 rep=179 seed=948 | h:670a0bead913d6ca n:f464d7c00f14d34a
+newton kind=3 rep=180 seed=949 | h:3a801bf6933bfbaa n:06088a195c6e4c2a
+newton kind=3 rep=181 seed=950 | h:5ef0c74363bb59ef n:6e564c02fe624f6f
+newton kind=3 rep=182 seed=951 | h:aa896f6f73aaafa5
+newton kind=3 rep=183 seed=952 | h:b697bb4ba4ff89fb n:b408b7a30f7a96fb
+newton kind=3 rep=184 seed=953 | h:0ad710b7adc5b98b
+newton kind=3 rep=185 seed=954 | h:504b7ff2ca1d9cb0 n:dcd3eb1cb37fbe30
+newton kind=3 rep=186 seed=955 | h:02096cadc202efea
+newton kind=3 rep=187 seed=956 | h:ff216c34a53a473b
+newton kind=3 rep=188 seed=957 | h:20dfb5d6a2f7a914 n:3ebaf48687ac3214
+newton kind=3 rep=189 seed=958 | h:61dfab2a582b0462 n:60e736f4dabede62
+newton kind=3 rep=190 seed=959 | h:6ab67d8904720371 n:bfd0162d12e59e71
+newton kind=3 rep=191 seed=960 | h:808d0f061523137d n:c4f1221d28dbdffd
+newton kind=3 rep=192 seed=961 | h:66fa5cda1e4b9014 n:2c28335610114514
+newton kind=3 rep=193 seed=962 | h:b009fc78efcd5986 n:18300a0b0e972786
+newton kind=3 rep=194 seed=963 | h:2b56640c74e44893 n:c693065b548cc793
+newton kind=3 rep=195 seed=964 | h:09b10fdf70314175 n:5a35462d94040575
+newton kind=3 rep=196 seed=965 | h:e2d9badcdd0afe8c n:b7854336f46cd60c
+newton kind=3 rep=197 seed=966 | h:dd26f5650cd49893 n:b1f82aea8b6bcb13
+newton kind=3 rep=198 seed=967 | h:047aa954866d49bc n:a3678adcbf7b06bc
+newton kind=3 rep=199 seed=968 | h:a53d4ce8099138a1 n:ee9bc262d96b5321
+newton kind=3 rep=200 seed=969 | h:003dc3565151241d
+newton kind=3 rep=201 seed=970 | h:3e5bf0d047333d77 n:4b3e94f73b373777
+newton kind=3 rep=202 seed=971 | h:a9ab820743b833e2 n:0eb68cb7e180eae2
+newton kind=3 rep=203 seed=972 | h:6d016186261c5568 n:b674a7944a9419e8
+newton kind=3 rep=204 seed=973 | h:93ceff626df44940 n:4c50a0c730709cc0
+newton kind=3 rep=205 seed=974 | h:706c4309abd24153 n:aa92dedf7b87f253
+newton kind=3 rep=206 seed=975 | h:b8866e9e10b5682b n:d16694a697ef3fab
+newton kind=3 rep=207 seed=976 | h:c2eaaaa8413ff775 n:e4bee23f78b8ac75
+newton kind=3 rep=208 seed=977 | h:ab107815542b54aa
+newton kind=3 rep=209 seed=978 | h:2f636f694b2bb030 n:156f13128e219730
+newton kind=3 rep=210 seed=979 | h:fcba9b027e18ad09 n:d49a129aded8e989
+newton kind=3 rep=211 seed=980 | h:e20825f972280f44 n:2d607658634bcbc4
+newton kind=3 rep=212 seed=981 | h:770ec699cbe57c3e
+newton kind=3 rep=213 seed=982 | h:6152fbc100d71e1e n:3c1313e772ba681e
+newton kind=3 rep=214 seed=983 | h:ec9efed754012b39 n:79f49018295deb39
+newton kind=3 rep=215 seed=984 | h:927089c131583242 n:aa2eee6c54589242
+newton kind=3 rep=216 seed=985 | h:d3a3af34fca5b0ff n:509c7d32222a657f
+newton kind=3 rep=217 seed=986 | h:b85c7a9452fd2f9c
+newton kind=3 rep=218 seed=987 | h:53346d812256f3df n:a449124af3722bdf
+newton kind=3 rep=219 seed=988 | h:4309475cdabc001a n:7b717074bfb0069a
+newton kind=3 rep=220 seed=989 | h:4f6cb1bbabd3f03d n:db263422503913bd
+newton kind=3 rep=221 seed=990 | h:548e3c42b35eed35 n:5109877542cfcdb5
+newton kind=3 rep=222 seed=991 | h:d6dd2b729840679b n:79b574e6fde9299b
+newton kind=3 rep=223 seed=992 | h:2bea0bd1fc7569da n:0f01d01a3d98585a
+newton kind=3 rep=224 seed=993 | h:b4a768f5c02c9e75 n:49f15185e75ca1f5
+newton kind=3 rep=225 seed=994 | h:2d6a30a738a517e6 n:cc8bfbedb3013ce6
+newton kind=3 rep=226 seed=995 | h:d7051d66d8b14d6c n:d7049d66d8b073ec
+newton kind=3 rep=227 seed=996 | h:f82e2869953bf25c n:7f652ef0bf8abb5c
+newton kind=3 rep=228 seed=997 | h:19d05b662bcfd92a n:5efe05101223182a
+newton kind=3 rep=229 seed=998 | h:fa4f7b0e4dfd2d96 n:d365732f8b662c96
+newton kind=3 rep=230 seed=999 | h:2769db045db2e743 n:baead25b6b9c9c43
+newton kind=3 rep=231 seed=1000 | h:bd095e9fb934c732 n:61676156fa2d95b2
+newton kind=3 rep=232 seed=1001 | h:ebd809aff9beb036 n:6f562b172cf651b6
+newton kind=3 rep=233 seed=1002 | h:141c43ab1138c4d0 n:1a60e429bbb6ded0
+newton kind=3 rep=234 seed=1003 | h:72e7c8f8133e02cc n:877e4a414a3c7fcc
+newton kind=3 rep=235 seed=1004 | h:a10d5e7071042fa3 n:8a40df3b8c1cc223
+newton kind=3 rep=236 seed=1005 | h:9aac1124cdc32b66 n:73f212d6eed3b4e6
+newton kind=3 rep=237 seed=1006 | h:bef32ba6f061003d
+newton kind=3 rep=238 seed=1007 | h:4146f7c7f5e85dc9 n:fc8df23b88df3e49
+newton kind=3 rep=239 seed=1008 | h:2712c577f2912c73 n:32e089a0a8c470f3
+newton kind=3 rep=240 seed=1009 | h:f4f771c0fdf39852 n:7e9c67eeb41ba1d2
+newton kind=3 rep=241 seed=1010 | h:36877a9079e5a02b n:bf738c19aef02e2b
+newton kind=3 rep=242 seed=1011 | h:960006fbe173ee29 n:97ecac6f1b0a69a9
+newton kind=3 rep=243 seed=1012 | h:06c6a7e92e1c86a6 n:61eb94f8638e9526
+newton kind=3 rep=244 seed=1013 | h:d9c30be7f71e9d52
+newton kind=3 rep=245 seed=1014 | h:3e885f91095ebf29 n:28ab942b15d85929
+newton kind=3 rep=246 seed=1015 | h:b34a8370a89e0e70 n:f9bb9b8de5201f70
+newton kind=3 rep=247 seed=1016 | h:d1a58f5109316a8a n:dae4be3e84fd438a
+newton kind=3 rep=248 seed=1017 | h:4169892fee0d6f4d n:7e7e125957c89c4d
+newton kind=3 rep=249 seed=1018 | h:c06b108d184e8958 n:43f4d0e45aa1fed8
+newton kind=3 rep=250 seed=1019 | h:baf9471d65fd45a8 n:5ae7285f7442dba8
+newton kind=3 rep=251 seed=1020 | h:9c3e8148b5c19b36 n:7061a642903453b6
+newton kind=3 rep=252 seed=1021 | h:d57fe3fa62fc9d80 n:9b19f972da889000
+newton kind=3 rep=253 seed=1022 | h:3b59cae9fff8a760 n:645ea0526b117fe0
+newton kind=3 rep=254 seed=1023 | h:5573ae5fde531021 n:7db9f3ec36d2c221
+newton kind=3 rep=255 seed=1024 | h:a407c9549d86fb5e
+newton kind=4 rep=0 seed=1025 | h:297ff62ae5660ce1
+newton kind=4 rep=1 seed=1026 | h:a10109676e8f01a0
+newton kind=4 rep=2 seed=1027 | h:a8f3ff5d09fdb609
+newton kind=4 rep=3 seed=1028 | h:fb8693b37505c7fb
+newton kind=4 rep=4 seed=1029 | h:40be2068b002967a
+newton kind=4 rep=5 seed=1030 | h:647ee8355ca2b6ec
+newton kind=4 rep=6 seed=1031 | h:4343830be33daa29
+newton kind=4 rep=7 seed=1032 | h:6aefaa3828340713
+newton kind=4 rep=8 seed=1033 | h:89e2e184d631a7f4
+newton kind=4 rep=9 seed=1034 | h:620620045c9e10bc
+newton kind=4 rep=10 seed=1035 | h:b26782ee657dd071
+newton kind=4 rep=11 seed=1036 | h:0058f6b951022488
+newton kind=4 rep=12 seed=1037 | h:e85cee2e896f2a3d
+newton kind=4 rep=13 seed=1038 | h:1f51aa861743b359
+newton kind=4 rep=14 seed=1039 | h:329d172090b7828d
+newton kind=4 rep=15 seed=1040 | h:a638717fcbab0219
+newton kind=4 rep=16 seed=1041 | h:dd84cfb32cf64579
+newton kind=4 rep=17 seed=1042 | h:78b30a5530f2a2c5
+newton kind=4 rep=18 seed=1043 | h:9ea253c5d5dc4ae3
+newton kind=4 rep=19 seed=1044 | h:2ca2c16f3d992e47
+newton kind=4 rep=20 seed=1045 | h:985e257d28812b5c
+newton kind=4 rep=21 seed=1046 | h:cdb44f3bc14b5284
+newton kind=4 rep=22 seed=1047 | h:7a8014121b44a054
+newton kind=4 rep=23 seed=1048 | h:d3ea9c2d0f751d41
+newton kind=4 rep=24 seed=1049 | h:bb9d83a8d9a33e0d
+newton kind=4 rep=25 seed=1050 | h:2386e20f617cb147
+newton kind=4 rep=26 seed=1051 | h:9d41b12e6678d977
+newton kind=4 rep=27 seed=1052 | h:182634ee80abea25
+newton kind=4 rep=28 seed=1053 | h:e72ec956d358d8bd
+newton kind=4 rep=29 seed=1054 | h:e897ff661a09da90
+newton kind=4 rep=30 seed=1055 | h:6b0823f3a37159fd
+newton kind=4 rep=31 seed=1056 | h:521d6c210e4b50f5
+newton kind=4 rep=32 seed=1057 | h:ef7d88aee33e4a49
+newton kind=4 rep=33 seed=1058 | h:18390cd726b06b86
+newton kind=4 rep=34 seed=1059 | h:56a79c344f622826
+newton kind=4 rep=35 seed=1060 | h:e469fceba2278875
+newton kind=4 rep=36 seed=1061 | h:3842e1200026ddcf
+newton kind=4 rep=37 seed=1062 | h:85c780608f012e10
+newton kind=4 rep=38 seed=1063 | h:d43c40a2c7e17956
+newton kind=4 rep=39 seed=1064 | h:88b9917b6e74a064
+newton kind=4 rep=40 seed=1065 | h:cf004c225633d780
+newton kind=4 rep=41 seed=1066 | h:a9d6d6b2590bbd71
+newton kind=4 rep=42 seed=1067 | h:907bd20302260735
+newton kind=4 rep=43 seed=1068 | h:6aaf71e2282bb317
+newton kind=4 rep=44 seed=1069 | h:930f330277d5a009
+newton kind=4 rep=45 seed=1070 | h:182a99cd1fe55a74
+newton kind=4 rep=46 seed=1071 | h:4ea7fb0c3aee4a86
+newton kind=4 rep=47 seed=1072 | h:7ba57db597f2e488
+newton kind=4 rep=48 seed=1073 | h:015d1f20f7366298
+newton kind=4 rep=49 seed=1074 | h:284e496c70517005
+newton kind=4 rep=50 seed=1075 | h:e12890899a487ce8
+newton kind=4 rep=51 seed=1076 | h:4e050b69638b4a8a
+newton kind=4 rep=52 seed=1077 | h:46640c6863d609f8
+newton kind=4 rep=53 seed=1078 | h:372c8ed6e38f7691
+newton kind=4 rep=54 seed=1079 | h:8f8e8bc9eef687a1
+newton kind=4 rep=55 seed=1080 | h:c231146c68ce8181
+newton kind=4 rep=56 seed=1081 | h:3025546f007a5320
+newton kind=4 rep=57 seed=1082 | h:09f6ab76fe461249
+newton kind=4 rep=58 seed=1083 | h:1fc1615a83f3857f
+newton kind=4 rep=59 seed=1084 | h:d6602fb582c07271
+newton kind=4 rep=60 seed=1085 | h:26ccd2e217c909a8
+newton kind=4 rep=61 seed=1086 | h:83c19579e9bf3866
+newton kind=4 rep=62 seed=1087 | h:c3662397760426a9
+newton kind=4 rep=63 seed=1088 | h:fa15bae0e12796ac
+newton kind=4 rep=64 seed=1089 | h:4a9c4bc2600f6ce9
+newton kind=4 rep=65 seed=1090 | h:276e5a7a21ff58ff
+newton kind=4 rep=66 seed=1091 | h:0e3f058c33c67fa9
+newton kind=4 rep=67 seed=1092 | h:611c51157e4fd6b9
+newton kind=4 rep=68 seed=1093 | h:6baaad27a3633f90
+newton kind=4 rep=69 seed=1094 | h:bf7eda2de9c5d109
+newton kind=4 rep=70 seed=1095 | h:a0122731be9d4880
+newton kind=4 rep=71 seed=1096 | h:e9bd88293dd6c23f
+newton kind=4 rep=72 seed=1097 | h:51587dba39a5ce38
+newton kind=4 rep=73 seed=1098 | h:83e3b78171de09a4
+newton kind=4 rep=74 seed=1099 | h:666301fe855eff8f
+newton kind=4 rep=75 seed=1100 | h:32c228fe3104937b
+newton kind=4 rep=76 seed=1101 | h:3ca3ad5e9c4b29c9
+newton kind=4 rep=77 seed=1102 | h:5ccdb50bbf81b758
+newton kind=4 rep=78 seed=1103 | h:df571a13d39edfd8
+newton kind=4 rep=79 seed=1104 | h:434cd96875b831fb
+newton kind=4 rep=80 seed=1105 | h:a9b1574972233b3e
+newton kind=4 rep=81 seed=1106 | h:4a39d9694bde4d6d
+newton kind=4 rep=82 seed=1107 | h:a18f09b332b11c98
+newton kind=4 rep=83 seed=1108 | h:a98c77efcc2b0269
+newton kind=4 rep=84 seed=1109 | h:b7457fb1b0ca6270
+newton kind=4 rep=85 seed=1110 | h:60b00184fe6b1eb4
+newton kind=4 rep=86 seed=1111 | h:23391ddc7581c7fd
+newton kind=4 rep=87 seed=1112 | h:6286b8556192b4c9
+newton kind=4 rep=88 seed=1113 | h:46190b504d04d6e1
+newton kind=4 rep=89 seed=1114 | h:f1f62af4c5f55ad9
+newton kind=4 rep=90 seed=1115 | h:f6ffa8ab4e255e48
+newton kind=4 rep=91 seed=1116 | h:d24ab90abe8a56a0
+newton kind=4 rep=92 seed=1117 | h:0dcd7f409907a7ed
+newton kind=4 rep=93 seed=1118 | h:f258dcf497d0bdb1
+newton kind=4 rep=94 seed=1119 | h:2325963f893349a6
+newton kind=4 rep=95 seed=1120 | h:11d5a9612b708a18
+newton kind=4 rep=96 seed=1121 | h:1ed7739c54492141
+newton kind=4 rep=97 seed=1122 | h:f902053214168ebd
+newton kind=4 rep=98 seed=1123 | h:a2d843fb5e52dfa2
+newton kind=4 rep=99 seed=1124 | h:405f17c9533c8c52
+newton kind=4 rep=100 seed=1125 | h:77ee7efeeec5db99
+newton kind=4 rep=101 seed=1126 | h:a8268d3acda7841e
+newton kind=4 rep=102 seed=1127 | h:cd91772453feb351
+newton kind=4 rep=103 seed=1128 | h:5b3550e3e2210f00
+newton kind=4 rep=104 seed=1129 | h:9680ceb31141b269
+newton kind=4 rep=105 seed=1130 | h:e2195bf92e85d0e9
+newton kind=4 rep=106 seed=1131 | h:59f4e8af75bf0601
+newton kind=4 rep=107 seed=1132 | h:d466fcbe84369c47
+newton kind=4 rep=108 seed=1133 | h:1e5ed55495829c96
+newton kind=4 rep=109 seed=1134 | h:78dd2083a427a469
+newton kind=4 rep=110 seed=1135 | h:310a0aea24aca1e8
+newton kind=4 rep=111 seed=1136 | h:ed482755fc6a1fc9
+newton kind=4 rep=112 seed=1137 | h:d33f9b957b581071
+newton kind=4 rep=113 seed=1138 | h:26e9f18ced8868c6
+newton kind=4 rep=114 seed=1139 | h:832752f614e82fa0
+newton kind=4 rep=115 seed=1140 | h:4dbc47ad22508de9
+newton kind=4 rep=116 seed=1141 | h:a4e88559923c3c60
+newton kind=4 rep=117 seed=1142 | h:f949d35fce717429
+newton kind=4 rep=118 seed=1143 | h:544bca25319913de
+newton kind=4 rep=119 seed=1144 | h:e775ccd6ffdbd4a9
+newton kind=4 rep=120 seed=1145 | h:7eed1c1e0b41ca9c
+newton kind=4 rep=121 seed=1146 | h:51899b0b5f1a0db5
+newton kind=4 rep=122 seed=1147 | h:0d619e69ac54e1aa
+newton kind=4 rep=123 seed=1148 | h:349ef3283bd2a723
+newton kind=4 rep=124 seed=1149 | h:454512f81c1582ba
+newton kind=4 rep=125 seed=1150 | h:c1bc5785d253b4f1
+newton kind=4 rep=126 seed=1151 | h:6e2a0365cc408b01
+newton kind=4 rep=127 seed=1152 | h:da1b6e5228983f97
+newton kind=4 rep=128 seed=1153 | h:5c98e2d5e999dee9
+newton kind=4 rep=129 seed=1154 | h:975995e24ba7c980
+newton kind=4 rep=130 seed=1155 | h:000d1f86b420a21d
+newton kind=4 rep=131 seed=1156 | h:4c04274a1a633e8a
+newton kind=4 rep=132 seed=1157 | h:4e3d510bf10825b9
+newton kind=4 rep=133 seed=1158 | h:cf1a49b733c817f9
+newton kind=4 rep=134 seed=1159 | h:f963ddcf5184dde4
+newton kind=4 rep=135 seed=1160 | h:db171aebe4ad15f1
+newton kind=4 rep=136 seed=1161 | h:4e3ba545cdaefbf1
+newton kind=4 rep=137 seed=1162 | h:db1af1109d538eee
+newton kind=4 rep=138 seed=1163 | h:160b88a1b51960ce
+newton kind=4 rep=139 seed=1164 | h:b5ecf5a10a08ab29
+newton kind=4 rep=140 seed=1165 | h:0c42dfaa34e9e848
+newton kind=4 rep=141 seed=1166 | h:07da2ee45ffff1d0
+newton kind=4 rep=142 seed=1167 | h:40d9c7f2fb872974
+newton kind=4 rep=143 seed=1168 | h:92f605f2a704a0d9
+newton kind=4 rep=144 seed=1169 | h:a411ab9516b0b074
+newton kind=4 rep=145 seed=1170 | h:00364aa9b4a91945
+newton kind=4 rep=146 seed=1171 | h:e68f4fecfe3d9bc9
+newton kind=4 rep=147 seed=1172 | h:a00e8b3073811fac
+newton kind=4 rep=148 seed=1173 | h:a04f3f2454630ef0
+newton kind=4 rep=149 seed=1174 | h:684375a8ffec330a
+newton kind=4 rep=150 seed=1175 | h:838c916ad0b11601
+newton kind=4 rep=151 seed=1176 | h:3785aec34389eee9
+newton kind=4 rep=152 seed=1177 | h:4fc4e055c11c06e3
+newton kind=4 rep=153 seed=1178 | h:7ec00327f8c306e0
+newton kind=4 rep=154 seed=1179 | h:872c2779d13f7f91
+newton kind=4 rep=155 seed=1180 | h:2fb14db30914c300
+newton kind=4 rep=156 seed=1181 | h:7b784653023ddaf0
+newton kind=4 rep=157 seed=1182 | h:8ff25aabb2b29e29
+newton kind=4 rep=158 seed=1183 | h:b7fa3660fa7549e8
+newton kind=4 rep=159 seed=1184 | h:9979a7b638ade5a5
+newton kind=4 rep=160 seed=1185 | h:db8c193bd42a4751
+newton kind=4 rep=161 seed=1186 | h:e4b1d66e452b71c8
+newton kind=4 rep=162 seed=1187 | h:0e0412cdb481d43f
+newton kind=4 rep=163 seed=1188 | h:40e3b3adb67887a0
+newton kind=4 rep=164 seed=1189 | h:e69af6507864c3cf
+newton kind=4 rep=165 seed=1190 | h:4d396d9e16792270
+newton kind=4 rep=166 seed=1191 | h:d910ac00bffe2b7c
+newton kind=4 rep=167 seed=1192 | h:dc58ef16b2352bec
+newton kind=4 rep=168 seed=1193 | h:20f26e928eedd2a5
+newton kind=4 rep=169 seed=1194 | h:5a645669cbcdaf62
+newton kind=4 rep=170 seed=1195 | h:ccba9870e72677cc
+newton kind=4 rep=171 seed=1196 | h:8d3b38cb9c096a21
+newton kind=4 rep=172 seed=1197 | h:878cb808b7055429
+newton kind=4 rep=173 seed=1198 | h:20af56edb6bc55e4
+newton kind=4 rep=174 seed=1199 | h:7331a55a0bc43db5
+newton kind=4 rep=175 seed=1200 | h:6828ff65c95e6be0
+newton kind=4 rep=176 seed=1201 | h:39e8654beb45c256
+newton kind=4 rep=177 seed=1202 | h:83561ee9f7667041
+newton kind=4 rep=178 seed=1203 | h:4ffd08e975e6f308
+newton kind=4 rep=179 seed=1204 | h:07e9d690271187b0
+newton kind=4 rep=180 seed=1205 | h:52adcea95cb36179
+newton kind=4 rep=181 seed=1206 | h:a56821f76292014b
+newton kind=4 rep=182 seed=1207 | h:bcc35a2770415309
+newton kind=4 rep=183 seed=1208 | h:fd1f5626304b1a29
+newton kind=4 rep=184 seed=1209 | h:5b5ae10f48e5811c
+newton kind=4 rep=185 seed=1210 | h:7bef66b4de68754a
+newton kind=4 rep=186 seed=1211 | h:08b85e695bce44ce
+newton kind=4 rep=187 seed=1212 | h:677b236bc34b3407
+newton kind=4 rep=188 seed=1213 | h:7734ffec6df5644f
+newton kind=4 rep=189 seed=1214 | h:40fb8faf8c8c16d9
+newton kind=4 rep=190 seed=1215 | h:5c840b1097109459
+newton kind=4 rep=191 seed=1216 | h:74c238835c2416de
+newton kind=4 rep=192 seed=1217 | h:3ab8117849728bc4
+newton kind=4 rep=193 seed=1218 | h:947b40bc119f6611
+newton kind=4 rep=194 seed=1219 | h:3b759316afca1f81
+newton kind=4 rep=195 seed=1220 | h:5d58dbdfef14d334
+newton kind=4 rep=196 seed=1221 | h:d1e2c08dd901c9a9
+newton kind=4 rep=197 seed=1222 | h:79d919e4715f3f41
+newton kind=4 rep=198 seed=1223 | h:73d36e3a64d109fc
+newton kind=4 rep=199 seed=1224 | h:109be4b3dba343a5
+newton kind=4 rep=200 seed=1225 | h:001be0bd5af8834b
+newton kind=4 rep=201 seed=1226 | h:ab3e9a81dfd6a6fc
+newton kind=4 rep=202 seed=1227 | h:b951cf085c11d021
+newton kind=4 rep=203 seed=1228 | h:7c215b77382b3bc9
+newton kind=4 rep=204 seed=1229 | h:0fd805c9fbedfbb0
+newton kind=4 rep=205 seed=1230 | h:0282e02cd9b794bf
+newton kind=4 rep=206 seed=1231 | h:c27c1facef1307fe
+newton kind=4 rep=207 seed=1232 | h:e01dc4ded0e1e24b
+newton kind=4 rep=208 seed=1233 | h:0f66cf4d24fea7cd
+newton kind=4 rep=209 seed=1234 | h:ffeb13062170a1cd
+newton kind=4 rep=210 seed=1235 | h:4d0569f5219d2709
+newton kind=4 rep=211 seed=1236 | h:f26a0370ea83c12a
+newton kind=4 rep=212 seed=1237 | h:f80c2e7a296b2658
+newton kind=4 rep=213 seed=1238 | h:9af40c01e905c7c9
+newton kind=4 rep=214 seed=1239 | h:9b65fe9c5a638ae8
+newton kind=4 rep=215 seed=1240 | h:318d4f6d1d4dc16f
+newton kind=4 rep=216 seed=1241 | h:51b6ce92ab729769
+newton kind=4 rep=217 seed=1242 | h:b07b95052c92c879
+newton kind=4 rep=218 seed=1243 | h:5981e1fb84c38711
+newton kind=4 rep=219 seed=1244 | h:4492b599de7421c1
+newton kind=4 rep=220 seed=1245 | h:4428dd9059d366b9
+newton kind=4 rep=221 seed=1246 | h:d997d9314c22d377
+newton kind=4 rep=222 seed=1247 | h:cba5af2523146c29
+newton kind=4 rep=223 seed=1248 | h:031460de0ba66828
+newton kind=4 rep=224 seed=1249 | h:b5d6420e48854c89
+newton kind=4 rep=225 seed=1250 | h:3a2d65cddcc82209
+newton kind=4 rep=226 seed=1251 | h:11b51f603859e468
+newton kind=4 rep=227 seed=1252 | h:76e8ac1ea3698a30
+newton kind=4 rep=228 seed=1253 | h:ff4615453a0e78ec
+newton kind=4 rep=229 seed=1254 | h:e7e1060c263b58df
+newton kind=4 rep=230 seed=1255 | h:3f27615725eebf99
+newton kind=4 rep=231 seed=1256 | h:7e2ceafd37b1c7a7
+newton kind=4 rep=232 seed=1257 | h:4e0834b19cdc5169
+newton kind=4 rep=233 seed=1258 | h:90ab779671340434
+newton kind=4 rep=234 seed=1259 | h:042ad417c2bf02a5
+newton kind=4 rep=235 seed=1260 | h:6c891d2f0c8f0755
+newton kind=4 rep=236 seed=1261 | h:891ddca2b21d7e88
+newton kind=4 rep=237 seed=1262 | h:718a4ea15b8c34e0
+newton kind=4 rep=238 seed=1263 | h:8f4bf071d0432c9f
+newton kind=4 rep=239 seed=1264 | h:cb6217bf19910bad
+newton kind=4 rep=240 seed=1265 | h:f809d48c45752561
+newton kind=4 rep=241 seed=1266 | h:62f5f3125af343e1
+newton kind=4 rep=242 seed=1267 | h:f0dc339ac7ba42d7
+newton kind=4 rep=243 seed=1268 | h:1ea2759d31bc6780
+newton kind=4 rep=244 seed=1269 | h:6bc81d063728417a
+newton kind=4 rep=245 seed=1270 | h:48ba08e818c2f6c0
+newton kind=4 rep=246 seed=1271 | h:bed59b4f7c902b82
+newton kind=4 rep=247 seed=1272 | h:742806f8da98acf1
+newton kind=4 rep=248 seed=1273 | h:c5a78c4ca0fd9912
+newton kind=4 rep=249 seed=1274 | h:1f67d96c1cab9d0f
+newton kind=4 rep=250 seed=1275 | h:8dd16221007e8fe4
+newton kind=4 rep=251 seed=1276 | h:044f8912f693650a
+newton kind=4 rep=252 seed=1277 | h:59338eb3f8794bac
+newton kind=4 rep=253 seed=1278 | h:edd17ab464715029
+newton kind=4 rep=254 seed=1279 | h:b4885d2fcf2e9b01
+newton kind=4 rep=255 seed=1280 | h:7ca42b499767cc6b
+newton kind=5 rep=0 seed=1281 | h:92bb306d0e99c2be n:84a636d3fe01523e
+newton kind=5 rep=1 seed=1282 | h:bb6baaffe7e84086 n:7b72c1d6c9914906
+newton kind=5 rep=2 seed=1283 | h:ddb2f59796bfb1e5
+newton kind=5 rep=3 seed=1284 | h:5812cfa584eb7bbf n:7346c00707e6493f
+newton kind=5 rep=4 seed=1285 | h:147063ae55e343f1 n:8e90fdadd15753f1
+newton kind=5 rep=5 seed=1286 | h:e929368236ec3818 n:e928b68236eb5e98
+newton kind=5 rep=6 seed=1287 | h:890c0145c111f227 n:defc20a2e89836a7
+newton kind=5 rep=7 seed=1288 | h:823bf653b1fc9b51
+newton kind=5 rep=8 seed=1289 | h:7bd65bbbc737acd4 n:49671f45a82d3954
+newton kind=5 rep=9 seed=1290 | h:2da4122a519ced8e n:41c3e0e312fb8d8e
+newton kind=5 rep=10 seed=1291 | h:328e1f7411215cd7 n:4f9bba072c4d7f57
+newton kind=5 rep=11 seed=1292 | h:1bd34720210b99fa n:530b4e82e32728fa
+newton kind=5 rep=12 seed=1293 | h:6d4d3a05461f7d97 n:8497cc10aae15297
+newton kind=5 rep=13 seed=1294 | h:1442e0656a5782ba n:9b6c0fb6af1fb93a
+newton kind=5 rep=14 seed=1295 | h:83da115bb0108b4b n:eef79e6e2e944fcb
+newton kind=5 rep=15 seed=1296 | h:cd9f189027216ae7 n:e67cd7478c42e767
+newton kind=5 rep=16 seed=1297 | h:deabc8808ee92868 n:c94846c853560c68
+newton kind=5 rep=17 seed=1298 | h:ffd3e49abcb800af n:a51ecb27c30f3f2f
+newton kind=5 rep=18 seed=1299 | h:dc6d371384b00aa0 n:8c36aabb09f40e20
+newton kind=5 rep=19 seed=1300 | h:fab519cb87a0a438 n:f8d49744f052d738
+newton kind=5 rep=20 seed=1301 | h:6716fbca4b225343 n:58d38900c02d0443
+newton kind=5 rep=21 seed=1302 | h:9939e4ba9bb22ca7 n:9fc6ad0c4f3b6ea7
+newton kind=5 rep=22 seed=1303 | h:3718c9135c4da195 n:44ccfe8fa0590295
+newton kind=5 rep=23 seed=1304 | h:c09f16e2bf515256 n:386d43fdda2957d6
+newton kind=5 rep=24 seed=1305 | h:7fc30e3d450ea4be n:abba738ff13323be
+newton kind=5 rep=25 seed=1306 | h:aeef26e24fb3402b n:5fcd5dc039c4f8ab
+newton kind=5 rep=26 seed=1307 | h:b565b6f6d39657e9 n:69ac225842b5a8e9
+newton kind=5 rep=27 seed=1308 | h:6ce7e7b7a99b1f9a n:651b0b94c8c25a1a
+newton kind=5 rep=28 seed=1309 | h:677b06d79f415f1e n:be5e2475ad6fb71e
+newton kind=5 rep=29 seed=1310 | h:865f0f0a76d37a91 n:6e724f770413bf11
+newton kind=5 rep=30 seed=1311 | h:9022abb9fcf265d8 n:01a3de252f69ba58
+newton kind=5 rep=31 seed=1312 | h:d0542fb8444596e6
+newton kind=5 rep=32 seed=1313 | h:7f0e6029c00b4c53 n:6e2b576102c3d4d3
+newton kind=5 rep=33 seed=1314 | h:a4bd0e2cee850569
+newton kind=5 rep=34 seed=1315 | h:72fa7dcec9ff3eb5 n:49c20164567b8f35
+newton kind=5 rep=35 seed=1316 | h:29bdd74ee8be71fc n:5c29566a10502bfc
+newton kind=5 rep=36 seed=1317 | h:81e6fcb353cc469e n:e6d1fc3b95a02a9e
+newton kind=5 rep=37 seed=1318 | h:08dcbfe2730a9168
+newton kind=5 rep=38 seed=1319 | h:ebcba83ef409f9db n:4299ecdd9e60d5db
+newton kind=5 rep=39 seed=1320 | h:a20cf8dd14438d0e n:f64641260d3b398e
+newton kind=5 rep=40 seed=1321 | h:054cc984cf770d01 n:c46711dfc5700a81
+newton kind=5 rep=41 seed=1322 | h:c1ea1e08731f29a5 n:87852983d5912e25
+newton kind=5 rep=42 seed=1323 | h:fd692708a688941b n:ae0707e1e63be19b
+newton kind=5 rep=43 seed=1324 | h:9acc07b4c1c0e9d4 n:844e76fe6927dcd4
+newton kind=5 rep=44 seed=1325 | h:9c7a8d6a1eaa3c9a
+newton kind=5 rep=45 seed=1326 | h:bc09e5039b919828 n:db305948fb62f628
+newton kind=5 rep=46 seed=1327 | h:d18a0eeccca2def9
+newton kind=5 rep=47 seed=1328 | h:4e12092e9b313966 n:12ab03dee4ae8366
+newton kind=5 rep=48 seed=1329 | h:1ead3bd9c57a3ca6 n:33c50dee99462226
+newton kind=5 rep=49 seed=1330 | h:ce4e277e7d9489c8 n:bd0d9d67b4e15b48
+newton kind=5 rep=50 seed=1331 | h:9fa6924139176c19 n:97e8370d2390c919
+newton kind=5 rep=51 seed=1332 | h:3b9384199c2cb116 n:f3e66d7316160c16
+newton kind=5 rep=52 seed=1333 | h:95d6c812039422cd
+newton kind=5 rep=53 seed=1334 | h:10fc2005ca29e167 n:09ef49756f73d8e7
+newton kind=5 rep=54 seed=1335 | h:4da2e594ea99f879
+newton kind=5 rep=55 seed=1336 | h:314ee546dd6ee212 n:86f48ee718316192
+newton kind=5 rep=56 seed=1337 | h:ec3f631f6383f511
+newton kind=5 rep=57 seed=1338 | h:bd7bbfb59a174e2a n:9216b162963f6f2a
+newton kind=5 rep=58 seed=1339 | h:4274780d2188f136 n:fd1a3e2c8a5d5cb6
+newton kind=5 rep=59 seed=1340 | h:5888979e7b265097 n:4d3df17f96432c17
+newton kind=5 rep=60 seed=1341 | h:0f3e90dee9f3d11a n:0ba30422e3709c9a
+newton kind=5 rep=61 seed=1342 | h:c483971d204a7d46 n:bea4a1d4aec22c46
+newton kind=5 rep=62 seed=1343 | h:614514d831c70d50 n:614594d831c7e6d0
+newton kind=5 rep=63 seed=1344 | h:00692b8ffe9974b7 n:4ad13b46ab73dab7
+newton kind=5 rep=64 seed=1345 | h:35be12ab508dbcad n:a6592ec4ad79e0ad
+newton kind=5 rep=65 seed=1346 | h:e496c8b4c45ed4b3 n:a9a2ec53b0fec6b3
+newton kind=5 rep=66 seed=1347 | h:d8fafdc8847dcc17 n:54bb21f7cb4d1817
+newton kind=5 rep=67 seed=1348 | h:0f26b7e1e25f5ea5 n:1b34d9939c7d4725
+newton kind=5 rep=68 seed=1349 | h:84c852886da6456b
+newton kind=5 rep=69 seed=1350 | h:2e51ce1c47f25341 n:dc89d5000e22b1c1
+newton kind=5 rep=70 seed=1351 | h:b900c15e5b730fe5
+newton kind=5 rep=71 seed=1352 | h:2ab43cdc377cdde6 n:d9f6404bf708eee6
+newton kind=5 rep=72 seed=1353 | h:25f56d5d9ee6ab24 n:392113149ddc6da4
+newton kind=5 rep=73 seed=1354 | h:d1aec04c781dbccd n:8dcc25ae41846ccd
+newton kind=5 rep=74 seed=1355 | h:0a535d1535b5d303
+newton kind=5 rep=75 seed=1356 | h:4593f0155dc4e2e4
+newton kind=5 rep=76 seed=1357 | h:ef4ac2e02a69a56c n:d64fa2d4f235bb6c
+newton kind=5 rep=77 seed=1358 | h:367430579eabf2c1 n:3673b0579eab1941
+newton kind=5 rep=78 seed=1359 | h:d2c4033b494dc448
+newton kind=5 rep=79 seed=1360 | h:6dbd08bd84476f4c
+newton kind=5 rep=80 seed=1361 | h:9f49e74e7e6f88ec n:ec852b0f9336066c
+newton kind=5 rep=81 seed=1362 | h:0d4c9d38af687ea8 n:a4c61c094ae26fa8
+newton kind=5 rep=82 seed=1363 | h:8e3a9dfb4fa70760 n:72cad674cddc1fe0
+newton kind=5 rep=83 seed=1364 | h:13aa3248507a9f5c n:e8221977506f155c
+newton kind=5 rep=84 seed=1365 | h:a15a5d9201c4d973 n:978fafc30b0facf3
+newton kind=5 rep=85 seed=1366 | h:a65bd091deff776e n:c031f34dd90eb96e
+newton kind=5 rep=86 seed=1367 | h:d470a8ddc4ebbe23
+newton kind=5 rep=87 seed=1368 | h:8e381f00d86a5af7 n:632f33f753ac0677
+newton kind=5 rep=88 seed=1369 | h:3fdec2012e2cb9b1 n:146b4df8faece9b1
+newton kind=5 rep=89 seed=1370 | h:384f4515a3cfb77e n:a9f8845dfe10befe
+newton kind=5 rep=90 seed=1371 | h:f54232b1b65d5c23 n:9c353368546bcba3
+newton kind=5 rep=91 seed=1372 | h:33cc1a18ea5dbfa9 n:7fa8a3686ac21f29
+newton kind=5 rep=92 seed=1373 | h:36e1f89174ffa4bf n:aa23801de1369dbf
+newton kind=5 rep=93 seed=1374 | h:1ec0ef2809ae7f77 n:f209abc17532fcf7
+newton kind=5 rep=94 seed=1375 | h:4e71b8ba93bc3122
+newton kind=5 rep=95 seed=1376 | h:50f704a9b1affcb8 n:dc797f2f5fa9c7b8
+newton kind=5 rep=96 seed=1377 | h:86cfb9925bcdf5c9
+newton kind=5 rep=97 seed=1378 | h:745de73bd9a62402 n:2e2fa94fa015e882
+newton kind=5 rep=98 seed=1379 | h:077654af46363925 n:63a9f565d356a9a5
+newton kind=5 rep=99 seed=1380 | h:b608a7e8a8bf1777 n:fdfba6649b9c19f7
+newton kind=5 rep=100 seed=1381 | h:e7000b27e9f99ae2 n:21f3404d5747aae2
+newton kind=5 rep=101 seed=1382 | h:75d8f8d4e042cc33 n:b7af2818b22b12b3
+newton kind=5 rep=102 seed=1383 | h:32b1cd82c92b98b8 n:32b24d82c92c7238
+newton kind=5 rep=103 seed=1384 | h:8a396e3c6dee0cd8 n:f42f72cfbe288258
+newton kind=5 rep=104 seed=1385 | h:a23298d4782e44c3 n:a83b0a82c1fc63c3
+newton kind=5 rep=105 seed=1386 | h:719ae4cb9fa988fe n:ab8b380e721f3f7e
+newton kind=5 rep=106 seed=1387 | h:474e0fb13fc19cea
+newton kind=5 rep=107 seed=1388 | h:1ab07dbf5cd463f9 n:c349ba496345b1f9
+newton kind=5 rep=108 seed=1389 | h:7ce8e8f9d5f2df5f n:95efa3eba888bedf
+newton kind=5 rep=109 seed=1390 | h:b256fa95b9bde81a n:a50c51a84e94899a
+newton kind=5 rep=110 seed=1391 | h:3914489850f030ee
+newton kind=5 rep=111 seed=1392 | h:3e53c59debc98cb1 n:c56101147b2dffb1
+newton kind=5 rep=112 seed=1393 | h:b07b6d2d5557f947 n:908c7face508dfc7
+newton kind=5 rep=113 seed=1394 | h:c0d974f6f2a1aebd n:a43159e51753b03d
+newton kind=5 rep=114 seed=1395 | h:96c6e95e3eb508cf n:40018b957ffe5f4f
+newton kind=5 rep=115 seed=1396 | h:635d0d408b1dd805 n:d5bf26180b425405
+newton kind=5 rep=116 seed=1397 | h:090d71be4648be4b
+newton kind=5 rep=117 seed=1398 | h:2ffb794acd3a7300 n:0d8fd51ce688a600
+newton kind=5 rep=118 seed=1399 | h:423e550b5c2fb7b5 n:14b5e687507720b5
+newton kind=5 rep=119 seed=1400 | h:0946b19a100ba3b3 n:ed09f7cf08725ab3
+newton kind=5 rep=120 seed=1401 | h:1f590f0d3aaacf62 n:c3e093f1dd374ee2
+newton kind=5 rep=121 seed=1402 | h:fe13016c989fd7de n:2d27a486aa5fafde
+newton kind=5 rep=122 seed=1403 | h:0c12eedea200d356 n:21f29ad1372918d6
+newton kind=5 rep=123 seed=1404 | h:df5760d138c9d8f4 n:6a76c275d14b0174
+newton kind=5 rep=124 seed=1405 | h:3e30e97ef0e95f07 n:ded2855e8b11cd87
+newton kind=5 rep=125 seed=1406 | h:3e90086eb7c8b1cb n:fc104de4a5c7804b
+newton kind=5 rep=126 seed=1407 | h:2f23652b6da3e179 n:5d2cb16c423ef7f9
+newton kind=5 rep=127 seed=1408 | h:596d680fcf8c7eff n:4092be11df6b2eff
+newton kind=5 rep=128 seed=1409 | h:a272ab8761a35cab n:c3c3ba8cb7daa12b
+newton kind=5 rep=129 seed=1410 | h:89175f84f71fb6c7
+newton kind=5 rep=130 seed=1411 | h:a1f388af4b3637fd n:d66f0f019c9851fd
+newton kind=5 rep=131 seed=1412 | h:d6a6d0aec53d1e0f n:61a6b25617f1488f
+newton kind=5 rep=132 seed=1413 | h:9c1dc38aefe630cc n:6e83210b299200cc
+newton kind=5 rep=133 seed=1414 | h:95317fe9ade66847 n:692c9fbe8da129c7
+newton kind=5 rep=134 seed=1415 | h:7a1f21edf1b185db
+newton kind=5 rep=135 seed=1416 | h:1522f887964b8601 n:4680730ff0234d81
+newton kind=5 rep=136 seed=1417 | h:0d1fa58e8d374009 n:6fb05a45f3c5e989
+newton kind=5 rep=137 seed=1418 | h:42a0759088e30048 n:27e50be6030db248
+newton kind=5 rep=138 seed=1419 | h:4d06fa57ad4ce658 n:35a5858586ba94d8
+newton kind=5 rep=139 seed=1420 | h:4b4edf183228f39d
+newton kind=5 rep=140 seed=1421 | h:4d603df870ffd125
+newton kind=5 rep=141 seed=1422 | h:a69f9dec6df2703b n:27a9b0d5643ee0bb
+newton kind=5 rep=142 seed=1423 | h:76b9603e1bd81fa5 n:99736ff368b1d525
+newton kind=5 rep=143 seed=1424 | h:4a4be382a179231b n:14364ffa37547f1b
+newton kind=5 rep=144 seed=1425 | h:ebbbbfd43cf6f906 n:69fd381c97de1586
+newton kind=5 rep=145 seed=1426 | h:d35f77e1a9c9735c n:44dd6fcd29f1a2dc
+newton kind=5 rep=146 seed=1427 | h:8e8139572d1d8fc2 n:e3bf2ca92eecc2c2
+newton kind=5 rep=147 seed=1428 | h:b54686276f4dc1b0 n:e971abbebceca1b0
+newton kind=5 rep=148 seed=1429 | h:6bddf6c39d4cefd5
+newton kind=5 rep=149 seed=1430 | h:55b91e28bd93c63f
+newton kind=5 rep=150 seed=1431 | h:e993daef4f87aade n:8f1c57ba0752fe5e
+newton kind=5 rep=151 seed=1432 | h:39d869cd3f5d043f n:44c2e3ea586fae3f
+newton kind=5 rep=152 seed=1433 | h:db781365c49fbce4 n:920cd506df605264
+newton kind=5 rep=153 seed=1434 | h:9cf4a47fb2cfd60d n:5ffa444442404e8d
+newton kind=5 rep=154 seed=1435 | h:f6f9ea933d2c9476 n:f577bc54eb37a376
+newton kind=5 rep=155 seed=1436 | h:8bf526c77befd201
+newton kind=5 rep=156 seed=1437 | h:7c13c001cdd2eeaf n:874f01b87ec40eaf
+newton kind=5 rep=157 seed=1438 | h:e4cf6c4f0f6b96e5 n:3047d54557f0de65
+newton kind=5 rep=158 seed=1439 | h:6a3239f90d3a910c n:4bc2b35f0ffd5c0c
+newton kind=5 rep=159 seed=1440 | h:83000ec22c7c0eed
+newton kind=5 rep=160 seed=1441 | h:16886496edbd7e42 n:ca5068374eb6ae42
+newton kind=5 rep=161 seed=1442 | h:27518b8aafdf87d4 n:9567aa492193a854
+newton kind=5 rep=162 seed=1443 | h:deb36071d361b616
+newton kind=5 rep=163 seed=1444 | h:1c92cecb92e386e0 n:262bb11d2f6c2be0
+newton kind=5 rep=164 seed=1445 | h:9724ae02946e94b6 n:5771174347b81db6
+newton kind=5 rep=165 seed=1446 | h:7fdd3dff962427fd n:08c0fc33d01c837d
+newton kind=5 rep=166 seed=1447 | h:70267387079d3140 n:d9bfab4e21d74340
+newton kind=5 rep=167 seed=1448 | h:d6ea0ae221c9767b n:328f15bdee52957b
+newton kind=5 rep=168 seed=1449 | h:dd0b27205ea1cfb9 n:78afea0829e42c39
+newton kind=5 rep=169 seed=1450 | h:b6c77559f50631dc n:5d400a28727f5fdc
+newton kind=5 rep=170 seed=1451 | h:61305df97b43e672 n:d2102b7c2a212e72
+newton kind=5 rep=171 seed=1452 | h:cec6c09f1c31c97e n:14d0d99ba9d8f3fe
+newton kind=5 rep=172 seed=1453 | h:2ef425f1b4644878 n:ccb276aa0b9107f8
+newton kind=5 rep=173 seed=1454 | h:9a1603d631aa9731 n:8ad3f0ad92717a31
+newton kind=5 rep=174 seed=1455 | h:4aee9f1aaf059017
+newton kind=5 rep=175 seed=1456 | h:893f219bebde8498 n:ef563eaa5b79e498
+newton kind=5 rep=176 seed=1457 | h:0a2426702e4ff9d2 n:6e33a98961287b52
+newton kind=5 rep=177 seed=1458 | h:7e9a39d930c4fee6
+newton kind=5 rep=178 seed=1459 | h:aa9479d306574eb3
+newton kind=5 rep=179 seed=1460 | h:cfd0b0d2fe540b87 n:6da0d976fd665507
+newton kind=5 rep=180 seed=1461 | h:45a422a2a7028be0 n:084c381550b42860
+newton kind=5 rep=181 seed=1462 | h:9cf169f997435d57 n:620a7ef9fb93f457
+newton kind=5 rep=182 seed=1463 | h:98cccce5c9a94ec4 n:7c35b4031191f644
+newton kind=5 rep=183 seed=1464 | h:f530f8cbba700d35 n:76d498badb944fb5
+newton kind=5 rep=184 seed=1465 | h:2af77f56bf4b0c4d n:b328565d64d563cd
+newton kind=5 rep=185 seed=1466 | h:89ec098372b399cb n:880f12374b26a1cb
+newton kind=5 rep=186 seed=1467 | h:eb7f30b959ae95b0 n:45a5541dc7e14330
+newton kind=5 rep=187 seed=1468 | h:980653d2601781ca
+newton kind=5 rep=188 seed=1469 | h:c185a4da152f10e5 n:b067ec46a92159e5
+newton kind=5 rep=189 seed=1470 | h:c6c47a1f0d4bce2d n:c4cd331d950f09ad
+newton kind=5 rep=190 seed=1471 | h:e378dc51602b5560 n:0a7f4398cd7473e0
+newton kind=5 rep=191 seed=1472 | h:172fe445f9690eaf n:6f29ef655f077c2f
+newton kind=5 rep=192 seed=1473 | h:2e5ee7240379ffd1
+newton kind=5 rep=193 seed=1474 | h:7600981a2ded4669 n:205c4687d557f269
+newton kind=5 rep=194 seed=1475 | h:7eb881372f822deb n:3e864b36335981eb
+newton kind=5 rep=195 seed=1476 | h:7a7dbd2f90ef0c22 n:35691f7962188ca2
+newton kind=5 rep=196 seed=1477 | h:e81e42032f621b04 n:18b658367878c984
+newton kind=5 rep=197 seed=1478 | h:fbbe49cee7a82b2d n:8461cfb5d7f0062d
+newton kind=5 rep=198 seed=1479 | h:5887321de5a30778 n:61d3212573e53878
+newton kind=5 rep=199 seed=1480 | h:f7b44ebba655012c n:c9234eddac93ed2c
+newton kind=5 rep=200 seed=1481 | h:81dc9aa244fc2b05 n:fddf8fc9f5b90405
+newton kind=5 rep=201 seed=1482 | h:f70bcaf61b238ab0 n:1144dbdd58dffdb0
+newton kind=5 rep=202 seed=1483 | h:93ca09e1c22b066f n:8cdf313d14862fef
+newton kind=5 rep=203 seed=1484 | h:4e3452408e12228f n:220ecb982c37c78f
+newton kind=5 rep=204 seed=1485 | h:84158cbc4ca0c13a
+newton kind=5 rep=205 seed=1486 | h:55836f8ae010d05f n:bed367785aefe75f
+newton kind=5 rep=206 seed=1487 | h:a06201250c572601
+newton kind=5 rep=207 seed=1488 | h:c041e3e0f6b2d533 n:c9b3b9cd1451e733
+newton kind=5 rep=208 seed=1489 | h:20385cac4810a3dc n:95144157b9428e5c
+newton kind=5 rep=209 seed=1490 | h:14e1f4829c1a3ac4 n:d669a0ed24d990c4
+newton kind=5 rep=210 seed=1491 | h:2d5c00bb589f79f6 n:a5a5282a79e50ef6
+newton kind=5 rep=211 seed=1492 | h:978639c5fea6690e n:312a91a633d6190e
+newton kind=5 rep=212 seed=1493 | h:52dc4fcde4f11943 n:6118866e4cf64443
+newton kind=5 rep=213 seed=1494 | h:aab7aca6bd9f79ad n:8adf86dd7dab2d2d
+newton kind=5 rep=214 seed=1495 | h:997073ea0308b873 n:e04f2b952b1f6273
+newton kind=5 rep=215 seed=1496 | h:b6f9eb4c91e99674 n:d5b73e46e9d591f4
+newton kind=5 rep=216 seed=1497 | h:fa242531eaba1b93 n:601443f30876d393
+newton kind=5 rep=217 seed=1498 | h:6b4cf83d5045745b n:6b4c783d50449adb
+newton kind=5 rep=218 seed=1499 | h:fe1d5c929ad05f9e
+newton kind=5 rep=219 seed=1500 | h:92cbf0e85c183269 n:03455df37065cf69
+newton kind=5 rep=220 seed=1501 | h:c26c85e15a497501 n:c027d5797fb87781
+newton kind=5 rep=221 seed=1502 | h:b28a46ea2e279ecb n:b6780cc6228f70cb
+newton kind=5 rep=222 seed=1503 | h:74bb4c2e1b26db26 n:d3a2973e76378fa6
+newton kind=5 rep=223 seed=1504 | h:2b53e963fe839541 n:870903194134bcc1
+newton kind=5 rep=224 seed=1505 | h:8bec2e7d901fc15d n:8f293c7f811d585d
+newton kind=5 rep=225 seed=1506 | h:106b054fca36be45
+newton kind=5 rep=226 seed=1507 | h:c52e0f3cfa5df4d0 n:2b9aab766e348e50
+newton kind=5 rep=227 seed=1508 | h:dab5e4b6dc6f59eb n:795b00ed00a4d06b
+newton kind=5 rep=228 seed=1509 | h:5434ef953f96eb4d n:23b178867b0f6acd
+newton kind=5 rep=229 seed=1510 | h:472c677bb8e0b566 n:7f4aabd5b8122a66
+newton kind=5 rep=230 seed=1511 | h:82f9ed7a77703b2c n:7a36d98185b960ac
+newton kind=5 rep=231 seed=1512 | h:553424e337448411 n:f358d0eeeb88ad11
+newton kind=5 rep=232 seed=1513 | h:01b966bc74916d07
+newton kind=5 rep=233 seed=1514 | h:e096ced17b4477ec
+newton kind=5 rep=234 seed=1515 | h:b7d78b0114934f5e
+newton kind=5 rep=235 seed=1516 | h:ce59eadee507478d
+newton kind=5 rep=236 seed=1517 | h:0a0d6d8a036161b8 n:6afa667d48c6c938
+newton kind=5 rep=237 seed=1518 | h:1956240c9c70dac3 n:84c246ecfa477d43
+newton kind=5 rep=238 seed=1519 | h:19d0f995799c1760 n:f732e4369d344760
+newton kind=5 rep=239 seed=1520 | h:c0977ed52b61ee63 n:c856fe0643c755e3
+newton kind=5 rep=240 seed=1521 | h:84534aa84722fdf9 n:b7d5961ae9915df9
+newton kind=5 rep=241 seed=1522 | h:0bd8af1441e8539c n:366704db5c46f49c
+newton kind=5 rep=242 seed=1523 | h:b18585066b57c659 n:f2a56a5a469ff5d9
+newton kind=5 rep=243 seed=1524 | h:96e2675d2c1febb8
+newton kind=5 rep=244 seed=1525 | h:2bf7d7c2b398772a n:dca86fea4263302a
+newton kind=5 rep=245 seed=1526 | h:1ad512ab7d4af7bb n:d4cdef7bbc88ea3b
+newton kind=5 rep=246 seed=1527 | h:1e2a229b3f747235 n:a564b7826dfec435
+newton kind=5 rep=247 seed=1528 | h:2b2609ee7b982d76 n:d6c1bebf6714dff6
+newton kind=5 rep=248 seed=1529 | h:8d8e28674abd2b3b n:5fe7153fc96970bb
+newton kind=5 rep=249 seed=1530 | h:252937e4eb766d4f n:b77efe8174ba864f
+newton kind=5 rep=250 seed=1531 | h:fe9e160fcad59c35 n:ebefb99edb4676b5
+newton kind=5 rep=251 seed=1532 | h:b16854d9fc8dc458 n:740425f2f37af358
+newton kind=5 rep=252 seed=1533 | h:8e13ea90ff911a2c n:ac7e4d54af98ad2c
+newton kind=5 rep=253 seed=1534 | h:9305212eaf3e09db n:bcd2506744bfcfdb
+newton kind=5 rep=254 seed=1535 | h:5b825385898aa1da n:96c995abf745e05a
+newton kind=5 rep=255 seed=1536 | h:2ce6ebd506f32fb0 n:443ff2f73ea66d30
+newton kind=6 rep=0 seed=1537 | h:d8403019a1ebc6d1 n:55305005d99ed251
+newton kind=6 rep=1 seed=1538 | h:183e6151aef2e3bd n:70531f4bc2f008bd
+newton kind=6 rep=2 seed=1539 | h:687b1f067fe05737 n:7226abd60a050c37
+newton kind=6 rep=3 seed=1540 | h:651422bce64e7323 n:b7696e79924cfe23
+newton kind=6 rep=4 seed=1541 | h:92d265fb5a93c7c4
+newton kind=6 rep=5 seed=1542 | h:dcf878f4e868be59 n:dcf7f8f4e867e4d9
+newton kind=6 rep=6 seed=1543 | h:11d98073b77dd5ab n:2ebe42afba740cab
+newton kind=6 rep=7 seed=1544 | h:a63d1728efc22620 n:6996879544472720
+newton kind=6 rep=8 seed=1545 | h:8c33e2f131d4ede5 n:4ff7935ec6b71065
+newton kind=6 rep=9 seed=1546 | h:1e7b73d31618ce80 n:12bfe632dedaa200
+newton kind=6 rep=10 seed=1547 | h:883d9cf6122a456d n:bac7bcb6bb4f26ed
+newton kind=6 rep=11 seed=1548 | h:5e6e40473cfa6a00 n:d4362347666a6080
+newton kind=6 rep=12 seed=1549 | h:2c0834e3dedecf56 n:b12a49f932b18456
+newton kind=6 rep=13 seed=1550 | h:a348a37d232ba80d n:6352aca298856d8d
+newton kind=6 rep=14 seed=1551 | h:36c074624b1272c7 n:034879d7e4234bc7
+newton kind=6 rep=15 seed=1552 | h:9ca69b4a2b0e639c n:a6d4f0dd96f1191c
+newton kind=6 rep=16 seed=1553 | h:1673eb83a867e410 n:c3a027dc55d03c10
+newton kind=6 rep=17 seed=1554 | h:2c44cc71b17e89c6
+newton kind=6 rep=18 seed=1555 | h:c486dcb6ff5f7f46 n:abcce90809681746
+newton kind=6 rep=19 seed=1556 | h:897e507df091fd49 n:022a49dfa10fe1c9
+newton kind=6 rep=20 seed=1557 | h:b37f8029e0fdf277 n:cb52656417e52777
+newton kind=6 rep=21 seed=1558 | h:4d9745d44e7c6da2 n:7921444246dc9f22
+newton kind=6 rep=22 seed=1559 | h:f55430cf91cfe734 n:246ddbd860dd08b4
+newton kind=6 rep=23 seed=1560 | h:678de33727e48cd3 n:55163ea92779a7d3
+newton kind=6 rep=24 seed=1561 | h:9d860d1b01dbc7e2 n:a52ea2a9ee14a362
+newton kind=6 rep=25 seed=1562 | h:7d6564d41b0dcb67 n:068e0681845ab967
+newton kind=6 rep=26 seed=1563 | h:29f24d47172d8b54 n:e38ffe7b06f603d4
+newton kind=6 rep=27 seed=1564 | h:4b2c57865fcb0c88 n:435358d07f15a908
+newton kind=6 rep=28 seed=1565 | h:0e80ca73aa273554 n:317e974561365f54
+newton kind=6 rep=29 seed=1566 | h:ed85ed32cea9aa91 n:30f49758ec3f5191
+newton kind=6 rep=30 seed=1567 | h:7bca0e11c0856613 n:df1228d485349a13
+newton kind=6 rep=31 seed=1568 | h:22df220d8aa30e8b n:1ac917f06586ec0b
+newton kind=6 rep=32 seed=1569 | h:34ad3edc4140d50d n:46e463c3612d5f8d
+newton kind=6 rep=33 seed=1570 | h:26851383678c8396 n:ef5e52a35c08c816
+newton kind=6 rep=34 seed=1571 | h:02452d1017e1c4fc n:72b07c97c4755dfc
+newton kind=6 rep=35 seed=1572 | h:de35594483783bae n:85c2a97702eafaae
+newton kind=6 rep=36 seed=1573 | h:59bb98cb7db9f37c n:73e57858f6cbe17c
+newton kind=6 rep=37 seed=1574 | h:9616474de627bfca n:522cc9c8ad40614a
+newton kind=6 rep=38 seed=1575 | h:45106359ee2e75b9 n:d9ecec2d67914eb9
+newton kind=6 rep=39 seed=1576 | h:69a1f453cda96b61 n:cff44b6cb3d24561
+newton kind=6 rep=40 seed=1577 | h:b0c11849804b189e n:760a1355391e631e
+newton kind=6 rep=41 seed=1578 | h:6dd811109743d105 n:5d51a067e6bda005
+newton kind=6 rep=42 seed=1579 | h:a1225f8d722c0f21 n:e7ac48afeba2f4a1
+newton kind=6 rep=43 seed=1580 | h:9acec4b8e96bc4db n:9c73bf95a3348cdb
+newton kind=6 rep=44 seed=1581 | h:4bc8b6c253f741d1 n:1a3dc6d9c7eabd51
+newton kind=6 rep=45 seed=1582 | h:88eaa8aca76259a0 n:b153d5e8db0f7720
+newton kind=6 rep=46 seed=1583 | h:fcc537b7590567f0 n:24b5ab4c968514f0
+newton kind=6 rep=47 seed=1584 | h:9ba2dac24920d89c n:452060c56afa8c1c
+newton kind=6 rep=48 seed=1585 | h:8a01b4c73ecd5206 n:74c1e3d00c99c486
+newton kind=6 rep=49 seed=1586 | h:bdf288f75a58776d
+newton kind=6 rep=50 seed=1587 | h:5733abc30169e120 n:60dc736fc352f6a0
+newton kind=6 rep=51 seed=1588 | h:f6ff0a483eed4b48 n:01a4e01bdd920cc8
+newton kind=6 rep=52 seed=1589 | h:8fc790c628182059
+newton kind=6 rep=53 seed=1590 | h:71b6d107f3a8aea1 n:74901502e5142da1
+newton kind=6 rep=54 seed=1591 | h:246da46181aa925b n:9cc0e23bdd6bd8db
+newton kind=6 rep=55 seed=1592 | h:936fc1b66a851db4
+newton kind=6 rep=56 seed=1593 | h:3c9d116ec262fd62 n:1239386ec34f4162
+newton kind=6 rep=57 seed=1594 | h:c444e6b45dcdd35c n:2bf3f345183a61dc
+newton kind=6 rep=58 seed=1595 | h:3d0cd5525baa29d5 n:b19425bc7d4e1ed5
+newton kind=6 rep=59 seed=1596 | h:ac73df1f17e4840a n:6c97fed69e2b268a
+newton kind=6 rep=60 seed=1597 | h:6bb2350406c09c1c n:1f1e878130ace29c
+newton kind=6 rep=61 seed=1598 | h:86cdb490dd0b66cf n:becc69550172394f
+newton kind=6 rep=62 seed=1599 | h:ba7e3455380474f0 n:2902eccece1e3270
+newton kind=6 rep=63 seed=1600 | h:69bccf090d901e66 n:2718db5b2ec02266
+newton kind=6 rep=64 seed=1601 | h:2c826e05d7947397 n:683b4605ed6bb917
+newton kind=6 rep=65 seed=1602 | h:4d9075d0f61e51cd
+newton kind=6 rep=66 seed=1603 | h:49fe5d7bbb85f7c5 n:103cb56e0fd631c5
+newton kind=6 rep=67 seed=1604 | h:2a9d6458b70f1c81 n:12c256f7c530ae01
+newton kind=6 rep=68 seed=1605 | h:df52430b40843d7c n:1f4cbec96f5796fc
+newton kind=6 rep=69 seed=1606 | h:b1c4ebddce49aa5d n:60f2258e9999025d
+newton kind=6 rep=70 seed=1607 | h:28a490460a38205f
+newton kind=6 rep=71 seed=1608 | h:b549435aeeb8eb47
+newton kind=6 rep=72 seed=1609 | h:25ac8a42ff513195 n:de4acd27a99c1115
+newton kind=6 rep=73 seed=1610 | h:f30b8f43d4a6201e n:6703c93e4ccbd69e
+newton kind=6 rep=74 seed=1611 | h:1719e2beb6dce6f1 n:581997efe3bcc1f1
+newton kind=6 rep=75 seed=1612 | h:fac43729507c0c39 n:7415ddc26b0bb239
+newton kind=6 rep=76 seed=1613 | h:f6bd1f70ec10163d n:7507d7589e5ad73d
+newton kind=6 rep=77 seed=1614 | h:266ff6b717c207cf n:ed3a4cc3b9d670cf
+newton kind=6 rep=78 seed=1615 | h:c59c239e96945084 n:d83cfb7286771e84
+newton kind=6 rep=79 seed=1616 | h:b79e858a33bf27e5 n:c65308b3d5fb7f65
+newton kind=6 rep=80 seed=1617 | h:ad3f5901039cf932 n:554908f5a8d45632
+newton kind=6 rep=81 seed=1618 | h:8741a67053a67a5a n:f182b096a490265a
+newton kind=6 rep=82 seed=1619 | h:8f2efe28d8312007 n:dfcfaf553e879007
+newton kind=6 rep=83 seed=1620 | h:090b6a4033002311 n:ceb9b90241c6b191
+newton kind=6 rep=84 seed=1621 | h:411d54fa2f7fa1c6 n:02b328abd5c35646
+newton kind=6 rep=85 seed=1622 | h:3b019aaa7fb74b12 n:5d06b257e86b5412
+newton kind=6 rep=86 seed=1623 | h:a1f1305a1ef04c1e n:8266c3e589fa7c1e
+newton kind=6 rep=87 seed=1624 | h:2e43c304d4e1b841 n:7bd3f53f10128541
+newton kind=6 rep=88 seed=1625 | h:644b1ac5b7b27921 n:32f4c2cb8324c621
+newton kind=6 rep=89 seed=1626 | h:383cf5f03870d0cb n:16344c9caca0f7cb
+newton kind=6 rep=90 seed=1627 | h:407c66e25b8b72c9 n:5eb1aa370881fcc9
+newton kind=6 rep=91 seed=1628 | h:f0db09d4b26850f7 n:ba8cf72bf91a10f7
+newton kind=6 rep=92 seed=1629 | h:d27761ee633f1509 n:bdb9f54cc793ff09
+newton kind=6 rep=93 seed=1630 | h:636da355e7b5d623 n:c2d23fded9956723
+newton kind=6 rep=94 seed=1631 | h:78aa59e59f1acc54 n:375141da799605d4
+newton kind=6 rep=95 seed=1632 | h:10121c867e38f4d9 n:b19ed2a35deaf559
+newton kind=6 rep=96 seed=1633 | h:2d6c194e94851da4 n:e1e3587f05c97b24
+newton kind=6 rep=97 seed=1634 | h:b0e5ed5d51b84242 n:ec413e4686440342
+newton kind=6 rep=98 seed=1635 | h:c404f1f09f48e6b5 n:97bd44169ce6aa35
+newton kind=6 rep=99 seed=1636 | h:01711e2246560257 n:c0ee2d5ba1d75bd7
+newton kind=6 rep=100 seed=1637 | h:6346d1739417c69e n:1706ca0d873e0f9e
+newton kind=6 rep=101 seed=1638 | h:3f5408ff9705c188 n:4b5edd10c472f588
+newton kind=6 rep=102 seed=1639 | h:7e55a6d866cf5f66 n:7018aa9361606f66
+newton kind=6 rep=103 seed=1640 | h:10d464e23b1534fc
+newton kind=6 rep=104 seed=1641 | h:615f9b9cac6d6187 n:81537eac94dc9587
+newton kind=6 rep=105 seed=1642 | h:b71813879c835fb1 n:5db1fe1d25258db1
+newton kind=6 rep=106 seed=1643 | h:d7bb2412bd26b750
+newton kind=6 rep=107 seed=1644 | h:9ab99730894d8343 n:5be3d27858c49f43
+newton kind=6 rep=108 seed=1645 | h:009ca9866e98c9e1 n:4b4bc5255f1cb8e1
+newton kind=6 rep=109 seed=1646 | h:5e8307dbffb48d0e n:c341be90032e5c8e
+newton kind=6 rep=110 seed=1647 | h:9a9ca0052d0236f5 n:1bb10252ba1b0175
+newton kind=6 rep=111 seed=1648 | h:2b630a8e64e6448e n:1f0388c59a13828e
+newton kind=6 rep=112 seed=1649 | h:5f23d360a6e50fd3 n:70162e30f8a6fa53
+newton kind=6 rep=113 seed=1650 | h:f7870f8030d680ff n:60269ef16a505dff
+newton kind=6 rep=114 seed=1651 | h:47fbf4a7e9f1a2b5 n:fd55a37caf868f35
+newton kind=6 rep=115 seed=1652 | h:8259d1ce43a222ff n:4d8095b7af7f6aff
+newton kind=6 rep=116 seed=1653 | h:bcb07e5acafa8b5f n:93f2323ea9ff8d5f
+newton kind=6 rep=117 seed=1654 | h:0859a744235d3e16 n:f00b938e96bab096
+newton kind=6 rep=118 seed=1655 | h:45fe824ed09c5b35 n:0059011a6671fb35
+newton kind=6 rep=119 seed=1656 | h:27420ac7fb26d013 n:de271d4409018613
+newton kind=6 rep=120 seed=1657 | h:08c2a1430ae2f3b3 n:0882e30f494d1c33
+newton kind=6 rep=121 seed=1658 | h:02a635430966ba02 n:6afd8eb9ce698602
+newton kind=6 rep=122 seed=1659 | h:81d80a0a27b2bddd n:37a080e2a6968fdd
+newton kind=6 rep=123 seed=1660 | h:bc58fde7cc7a7ad0 n:060a948c30a26d50
+newton kind=6 rep=124 seed=1661 | h:f553b4795cf942fd n:c452ae0e7d5b487d
+newton kind=6 rep=125 seed=1662 | h:a11c56d55d8c03c5 n:bf0dde40273b38c5
+newton kind=6 rep=126 seed=1663 | h:091c321a6ca71bd0 n:091bb21a6ca64250
+newton kind=6 rep=127 seed=1664 | h:7ab3e5151aa4582a n:66012bbbbae4a92a
+newton kind=6 rep=128 seed=1665 | h:995c920dc4836a4b
+newton kind=6 rep=129 seed=1666 | h:97ab86bbfaaa58d8 n:9e7557e5507c7cd8
+newton kind=6 rep=130 seed=1667 | h:d5dd8b15fe28758d n:d1ea3a4f4ea8a78d
+newton kind=6 rep=131 seed=1668 | h:19bb1b37b51f9dea n:4aa074d17018afea
+newton kind=6 rep=132 seed=1669 | h:d26c504339488173 n:6d77b503cd4013f3
+newton kind=6 rep=133 seed=1670 | h:36c41a62b27f19cf n:e10dd06d3a38f4cf
+newton kind=6 rep=134 seed=1671 | h:c12b75e927de504b n:dd75a2e2fc4a28cb
+newton kind=6 rep=135 seed=1672 | h:8e61532d2314153b n:644cb1e2c2ca34bb
+newton kind=6 rep=136 seed=1673 | h:3cf61d32f9abed7b n:b3df393f6b83457b
+newton kind=6 rep=137 seed=1674 | h:89ec588905d6b8af n:b7762222719541af
+newton kind=6 rep=138 seed=1675 | h:597a80a7aec2bd20 n:47a464ce338fbf20
+newton kind=6 rep=139 seed=1676 | h:92be28c1378dc82c n:299e2e20da17f62c
+newton kind=6 rep=140 seed=1677 | h:a07b469ce20f58b6 n:a4cd9cee50ee46b6
+newton kind=6 rep=141 seed=1678 | h:0d04076b2abf613f n:82945dfad202d33f
+newton kind=6 rep=142 seed=1679 | h:2bd007f6caff7b6c n:1d74498bbedc216c
+newton kind=6 rep=143 seed=1680 | h:f088c5fef87758db n:ab602efa536a1edb
+newton kind=6 rep=144 seed=1681 | h:ae718da6518d1fec n:1efe0dac5f518eec
+newton kind=6 rep=145 seed=1682 | h:dc8ce0b3086a0e18 n:34d68e7e836dbd98
+newton kind=6 rep=146 seed=1683 | h:c56f7ee4106dd722 n:f0d3c00c049f1c22
+newton kind=6 rep=147 seed=1684 | h:14e8b101a22c16eb n:c964dfcf4789836b
+newton kind=6 rep=148 seed=1685 | h:d940c00ad32f1075 n:c595a2f8883c21f5
+newton kind=6 rep=149 seed=1686 | h:83d03352c1040f3a n:1b8e7b9962211cba
+newton kind=6 rep=150 seed=1687 | h:67d8c16f8ba415b7
+newton kind=6 rep=151 seed=1688 | h:737e29b7d1749b9a n:3c91bfe9c6826c1a
+newton kind=6 rep=152 seed=1689 | h:9b0b4fb39dcda4c0 n:72483029c7a22d40
+newton kind=6 rep=153 seed=1690 | h:55160456828c4415 n:fe5f5a86837cf395
+newton kind=6 rep=154 seed=1691 | h:281a51293288abd0 n:9e2d8b7cdf56f850
+newton kind=6 rep=155 seed=1692 | h:2523f3eef2c38e2c n:3f5c6f46305ac3ac
+newton kind=6 rep=156 seed=1693 | h:2e028ad70c09c3e1 n:43659024d01d9d61
+newton kind=6 rep=157 seed=1694 | h:933863bd4989f25d n:c29f9a46258e48dd
+newton kind=6 rep=158 seed=1695 | h:fddcb228351b1567 n:4ce22eaa8d8d7e67
+newton kind=6 rep=159 seed=1696 | h:720432ed39cee5aa n:243f389be1430d2a
+newton kind=6 rep=160 seed=1697 | h:88cf99b73bd58478 n:f05092d1b5f9d978
+newton kind=6 rep=161 seed=1698 | h:42fe04afc027ede4 n:b281c574cb35e9e4
+newton kind=6 rep=162 seed=1699 | h:0ddf6c0359297b07 n:bec5c7153f334c07
+newton kind=6 rep=163 seed=1700 | h:97198d69d2d51b04 n:f10045ff7a0dac84
+newton kind=6 rep=164 seed=1701 | h:33cfe3a72a1cf4ab n:9234095bd3ba4aab
+newton kind=6 rep=165 seed=1702 | h:6d7fbb54874c0710 n:19aa5912b65a4f10
+newton kind=6 rep=166 seed=1703 | h:bdf3e5edeb5ff3d3 n:679fc7c90cdf1853
+newton kind=6 rep=167 seed=1704 | h:14bdca41675c0e5c n:e7a1583e44521edc
+newton kind=6 rep=168 seed=1705 | h:d4e7104e5019b943 n:65593bf362c594c3
+newton kind=6 rep=169 seed=1706 | h:dcc8ca2def6f3550
+newton kind=6 rep=170 seed=1707 | h:f9d07f31f649c092 n:6e5036e9c461bf12
+newton kind=6 rep=171 seed=1708 | h:6f5937923e117b52 n:5dc000ce83c04b52
+newton kind=6 rep=172 seed=1709 | h:852a84ebf26ca34b n:303945be05b343cb
+newton kind=6 rep=173 seed=1710 | h:2e84cea70a78aa44 n:12454a3260a98e44
+newton kind=6 rep=174 seed=1711 | h:fc6e6c41e2f5ea19 n:101db31fe3d81019
+newton kind=6 rep=175 seed=1712 | h:5ab31115b87ade4c n:cf4e75ad2e9845cc
+newton kind=6 rep=176 seed=1713 | h:8c8dfba3b3e52bdf n:777da8e238e34edf
+newton kind=6 rep=177 seed=1714 | h:97ba301450696966 n:17d2d499770d5566
+newton kind=6 rep=178 seed=1715 | h:1cfb76fe4845b549 n:8928e338bb928b49
+newton kind=6 rep=179 seed=1716 | h:1101b524f705e03f n:183fcfa6a5247f3f
+newton kind=6 rep=180 seed=1717 | h:2dfd15aef1f1fc54 n:0fc85b58d77d60d4
+newton kind=6 rep=181 seed=1718 | h:bda06fe3a6386a32 n:2c07e8d6686a8032
+newton kind=6 rep=182 seed=1719 | h:029efc1aeffa0099 n:b6e242e25b9a6019
+newton kind=6 rep=183 seed=1720 | h:c59e47d5e434bc69 n:51de3db5b6bd30e9
+newton kind=6 rep=184 seed=1721 | h:781d95b08d1a8c8c
+newton kind=6 rep=185 seed=1722 | h:f016e2551ce5b3a1 n:5ab6ab2b9b4ead21
+newton kind=6 rep=186 seed=1723 | h:fd2f0c41596946c8 n:e09e3ff5a53f3bc8
+newton kind=6 rep=187 seed=1724 | h:9d7b1b8abcc34679
+newton kind=6 rep=188 seed=1725 | h:264a384409417615 n:72f8f0e363bae895
+newton kind=6 rep=189 seed=1726 | h:fec3287227cbdbad n:6a1463087e07d62d
+newton kind=6 rep=190 seed=1727 | h:af40720b4455e15d n:ef410494cc28665d
+newton kind=6 rep=191 seed=1728 | h:99352f3cc7b44882 n:9935af3cc7b52202
+newton kind=6 rep=192 seed=1729 | h:8817b4ca598d6a5f
+newton kind=6 rep=193 seed=1730 | h:e3d7a64a051acacc n:13d4ad0255939bcc
+newton kind=6 rep=194 seed=1731 | h:f5d187e4537b07dd n:594e487fb3950e5d
+newton kind=6 rep=195 seed=1732 | h:e808a7a178c21fa0 n:cd20f4468732a0a0
+newton kind=6 rep=196 seed=1733 | h:40b13428438c06ad n:bbf77c208052c4ad
+newton kind=6 rep=197 seed=1734 | h:be3450b1cf487fac n:44c3b260bbf733ac
+newton kind=6 rep=198 seed=1735 | h:2b7f8fa5612aaf60 n:b27dfdd32f8b0e60
+newton kind=6 rep=199 seed=1736 | h:2f55d7f99be13d00 n:a8c048848086e480
+newton kind=6 rep=200 seed=1737 | h:79f1376acdcb8d47
+newton kind=6 rep=201 seed=1738 | h:ee6e4be8513b50fa n:227f4f4e521e56fa
+newton kind=6 rep=202 seed=1739 | h:76f00460d0391404 n:b02859a712ee4384
+newton kind=6 rep=203 seed=1740 | h:7c80844afbfc6a4e n:19c25bf071f6f94e
+newton kind=6 rep=204 seed=1741 | h:58aeea3ec7fa742b n:b9dac64f7259862b
+newton kind=6 rep=205 seed=1742 | h:3b3d896961e92c6d n:1a4bd3e2732dc2ed
+newton kind=6 rep=206 seed=1743 | h:c2dba130e1073274 n:b9ed50058953e3f4
+newton kind=6 rep=207 seed=1744 | h:e9b4a0b962bf4f8a n:2dd80ebf9f2e290a
+newton kind=6 rep=208 seed=1745 | h:4a165a1965d5ca75 n:ec590ee6741d36f5
+newton kind=6 rep=209 seed=1746 | h:45a9b94bb7ba4f3d
+newton kind=6 rep=210 seed=1747 | h:5e8ad9ae65099ec8 n:0a7b0b84a61268c8
+newton kind=6 rep=211 seed=1748 | h:628492bad30061b8 n:7744c2dc2a150db8
+newton kind=6 rep=212 seed=1749 | h:5e9193829fd0ce2e n:1c6925054d383eae
+newton kind=6 rep=213 seed=1750 | h:4ef4f562df13eb7c n:b63727f2f562befc
+newton kind=6 rep=214 seed=1751 | h:e7b97f16518e8c56 n:d052ebc61079c556
+newton kind=6 rep=215 seed=1752 | h:4512a2b00c6c005b
+newton kind=6 rep=216 seed=1753 | h:60936394c1fd0a26
+newton kind=6 rep=217 seed=1754 | h:20e8808c5ea19319 n:a9bdbf416939bf19
+newton kind=6 rep=218 seed=1755 | h:c311fa763670c9ae n:d4bcdaba730937ae
+newton kind=6 rep=219 seed=1756 | h:c6491d0e981be3a6 n:845505f3c9e0f6a6
+newton kind=6 rep=220 seed=1757 | h:f65b2a9f36a1aa58
+newton kind=6 rep=221 seed=1758 | h:8278ea09e51f69f7 n:0a493cddc160b177
+newton kind=6 rep=222 seed=1759 | h:451737b069197384 n:3025e5f4ddffbc84
+newton kind=6 rep=223 seed=1760 | h:8f4e0cd10d75cb59 n:182e4b230e136759
+newton kind=6 rep=224 seed=1761 | h:291686b710be9cf2
+newton kind=6 rep=225 seed=1762 | h:43f73c0f994364df n:f08939325b02e15f
+newton kind=6 rep=226 seed=1763 | h:343f67fa9acf4e0f n:8f072aa5f5c81b8f
+newton kind=6 rep=227 seed=1764 | h:b5888b8f3813b607 n:8125a6266a731b87
+newton kind=6 rep=228 seed=1765 | h:34fadb3c8562cc64 n:255e7e00d9003d64
+newton kind=6 rep=229 seed=1766 | h:2c54d274093e7be3 n:df3565e5b5d91763
+newton kind=6 rep=230 seed=1767 | h:ee09a2bf5c5562ae n:e5e42362966cbb2e
+newton kind=6 rep=231 seed=1768 | h:c9f380bfa13edcf8
+newton kind=6 rep=232 seed=1769 | h:260ff2c79bbb4072 n:bb313a6d54979872
+newton kind=6 rep=233 seed=1770 | h:344c794529c03d4f n:3a4d337b38fa46cf
+newton kind=6 rep=234 seed=1771 | h:4afc104814138c28 n:97552b288960c028
+newton kind=6 rep=235 seed=1772 | h:11bc720b7109c86b n:784b1b8fc8ccdb6b
+newton kind=6 rep=236 seed=1773 | h:888f07230b516855 n:75856eed31abbf55
+newton kind=6 rep=237 seed=1774 | h:93088c078a284d61 n:af906bcbbc2c1161
+newton kind=6 rep=238 seed=1775 | h:41751b93fbaa06f5 n:28b495682623fdf5
+newton kind=6 rep=239 seed=1776 | h:b7a38827bdfddd78 n:273a20a8bb5dd6f8
+newton kind=6 rep=240 seed=1777 | h:9c23bd7bc3816dee n:db639e32d98d50ee
+newton kind=6 rep=241 seed=1778 | h:17937a5ede48eea3 n:575e2d5860c0b7a3
+newton kind=6 rep=242 seed=1779 | h:10f110782f6aa8ad
+newton kind=6 rep=243 seed=1780 | h:29637390b064be2c n:6357940e5cd7b8ac
+newton kind=6 rep=244 seed=1781 | h:04d2c8948ec03dba
+newton kind=6 rep=245 seed=1782 | h:c4f28e1f41d33703 n:789b7839558c4803
+newton kind=6 rep=246 seed=1783 | h:45688d7af64a2862 n:94bd80c4dc5e5ee2
+newton kind=6 rep=247 seed=1784 | h:8bc5877f2d422e86
+newton kind=6 rep=248 seed=1785 | h:89cfe63e9941493f n:4cc6164bf5662d3f
+newton kind=6 rep=249 seed=1786 | h:cbbe0798f96dd5d7 n:36090edef81fb8d7
+newton kind=6 rep=250 seed=1787 | h:6b26d333c77e6907 n:7e268e0c95c7ac07
+newton kind=6 rep=251 seed=1788 | h:27088427b5046d18 n:45a8f810b3ed7718
+newton kind=6 rep=252 seed=1789 | h:f6dce5d1efbf9df8 n:bc42a60bb5869ff8
+newton kind=6 rep=253 seed=1790 | h:0125a580105c7042 n:70ed05b0a3b71ac2
+newton kind=6 rep=254 seed=1791 | h:7906e2e4a52d4995 n:6bca47bd37cc2e15
+newton kind=6 rep=255 seed=1792 | h:d688a971b4be24d6 n:b760d3f068593ed6

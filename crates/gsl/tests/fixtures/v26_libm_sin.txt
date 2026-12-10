@@ -1,0 +1,161 @@
+# glibc 2.31 in GEMMA 0.98.5 (static): libm_sin
+sin range=0 n=2048 seed=1 | h:619dd77ce727031c n:619dd77ce727031c
+sin range=0 n=2048 seed=2 | h:b999cca3b5eb16d7
+sin range=0 n=2048 seed=3 | h:6967409aa8bc53a2 n:6967409aa8bc53a2
+sin range=0 n=2048 seed=4 | h:05902f4d466da0ff n:7018e94be713347f
+sin range=0 n=2048 seed=5 | h:0403d3619675377f n:0403d3619675377f
+sin range=0 n=2048 seed=6 | h:af08fd2d232d27c0 n:f4579c6a7cd93640
+sin range=0 n=2048 seed=7 | h:5ba684ed8c73f6f3 n:5ba684ed8c73f6f3
+sin range=0 n=2048 seed=8 | h:b73018a803571559 n:9c0604908c1c0a59
+sin range=0 n=2048 seed=9 | h:1f5541cdef8452d8
+sin range=0 n=2048 seed=10 | h:11a32170110b80e2 n:525619bfb3294f62
+sin range=0 n=2048 seed=11 | h:bfb76e5abb90e492 n:a0b7dea0458c1a12
+sin range=0 n=2048 seed=12 | h:bf5539973fa24330 n:d0d5928e611420b0
+sin range=0 n=2048 seed=13 | h:8fa419672955b143 n:8fa419672955b143
+sin range=0 n=2048 seed=14 | h:13ebe495d9363cd8 n:5974f9f373abd558
+sin range=0 n=2048 seed=15 | h:9a2eb302b3cf67c0 n:bc298c5144ba7640
+sin range=0 n=2048 seed=16 | h:3d3a12f2ef8613f9 n:428840faf2d1ba79
+sin range=1 n=2048 seed=17 | h:212aaeeedaa8ca38
+sin range=1 n=2048 seed=18 | h:dc04faae68513555
+sin range=1 n=2048 seed=19 | h:8ea71fb0f0c92fe3
+sin range=1 n=2048 seed=20 | h:93eb0c1241abb4d4
+sin range=1 n=2048 seed=21 | h:d036ca367b7dc795
+sin range=1 n=2048 seed=22 | h:15964756435eb85e
+sin range=1 n=2048 seed=23 | h:73eafaf17fff9671
+sin range=1 n=2048 seed=24 | h:bc6d35d9f4c03834
+sin range=1 n=2048 seed=25 | h:4c7ee4001d4d60e7
+sin range=1 n=2048 seed=26 | h:4c407ddb67f18b16
+sin range=1 n=2048 seed=27 | h:9bfa1ab6b909b731
+sin range=1 n=2048 seed=28 | h:c253b78da01465d5
+sin range=1 n=2048 seed=29 | h:f44cba107c506185
+sin range=1 n=2048 seed=30 | h:53db2da01c471689
+sin range=1 n=2048 seed=31 | h:008c9fbb222e43af
+sin range=1 n=2048 seed=32 | h:dea3e1aa01b8efd3
+sin range=2 n=2048 seed=33 | h:7fc595d0455ea416
+sin range=2 n=2048 seed=34 | h:7d6288c7c7aee32f
+sin range=2 n=2048 seed=35 | h:4d746064547503e2
+sin range=2 n=2048 seed=36 | h:eed3456f45eed993
+sin range=2 n=2048 seed=37 | h:50d64952f1b2d36e
+sin range=2 n=2048 seed=38 | h:a93cf98b57543756
+sin range=2 n=2048 seed=39 | h:98e7748332bd1d9b
+sin range=2 n=2048 seed=40 | h:5db4a342ecb25fa6
+sin range=2 n=2048 seed=41 | h:97c57a3f1eb85ec8
+sin range=2 n=2048 seed=42 | h:558f3b94a27b8269
+sin range=2 n=2048 seed=43 | h:bacd438ca05d560d
+sin range=2 n=2048 seed=44 | h:d5f1b516f729f395
+sin range=2 n=2048 seed=45 | h:46a0d9d2178a8633
+sin range=2 n=2048 seed=46 | h:416fc47865f0fca4
+sin range=2 n=2048 seed=47 | h:66745677378cd9e6
+sin range=2 n=2048 seed=48 | h:081cb2775783c946
+sin range=3 n=2048 seed=49 | h:71804d6993e35b80
+sin range=3 n=2048 seed=50 | h:c2dab21c18c80c58
+sin range=3 n=2048 seed=51 | h:228bfab8be65fafe
+sin range=3 n=2048 seed=52 | h:62198b849de6bf4e
+sin range=3 n=2048 seed=53 | h:e398ec1857205808
+sin range=3 n=2048 seed=54 | h:6e74e300d6b91552
+sin range=3 n=2048 seed=55 | h:c4b1f1f8104e5429
+sin range=3 n=2048 seed=56 | h:e9fe4a2027a0fd29
+sin range=3 n=2048 seed=57 | h:f890646370ec1bfe
+sin range=3 n=2048 seed=58 | h:1d41c4ff7fe872cd
+sin range=3 n=2048 seed=59 | h:60d056b59a9a2b54
+sin range=3 n=2048 seed=60 | h:230cfb14d2891ab3
+sin range=3 n=2048 seed=61 | h:b4f195b13d105473
+sin range=3 n=2048 seed=62 | h:3b0c2c5d5dee8b4e
+sin range=3 n=2048 seed=63 | h:74be3cacb36b0de1
+sin range=3 n=2048 seed=64 | h:733a8ad8b7792954
+sin range=4 n=2048 seed=65 | h:aa4c63c2f9a3a4d3
+sin range=4 n=2048 seed=66 | h:400262d4f10dd93d
+sin range=4 n=2048 seed=67 | h:faec9a2e4d48016f
+sin range=4 n=2048 seed=68 | h:12304fd9434e40cb
+sin range=4 n=2048 seed=69 | h:57f5e75e4813f69f
+sin range=4 n=2048 seed=70 | h:a1a4386cee8e17a7
+sin range=4 n=2048 seed=71 | h:bd7caf461f1bb074
+sin range=4 n=2048 seed=72 | h:80ceba21d019968b
+sin range=4 n=2048 seed=73 | h:3dd22ca6db6238ea
+sin range=4 n=2048 seed=74 | h:12b1dfb4b70f3f58
+sin range=4 n=2048 seed=75 | h:49b0f2d8b8f08d5f
+sin range=4 n=2048 seed=76 | h:24b49484e0e9e765
+sin range=4 n=2048 seed=77 | h:8f8475cc6e4e37ab
+sin range=4 n=2048 seed=78 | h:4e45765bda0951cb
+sin range=4 n=2048 seed=79 | h:9d8c5f74f718ddc1
+sin range=4 n=2048 seed=80 | h:67d6e69b81973327
+sin range=5 n=2048 seed=81 | h:f49cab255c7fc331
+sin range=5 n=2048 seed=82 | h:7a88582dd85d55f4
+sin range=5 n=2048 seed=83 | h:d52e9855ee1110d5
+sin range=5 n=2048 seed=84 | h:5ffb3d6733d47ea4
+sin range=5 n=2048 seed=85 | h:50a36155a25e1d81
+sin range=5 n=2048 seed=86 | h:df4a1ad5614c70c0
+sin range=5 n=2048 seed=87 | h:a7754f8ebc339202
+sin range=5 n=2048 seed=88 | h:4ff6ca8106b0f57e
+sin range=5 n=2048 seed=89 | h:72e94d5bfc46055a
+sin range=5 n=2048 seed=90 | h:c0576d9fd3b9a1f8
+sin range=5 n=2048 seed=91 | h:d1fb3e060f9315a1
+sin range=5 n=2048 seed=92 | h:5af28eeac6803ab4
+sin range=5 n=2048 seed=93 | h:8c8cdd1aa6e0ee80
+sin range=5 n=2048 seed=94 | h:5267800b443b39d3
+sin range=5 n=2048 seed=95 | h:81c38fd4a7549307
+sin range=5 n=2048 seed=96 | h:d9594e5033b1ea38
+sin range=6 n=2048 seed=97 | h:eef422a86968b2ad
+sin range=6 n=2048 seed=98 | h:a52902482c94d813
+sin range=6 n=2048 seed=99 | h:438eb8c8f24add70
+sin range=6 n=2048 seed=100 | h:15a872fcadbe9528
+sin range=6 n=2048 seed=101 | h:1ea10101d08b1c1b
+sin range=6 n=2048 seed=102 | h:a75682f3a8083450
+sin range=6 n=2048 seed=103 | h:8784b5e4436a3e75
+sin range=6 n=2048 seed=104 | h:7679f0492d241e28
+sin range=6 n=2048 seed=105 | h:3013091ceb566011
+sin range=6 n=2048 seed=106 | h:27cc48edd6e62cde
+sin range=6 n=2048 seed=107 | h:90e9843d1172f5fe
+sin range=6 n=2048 seed=108 | h:f404c0bd0186e76a
+sin range=6 n=2048 seed=109 | h:aaf3c54493a5d040
+sin range=6 n=2048 seed=110 | h:a9c26042c27ffc40
+sin range=6 n=2048 seed=111 | h:4a141150d91d6231
+sin range=6 n=2048 seed=112 | h:ed7685f30c722928
+sin range=7 n=2048 seed=113 | h:637cebb12a8cc44c
+sin range=7 n=2048 seed=114 | h:9da5c1a900f4f632
+sin range=7 n=2048 seed=115 | h:43f63de3822580ce
+sin range=7 n=2048 seed=116 | h:f6bd6b5456eb238d
+sin range=7 n=2048 seed=117 | h:e26defb950688438
+sin range=7 n=2048 seed=118 | h:fae2bc97f65388e9
+sin range=7 n=2048 seed=119 | h:84451fadf8c51635
+sin range=7 n=2048 seed=120 | h:97dc0221ff7c94a9
+sin range=7 n=2048 seed=121 | h:f24c2152e6feb926
+sin range=7 n=2048 seed=122 | h:189ab60576425ddb
+sin range=7 n=2048 seed=123 | h:3134ee77e97a33c5
+sin range=7 n=2048 seed=124 | h:53580c8eb1dc9fee
+sin range=7 n=2048 seed=125 | h:dc77d1a40de1a861
+sin range=7 n=2048 seed=126 | h:14e3d3fd2b6cc46e
+sin range=7 n=2048 seed=127 | h:7da6b6783ce43bc8
+sin range=7 n=2048 seed=128 | h:4547448b6d67837c
+sin range=8 n=2048 seed=129 | h:05ca20daa606e994
+sin range=8 n=2048 seed=130 | h:a50835f6ed16bfbf
+sin range=8 n=2048 seed=131 | h:7706255fb1bf4807
+sin range=8 n=2048 seed=132 | h:5c6471bb53a6f61f
+sin range=8 n=2048 seed=133 | h:eececb3c639e8961
+sin range=8 n=2048 seed=134 | h:33d6aabec6ad54c9
+sin range=8 n=2048 seed=135 | h:bd6da955cc0cf871
+sin range=8 n=2048 seed=136 | h:9376ac517661686d
+sin range=8 n=2048 seed=137 | h:8fd52c1b5c377789
+sin range=8 n=2048 seed=138 | h:91e62c39598fdcf6
+sin range=8 n=2048 seed=139 | h:baf55514e03a4e8f
+sin range=8 n=2048 seed=140 | h:c453cfff2f1274f8
+sin range=8 n=2048 seed=141 | h:80c44d7aa3b9add9
+sin range=8 n=2048 seed=142 | h:3d3e4de98e41beb1
+sin range=8 n=2048 seed=143 | h:06b20d069a1b4b7b
+sin range=8 n=2048 seed=144 | h:01e62a8e9187aaf0
+sin range=9 n=2048 seed=145 | h:fa8032a0c509e4fd
+sin range=9 n=2048 seed=146 | h:e58e012429247fe9
+sin range=9 n=2048 seed=147 | h:104f0c156773ca4f
+sin range=9 n=2048 seed=148 | h:cef73abb41f84414
+sin range=9 n=2048 seed=149 | h:6e054f4d424ddf15
+sin range=9 n=2048 seed=150 | h:743c0359fa79178b
+sin range=9 n=2048 seed=151 | h:8ee85247e37d908b
+sin range=9 n=2048 seed=152 | h:33cfa6a21c9cd8a0
+sin range=9 n=2048 seed=153 | h:13614541edb9911b
+sin range=9 n=2048 seed=154 | h:2d2f5e27266df1af
+sin range=9 n=2048 seed=155 | h:d092cdfed37f4a13
+sin range=9 n=2048 seed=156 | h:d8e735112823660e
+sin range=9 n=2048 seed=157 | h:d3eeff39c34ba557
+sin range=9 n=2048 seed=158 | h:953456096af648e7
+sin range=9 n=2048 seed=159 | h:33cc3be25bd3cf7d
+sin range=9 n=2048 seed=160 | h:62c2516192b609b0

@@ -1,0 +1,95 @@
+# OpenBLAS core Haswell, one thread
+dsytrd uplo=L n=1 lda=1 lwork=28 info=0 seed=1 | 3f9db0167198e414 3f9db0167198e414
+dsytrd uplo=L n=1 lda=1 lwork=32 info=0 seed=2 | 4047e26efccb0fa4 4047e26efccb0fa4
+dsytrd uplo=L n=1 lda=1 lwork=1 info=0 seed=3 | 4024d467ed9eddd1 4024d467ed9eddd1
+dsytrd uplo=L n=1 lda=3 lwork=5 info=0 seed=4 | c018e3c37cde964d bf8ce4205e0abbb4 401ef3d80a379829 c018e3c37cde964d
+dsytrd uplo=L n=2 lda=2 lwork=56 info=0 seed=5 | 3fd158d3e6380f0b c067c2b7fde80416 c04549981ee86e4d bfb9d9cf4f06f8f6 3fd158d3e6380f0b bfb9d9cf4f06f8f6 c067c2b7fde80416 0000000000000000
+dsytrd uplo=L n=2 lda=2 lwork=64 info=0 seed=6 | 4016946b0d3a2105 bfb3276f93a4a796 3fdf24e2dd38b4f7 c005da971ca5e146 4016946b0d3a2105 c005da971ca5e146 bfb3276f93a4a796 0000000000000000
+dsytrd uplo=L n=2 lda=2 lwork=2 info=0 seed=7 | 4055d1e59b220f60 bf9e1d3f8e25e5bc 406309614ca72f1b 3ff445c6309309b8 4055d1e59b220f60 3ff445c6309309b8 bf9e1d3f8e25e5bc 0000000000000000
+dsytrd uplo=L n=2 lda=4 lwork=10 info=0 seed=8 | 403d2c9b4603b403 bfe40770f5d4f823 bfa256843211efbc c00b815365868da0 3fc5d9ae6708ca13 3f85739c44be0aba 40744114a11057c8 bfdfc6143522e8f2 403d2c9b4603b403 3f85739c44be0aba bfe40770f5d4f823 0000000000000000
+dsytrd uplo=L n=3 lda=3 lwork=84 info=0 seed=9 | bfca9214a3ac70f5 c009e83f16d50e1e bf612c883da06522 3fe56a6cca67461f 4019cdb9ed205a49 bfc1226d675cf513 4015540d5ed7d3ff 3fb26b9c5288742c 3fbc326f4720c86a bfca9214a3ac70f5 4019cdb9ed205a49 3fbc326f4720c86a c009e83f16d50e1e bfc1226d675cf513 3ffffff6c873ed38 0000000000000000
+dsytrd uplo=L n=3 lda=3 lwork=96 info=0 seed=10 | c042b3e9b21b3f2c 3fe2c70ee2b33e7e bf9286acf480045b 402b904c9feba15d bfeab1614d00690e bfb40349c43c7563 3f73447436e3e784 3fa9e9cc838d37b7 3fdc26608a44597b c042b3e9b21b3f2c bfeab1614d00690e 3fdc26608a44597b 3fe2c70ee2b33e7e bfb40349c43c7563 3ffffd51cb27fd66 0000000000000000
+dsytrd uplo=L n=3 lda=3 lwork=3 info=0 seed=11 | c01a541c125b07ef 401b5c8514d490af bfeff7022501d299 bf900bb7f1ab6931 40383827d6f9bdef c04820f6033e124f bf8c2fbc08ccbe44 4044a2db0aca3315 bfe595003715d4c0 c01a541c125b07ef 40383827d6f9bdef bfe595003715d4c0 401b5c8514d490af c04820f6033e124f 3ff0047f8f31e540 0000000000000000
+dsytrd uplo=L n=3 lda=5 lwork=15 info=0 seed=12 | bffc552c28ab7742 403c7739877e9013 3fe8b8bf054ff8f3 3fb50f3f0449bbef c006499ec7bb4df0 4077f2015fefee98 bfdb8b1c426e5341 3faf510be86e5772 4028af3cfb6f0fb0 c0422a80d70ef117 c03e36ead1f7037f 4050aff5f82a3b20 bfc910bbb19fd13e bfb299b297c4b972 bf952171d31804d1 bffc552c28ab7742 bfdb8b1c426e5341 bfc910bbb19fd13e 403c7739877e9013 3faf510be86e5772 3ff40a2491457ca8 0000000000000000
+dsytrd uplo=L n=4 lda=4 lwork=112 info=0 seed=13 | c0011030991ae736 c00a17b4faeeb430 bfadfb47ca6cc6dd 3fc1e2a93fe9de5a 407bc78e04aa8ca7 c06f449dcd969724 4056d5a9eccbbe58 3fec5caef44451a7 bfa707374969a41b bff36b1207ba4b0c 404b23405a407678 c0315428a3442960 3fc210ffecc6b72a 402290a265182fdd 3f9887e4afa875fd c0732856e8ae0c36 c0011030991ae736 c06f449dcd969724 404b23405a407678 c0732856e8ae0c36 c00a17b4faeeb430 4056d5a9eccbbe58 c0315428a3442960 3fff482f5fac642e 3ff1ebefa6949890 0000000000000000
+dsytrd uplo=L n=4 lda=4 lwork=128 info=0 seed=14 | c07b80ee72a39126 bfd39e4f1fbdc200 bfb99c7a66da4561 bfa3ace4cb8a3eb8 bff4a82d68535939 c02fbc519046048e 40448e0afb8d0723 bfa0221caed6978a 3f740c6139e519c7 bfa049fd6c768328 4030d0fa5ebeafae c010a7aa75bded21 c079ba54898dec89 bfacfbba9ae01a4f c01b21672e3a42b5 3fc284b0d5602a80 c07b80ee72a39126 c02fbc519046048e 4030d0fa5ebeafae 3fc284b0d5602a80 bfd39e4f1fbdc200 40448e0afb8d0723 c010a7aa75bded21 3fffa2fa9aea2e5e 3ffff7dfcfb2e729 0000000000000000
+dsytrd uplo=L n=4 lda=4 lwork=4 info=0 seed=15 | 4000a04e146f9715 c00eecc9fd5468e4 bfeeb6403f84c287 bfb2765db93a8778 3f81e7e798aba5eb bfd4a5af3772b412 c012c553fad49ce1 3fa5f18201e12e39 bfdd6922d4eb60b8 3f8ac49e357f0019 3fd6b59067c8ee2e 3fdc3b389ec62e8c c054d52695492093 c07629ded886f92c c05db59d9167e115 3fd9093f998ce188 4000a04e146f9715 bfd4a5af3772b412 3fd6b59067c8ee2e 3fd9093f998ce188 c00eecc9fd5468e4 c012c553fad49ce1 3fdc3b389ec62e8c 3ff09cad37174fb7 3ffff0faf6b75c43 0000000000000000
+dsytrd uplo=L n=4 lda=6 lwork=20 info=0 seed=16 | c03d6766c08c87b3 c025c98a320c46bd 3f9ceb8f12aca951 3fefe1ceb7942fbe bffecb2886af7658 3fc5e2a86c7ece60 bf7e6e13a302e698 3ff10e7792bde84e c06be4b6e2c9e92f 3fee09536a10501e bff8d2a767ff4d95 3fe5df491cbe706b bf9369355c6c8c71 c069b7e156d8dbc9 4006eb013700e37a 404f66b66c0931fc 3fac05a9425917fc 3fa5dea2b7623f03 c00cb8063c0ccc77 4064b8433f5bb572 3f78438e95864f89 c00ecc01878f377c 404eb72e3c1f9297 c077e18d49abd93e c03d6766c08c87b3 3ff10e7792bde84e 4006eb013700e37a c00ecc01878f377c c025c98a320c46bd c06be4b6e2c9e92f 404f66b66c0931fc 3ff00d7aa674b2a4 3ff103086a058bef 0000000000000000
+dsytrd uplo=L n=5 lda=5 lwork=140 info=0 seed=17 | 3fc70497ade8ca36 407231970c63a68b bfda816a47ca0ff4 bef63305bde33d9c bf97c4595c81074a 403c270e5db2e1f4 40144d3724d570f4 4052c92b357686fa bf953506a15219b6 bfee8e2c2cc3643e c05e52e9a3f525c4 4003813dff5c11a5 c00c77f395c061be 4052e3c749811a67 3fef67a6c3b3cb7f 40166cce4f013eec 3ffbba6986692b17 bf9893edcfd9fb13 c01496f6dde18512 3faea9ff0a3d2f80 3fd3eee17b488c19 3fe59a7361307062 407c059b7540ea76 3fd5825c64cd774c 400e4ddfacc9b3b8 3fc70497ade8ca36 40144d3724d570f4 c00c77f395c061be c01496f6dde18512 400e4ddfacc9b3b8 407231970c63a68b 4052c92b357686fa 4052e3c749811a67 3faea9ff0a3d2f80 3ffb4d6a4d80960f 3ff0bc1f402bc5ec 3ff04ce1ea25f052 0000000000000000
+dsytrd uplo=L n=5 lda=5 lwork=160 info=0 seed=18 | 3ff3ca6af8188420 c038b17852c8f2d1 bfef41db069865bd bfc222992ebd68cc bf75f8a8a7788c60 c06825f5295d0a44 3ff0adc883edf3a4 405863ec1cc3bcb1 3f58cadb0c480d21 bfefe4fef80e445b 406a34e9579bbfbf 402aa96a7c52722d bff0cfbac94e3edc 402cdd7fe0c9b211 bf91e36d4dd6d362 c01a34bedfcf82c0 c03134f07d78d786 4036d6b30fcdc4c9 bfaf32f114b6ee64 bfd81bbdbb9ce4ff bffd1655dae0579c 3f8dbad2c792ac02 3fd012c8b5609f84 c0458cd699013b76 400ab458bdcd23c5 3ff3ca6af8188420 3ff0adc883edf3a4 bff0cfbac94e3edc bfaf32f114b6ee64 400ab458bdcd23c5 c038b17852c8f2d1 405863ec1cc3bcb1 402cdd7fe0c9b211 bfd81bbdbb9ce4ff 3ff0357d2d0e1ddf 3ff00d850108f652 3ffffd8034dceaac 0000000000000000
+dsytrd uplo=L n=5 lda=5 lwork=5 info=0 seed=19 | 3ff14292d0806491 4034668caa9026c2 3fe73c65231503b8 bf7ab65105939cfd 3fc75d968527ce64 c06bb68ecfcb9f51 4070db62df517eec 405a68d49716a90a bfca139e8d203bdd bfd1254819e5be76 3f8ad54ef0ee4a78 c035c5347821e84b c044ec15636aacbe 405a376d031f494f 3fc507e7a3589983 401b1ebcc47ce550 407246c632acc96f 407ad5995b18bb03 c035f2103ce0feae 405a5535d68aa16f c03019b53a6bb3fd bfaedbc8ed89db03 bfee499df0c784c9 bfb650803f27aeab 4058e12055307ce8 3ff14292d0806491 4070db62df517eec c044ec15636aacbe c035f2103ce0feae 4058e12055307ce8 4034668caa9026c2 405a68d49716a90a 405a376d031f494f 405a5535d68aa16f 3ff481336e4bc896 3ffcbe79cc2356f0 3fff28aa0a8d97ed 0000000000000000
+dsytrd uplo=L n=5 lda=7 lwork=25 info=0 seed=20 | h:2aae29eee6e5bd5c
+dsytrd uplo=L n=8 lda=8 lwork=224 info=0 seed=21 | h:5d15535bcfc081be
+dsytrd uplo=L n=8 lda=8 lwork=256 info=0 seed=22 | h:ad56df71d059631a
+dsytrd uplo=L n=8 lda=8 lwork=8 info=0 seed=23 | h:05c503bf5345b528
+dsytrd uplo=L n=8 lda=10 lwork=40 info=0 seed=24 | h:f6b053eb51ad0740
+dsytrd uplo=L n=16 lda=16 lwork=448 info=0 seed=25 | h:6f3d6b26e185f509
+dsytrd uplo=L n=16 lda=16 lwork=512 info=0 seed=26 | h:07b47e2cd0b3f871
+dsytrd uplo=L n=16 lda=16 lwork=16 info=0 seed=27 | h:85e0e8987c1be06d
+dsytrd uplo=L n=16 lda=18 lwork=80 info=0 seed=28 | h:3cc4b362fe758375
+dsytrd uplo=L n=31 lda=31 lwork=868 info=0 seed=29 | h:649afd92d45b81dd
+dsytrd uplo=L n=31 lda=31 lwork=992 info=0 seed=30 | h:e65a3427e86a8d7f
+dsytrd uplo=L n=31 lda=31 lwork=31 info=0 seed=31 | h:d76f25093f2399f2
+dsytrd uplo=L n=31 lda=33 lwork=155 info=0 seed=32 | h:2651a1352d0abdea
+dsytrd uplo=L n=32 lda=32 lwork=896 info=0 seed=33 | h:96fb728ce21e2df2
+dsytrd uplo=L n=32 lda=32 lwork=1024 info=0 seed=34 | h:b8af8c71126acbfd
+dsytrd uplo=L n=32 lda=32 lwork=32 info=0 seed=35 | h:d69f714e0b078d72
+dsytrd uplo=L n=32 lda=34 lwork=160 info=0 seed=36 | h:63f9e00d80f40f0e
+dsytrd uplo=L n=33 lda=33 lwork=924 info=0 seed=37 | h:6f5c85be987f8762
+dsytrd uplo=L n=33 lda=33 lwork=1056 info=0 seed=38 | h:c31653708ee68c9f
+dsytrd uplo=L n=33 lda=33 lwork=33 info=0 seed=39 | h:5465691b647ce419
+dsytrd uplo=L n=33 lda=35 lwork=165 info=0 seed=40 | h:c82f302d9f5dadea
+dsytrd uplo=L n=34 lda=34 lwork=952 info=0 seed=41 | h:fa99c314c049c1dc
+dsytrd uplo=L n=34 lda=34 lwork=1088 info=0 seed=42 | h:6345b5113938672c
+dsytrd uplo=L n=34 lda=34 lwork=34 info=0 seed=43 | h:de43e65b1362ab7b
+dsytrd uplo=L n=34 lda=36 lwork=170 info=0 seed=44 | h:c80c31f0913b4fd3
+dsytrd uplo=L n=40 lda=40 lwork=1120 info=0 seed=45 | h:53f2c911b9479afc
+dsytrd uplo=L n=40 lda=40 lwork=1280 info=0 seed=46 | h:e4b88fe7b25ad59f
+dsytrd uplo=L n=40 lda=40 lwork=40 info=0 seed=47 | h:a4b6b5b6f8cd6639
+dsytrd uplo=L n=40 lda=42 lwork=200 info=0 seed=48 | h:8f7ffdffac50a637
+dsytrd uplo=L n=60 lda=60 lwork=1680 info=0 seed=49 | h:fb955d751d0007f0
+dsytrd uplo=L n=60 lda=60 lwork=1920 info=0 seed=50 | h:18309335f7820c0c
+dsytrd uplo=L n=60 lda=60 lwork=60 info=0 seed=51 | h:198fbf5846295aae
+dsytrd uplo=L n=60 lda=62 lwork=300 info=0 seed=52 | h:cd9f80300c2c9a83
+dsytrd uplo=L n=61 lda=61 lwork=1708 info=0 seed=53 | h:1efc5bec41f451b7
+dsytrd uplo=L n=61 lda=61 lwork=1952 info=0 seed=54 | h:ad54fecfe78ac341
+dsytrd uplo=L n=61 lda=61 lwork=61 info=0 seed=55 | h:2c23062b0cc2a543
+dsytrd uplo=L n=61 lda=63 lwork=305 info=0 seed=56 | h:c160c9bc48b314d2
+dsytrd uplo=L n=64 lda=64 lwork=1792 info=0 seed=57 | h:f1166e5288dfc6e9
+dsytrd uplo=L n=64 lda=64 lwork=2048 info=0 seed=58 | h:a167bc8ebbd64b3d
+dsytrd uplo=L n=64 lda=64 lwork=64 info=0 seed=59 | h:4208dc2a2331086f
+dsytrd uplo=L n=64 lda=66 lwork=320 info=0 seed=60 | h:3e69bfab192c5760
+dsytrd uplo=L n=65 lda=65 lwork=1820 info=0 seed=61 | h:83765a2e9141ae09
+dsytrd uplo=L n=65 lda=65 lwork=2080 info=0 seed=62 | h:109aa2c9632ca37a
+dsytrd uplo=L n=65 lda=65 lwork=65 info=0 seed=63 | h:04f78ce2cf8f6808
+dsytrd uplo=L n=65 lda=67 lwork=325 info=0 seed=64 | h:07027e7c6bd8ec0e
+dsytrd uplo=L n=90 lda=90 lwork=2520 info=0 seed=65 | h:d48493581c7087b0
+dsytrd uplo=L n=90 lda=90 lwork=2880 info=0 seed=66 | h:6f7ddca6ca0d9956
+dsytrd uplo=L n=90 lda=90 lwork=90 info=0 seed=67 | h:d7ba2c345bc4d0a0
+dsytrd uplo=L n=90 lda=92 lwork=450 info=0 seed=68 | h:bf1ca20429e8f472
+dsytrd uplo=L n=100 lda=100 lwork=2800 info=0 seed=69 | h:06b44c9adac09976
+dsytrd uplo=L n=100 lda=100 lwork=3200 info=0 seed=70 | h:bfc0c643423957b0
+dsytrd uplo=L n=100 lda=100 lwork=100 info=0 seed=71 | h:fe628a60eae097e6
+dsytrd uplo=L n=100 lda=102 lwork=500 info=0 seed=72 | h:918d3a7482a4cd5c
+dsytrd uplo=L n=129 lda=129 lwork=3612 info=0 seed=73 | h:accfcfffbccd96e7
+dsytrd uplo=L n=129 lda=129 lwork=4128 info=0 seed=74 | h:789d97e1ee564fd3
+dsytrd uplo=L n=129 lda=129 lwork=129 info=0 seed=75 | h:b38256b11ad085fb
+dsytrd uplo=L n=129 lda=131 lwork=645 info=0 seed=76 | h:a4f8b8baa08f6010
+dsytrd uplo=L n=144 lda=144 lwork=4032 info=0 seed=77 | h:569d36dd059a6f87
+dsytrd uplo=L n=144 lda=144 lwork=4608 info=0 seed=78 | h:f2d01fda163c79f8
+dsytrd uplo=L n=144 lda=144 lwork=144 info=0 seed=79 | h:bfba5975be6b6bb4
+dsytrd uplo=L n=144 lda=146 lwork=720 info=0 seed=80 | h:756e51ae867f0a45
+dsytrd uplo=L n=150 lda=150 lwork=4200 info=0 seed=81 | h:8f2763e2f335a2e7
+dsytrd uplo=L n=150 lda=150 lwork=4800 info=0 seed=82 | h:798ed0542712af77
+dsytrd uplo=L n=150 lda=150 lwork=150 info=0 seed=83 | h:5f78a561bbc08c85
+dsytrd uplo=L n=150 lda=152 lwork=750 info=0 seed=84 | h:b3a6f0d39124e5ce
+dsytrd uplo=L n=200 lda=200 lwork=5600 info=0 seed=85 | h:4c47087b9b68420a
+dsytrd uplo=L n=200 lda=200 lwork=6400 info=0 seed=86 | h:2fd80b7f6d9c3af0
+dsytrd uplo=L n=200 lda=200 lwork=200 info=0 seed=87 | h:d3f392645e7d4e44
+dsytrd uplo=L n=200 lda=202 lwork=1000 info=0 seed=88 | h:43ca290c462ddeb6
+dsytrd uplo=L n=300 lda=300 lwork=8400 info=0 seed=89 | h:560af774ad2d9fb7
+dsytrd uplo=L n=300 lda=300 lwork=9600 info=0 seed=90 | h:953b59d8cb9abb4d
+dsytrd uplo=L n=300 lda=300 lwork=300 info=0 seed=91 | h:319a48878962d101
+dsytrd uplo=L n=300 lda=302 lwork=1500 info=0 seed=92 | h:f479ff537e0fabcc
+dsytrd uplo=L n=600 lda=600 lwork=16800 info=0 seed=93 | h:86898d96ddb843fe
+dsytrd uplo=L n=600 lda=600 lwork=19200 info=0 seed=94 | h:6ed50ee72869ea1d
