@@ -48,6 +48,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fast_gsl"
+version = "0.14.0"
+dependencies = [
+ "fast_libm",
+ "fast_openblas",
+]
+
+[[package]]
 name = "fast_libm"
 version = "0.14.0"
 
@@ -72,6 +80,7 @@ name = "fast_openblas"
 version = "0.14.0"
 dependencies = [
  "fast_base",
+ "fast_libm",
 ]
 
 [[package]]

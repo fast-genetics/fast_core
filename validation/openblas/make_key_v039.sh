@@ -13,8 +13,14 @@ set -euo pipefail
 OUT=$1; MODE=${2:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
-for r in ${ONLY:-ddot daxpy dnrm2 dscal dgemv dgemvtail dgemm dgemmbig dtrsm dsymv dsyr2 dger dtrmm dtrmv dsyr2k}; do
+# the routines of gen_v039_dense.c (LAPACK); every other one is in gen_v039.c
+DENSE=" dlarfg dsytrd dormtr "
+# the routines of gen_v039_level3.c
+LEVEL3=" dtrsmr dtrsml dtrmml dsyrk dsyr dsyr2x dtrsv ddotx daxpyx dscalx dswap idamax "
+for r in ${ONLY:-ddot daxpy dnrm2 dscal dgemv dgemvtail dgemvx dgemm dgemmbig dtrsm dsymv dsyr2 dger dtrmm dtrmv dsyr2k dlarfg dsytrd dormtr dtrsmr dtrsml dtrmml dsyrk dsyr dsyr2x dtrsv ddotx daxpyx dscalx dswap idamax}; do
   arg=$r:h; [ "$MODE" = full ] && [ $r != dgemmbig ] && arg=$r
-  bash "$HERE/../pinned_gemma/inject.sh" "$HERE/gen_v039.c" "$OUT/v039_$r.txt" $arg > /dev/null
+  gen=gen_v039.c; case "$DENSE" in *" $r "*) gen=gen_v039_dense.c;; esac
+  case "$LEVEL3" in *" $r "*) gen=gen_v039_level3.c;; esac
+  bash "$HERE/../pinned_gemma/inject.sh" "$HERE/$gen" "$OUT/v039_$r.txt" $arg > /dev/null
   echo "$r: $(($(wc -l < "$OUT/v039_$r.txt") - 1)) cases, $(wc -c < "$OUT/v039_$r.txt") bytes"
 done

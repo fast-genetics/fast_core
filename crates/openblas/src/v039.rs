@@ -9,6 +9,10 @@
 //! Where a routine gives the bits of 0.3.34's (the key of 0.3.9 was run through
 //! `v0334`), it is that function under this module's name; where it does not, it is written
 //! here.
+pub mod dense;
+pub mod level3;
+pub mod syevr;
+
 pub use crate::v0334::{daxpy, ddot, dgemm, dnrm2, dtrsm_left};
 
 /// The driver's blocks for this core: rows (`GEMM_P`), the inner dimension (`GEMM_Q`), columns
@@ -399,5 +403,74 @@ pub fn dsyr2k_lower(trans: u8, n: usize, k: usize, alpha: f64, a: &[f64], lda: u
             }
         }
         ls += min_l;
+    }
+}
+pub mod stemr;
+
+/// `dgemv(trans, m, n, alpha, A, lda, x, incx, beta, y, incy)` with positive steps of any
+/// size (kernel/x86_64/dgemv_n_4.c and dgemv_t_4.c). With both steps 1 it is [`dgemv`]. With
+/// transposition the steps change nothing in the arithmetic. Without it they do: with a step
+/// in `x`, the one to three columns left over after the groups of four are taken one at a
+/// time (`y += a * (x alpha)` each) and the last `m mod 4` rows are always plain sums; with a
+/// step in `y`, the rows in whole fours are summed from zero and then added to `y`.
+#[allow(clippy::too_many_arguments)]
+pub fn dgemv_inc(trans: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], incx: usize, beta: f64, y: &mut [f64], incy: usize) {
+    if incx == 1 && incy == 1 { return dgemv(trans, m, n, alpha, a, lda, x, beta, y); }
+    if m == 0 || n == 0 { return; }
+    let (lenx, leny) = if trans == b'N' { (n, m) } else { (m, n) };
+    if beta != 1.0 {
+        for i in 0..leny { if beta == 0.0 { y[i * incy] = 0.0 } else { y[i * incy] *= beta } }
+    }
+    if alpha == 0.0 { return; }
+    if trans != b'N' {
+        let xc: Vec<f64> = (0..lenx).map(|i| x[i * incx]).collect();
+        let mut yc: Vec<f64> = (0..leny).map(|i| y[i * incy]).collect();
+        dgemv_t(m, n, alpha, a, lda, &xc, &mut yc);
+        for i in 0..leny { y[i * incy] = yc[i]; }
+        return;
+    }
+    let xs = |j: usize| x[j * incx];
+    let (mb, n4) = (m & !3, n & !3);
+    for i in 0..mb {
+        let at = |j: usize| a[i + j * lda];
+        let mut yi = if incy == 1 { y[i] } else { 0.0 };
+        let mut j = 0;
+        while j < n4 {
+            let t4 = fma(at(j + 2), xs(j + 2), at(j) * xs(j));
+            let t5 = fma(at(j + 3), xs(j + 3), at(j + 1) * xs(j + 1));
+            yi = fma(alpha, t5 + t4, yi);
+            j += 4;
+        }
+        if incx == 1 {
+            if n & 2 != 0 {
+                let s = at(j + 1) * xs(j + 1) + at(j) * xs(j);
+                yi = fma(alpha, s, yi);
+                j += 2;
+            }
+            if n & 1 != 0 { yi += at(j) * (xs(j) * alpha); }
+        } else {
+            while j < n { yi += at(j) * (xs(j) * alpha); j += 1; }
+        }
+        if incy == 1 { y[i] = yi } else { y[i * incy] += yi }
+    }
+    let m3 = m & 3;
+    for i in mb..m {
+        let at = |j: usize| a[i + j * lda];
+        let mut temp = 0.0f64;
+        let mut j = 0;
+        if lda == m3 && incx == 1 {
+            // the matrix has exactly these rows: the terms in pairs (in fours for one row)
+            while j < n4 {
+                if m3 == 1 {
+                    temp += at(j) * xs(j) + at(j + 1) * xs(j + 1) + at(j + 2) * xs(j + 2) + at(j + 3) * xs(j + 3);
+                } else {
+                    temp += at(j) * xs(j) + at(j + 1) * xs(j + 1);
+                    temp += at(j + 2) * xs(j + 2) + at(j + 3) * xs(j + 3);
+                }
+                j += 4;
+            }
+        }
+        while j < n { temp += at(j) * xs(j); j += 1; }
+        y[i * incy] += alpha * temp;
     }
 }

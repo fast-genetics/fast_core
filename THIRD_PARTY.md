@@ -212,3 +212,39 @@ results computed by scipy; the other fixtures hold results computed by R.
 * `crates/superlu/src/v701/colamd.rs`: `SRC/colamd.c`.
 * `validation/superlu/gen_dgssv.c` calls the library to make the answer key.
 
+## OpenBLAS 0.3.9 (BSD-3-Clause, the OpenBLAS project; parts from GotoBLAS2, the University of Texas at Austin) and the LAPACK 3.9.0 it bundles (modified BSD; University of Tennessee, University of California Berkeley, University of Colorado Denver, NAG Ltd.)
+
+`crates/openblas/src/v039.rs` and `v039/level3.rs` follow the x86-64 Haswell kernels of
+OpenBLAS 0.3.9 and the drivers above them: `kernel/x86_64/dscal.c`, `ddot.c`, `daxpy.c`,
+`dgemv_n_4.c`, `dgemv_t_4.c`, `dsymv_L.c`, `dger.c`, `dgemm_kernel_4x8_haswell.S`,
+`dtrmm_kernel_4x8_haswell.c`, `dtrsm_kernel_RN_haswell.c`, `kernel/generic/trsm_kernel_*.c`,
+`interface/*.c`, `driver/level2/trmv_*.c`, `trsv_*.c`, `syr_k.c`, `syr2_k.c`,
+`driver/level3/gemm.c`, `level3.c`, `trmm_L.c`, `trmm_R.c`, `trsm_L.c`, `trsm_R.c`,
+`level3_syrk.c`, `level3_syr2k.c`. `v039/dense.rs`, `v039/syevr.rs` and `v039/stemr.rs` with
+the files under `v039/stemr/` follow the Fortran of `lapack-netlib/SRC`: `dsyevr.f`,
+`dsytrd.f`, `dsytd2.f`, `dlatrd.f`, `dlarfg.f`, `dlarf.f`, `dlarft.f`, `dlarfb.f`,
+`dormtr.f`, `dormql.f`, `dormqr.f`, `dorm2r.f`, `dlansy.f`, `dlapy2.f`, `dstemr.f`,
+`dlarre.f`, `dlarrv.f` and the `dlarr*.f` under them, `dlar1v.f`, `dlasq2.f` to `dlasq6.f`,
+`dsterf.f`, `dlae2.f`, `dlaev2.f`, `dlanst.f`, `dlarnv.f`, `dlaruv.f`, `dlasrt.f`,
+`dlascl.f`. The order of the operations in the compiled library was read from its machine
+code where the source leaves it open. The answer keys hold results computed by the library
+as the static binary of GEMMA 0.98.5 contains it.
+
+## GSL 2.6 (GPL-3.0-or-later, the GSL Team: M. Galassi, J. Davies, J. Theiler, B. Gough, G. Jungman, P. Alken, M. Booth, F. Rossi, R. Ulerich and contributors)
+
+`crates/gsl` follows, operation for operation: `cdf/gamma.c`, `gammainv.c`, `fdist.c`,
+`beta_inc.c`, `gauss.c`, `gaussinv.c`, `chisq.c`, `chisqinv.c`; the functions of `specfunc`
+they reach (`gamma.c`, `gamma_inc.c`, `beta.c`, `erfc.c`, `exp.c`, `log.c`, `psi.c`,
+`zeta.c`, `elementary.c`, `cheb_eval.c`); `randist/gamma.c` and `gauss.c` (the densities);
+`roots/brent.c`, `newton.c`, `convergence.c`; `eigen/symm.c`, `qrstep.c`,
+`linalg/symmtd.c`, `householder.c`; `linalg/lu.c`, `invtri.c`, `trimult.c`, `cholesky.c`,
+`recurse.h`; `blas/blas.c`; `matrix/swap_source.c`; `permutation/permute_source.c`. The
+answer keys hold results computed by GSL 2.6 as the static binary of GEMMA 0.98.5 contains
+it.
+
+## GEMMA 0.98.5 (GPL-3.0-or-later, Xiang Zhou, Pjotr Prins and contributors)
+
+No code of GEMMA is in this library. Its released static executable for Linux x86-64
+(checked by its SHA-256 in `validation/pinned_gemma/inject.sh`) is the pinned original of
+`fast_openblas::v039` and of `fast_gsl::v26`: the key generators are run inside it, calling
+the copies of OpenBLAS 0.3.9, LAPACK 3.9.0, GSL 2.6 and glibc 2.31 it holds.

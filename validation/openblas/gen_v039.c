@@ -225,6 +225,25 @@ static void syr2k(void) {
     }
 }
 
+// dgemv with steps other than 1 in x or y (as dlatrd calls it, and GSL on the columns of a matrix)
+static void gemv_strided(void) {
+    static const int MS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 16, 17, 31, 33, 64, 65, 100, 257, 1000, 4100};
+    static const int KS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 27, 31};
+    for (unsigned a = 0; a < sizeof(MS) / 4; a++) for (unsigned b = 0; b < sizeof(KS) / 4; b++) for (int t = 0; t < 2; t++) for (int v = 0; v < 4; v++) {
+        int m = MS[a], n = KS[b], lda = m + (v == 2 ? 3 : 0); char tr = t ? 'T' : 'N';
+        int lx = t ? m : n, ly = t ? n : m;
+        // steps: (x, y) = (long, 1), (2, 1), (1, 3), (3, 2)
+        int incx = v == 0 ? lx + 5 : (v == 1 ? 2 : (v == 2 ? 1 : 3)), incy = v < 2 ? 1 : (v == 2 ? 3 : 2);
+        if (m > 300 && v == 0 && t) incx = 7;
+        u64 s = fresh();
+        double *A = dv((long)lda * n), *x = dv((long)lx * incx), *y = dv((long)ly * incy);
+        double al = v == 0 ? -1.0 : rd(), be = v == 0 ? 1.0 : rd();
+        dgemv_(&tr, &m, &n, &al, A, &lda, x, &incx, &be, y, &incy);
+        fprintf(OUT, "dgemvx trans=%c m=%d n=%d lda=%d incx=%d incy=%d variant=%d seed=%llu |", tr, m, n, lda, incx, incy, v, s); pd(y, (long)ly * incy); fprintf(OUT, "\n");
+        free(A); free(x); free(y);
+    }
+}
+
 void entry(void) {
     const char *w = inj_open();
     fprintf(OUT, "# OpenBLAS core %s, one thread, DTB_ENTRIES %d\n", openblas_get_corename(), *(int *)gotoblas);
@@ -240,5 +259,6 @@ void entry(void) {
     else if (streq(w, "dtrmm")) trmm();
     else if (streq(w, "dtrmv")) trmv();
     else if (streq(w, "dsyr2k")) syr2k();
+    else if (streq(w, "dgemvx")) gemv_strided();
     inj_close();
 }

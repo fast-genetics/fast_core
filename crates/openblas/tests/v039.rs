@@ -292,3 +292,124 @@ fn dsyr2k() {
         dw(&cc)
     });
 }
+
+#[test]
+fn dgemv_with_steps() {
+    replay("dgemvx", 2000, |c| {
+        let (m, n, lda, incx, incy, v) = (c.u("m"), c.u("n"), c.u("lda"), c.u("incx"), c.u("incy"), c.u("variant"));
+        let tr = c.c("trans") as u8;
+        let (lx, ly) = if tr == b'T' { (m, n) } else { (n, m) };
+        let mut g = c.gen();
+        let (a, x, mut y) = (g.dv(lda * n), g.dv(lx * incx), g.dv(ly * incy));
+        let (al, be) = if v == 0 { (-1.0, 1.0) } else { let al = g.rd(); (al, g.rd()) };
+        ob::dgemv_inc(tr, m, n, al, &a, lda, &x, incx, be, &mut y, incy);
+        dw(&y)
+    });
+}
+
+// ---------------------------------------------------------------------------------------------
+// the dense LAPACK routines behind dsyevr (validation/openblas/gen_v039_dense.c)
+use fast_openblas::v039::dense;
+
+#[test]
+fn dlarfg() {
+    replay("dlarfg", 40, |c| {
+        let (n, v) = (c.u("n"), c.u("variant"));
+        let mut g = c.gen();
+        let mut x = g.dv(n + 1);
+        if v == 1 { for t in x[..n].iter_mut() { *t *= f64::from_bits(0x0170000000000000); } }
+        if v == 2 { for t in x[1..n].iter_mut() { *t = 0.0; } }
+        if v == 3 { x[0] = -x[0].abs(); }
+        let (head, tail) = x.split_at_mut(1);
+        let tau = dense::dlarfg(n, &mut head[0], &mut tail[..n - 1]);
+        x[n] = tau;
+        dw(&x)
+    });
+}
+
+#[test]
+fn dsytrd() {
+    replay("dsytrd", 80, |c| {
+        let (n, lda, lwork) = (c.u("n"), c.u("lda"), c.u("lwork"));
+        let mut g = c.gen();
+        let (mut a, mut d, mut e, mut tau) = (g.dv(lda * n), g.dv(n), g.dv(n), g.dv(n));
+        dense::dsytrd_lower(n, &mut a, lda, &mut d, &mut e, &mut tau, lwork);
+        let mut out = dw(&a);
+        out.extend(dw(&d)); out.extend(dw(&e[..n - 1])); out.extend(dw(&tau[..n - 1]));
+        out
+    });
+}
+
+#[test]
+fn dormtr() {
+    replay("dormtr", 100, |c| {
+        let (n, nc, lwork) = (c.u("n"), c.u("nc"), c.u("lwork"));
+        let mut g = c.gen();
+        let (mut a, mut d, mut e, mut tau) = (g.dv(n * n), g.dv(n), g.dv(n), g.dv(n));
+        let mut cc = g.dv(n * nc);
+        dense::dsytrd_lower(n, &mut a, n, &mut d, &mut e, &mut tau, 32 * n);
+        dense::dormtr_left_lower_notrans(n, nc, &a, n, &tau, &mut cc, n, lwork);
+        dw(&cc)
+    });
+}
+
+/// The symmetric matrix of a `dsyevr` case (`symm` of validation/openblas/gen_v039_dense.c).
+fn symm(g: &mut Gen, n: usize, lda: usize, kind: usize) -> Vec<f64> {
+    let mut a = g.dv(lda * n);
+    if kind == 1 {
+        let k = n + 3;
+        let b = g.dv(n * k);
+        for i in 0..n {
+            for j in 0..=i {
+                let mut v = 0.0;
+                for l in 0..k { v += b[i * k + l] * b[j * k + l]; }
+                v /= k as f64;
+                a[i + j * lda] = v;
+                a[j + i * lda] = v;
+            }
+        }
+        return a;
+    }
+    if kind == 2 {
+        let u: Vec<f64> = (0..n).map(|_| ((g.next() % 5) as i64 - 2) as f64).collect();
+        for i in 0..n {
+            for j in 0..=i {
+                let mut v = u[i] * u[j];
+                if i == j { v += 3.0; }
+                a[i + j * lda] = v;
+                a[j + i * lda] = v;
+            }
+        }
+        return a;
+    }
+    let p2 = |k: i64| f64::from_bits(((1023 + k) as u64) << 52);
+    for i in 0..n {
+        for j in 0..=i {
+            let mut v = g.rd();
+            if kind == 3 && j < n / 2 && i >= n / 2 { v = 0.0; }
+            if kind == 4 { v *= p2(-600); }
+            if kind == 5 { v *= p2(600); }
+            if kind == 6 && (i != j || n % 2 == 1) { v = 0.0; }
+            a[i + j * lda] = v;
+            a[j + i * lda] = v;
+        }
+    }
+    a
+}
+
+#[test]
+fn dsyevr() {
+    replay("dsyevr", 270, |c| {
+        let (n, lda, kind, lwork) = (c.u("n"), c.u("lda"), c.u("kind"), c.u("lwork"));
+        assert_eq!(lwork, ob::syevr::dsyevr_lwork(n));
+        let mut g = c.gen();
+        let mut a = symm(&mut g, n, lda, kind);
+        let (mut w, mut z, mut isuppz) = (vec![0.0; n], vec![0.0; n * n], vec![0i32; 2 * n]);
+        let info = ob::syevr::dsyevr_lower(n, &mut a, lda, 1.0e-7, &mut w, &mut z, n, &mut isuppz, lwork);
+        assert_eq!(info, c.u("info") as i32);
+        let mut out = dw(&w);
+        out.extend(isuppz.iter().map(|&v| (v as f64).to_bits()));
+        out.extend(dw(&z));
+        out
+    });
+}
