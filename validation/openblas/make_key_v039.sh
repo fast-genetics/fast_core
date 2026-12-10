@@ -14,10 +14,10 @@ OUT=$1; MODE=${2:-}
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
 # the routines of gen_v039_dense.c (LAPACK); every other one is in gen_v039.c
-DENSE=" dlarfg dsytrd dormtr "
+DENSE=" dlarfg dsytrd dormtr dsyevr "
 # the routines of gen_v039_level3.c
 LEVEL3=" dtrsmr dtrsml dtrmml dsyrk dsyr dsyr2x dtrsv ddotx daxpyx dscalx dswap idamax "
-for r in ${ONLY:-ddot daxpy dnrm2 dscal dgemv dgemvtail dgemvx dgemm dgemmbig dtrsm dsymv dsyr2 dger dtrmm dtrmv dsyr2k dlarfg dsytrd dormtr dtrsmr dtrsml dtrmml dsyrk dsyr dsyr2x dtrsv ddotx daxpyx dscalx dswap idamax}; do
+for r in ${ONLY:-ddot daxpy dnrm2 dscal dgemv dgemvtail dgemvx dgemm dgemmbig dtrsm dsymv dsyr2 dger dtrmm dtrmv dsyr2k dlarfg dsytrd dormtr dsyevr dtrsmr dtrsml dtrmml dsyrk dsyr dsyr2x dtrsv ddotx daxpyx dscalx dswap idamax}; do
   arg=$r:h; [ "$MODE" = full ] && [ $r != dgemmbig ] && arg=$r
   gen=gen_v039.c; case "$DENSE" in *" $r "*) gen=gen_v039_dense.c;; esac
   case "$LEVEL3" in *" $r "*) gen=gen_v039_level3.c;; esac

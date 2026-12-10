@@ -4,7 +4,7 @@
 //! without contraction), for the call GEMMA makes: all eigenvalues and eigenvectors
 //! (`JOBZ = 'V'`, `RANGE = 'A'`) from the lower triangle (`UPLO = 'L'`).
 use super::dense::{dlansy_max_lower, dormtr_left_lower_notrans, dsytrd_lower, SAFMIN};
-use super::stemr::dstemr;
+use super::stemr::{dstebz, dstein, dstemr};
 
 /// `DLAMCH('Precision')`: the relative spacing of doubles, 2^-52.
 const PREC: f64 = 2.220446049250313e-16;
@@ -30,8 +30,13 @@ pub fn dsyevr_lwork(n: usize) -> usize { (33 * n).max(26 * n).max(1) }
 /// `lwork - 2 n` transforms the vectors back; the eigenvalues are scaled back and put in
 /// ascending order by selection, each exchange with a `dswap` of the two columns of `z`.
 ///
-/// When `dstemr` fails, the routine goes on with `dstebz` and `dstein`. That path is not
-/// here: the function then stops (`panic`), and never gives numbers the library would not.
+/// When `dstemr` fails (it does, with `INFO` 12 or 22, on some matrices that were scaled up
+/// and on some of special form), the routine says nothing and goes on as the original does:
+/// `dstebz` finds the eigenvalues of the same tridiagonal matrix by bisection (tolerance
+/// `abstol`, times the scale factor when the matrix was scaled), `dstein` the vectors by
+/// inverse iteration, and `dormtr` transforms them back. `isuppz` then keeps what `dstemr`
+/// left in it, and the value is the `INFO` of `dstein`: the number of vectors that did not
+/// converge.
 #[allow(clippy::too_many_arguments)]
 pub fn dsyevr_lower(n: usize, a: &mut [f64], lda: usize, abstol: f64, w: &mut [f64], z: &mut [f64], ldz: usize, isuppz: &mut [i32], lwork: usize) -> i32 {
     if n == 0 { return 0; }
@@ -56,15 +61,25 @@ pub fn dsyevr_lower(n: usize, a: &mut [f64], lda: usize, abstol: f64, w: &mut [f
     let (mut dd, mut ee) = (d.clone(), e.clone());
     let tryrac = abstol <= 2.0 * n as f64 * PREC;
     let r = dstemr(true, n, &mut dd, &mut ee, w, z, ldz, isuppz, tryrac);
-    if r.info != 0 {
-        panic!("fast_openblas::v039::dsyevr_lower: dstemr gave INFO = {}; the path through dstebz and dstein is not ported", r.info);
+    let (mut m, mut info) = (n, 0i32);
+    if r.info == 0 {
+        dormtr_left_lower_notrans(n, n, a, lda, &tau, z, ldz, lwork - 2 * n);
+    } else {
+        let abstll = if scaled && abstol > 0.0 { abstol * sigma } else { abstol };
+        let (mut iblock, mut isplit, mut ifail) = (vec![0i32; n], vec![0i32; n], vec![0i32; n]);
+        let b = dstebz(n, abstll, &d, &e, w, &mut iblock, &mut isplit);
+        m = b.m as usize;
+        info = dstein(n, &d, &e, m, w, &iblock, &isplit, z, ldz, &mut ifail);
+        dormtr_left_lower_notrans(n, m, a, lda, &tau, z, ldz, lwork - 2 * n);
     }
-    dormtr_left_lower_notrans(n, n, a, lda, &tau, z, ldz, lwork - 2 * n);
-    if scaled { super::dscal(n, 1.0 / sigma, w, 1); }
-    for j in 0..n - 1 {
+    if scaled {
+        let imax = if info == 0 { m } else { (info - 1) as usize };
+        super::dscal(imax, 1.0 / sigma, w, 1);
+    }
+    for j in 0..m.saturating_sub(1) {
         let mut i = usize::MAX;
         let mut tmp1 = w[j];
-        for jj in j + 1..n {
+        for jj in j + 1..m {
             if w[jj] < tmp1 { i = jj; tmp1 = w[jj]; }
         }
         if i != usize::MAX {
@@ -73,5 +88,5 @@ pub fn dsyevr_lower(n: usize, a: &mut [f64], lda: usize, abstol: f64, w: &mut [f
             for r in 0..n { z.swap(r + i * ldz, r + j * ldz); }
         }
     }
-    0
+    info
 }

@@ -178,6 +178,7 @@ fn dgemm() {
     });
 }
 
+#[allow(dead_code)]
 fn tri(g: &mut Gen, n: usize, unit: bool) -> Vec<f64> {
     let mut a = g.dv(n * n);
     tri_fix(&mut a, n, unit);

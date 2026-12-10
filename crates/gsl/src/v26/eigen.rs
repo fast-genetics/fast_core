@@ -28,27 +28,12 @@ const DBL_MIN: f64 = 2.2250738585072014e-308;
 
 #[inline(always)]
 fn fabs(x: f64) -> f64 { x.abs() }
-#[inline(always)]
-fn high(x: f64) -> i32 { (x.to_bits() >> 32) as u32 as i32 }
-#[inline(always)]
-fn low(x: f64) -> u32 { x.to_bits() as u32 }
-#[inline(always)]
-fn with_high(x: f64, h: i32) -> f64 { f64::from_bits(((h as u32 as u64) << 32) | (x.to_bits() & 0xffff_ffff)) }
 
 /// `hypot(x, y)` of glibc 2.31 on x86-64 (`__ieee754_hypot` of
 /// sysdeps/ieee754/dbl-64/e_hypot.c; the wrapper around it changes no value): the larger of
 /// the two split at its high word, the sum of squares put together so that the square root
 /// is within an ulp, with both scaled by 2^600 or 2^1022 when one is huge or tiny.
 pub fn hypot(x: f64, y: f64) -> f64 { fast_libm::v231::hypot(x, y) }
-
-/// OpenBLAS's `axpy` kernel for unit steps (kernel/x86_64/daxpy.c with
-/// daxpy_microk_haswell-2.c), as the level-2 drivers call it, also for `alpha == 0`: the first
-/// `n & -16` elements with a fused multiply-add, the rest with a product and a sum.
-fn axpy_kernel(n: usize, alpha: f64, x: &[f64], y: &mut [f64]) {
-    let n1 = n & !15;
-    for i in 0..n1 { y[i] = alpha.mul_add(x[i], y[i]); }
-    for i in n1..n { y[i] += alpha * x[i]; }
-}
 
 /// `cblas_dsymv(CblasRowMajor, CblasLower, n, alpha, A, lda, x, incx, 0.0, y, 1)` with
 /// `incx != 1` and `alpha != 0`: `y = alpha A x` from the lower triangle of the row-major `A`
@@ -75,11 +60,7 @@ pub fn dsymv_upper_strided(n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64
 /// the `axpy` kernel. (A strided `x` is copied to a buffer by the library first; the caller
 /// does that here.)
 pub fn dsyr2_upper(n: usize, alpha: f64, x: &[f64], y: &[f64], a: &mut [f64], lda: usize) {
-    for i in 0..n {
-        let row = &mut a[i * lda..i * lda + i + 1];
-        axpy_kernel(i + 1, alpha * x[i], y, row);
-        axpy_kernel(i + 1, alpha * y[i], x, row);
-    }
+    fast_openblas::v039::level3::dsyr2(b'U', n, alpha, x, 1, y, 1, a, lda);
 }
 
 /// `gsl_linalg_householder_transform` (linalg/householder.c) on the vector of `n` elements
