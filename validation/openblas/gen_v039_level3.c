@@ -167,7 +167,7 @@ static void iamax(void) {
         if (k == 1) { double big = 0x1p12 * (1.0 + ru()); x[p * ix] = big; x[q * ix] = -big; x[r * ix] = big; }
         if (k == 2) for (long i = 0; i < n; i++) x[i * ix] = (next() & 1) ? 0.0 : -0.0;
         if (k == 3) for (long i = 0; i < n; i++) x[i * ix] = (next() & 1) ? 1.5 : -1.5;
-        if (k == 4) for (long i = 0; i < n; i++) x[i * ix] = (double)(long)(next() % 5) * ((next() & 1) ? 1.0 : -1.0);
+        if (k == 4) for (long i = 0; i < n; i++) { double v = (double)(long)(next() % 5); x[i * ix] = (next() & 1) ? v : -v; }
         if (k == 5) { for (long i = 0; i < n; i++) x[i * ix] = (next() & 1) ? 0.0 : -0.0; x[p * ix] = -0x1p-1060; }
         int r1 = idamax_(&n, x, &ix);
         fprintf(OUT, "idamax n=%d incx=%d kind=%d off=%d seed=%llu | %016llx\n", n, ix, k, off, s, (u64)r1);

@@ -153,6 +153,51 @@ fn dsyrk() {
     });
 }
 
+/// What the calls of the kernel come to, as the documentation of `dsyrk` says: one fused
+/// accumulator per element and chunk, except in the last column of an upper triangle of odd
+/// order, down to its last whole four of rows.
+#[test]
+fn dsyrk_is_one_accumulator_per_element_but_for_one_column() {
+    let mut g = Gen::seeded(4242);
+    for (n, k) in [(1usize, 3usize), (5, 9), (33, 17), (65, 300), (100, 520), (523, 20), (1057, 9)] {
+        for upper in [false, true] {
+            let (a, c0) = (g.dv(n * k), g.dv(n * n));
+            let (al, be) = (g.rd(), g.rd());
+            let mut got = c0.clone();
+            l3::dsyrk(if upper { b'U' } else { b'L' }, b'N', n, k, al, &a, n, be, &mut got, n);
+            let mut want = c0;
+            for j in 0..n {
+                let (i0, i1) = if upper { (0, j + 1) } else { (j, n) };
+                for i in i0..i1 { want[i + j * n] *= be; }
+            }
+            let mut ls = 0;
+            while ls < k {
+                let mut len = k - ls;
+                if len >= 512 { len = 256; } else if len > 256 { len = (len + 1) / 2; }
+                for j in 0..n {
+                    let (i0, i1) = if upper { (0, j + 1) } else { (j, n) };
+                    for i in i0..i1 {
+                        let t = |l: usize| (a[i + (ls + l) * n], a[j + (ls + l) * n]);
+                        let total = if upper && n % 2 == 1 && j == n - 1 && i < (n & !3) {
+                            let mut acc = [0.0f64; 4];
+                            for l in 0..len & !7 { let (p, q) = t(l); acc[l & 3] = p.mul_add(q, acc[l & 3]); }
+                            for l in len & !7..len { let (p, q) = t(l); acc[0] = p.mul_add(q, acc[0]); }
+                            (acc[0] + acc[1]) + (acc[2] + acc[3])
+                        } else {
+                            let mut acc = 0.0f64;
+                            for l in 0..len { let (p, q) = t(l); acc = p.mul_add(q, acc); }
+                            acc
+                        };
+                        want[i + j * n] += al * total;
+                    }
+                }
+                ls += len;
+            }
+            assert_eq!(dw(&got), dw(&want), "n = {n}, k = {k}, upper = {upper}");
+        }
+    }
+}
+
 #[test]
 fn dsyr() {
     replay("dsyr", 200, |c| {
@@ -248,7 +293,7 @@ fn dswap() {
         let (mut x, mut y) = (g.dv(n * ix), g.dv(n * iy));
         l3::dswap(n, &mut x, ix, &mut y, iy);
         x.extend(y);
-        vec![fnv(&dw(&x))]
+        dw(&x)
     });
 }
 
@@ -264,8 +309,8 @@ fn idamax() {
             1 => { let big = 4096.0 * (1.0 + g.ru()); x[p * ix] = big; x[q * ix] = -big; x[r * ix] = big; }
             2 => for i in 0..n { x[i * ix] = if g.next() & 1 == 1 { 0.0 } else { -0.0 }; },
             3 => for i in 0..n { x[i * ix] = if g.next() & 1 == 1 { 1.5 } else { -1.5 }; },
-            4 => for i in 0..n { let v = (g.next() % 5) as f64; x[i * ix] = v * if g.next() & 1 == 1 { 1.0 } else { -1.0 }; },
-            5 => { for i in 0..n { x[i * ix] = if g.next() & 1 == 1 { 0.0 } else { -0.0 }; } x[p * ix] = -f64::from_bits(0x3bb0000000000000); }
+            4 => for i in 0..n { let v = (g.next() % 5) as f64; x[i * ix] = if g.next() & 1 == 1 { v } else { -v }; },
+            5 => { for i in 0..n { x[i * ix] = if g.next() & 1 == 1 { 0.0 } else { -0.0 }; } x[p * ix] = -f64::from_bits(0x4000); }
             _ => {}
         }
         vec![l3::idamax(n, x, ix) as u64]

@@ -600,3 +600,100 @@ fn dsterf() {
         let mut o = vec![n1(info)]; o.extend(dw(&d)); o.extend(dw(&e[..n - 1])); o
     });
 }
+
+#[test]
+fn idamax() {
+    replay("idamax", 400, |c| {
+        let (mut g, n, v) = (c.gen(), c.u("n"), c.u("variant"));
+        let x: Vec<f64> = (0..n).map(|i| if v < 2 { g.rd() } else if v < 4 { (g.next() % 5) as i64 as f64 - 2.0 } else { (if i % 2 == 1 { -3.0 } else { 3.0 }) * (g.next() % 2) as f64 }).collect();
+        vec![n1(st::idamax(n, &x))]
+    });
+}
+
+#[test]
+fn dlagtf_and_dlagts() {
+    replay("dlagtf", 6000, |c| {
+        let (mut g, n, v) = (c.gen(), c.u("n"), c.u("variant"));
+        let (d, e) = tri(&mut g, c.u("kind"), n);
+        let (mut aa, mut b) = (d.clone(), e.clone());
+        let mut cc: Vec<f64> = (0..n).map(|i| if v == 3 { g.rd() } else { e[i] }).collect();
+        let lambda = match v { 0 => d[(g.next() % n as u64) as usize], 1 => g.rd(), 2 => 0.0, _ => d[0] };
+        let y0: Vec<f64> = (0..n).map(|_| g.rd()).collect();
+        let (mut dd, mut inn) = (vec![0.0f64; n], vec![0i32; n]);
+        st::dlagtf(n as i32, &mut aa, lambda, &mut b, &mut cc, 0.0, &mut dd, &mut inn);
+        if c.routine == "dlagtf" {
+            let mut o = dw(&aa); o.extend(dw(&b[..n - 1])); o.extend(dw(&cc[..n - 1])); o.extend(dw(&dd[..n.saturating_sub(2)])); o.extend(iw(&inn)); o
+        } else {
+            let job = [-1, 1, -2, 2][c.u("job")];
+            let (mut y, mut t) = (y0, 0.0);
+            let info = st::dlagts(job, n as i32, &aa, &b, &cc, &dd, &inn, &mut y, &mut t);
+            let mut o = vec![n1(info), t.to_bits()];
+            if info == 0 { o.extend(dw(&y)); }
+            o
+        }
+    });
+}
+
+#[test]
+fn dlaebz() {
+    replay("dlaebz", 5000, |c| {
+        let mut g = c.gen();
+        let q = leaf(&mut g, c);
+        let (n, v) = (q.n, c.u("variant"));
+        let gl = q.gl - pw2(-40) * q.gl.abs() - q.pivmin;
+        let gu = q.gu + pw2(-40) * q.gu.abs() + q.pivmin;
+        let abstol = match v % 3 { 0 => 1.0e-7, 1 => 0.0, _ => pw2(-30) * (gu - gl) };
+        let reltol = 2.0 * EPS;
+        let mut mout = 0;
+        if v != 5 {
+            let nbmin = if v >= 3 { 1 } else { 0 };
+            let (mut ab, mut cc, mut work, mut nab, mut iwork, mut idum) = (vec![0.0f64; 2 * n], vec![0.0f64; n], vec![0.0f64; n], vec![0i32; 2 * n], vec![0i32; n], [0i32; 1]);
+            ab[0] = gl; ab[n] = gu;
+            let info = st::dlaebz(1, 0, n as i32, n as i32, 1, nbmin, abstol, reltol, q.pivmin, &q.d, &q.e2, &mut idum, &mut ab, &mut cc, &mut mout, &mut nab, &mut work, &mut iwork);
+            if c.u("ijob") == 1 { return vec![n1(info), n1(mout), n1(nab[0]), n1(nab[n])]; }
+            let info = st::dlaebz(2, if v == 2 { 6 } else { 80 }, n as i32, n as i32, 1, nbmin, abstol, reltol, q.pivmin, &q.d, &q.e2, &mut idum, &mut ab, &mut cc, &mut mout, &mut nab, &mut work, &mut iwork);
+            let mut o = vec![n1(info), n1(mout)];
+            let mo = mout as usize;
+            if info <= n as i32 { o.extend(dw(&ab[..mo])); o.extend(dw(&ab[n..n + mo])); o.extend(iw(&nab[..mo])); o.extend(iw(&nab[n..n + mo])); }
+            o
+        } else {
+            let nbmin = (c.u("seed") % 2) as i32;
+            let (mut nval, mut nab, mut iwork) = ([(n / 3) as i32, (n - 1 - n / 4) as i32], [-1, -1, n as i32 + 1, n as i32 + 1], [0i32; 2]);
+            let (mut ab, mut cc, mut work) = ([gl, gl, gu, gu], [gl, gu], [0.0f64; 2]);
+            let info = st::dlaebz(3, 70, n as i32, 2, 2, nbmin, abstol, reltol, q.pivmin, &q.d, &q.e2, &mut nval, &mut ab, &mut cc, &mut mout, &mut nab, &mut work, &mut iwork);
+            let mut o = vec![n1(info), n1(mout)]; o.extend(dw(&ab)); o.extend(iw(&nab)); o.extend(iw(&nval)); o.extend(dw(&cc)); o
+        }
+    });
+}
+
+/// dstebz on the matrix of a case, as `k_stebz` of the generator.
+#[allow(clippy::type_complexity)]
+fn stebz_case(c: &Case) -> (usize, Vec<f64>, Vec<f64>, st::Stebz, Vec<f64>, Vec<i32>, Vec<i32>) {
+    let (mut g, n, k, v) = (c.gen(), c.u("n"), c.u("kind"), c.u("variant"));
+    let (d, e) = tri(&mut g, k, n);
+    let abstol = match v { 0 => 1.0e-7 * (if k == 9 { pw2(600) } else if k == 10 { pw2(-600) } else { 1.0 }), 1 => 0.0, _ => pw2(-80) };
+    let (mut w, mut iblock, mut isplit) = (vec![0.0f64; n], vec![0i32; n], vec![0i32; n]);
+    let r = st::dstebz(n, abstol, &d, &e, &mut w, &mut iblock, &mut isplit);
+    (n, d, e, r, w, iblock, isplit)
+}
+
+#[test]
+fn dstebz() {
+    replay("dstebz", 3000, |c| {
+        let (_n, _d, _e, r, w, iblock, isplit) = stebz_case(c);
+        let mut o = vec![n1(r.info), n1(r.m), n1(r.nsplit)];
+        o.extend(dw(&w[..r.m as usize])); o.extend(iw(&iblock[..r.m as usize])); o.extend(iw(&isplit[..r.nsplit as usize])); o
+    });
+}
+
+#[test]
+fn dstein() {
+    replay("dstein", 1900, |c| {
+        let (n, d, e, r, w, iblock, isplit) = stebz_case(c);
+        assert_eq!(r.info, 0);
+        let m = r.m as usize;
+        let (mut z, mut ifail) = (vec![0.0f64; n * m], vec![0i32; n]);
+        let info = st::dstein(n, &d, &e, m, &w, &iblock, &isplit, &mut z, n, &mut ifail);
+        let mut o = vec![n1(info)]; o.extend(iw(&ifail[..m])); o.extend(dw(&z)); o
+    });
+}

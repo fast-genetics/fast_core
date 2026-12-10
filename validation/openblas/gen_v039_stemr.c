@@ -207,6 +207,8 @@ static void consts(void) {
     int i10 = 10, i11 = 11, a = 1, b = 2, cc = 3, dd = 4;
     int r10 = ilaenv_(&i10, "DLASQ2", "N", &a, &b, &cc, &dd, 6, 1), r11 = ilaenv_(&i11, "DLASQ2", "N", &a, &b, &cc, &dd, 6, 1);
     fprintf(OUT, "ilaenv ispec=10 | %016llx\nilaenv ispec=11 | %016llx\n", (u64)r10, (u64)r11);
+    int i1 = 1, m1 = -1, nn = 100, nb = ilaenv_(&i1, "DSTEBZ", " ", &nn, &m1, &m1, &m1, 6, 1);
+    fprintf(OUT, "ilaenv ispec=1 | %016llx\n", (u64)nb);
     for (int n = 1; n <= 4100; n++) { double v = log((double)n); fprintf(OUT, "log kind=int n=%d |", n); pd(&v, 1); fprintf(OUT, "\n"); }
     fresh();
     for (int i = 0; i < 6000; i++) {

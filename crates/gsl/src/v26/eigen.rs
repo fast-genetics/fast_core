@@ -16,7 +16,7 @@
 //!   loop at the head of kernel/x86_64/dsymv_U.c ([`dsymv_upper_strided`]).
 //! * `cblas_dsyr2(CblasRowMajor, CblasLower, ...)`: driver/level2/syr2_k.c for the upper
 //!   triangle, two `axpy` kernels a column ([`dsyr2_upper`]).
-//! * `hypot` of glibc 2.31 ([`hypot`]), which fast_libm does not hold (glibc 2.39's is
+//! * `hypot` of glibc 2.31 ([`hypot`]), which is `fast_libm::v231::hypot` (glibc 2.39's is
 //!   another algorithm).
 //!
 //! The answer key is tests/fixtures/v26_eigen_symm.txt and v26_libm_hypot.txt, made by
@@ -39,67 +39,7 @@ fn with_high(x: f64, h: i32) -> f64 { f64::from_bits(((h as u32 as u64) << 32) |
 /// sysdeps/ieee754/dbl-64/e_hypot.c; the wrapper around it changes no value): the larger of
 /// the two split at its high word, the sum of squares put together so that the square root
 /// is within an ulp, with both scaled by 2^600 or 2^1022 when one is huge or tiny.
-pub fn hypot(x: f64, y: f64) -> f64 {
-    let mut ha = high(x) & 0x7fff_ffff;
-    let mut hb = high(y) & 0x7fff_ffff;
-    let (mut a, mut b);
-    if hb > ha { a = y; b = x; std::mem::swap(&mut ha, &mut hb); } else { a = x; b = y; }
-    a = with_high(a, ha);
-    b = with_high(b, hb);
-    if ha - hb > 0x3c0_0000 { return a + b; }
-    let mut k: i32 = 0;
-    if ha > 0x5f30_0000 {
-        if ha >= 0x7ff0_0000 {
-            let mut w = a + b;
-            let signaling = |v: f64| v.is_nan() && v.to_bits() & 0x0008_0000_0000_0000 == 0;
-            if signaling(a) || signaling(b) { return w; }
-            if ((ha & 0xf_ffff) as u32 | low(a)) == 0 { w = a; }
-            if ((hb ^ 0x7ff0_0000) as u32 | low(b)) == 0 { w = b; }
-            return w;
-        }
-        ha -= 0x2580_0000;
-        hb -= 0x2580_0000;
-        k += 600;
-        a = with_high(a, ha);
-        b = with_high(b, hb);
-    }
-    if hb < 0x23d0_0000 {
-        if hb <= 0x000f_ffff {
-            if (hb as u32 | low(b)) == 0 { return a; }
-            let t1 = with_high(0.0, 0x7fd0_0000);
-            b *= t1;
-            a *= t1;
-            k -= 1022;
-            ha = high(a);
-            hb = high(b);
-            if hb > ha { std::mem::swap(&mut a, &mut b); std::mem::swap(&mut ha, &mut hb); }
-        } else {
-            ha += 0x2580_0000;
-            hb += 0x2580_0000;
-            k -= 600;
-            a = with_high(a, ha);
-            b = with_high(b, hb);
-        }
-    }
-    let mut w = a - b;
-    if w > b {
-        let t1 = with_high(0.0, ha);
-        let t2 = a - t1;
-        w = (t1 * t1 - (b * (-b) - t2 * (a + t1))).sqrt();
-    } else {
-        a = a + a;
-        let y1 = with_high(0.0, hb);
-        let y2 = b - y1;
-        let t1 = with_high(0.0, ha + 0x0010_0000);
-        let t2 = a - t1;
-        w = (t1 * y1 - (w * (-w) - (t1 * y2 + t2 * b))).sqrt();
-    }
-    if k != 0 {
-        let t1 = with_high(1.0, high(1.0) + (k << 20));
-        w *= t1;
-    }
-    w
-}
+pub fn hypot(x: f64, y: f64) -> f64 { fast_libm::v231::hypot(x, y) }
 
 /// OpenBLAS's `axpy` kernel for unit steps (kernel/x86_64/daxpy.c with
 /// daxpy_microk_haswell-2.c), as the level-2 drivers call it, also for `alpha == 0`: the first

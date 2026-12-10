@@ -12,15 +12,15 @@
 //! As everywhere in this version of the library, a part written as vector code with fused
 //! multiply-adds is fused here (`mul_add`), and a part written in C is a product and then a
 //! sum: the build of 0.3.9 does not contract C expressions.
-use super::{dgemv_t, dscal, fma, gemm_kernel, sym_row_block, DTB_ENTRIES, GEMM_P, GEMM_Q, GEMM_R};
-use crate::v0334::{daxpy_k, ddot, dgemv_n};
+use super::{dscal, fma, gemm_kernel, sym_row_block, GEMM_P, GEMM_Q, GEMM_R};
+use crate::v0334::daxpy_k;
 
 // ---------------------------------------------------------------------------------------------
 // the kernels on packed blocks
 
 /// `GEMM_KERNEL(m, n, len, alpha, ...)` on terms given by position: `C[i, j] += alpha * sum
-/// over l of a(i, l) b(j, l)`, in the order and with the accumulators of
-/// [`super::gemm_kernel`] (one fused accumulator per element; four in the last column of an
+/// over l of a(i, l) b(j, l)`, in the order and with the accumulators of the parent module's
+/// `gemm_kernel` (one fused accumulator per element; four in the last column of an
 /// odd number of columns, for the rows in whole fours).
 #[allow(clippy::too_many_arguments)]
 #[inline(always)]
@@ -113,7 +113,7 @@ fn trsm_kernel_rn(m: usize, n: usize, sa: &mut [f64], tb: &[f64], c: &mut [f64],
 
 /// `TRSM_KERNEL_RT(m, n, n, -1, sa, sb, C, 0)` (kernel/generic/trsm_kernel_RT.c): solve
 /// `X T = C` for a lower triangular `T` of order `n`, column by column from the right. The
-/// arguments are those of [`trsm_kernel_rn`].
+/// arguments are those of `trsm_kernel_rn`.
 ///
 /// The columns go from the right: first the single column of an odd count, then two, then
 /// four (as the count has them), then the blocks of eight; the rows in fours, then two, one. A
@@ -196,7 +196,7 @@ fn scale_b(m: usize, n: usize, alpha: f64, b: &mut [f64], ldb: usize) -> bool {
 /// done). The columns of `A` are taken in blocks of 256 that start at multiples of 256: from
 /// the left when `op(A)` is upper (`A` upper without transposition, or lower with it), from
 /// the right otherwise. A block's own columns of `B` are solved against its triangle (see
-/// [the two kernels](self) for the order within a block; the reciprocals of the diagonal are
+/// the two kernels above for the order within a block; the reciprocals of the diagonal are
 /// taken once and multiplied with), 512 rows at a time, and the columns not yet solved then
 /// lose the product of the solved columns with their part of `A`, through the `gemm` kernel.
 /// `uplo` is `b'U'` or `b'L'`, `trans` `b'N'` or `b'T'`, `diag` `b'U'` or `b'N'`. More than
@@ -247,7 +247,7 @@ pub fn dtrsm_right(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64
 /// downwards: the rows of `B` above a block first get the product of their part of `A` with
 /// the block's rows of `B` added (the `gemm` kernel, the first 512 rows and then 512 at a
 /// time), and the block's own rows are then replaced by the product with its triangle (see
-/// [`trmm_kernel_left`](self) for the order of the terms). When `op(A)` is lower the blocks
+/// the kernel above for the order of the terms). When `op(A)` is lower the blocks
 /// are counted from the bottom and go upwards: a block's own rows are replaced first, and the
 /// rows below it then get its part added, 512 at a time.
 #[allow(clippy::too_many_arguments)]
@@ -309,15 +309,20 @@ pub fn dtrmm_left(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64,
 /// nothing more is done for `alpha == 0` or `k == 0`. Then, for each chunk of the inner
 /// dimension (256 while at least 512 remain, a remainder above 256 halved), every element of
 /// the triangle gets `alpha` times its sum over the chunk added: the sum in one fused
-/// accumulator, then a product and a sum, as the `gemm` kernel does it. Which elements are
-/// summed in the kernel's four accumulators (the rows in whole fours of a call, in the last
-/// column of an odd number of columns) follows from how the driver cuts the triangle into
-/// calls: rows in blocks of 512 (see `sym_row_block`), and on the diagonal squares of 32,
-/// counted within each block of rows, which are formed from zero and then added. For the
-/// lower triangle a call is a square on the diagonal, the rows of the block below it, or the
-/// whole part to the left of a block of rows; for the upper triangle it is a square, the rows
-/// of the block above it, the part to the right of a block of rows, and in the first block of
-/// rows each strip of 32 columns on its own. More than 13,824 columns are not ported.
+/// accumulator, then a product and a sum, as the `gemm` kernel does it.
+///
+/// Which elements are summed in the kernel's four accumulators instead (the rows in whole
+/// fours of a call, in the last column of an odd number of columns) follows from how the
+/// driver cuts the triangle into calls of the kernel: rows in blocks of 512 (see
+/// `sym_row_block` of the parent module), and on the diagonal squares of 32, counted within
+/// each block of rows, which are formed from zero and then added. For the lower triangle a
+/// call is a square on the diagonal, the rows of the block below it, or the whole part to the
+/// left of a block of rows; for the upper triangle it is a square, the rows of the block
+/// above it, the part to the right of a block of rows, and in the first block of rows each
+/// strip of 32 columns on its own. The calls are made here as the driver makes them. What
+/// comes of it: in the lower triangle no element is summed in four accumulators, and in the
+/// upper triangle of an odd order the last column is, down to its last whole four of rows.
+/// More than 13,824 columns are not ported.
 #[allow(clippy::too_many_arguments)]
 pub fn dsyrk(uplo: u8, trans: u8, n: usize, k: usize, alpha: f64, a: &[f64], lda: usize, beta: f64, c: &mut [f64], ldc: usize) {
     if n == 0 { return; }
@@ -428,77 +433,23 @@ pub fn dsyr2(uplo: u8, n: usize, alpha: f64, x: &[f64], incx: usize, y: &[f64], 
 }
 
 /// `dtrsv(uplo, trans, diag, n, A, lda, x, incx)`: solve `op(A) x = b` in place, for a
-/// triangular `A` (interface/trsv.c, driver/level2/trsv_L.c and trsv_U.c). In blocks of 64,
-/// from the top when `op(A)` is lower and from the bottom when it is upper. Without
-/// transposition a block is solved column by column (an element divided by its diagonal
-/// element, then the rest of the block's part of `x` less it times the column, by the `axpy`
-/// kernel), and the part of `x` not yet solved then loses the product with the block's
-/// columns (the kernel of `dgemv` without transposition). With transposition the block's
-/// part of `x` first loses the product with the part already solved (the kernel of `dgemv`
-/// with transposition, which in this version is not the one of 0.3.34: see
-/// [`super::dgemv`]), and each element then loses a `dot` with the block's solved elements
-/// and is divided. With a step other than 1 the vector is copied, solved and copied back.
+/// triangular `A` (interface/trsv.c, driver/level2/trsv_L.c and trsv_U.c). With a step other
+/// than 1 the library copies the vector, solves and copies back, and so does this.
+///
+/// The solve is 0.3.34's [`crate::v0334::dtrsv`], which gives the bits of 0.3.9 in all eight
+/// forms: in blocks of 64, within a block by the `axpy` kernel or by `dot`, and between blocks
+/// by the kernels of `dgemv` with `alpha = -1`. The kernel of `dgemv` with transposition is
+/// not the same in the two versions (see [`super::dgemv`]), but the places where they differ
+/// are not reached from here: the rows it is given are whole blocks of 64, so there are no
+/// last rows, and the last step of a column, `y += sum * alpha`, is exact in the product for
+/// `alpha = -1`, fused or not.
 #[allow(clippy::too_many_arguments)]
 pub fn dtrsv(uplo: u8, trans: u8, diag: u8, n: usize, a: &[f64], lda: usize, x: &mut [f64], incx: usize) {
     if n == 0 { return; }
-    if incx != 1 {
-        let mut xs = gather(n, x, incx);
-        dtrsv(uplo, trans, diag, n, a, lda, &mut xs, 1);
-        for i in 0..n { x[i * incx] = xs[i]; }
-        return;
-    }
-    let (upper, tr, unit) = (uplo == b'U', trans != b'N', diag == b'U');
-    if upper == tr {
-        // lower without transposition, upper with it: from the top
-        let mut is = 0;
-        while is < n {
-            let min_i = (n - is).min(DTB_ENTRIES);
-            if tr && is > 0 {
-                let (head, tail) = x.split_at_mut(is);
-                dgemv_t(is, min_i, -1.0, &a[is * lda..], lda, head, tail);
-            }
-            for i in 0..min_i {
-                let d = is + i;
-                if tr && i > 0 { x[d] -= ddot(i, &a[is + d * lda..], 1, &x[is..], 1); }
-                if !unit { x[d] /= a[d + d * lda]; }
-                if !tr && i < min_i - 1 {
-                    let len = min_i - i - 1;
-                    let (head, tail) = x.split_at_mut(d + 1);
-                    daxpy_k(len, -head[d], &a[d + 1 + d * lda..], 1, &mut tail[..len], 1);
-                }
-            }
-            if !tr && n - is > min_i {
-                let (head, tail) = x.split_at_mut(is + min_i);
-                dgemv_n(n - is - min_i, min_i, -1.0, &a[is + min_i + is * lda..], lda, &head[is..], tail);
-            }
-            is += DTB_ENTRIES;
-        }
-    } else {
-        // upper without transposition, lower with it: from the bottom
-        let mut is = n;
-        while is > 0 {
-            let min_i = is.min(DTB_ENTRIES);
-            if tr && n > is {
-                let (head, tail) = x.split_at_mut(is);
-                dgemv_t(n - is, min_i, -1.0, &a[is + (is - min_i) * lda..], lda, tail, &mut head[is - min_i..]);
-            }
-            for i in 0..min_i {
-                let d = is - i - 1;
-                if tr && i > 0 { x[d] -= ddot(i, &a[d + 1 + d * lda..], 1, &x[d + 1..], 1); }
-                if !unit { x[d] /= a[d + d * lda]; }
-                if !tr && i < min_i - 1 {
-                    let len = min_i - i - 1;
-                    let (head, tail) = x.split_at_mut(d);
-                    daxpy_k(len, -tail[0], &a[d - len + d * lda..], 1, &mut head[d - len..], 1);
-                }
-            }
-            if !tr && is > min_i {
-                let (head, tail) = x.split_at_mut(is - min_i);
-                dgemv_n(is - min_i, min_i, -1.0, &a[(is - min_i) * lda..], lda, &tail[..min_i], head);
-            }
-            is = is.saturating_sub(DTB_ENTRIES);
-        }
-    }
+    if incx == 1 { return crate::v0334::dtrsv(uplo, trans, diag, n, a, lda, x); }
+    let mut xs = gather(n, x, incx);
+    crate::v0334::dtrsv(uplo, trans, diag, n, a, lda, &mut xs);
+    for i in 0..n { x[i * incx] = xs[i]; }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -516,11 +467,12 @@ pub fn dswap(n: usize, x: &mut [f64], incx: usize, y: &mut [f64], incy: usize) {
 /// to it, so that zeros of either sign are equal and of several equal largest values the
 /// first is named.
 ///
-/// A NaN among the elements is refused (a panic): the library then gives an answer that
-/// depends on where the array lies in memory. Its vector code compares elements pairwise in
-/// lanes that follow from the address modulo 16, a NaN makes a lane forget what it has seen,
-/// and the place returned is that of whatever the lanes are left with, or `n` when that is
-/// the NaN itself. That has no value that follows from the arguments.
+/// A NaN among the elements is refused (a panic): the library's answer then depends on where
+/// the array lies in memory, not on the arguments alone. Its vector code keeps the largest
+/// value in lanes that follow from the address modulo 16, a NaN makes a lane forget what it
+/// has seen, and the search that follows stops at the first element that is equal to what is
+/// left or is a NaN. Run on the same nine numbers at two addresses, the library named the
+/// ninth element and the first.
 pub fn idamax(n: usize, x: &[f64], incx: usize) -> usize {
     if n == 0 || incx == 0 { return 0; }
     let mut best = 0;

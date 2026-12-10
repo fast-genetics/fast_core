@@ -4,8 +4,8 @@
 //! pinned GEMMA binary holds it, every bit (tests/fixtures/v26_libm_*.txt, made by
 //! validation/gsl/gen_libm.c). 327,680 inputs for each function of one argument, 655,360
 //! pairs for `pow`. `exp`, `log`, `pow` and `sin` (the binary's FMA variant) agree in every
-//! bit; `log1p` and `expm1` do not, and their tests are ignored until fast_libm holds the
-//! forms of glibc 2.31 (run them with `--include-ignored` to see the inputs).
+//! bit; `log1p` does not and is `fast_libm::v231::log1p`; `expm1` does not either, nothing here
+//! calls it, and its test is ignored (run it with `--include-ignored` to see the inputs).
 mod common;
 use common::*;
 
@@ -35,8 +35,7 @@ fn one(name: &str, f: fn(f64) -> f64) {
 #[test] fn exp() { one("exp", fast_libm::exp); }
 #[test] fn log() { one("log", fast_libm::log); }
 #[test]
-#[ignore = "glibc 2.31's log1p in the binary is the generic C without fused multiply-adds; fast_libm's is glibc 2.39's FMA build and differs in the last bit on some inputs"]
-fn log1p() { one("log1p", fast_libm::log1p); }
+fn log1p() { one("log1p", fast_libm::v231::log1p); }
 #[test]
 #[ignore = "glibc 2.31's expm1 in the binary is the generic C without fused multiply-adds; fast_libm's is glibc 2.39's FMA build and differs in the last bit on some inputs"]
 fn expm1() { one("expm1", fast_libm::expm1); }

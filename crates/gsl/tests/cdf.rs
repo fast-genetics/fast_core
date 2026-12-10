@@ -104,7 +104,6 @@ fn qinv(part: &str, min: usize) {
 }
 #[test] fn chisq_qinv() { qinv("chisq_qinv", 98); }
 #[test]
-#[ignore = "rests on log1p of glibc 2.31, which fast_libm does not hold yet (see tests/libm.rs); every bit agrees with that log1p in place"]
 fn chisq_qinv_hi() { qinv("chisq_qinv_hi", 48); }
 
 fn fdist_q_in(g: &mut Gen, k: usize, i: usize) -> (f64, f64, f64) {
@@ -126,7 +125,6 @@ fn fdist_q_in(g: &mut Gen, k: usize, i: usize) -> (f64, f64, f64) {
 }
 
 #[test]
-#[ignore = "rests on log1p of glibc 2.31, which fast_libm does not hold yet (see tests/libm.rs); every bit agrees with that log1p in place"]
 fn fdist_q() {
     let words = replay("fdist_q", 224, |c| {
         let mut g = c.gen();

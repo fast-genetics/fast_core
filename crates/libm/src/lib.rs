@@ -31,6 +31,7 @@ mod pow;
 mod sin;
 mod sin_tables;
 mod tables;
+pub mod v231;
 
 /// Whether the processor has FMA; the answer is cached by std.
 #[cfg(target_arch = "x86_64")]

@@ -29,15 +29,15 @@ use std::ops::{Index, IndexMut};
 mod aux;
 mod larr;
 mod lasq;
-// mod stebz;
-// mod stein;
+mod stebz;
+mod stein;
 mod sterf;
 
 pub use aux::{dlae2, dlaev2, dlanst_m, dlapy2, dlarnv, dlaruv, dlascl_g, dlasrt};
 pub use larr::{dlaneg, dlar1v, dlarra, dlarrb, dlarrc_t, dlarre_all, dlarrf, dlarrj, dlarrk, dlarrr, dlarrv, Lar1v};
 pub use lasq::{dlasq2, dlasq3, dlasq4, dlasq5, dlasq6, Sq};
-// pub use stebz::{dlaebz, dstebz, Stebz};
-// pub use stein::{dasum, dlagtf, dlagts, dstein, idamax};
+pub use stebz::{dlaebz, dstebz, Stebz};
+pub use stein::{dlagtf, dlagts, dstein, idamax};
 pub use sterf::dsterf;
 
 /// `DLAMCH('P')`: the relative machine precision times the base, 2**-52.

@@ -21,7 +21,7 @@ const M_2_SQRTPI: f64 = 1.12837916709551257389615890312;
 
 /// `log1p` of the C library.
 #[inline(always)]
-fn log1p(x: f64) -> f64 { fast_libm::log1p(x) }
+fn log1p(x: f64) -> f64 { fast_libm::v231::log1p(x) }
 #[inline(always)]
 fn fabs(x: f64) -> f64 { x.abs() }
 

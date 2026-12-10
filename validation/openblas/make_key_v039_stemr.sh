@@ -10,7 +10,7 @@
 #   bash validation/openblas/make_key_v039_stemr.sh [routine ...]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-ALL="consts dlasrt dlae2 dlapy2 dlanst dlarnv dlasq2 dlarrk dlarrc dlarra dlarrr dlaneg dlarrj dlarre dlarrb dlarrf dlar1v dlarrv dstemr_v dstemr_n dsterf dasum dlagtf dlaebz dstebz dstein"
+ALL="consts dlasrt dlae2 dlapy2 dlanst dlarnv dlasq2 dlarrk dlarrc dlarra dlarrr dlaneg dlarrj dlarre dlarrb dlarrf dlar1v dlarrv dstemr_v dstemr_n dsterf idamax dlagtf dlaebz dstebz dstein"
 for r in ${@:-$ALL}; do
     if [ -n "${FULL:-}" ]; then
         mkdir -p "$FULL"
