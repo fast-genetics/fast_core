@@ -110,7 +110,9 @@ pub fn hypot(x: f64, y: f64) -> f64 {
     let mut k: i32 = 0;
     if ha > 0x5f30_0000 {
         if ha >= 0x7ff0_0000 {
-            let mut w = a + b;
+            // two NaNs can meet here: x86-64 keeps the first operand's, made quiet, and the
+            // sum is written so that no level of optimisation exchanges the two
+            let mut w = if a.is_nan() && b.is_nan() { f64::from_bits(a.to_bits() | 0x0008_0000_0000_0000) } else { a + b };
             let signaling = |v: f64| v.is_nan() && v.to_bits() & 0x0008_0000_0000_0000 == 0;
             if signaling(a) || signaling(b) { return w; }
             if ((ha & 0xf_ffff) as u32 | low(a)) == 0 { w = a; }

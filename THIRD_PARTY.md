@@ -220,13 +220,14 @@ OpenBLAS 0.3.9 and the drivers above them: `kernel/x86_64/dscal.c`, `ddot.c`, `d
 `dtrmm_kernel_4x8_haswell.c`, `dtrsm_kernel_RN_haswell.c`, `kernel/generic/trsm_kernel_*.c`,
 `interface/*.c`, `driver/level2/trmv_*.c`, `trsv_*.c`, `syr_k.c`, `syr2_k.c`,
 `driver/level3/gemm.c`, `level3.c`, `trmm_L.c`, `trmm_R.c`, `trsm_L.c`, `trsm_R.c`,
-`level3_syrk.c`, `level3_syr2k.c`. `v039/dense.rs`, `v039/syevr.rs` and `v039/stemr.rs` with
+`level3_syrk.c`, `level3_syr2k.c`, `kernel/x86_64/iamax_sse2.S`, `dsymv_U.c`, `dswap.c`. `v039/dense.rs`, `v039/syevr.rs` and `v039/stemr.rs` with
 the files under `v039/stemr/` follow the Fortran of `lapack-netlib/SRC`: `dsyevr.f`,
 `dsytrd.f`, `dsytd2.f`, `dlatrd.f`, `dlarfg.f`, `dlarf.f`, `dlarft.f`, `dlarfb.f`,
 `dormtr.f`, `dormql.f`, `dormqr.f`, `dorm2r.f`, `dlansy.f`, `dlapy2.f`, `dstemr.f`,
 `dlarre.f`, `dlarrv.f` and the `dlarr*.f` under them, `dlar1v.f`, `dlasq2.f` to `dlasq6.f`,
 `dsterf.f`, `dlae2.f`, `dlaev2.f`, `dlanst.f`, `dlarnv.f`, `dlaruv.f`, `dlasrt.f`,
-`dlascl.f`. The order of the operations in the compiled library was read from its machine
+`dlascl.f`, `dstebz.f`, `dlaebz.f`, `dstein.f`, `dlagtf.f`, `dlagts.f`, and `dlamch.f` of
+`INSTALL`. The order of the operations in the compiled library was read from its machine
 code where the source leaves it open. The answer keys hold results computed by the library
 as the static binary of GEMMA 0.98.5 contains it.
 
@@ -248,3 +249,9 @@ No code of GEMMA is in this library. Its released static executable for Linux x8
 (checked by its SHA-256 in `validation/pinned_gemma/inject.sh`) is the pinned original of
 `fast_openblas::v039` and of `fast_gsl::v26`: the key generators are run inside it, calling
 the copies of OpenBLAS 0.3.9, LAPACK 3.9.0, GSL 2.6 and glibc 2.31 it holds.
+
+## glibc 2.31 (LGPL-2.1-or-later, Free Software Foundation; `s_log1p.c` from fdlibm, Sun Microsystems)
+
+`crates/libm/src/v231.rs` follows `sysdeps/ieee754/dbl-64/s_log1p.c` and `e_hypot.c` of glibc
+2.31, as compiled for x86-64 without FMA. The answer key holds results computed by the glibc
+2.31 inside the static binary of GEMMA 0.98.5.

@@ -367,6 +367,17 @@ static ERFC_X510_DATA: [f64; 20] = [
 ];
 static ERFC_X510_CS: Cheb = Cheb { c: &ERFC_X510_DATA, order: 19, a: -1.0, b: 1.0 };
 
+/// `a * b` with the NaN of x86-64 at every level of optimisation and on every processor: the
+/// first NaN operand, made quiet.
+#[inline]
+fn x86_mul(a: f64, b: f64) -> f64 {
+    let r = a * b;
+    if !r.is_nan() { r }
+    else if a.is_nan() { f64::from_bits(a.to_bits() | 0x0008_0000_0000_0000) }
+    else if b.is_nan() { f64::from_bits(b.to_bits() | 0x0008_0000_0000_0000) }
+    else { f64::from_bits(0xfff8_0000_0000_0000) }
+}
+
 /// `gsl_sf_erfc_e` of specfunc/erfc.c: the complementary error function.
 pub fn erfc_e(x: f64) -> SfResult {
     let ax = fabs(x);
@@ -392,7 +403,8 @@ pub fn erfc_e(x: f64) -> SfResult {
     } else {
         // erfc8
         let mut v = erfc8_sum(ax);
-        v *= exp(-ax * ax);
+        // two NaNs of opposite sign meet here when x is a NaN: the library keeps the first
+        v = x86_mul(v, exp(-ax * ax));
         e_val = v;
         e_err = (x * x + 1.0) * DBL_EPSILON * fabs(e_val);
     }
