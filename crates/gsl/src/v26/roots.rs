@@ -197,7 +197,10 @@ impl Newton {
     /// the derivative) with the root already moved.
     pub fn iterate(&mut self, mut fdf: impl FnMut(f64) -> (f64, f64)) -> Status {
         if self.df == 0.0 { return Status::Ezerodiv; }
-        let root_new = self.root - (self.f / self.df);
+        // the NaN of an invalid division or difference with x86-64's sign on every processor:
+        // the root goes on to the caller's function
+        let q = x86_nan(self.f / self.df, self.f, self.df);
+        let root_new = x86_nan(self.root - q, self.root, q);
         self.root = root_new;
         let (f_new, df_new) = fdf(root_new);
         self.f = f_new;
@@ -241,4 +244,14 @@ pub fn test_delta(x1: f64, x0: f64, epsabs: f64, epsrel: f64) -> Status {
     if epsabs < 0.0 { return Status::Ebadtol; }
     if fabs(x1 - x0) < tolerance || x1 == x0 { return Status::Success; }
     Status::Continue
+}
+
+/// `r`, the result of an operation on `a` and `b`, with the NaN x86-64 gives: an operand that
+/// is a NaN made quiet (the first one first), else the negative default NaN.
+#[inline]
+fn x86_nan(r: f64, a: f64, b: f64) -> f64 {
+    if !r.is_nan() { r }
+    else if a.is_nan() { f64::from_bits(a.to_bits() | 0x0008_0000_0000_0000) }
+    else if b.is_nan() { f64::from_bits(b.to_bits() | 0x0008_0000_0000_0000) }
+    else { f64::from_bits(0xfff8_0000_0000_0000) }
 }

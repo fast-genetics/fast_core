@@ -1,20 +1,20 @@
 # glibc 2.31 in GEMMA 0.98.5 (static): libm_sin
-sin range=0 n=2048 seed=1 | h:619dd77ce727031c
+sin range=0 n=2048 seed=1 | h:619dd77ce727031c n:619dd77ce727031c
 sin range=0 n=2048 seed=2 | h:b999cca3b5eb16d7
-sin range=0 n=2048 seed=3 | h:6967409aa8bc53a2
-sin range=0 n=2048 seed=4 | h:05902f4d466da0ff
-sin range=0 n=2048 seed=5 | h:0403d3619675377f
-sin range=0 n=2048 seed=6 | h:af08fd2d232d27c0
-sin range=0 n=2048 seed=7 | h:5ba684ed8c73f6f3
-sin range=0 n=2048 seed=8 | h:b73018a803571559
+sin range=0 n=2048 seed=3 | h:6967409aa8bc53a2 n:6967409aa8bc53a2
+sin range=0 n=2048 seed=4 | h:05902f4d466da0ff n:7018e94be713347f
+sin range=0 n=2048 seed=5 | h:0403d3619675377f n:0403d3619675377f
+sin range=0 n=2048 seed=6 | h:af08fd2d232d27c0 n:f4579c6a7cd93640
+sin range=0 n=2048 seed=7 | h:5ba684ed8c73f6f3 n:5ba684ed8c73f6f3
+sin range=0 n=2048 seed=8 | h:b73018a803571559 n:9c0604908c1c0a59
 sin range=0 n=2048 seed=9 | h:1f5541cdef8452d8
-sin range=0 n=2048 seed=10 | h:11a32170110b80e2
-sin range=0 n=2048 seed=11 | h:bfb76e5abb90e492
-sin range=0 n=2048 seed=12 | h:bf5539973fa24330
-sin range=0 n=2048 seed=13 | h:8fa419672955b143
-sin range=0 n=2048 seed=14 | h:13ebe495d9363cd8
-sin range=0 n=2048 seed=15 | h:9a2eb302b3cf67c0
-sin range=0 n=2048 seed=16 | h:3d3a12f2ef8613f9
+sin range=0 n=2048 seed=10 | h:11a32170110b80e2 n:525619bfb3294f62
+sin range=0 n=2048 seed=11 | h:bfb76e5abb90e492 n:a0b7dea0458c1a12
+sin range=0 n=2048 seed=12 | h:bf5539973fa24330 n:d0d5928e611420b0
+sin range=0 n=2048 seed=13 | h:8fa419672955b143 n:8fa419672955b143
+sin range=0 n=2048 seed=14 | h:13ebe495d9363cd8 n:5974f9f373abd558
+sin range=0 n=2048 seed=15 | h:9a2eb302b3cf67c0 n:bc298c5144ba7640
+sin range=0 n=2048 seed=16 | h:3d3a12f2ef8613f9 n:428840faf2d1ba79
 sin range=1 n=2048 seed=17 | h:212aaeeedaa8ca38
 sin range=1 n=2048 seed=18 | h:dc04faae68513555
 sin range=1 n=2048 seed=19 | h:8ea71fb0f0c92fe3

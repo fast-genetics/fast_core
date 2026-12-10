@@ -61,18 +61,18 @@ sf_gamma_inc_q range=5 rep=8 n=256 seed=59 | h:6e431751526de325
 sf_gamma_inc_q range=5 rep=9 n=256 seed=60 | h:6e431751526de325
 sf_gamma_inc_q range=5 rep=10 n=256 seed=61 | h:6e431751526de325
 sf_gamma_inc_q range=5 rep=11 n=256 seed=62 | h:6e431751526de325
-sf_gamma_inc_q range=6 rep=0 n=256 seed=63 | h:88f941343e006416
-sf_gamma_inc_q range=6 rep=1 n=256 seed=64 | h:53514c3cbd5f74b6
-sf_gamma_inc_q range=6 rep=2 n=256 seed=65 | h:c868e3d524835218
-sf_gamma_inc_q range=6 rep=3 n=256 seed=66 | h:10ba221fb01101a6
-sf_gamma_inc_q range=6 rep=4 n=256 seed=67 | h:e134ae65f341d91d
-sf_gamma_inc_q range=6 rep=5 n=256 seed=68 | h:ff73203af4e39efe
-sf_gamma_inc_q range=6 rep=6 n=256 seed=69 | h:8f155afabfe73673
-sf_gamma_inc_q range=6 rep=7 n=256 seed=70 | h:b46ec644e98bf824
-sf_gamma_inc_q range=6 rep=8 n=256 seed=71 | h:cb9740ab0e232742
-sf_gamma_inc_q range=6 rep=9 n=256 seed=72 | h:c8d8add276bc1892
-sf_gamma_inc_q range=6 rep=10 n=256 seed=73 | h:8f6a2f9221a29c09
-sf_gamma_inc_q range=6 rep=11 n=256 seed=74 | h:b1bd747135165def
+sf_gamma_inc_q range=6 rep=0 n=256 seed=63 | h:88f941343e006416 n:c3dbadb41a24f816
+sf_gamma_inc_q range=6 rep=1 n=256 seed=64 | h:53514c3cbd5f74b6 n:537909b0980b1ab6
+sf_gamma_inc_q range=6 rep=2 n=256 seed=65 | h:c868e3d524835218 n:775f6bd37c00c718
+sf_gamma_inc_q range=6 rep=3 n=256 seed=66 | h:10ba221fb01101a6 n:ee5da732918575a6
+sf_gamma_inc_q range=6 rep=4 n=256 seed=67 | h:e134ae65f341d91d n:277fd6a599b1001d
+sf_gamma_inc_q range=6 rep=5 n=256 seed=68 | h:ff73203af4e39efe n:377a25ddcc7c1c7e
+sf_gamma_inc_q range=6 rep=6 n=256 seed=69 | h:8f155afabfe73673 n:d7cf0588ea6785f3
+sf_gamma_inc_q range=6 rep=7 n=256 seed=70 | h:b46ec644e98bf824 n:ca4de23b72ae5624
+sf_gamma_inc_q range=6 rep=8 n=256 seed=71 | h:cb9740ab0e232742 n:fa5e6883eda2c3c2
+sf_gamma_inc_q range=6 rep=9 n=256 seed=72 | h:c8d8add276bc1892 n:c8eefbda711a8312
+sf_gamma_inc_q range=6 rep=10 n=256 seed=73 | h:8f6a2f9221a29c09 n:7501e3c3037c3489
+sf_gamma_inc_q range=6 rep=11 n=256 seed=74 | h:b1bd747135165def n:11ea4903119555ef
 sf_gamma_inc_q range=7 rep=0 n=256 seed=75 | h:d84c663cfa14c5a6
 sf_gamma_inc_q range=7 rep=1 n=256 seed=76 | h:0bdd255b05aa90f8
 sf_gamma_inc_q range=7 rep=2 n=256 seed=77 | h:3fb090435f437437

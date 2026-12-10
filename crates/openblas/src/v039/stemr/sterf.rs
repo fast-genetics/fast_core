@@ -2,7 +2,7 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! `dsterf` of LAPACK 3.9.0: the eigenvalues of a symmetric tridiagonal matrix by the
 //! Pal-Walker-Kahan variant of the QL or QR algorithm.
-use super::aux::{dlae2, dlanst_m, dlapy2, dlascl_g, dlasrt};
+use super::auxil::{dlae2, dlanst_m, dlapy2, dlascl_g, dlasrt};
 use super::{EPS_E, M, SAFMIN};
 
 /// `DSTERF(N, D, E, INFO)` (dsterf.f): all eigenvalues of the symmetric tridiagonal matrix

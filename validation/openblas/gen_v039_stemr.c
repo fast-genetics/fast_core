@@ -54,9 +54,15 @@ static void o_1(double x) { o_w(d_bits(x)); }
 static void o_n(long x) { o_w((u64)x); }
 static void o_end(void) {
     if (!full && on > 6) {
-        u64 h = 0xcbf29ce484222325ULL;
-        for (long i = 0; i < on; i++) for (int k = 0; k < 8; k++) { h ^= (ob[i] >> (8 * k)) & 0xff; h *= 0x100000001b3ULL; }
-        fprintf(OUT, " h:%016llx\n", h);
+        u64 h = 0xcbf29ce484222325ULL, c = 0xcbf29ce484222325ULL; int nan = 0;
+        for (long i = 0; i < on; i++) {
+            u64 x = ob[i];
+            // a word that is a NaN as a double: its sign is the processor's (a negative whole
+            // number is such a word too, and stays apart from every other one)
+            u64 y = ((x >> 52) & 0x7ff) == 0x7ff && (x & 0xfffffffffffffULL) ? (nan = 1, x & 0x7fffffffffffffffULL) : x;
+            for (int k = 0; k < 8; k++) { h ^= (x >> (8 * k)) & 0xff; h *= 0x100000001b3ULL; c ^= (y >> (8 * k)) & 0xff; c *= 0x100000001b3ULL; }
+        }
+        if (nan) fprintf(OUT, " h:%016llx n:%016llx\n", h, c); else fprintf(OUT, " h:%016llx\n", h);
     } else { for (long i = 0; i < on; i++) fprintf(OUT, " %016llx", ob[i]); fprintf(OUT, "\n"); }
 }
 static double *al(long n) { double *p = malloc((n > 0 ? n : 1) * 8); for (long i = 0; i < n; i++) p[i] = 0.0; return p; }

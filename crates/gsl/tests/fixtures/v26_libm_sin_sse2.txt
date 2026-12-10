@@ -1,20 +1,20 @@
 # glibc 2.31 in GEMMA 0.98.5 (static): libm_sin_sse2
-sin_sse2 range=0 n=2048 seed=1 | h:02730272edb4f9eb
+sin_sse2 range=0 n=2048 seed=1 | h:02730272edb4f9eb n:02730272edb4f9eb
 sin_sse2 range=0 n=2048 seed=2 | h:ebb3ae9fb2fff236
-sin_sse2 range=0 n=2048 seed=3 | h:6967409aa8bc53a2
-sin_sse2 range=0 n=2048 seed=4 | h:c5e826d6508466aa
-sin_sse2 range=0 n=2048 seed=5 | h:11a228717c7f1214
-sin_sse2 range=0 n=2048 seed=6 | h:befbc607867b8ebf
-sin_sse2 range=0 n=2048 seed=7 | h:3a9dde012245ddb2
-sin_sse2 range=0 n=2048 seed=8 | h:b73018a803571559
+sin_sse2 range=0 n=2048 seed=3 | h:6967409aa8bc53a2 n:6967409aa8bc53a2
+sin_sse2 range=0 n=2048 seed=4 | h:c5e826d6508466aa n:1ba1007b5b8caa2a
+sin_sse2 range=0 n=2048 seed=5 | h:11a228717c7f1214 n:11a228717c7f1214
+sin_sse2 range=0 n=2048 seed=6 | h:befbc607867b8ebf n:988b6ef0edd6af3f
+sin_sse2 range=0 n=2048 seed=7 | h:3a9dde012245ddb2 n:3a9dde012245ddb2
+sin_sse2 range=0 n=2048 seed=8 | h:b73018a803571559 n:9c0604908c1c0a59
 sin_sse2 range=0 n=2048 seed=9 | h:1f5541cdef8452d8
-sin_sse2 range=0 n=2048 seed=10 | h:11a32170110b80e2
-sin_sse2 range=0 n=2048 seed=11 | h:fbcb9c1719be2c9f
-sin_sse2 range=0 n=2048 seed=12 | h:3a9b77e06b6352a7
-sin_sse2 range=0 n=2048 seed=13 | h:8fa419672955b143
-sin_sse2 range=0 n=2048 seed=14 | h:778e343b7ac2f7c9
-sin_sse2 range=0 n=2048 seed=15 | h:77fb553b199c925f
-sin_sse2 range=0 n=2048 seed=16 | h:1c86dd136c2193fa
+sin_sse2 range=0 n=2048 seed=10 | h:11a32170110b80e2 n:525619bfb3294f62
+sin_sse2 range=0 n=2048 seed=11 | h:fbcb9c1719be2c9f n:0347a99dc197291f
+sin_sse2 range=0 n=2048 seed=12 | h:3a9b77e06b6352a7 n:00e07c408ddf5627
+sin_sse2 range=0 n=2048 seed=13 | h:8fa419672955b143 n:8fa419672955b143
+sin_sse2 range=0 n=2048 seed=14 | h:778e343b7ac2f7c9 n:fe86d2c5d3a36149
+sin_sse2 range=0 n=2048 seed=15 | h:77fb553b199c925f n:9e6c99cb97d954df
+sin_sse2 range=0 n=2048 seed=16 | h:1c86dd136c2193fa n:0148b14d8802307a
 sin_sse2 range=1 n=2048 seed=17 | h:212aaeeedaa8ca38
 sin_sse2 range=1 n=2048 seed=18 | h:25c71d19a13d7472
 sin_sse2 range=1 n=2048 seed=19 | h:8ea71fb0f0c92fe3

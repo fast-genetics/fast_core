@@ -34,9 +34,15 @@ static void wd(double x) { w(d_bits(x)); }
 static void wi(long x) { w((u64)x); }
 static void emit(void) {
     if (!FULL && !WHOLE && NW > 8) {
-        u64 h = 0xcbf29ce484222325ULL;
-        for (long i = 0; i < NW; i++) for (int k = 0; k < 8; k++) { h ^= (W[i] >> (8 * k)) & 0xff; h *= 0x100000001b3ULL; }
-        fprintf(OUT, " h:%016llx\n", h);
+        u64 h = 0xcbf29ce484222325ULL, c = 0xcbf29ce484222325ULL; int nan = 0;
+        for (long i = 0; i < NW; i++) {
+            u64 x = W[i];
+            // a word that is a NaN as a double: its sign is the processor's (a negative whole
+            // number is such a word too, and stays apart from every other one)
+            u64 y = ((x >> 52) & 0x7ff) == 0x7ff && (x & 0xfffffffffffffULL) ? (nan = 1, x & 0x7fffffffffffffffULL) : x;
+            for (int k = 0; k < 8; k++) { h ^= (x >> (8 * k)) & 0xff; h *= 0x100000001b3ULL; c ^= (y >> (8 * k)) & 0xff; c *= 0x100000001b3ULL; }
+        }
+        if (nan) fprintf(OUT, " h:%016llx n:%016llx\n", h, c); else fprintf(OUT, " h:%016llx\n", h);
     } else {
         for (long i = 0; i < NW; i++) fprintf(OUT, " %016llx", W[i]);
         fprintf(OUT, "\n");

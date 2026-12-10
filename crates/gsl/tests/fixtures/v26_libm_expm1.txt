@@ -1,20 +1,20 @@
 # glibc 2.31 in GEMMA 0.98.5 (static): libm_expm1
-expm1 range=0 n=2048 seed=1 | h:95673c1dd503726c
+expm1 range=0 n=2048 seed=1 | h:95673c1dd503726c n:95673c1dd503726c
 expm1 range=0 n=2048 seed=2 | h:0f39a66def93d461
-expm1 range=0 n=2048 seed=3 | h:b2f890f0b1e60c40
-expm1 range=0 n=2048 seed=4 | h:616d0c0e37acad8b
-expm1 range=0 n=2048 seed=5 | h:c7040044280e1236
-expm1 range=0 n=2048 seed=6 | h:8ed89add5cd0ac2b
-expm1 range=0 n=2048 seed=7 | h:5b2f212d880a0e93
-expm1 range=0 n=2048 seed=8 | h:e8e4931adac118b6
+expm1 range=0 n=2048 seed=3 | h:b2f890f0b1e60c40 n:b2f890f0b1e60c40
+expm1 range=0 n=2048 seed=4 | h:616d0c0e37acad8b n:c26dfc5ae301410b
+expm1 range=0 n=2048 seed=5 | h:c7040044280e1236 n:c7040044280e1236
+expm1 range=0 n=2048 seed=6 | h:8ed89add5cd0ac2b n:da9538a71ad39bab
+expm1 range=0 n=2048 seed=7 | h:5b2f212d880a0e93 n:5b2f212d880a0e93
+expm1 range=0 n=2048 seed=8 | h:e8e4931adac118b6 n:2a4c911b6344f2b6
 expm1 range=0 n=2048 seed=9 | h:fc7099b4678cd7d7
-expm1 range=0 n=2048 seed=10 | h:8449b028d9b4b6ef
-expm1 range=0 n=2048 seed=11 | h:c9bd313b2739b6b8
-expm1 range=0 n=2048 seed=12 | h:78a3d3539282cf69
-expm1 range=0 n=2048 seed=13 | h:69b3e6907ff118b2
-expm1 range=0 n=2048 seed=14 | h:ce974a179c627a78
-expm1 range=0 n=2048 seed=15 | h:8a1ceb047c2796cf
-expm1 range=0 n=2048 seed=16 | h:b13d758ea9dc0136
+expm1 range=0 n=2048 seed=10 | h:8449b028d9b4b6ef n:46a0a51bfdb7456f
+expm1 range=0 n=2048 seed=11 | h:c9bd313b2739b6b8 n:40241f8212600c38
+expm1 range=0 n=2048 seed=12 | h:78a3d3539282cf69 n:0c2c033d6c3d3ae9
+expm1 range=0 n=2048 seed=13 | h:69b3e6907ff118b2 n:69b3e6907ff118b2
+expm1 range=0 n=2048 seed=14 | h:ce974a179c627a78 n:f368e66a212bd6f8
+expm1 range=0 n=2048 seed=15 | h:8a1ceb047c2796cf n:56a65d7c7743a14f
+expm1 range=0 n=2048 seed=16 | h:b13d758ea9dc0136 n:eccb917e436272b6
 expm1 range=1 n=2048 seed=17 | h:d6c633caf4dc34e8
 expm1 range=1 n=2048 seed=18 | h:8a0a84fc2b3fde45
 expm1 range=1 n=2048 seed=19 | h:78bdaa64d82844b0

@@ -2,7 +2,7 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! The dqds algorithm of LAPACK 3.9.0: `dlasq2` with `dlasq3`, `dlasq4`, `dlasq5` and
 //! `dlasq6`, operation for operation.
-use super::aux::dlasrt;
+use super::auxil::dlasrt;
 use super::{fmax, fmin, EPS, M, SAFMIN};
 
 const CBIAS: f64 = 1.50;

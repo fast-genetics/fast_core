@@ -3,7 +3,7 @@
 //! The routines of the MRRR algorithm of LAPACK 3.9.0 that `dstemr` calls when all
 //! eigenvalues are wanted: `dlarra`, `dlarrc`, `dlarrk`, `dlarre`, `dlaneg`, `dlarrb`,
 //! `dlarrf`, `dlar1v`, `dlarrv`, `dlarrj` and `dlarrr`, operation for operation.
-use super::aux::dlarnv;
+use super::auxil::dlarnv;
 use super::lasq::dlasq2;
 use super::{fmax, fmin, int, log, Mat, EPS, IM, IV, LN2, M, SAFMIN, V};
 

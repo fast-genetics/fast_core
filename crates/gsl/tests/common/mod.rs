@@ -106,7 +106,7 @@ pub fn replay(part: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) -> u
         words += got.len();
         let out = out.trim();
         let ok = if let Some(h) = out.strip_prefix("h:") {
-            let same = u64::from_str_radix(h, 16).unwrap() == fnv(&got);
+            let same = hash_ok(h, &got);
             if !same && bad < 6 { eprintln!("{}: the hash of {} words differs", head.trim(), got.len()); }
             same
         } else {
@@ -137,13 +137,28 @@ pub fn replay(part: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) -> u
 }
 
 /// Whether two words of a case that the key holds whole differ. On x86-64: any bit. Elsewhere
-/// two NaNs are taken as the same: the sign of a NaN that an invalid operation makes (0 / 0,
-/// Inf - Inf) is the processor's, negative on x86-64 and positive on arm64, and the original
-/// was only ever run on x86-64. Only the grids of special values have such results.
+/// two NaNs that differ in their sign only are taken as the same (see [`fnv_nan`]).
 fn differ(want: u64, got: u64) -> bool {
     if cfg!(target_arch = "x86_64") { return want != got; }
     let nan = |w: u64| f64::from_bits(w).is_nan();
-    want != got && !(nan(want) && nan(got))
+    want != got && !(nan(want) && nan(got) && (want ^ got) == 1 << 63)
+}
+
+/// The hash of the words with the sign of every NaN cleared: what a key line holds after `n:`
+/// when its output has a NaN. The sign of a NaN that an invalid operation makes (0 / 0,
+/// Inf - Inf) is the processor's, negative on x86-64 and positive on arm64; the original ran on
+/// x86-64, where every bit is compared.
+fn fnv_nan(words: &[u64]) -> u64 {
+    let c: Vec<u64> = words.iter().map(|&w| if f64::from_bits(w).is_nan() { w & !(1 << 63) } else { w }).collect();
+    fnv(&c)
+}
+/// Whether the hashes of a key line (`h:<every bit>` and, with a NaN, ` n:<NaNs without their sign>`) are
+/// those of the words.
+fn hash_ok(h: &str, got: &[u64]) -> bool {
+    let (raw, canon) = match h.split_once(" n:") { Some((r, c)) => (r, Some(c)), None => (h, None) };
+    let hex = |t: &str| u64::from_str_radix(t.trim(), 16).unwrap();
+    if cfg!(target_arch = "x86_64") { return hex(raw) == fnv(got); }
+    match canon { Some(c) => hex(c) == fnv_nan(got), None => hex(raw) == fnv(got) }
 }
 
 pub fn dw(x: &[f64]) -> Vec<u64> { x.iter().map(|v| v.to_bits()).collect() }

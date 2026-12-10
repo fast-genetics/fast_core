@@ -68,7 +68,7 @@ fn replay(file: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
         n += 1;
         let out = out.trim();
         let ok = if let Some(h) = out.strip_prefix("h:") {
-            let same = u64::from_str_radix(h, 16).unwrap() == fnv(&got);
+            let same = hash_ok(h, &got);
             if !same && bad < 6 { eprintln!("{}: the hash of {} words differs", head.trim(), got.len()); }
             same
         } else {
@@ -76,8 +76,8 @@ fn replay(file: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
             if want.len() != got.len() {
                 if bad < 6 { eprintln!("{}: {} words, the key has {} (first words {:x?} against {:x?})", head.trim(), got.len(), want.len(), &got[..got.len().min(3)], &want[..want.len().min(3)]); }
                 false
-            } else if let Some(i) = (0..want.len()).find(|&i| want[i] != got[i]) {
-                if bad < 6 { eprintln!("{}: word {i} of {} is {:016x}, the original gives {:016x} ({} words differ)", head.trim(), want.len(), got[i], want[i], (0..want.len()).filter(|&i| want[i] != got[i]).count()); }
+            } else if let Some(i) = (0..want.len()).find(|&i| differ(want[i], got[i])) {
+                if bad < 6 { eprintln!("{}: word {i} of {} is {:016x}, the original gives {:016x} ({} words differ)", head.trim(), want.len(), got[i], want[i], (0..want.len()).filter(|&i| differ(want[i], got[i])).count()); }
                 false
             } else { true }
         };
@@ -85,6 +85,31 @@ fn replay(file: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
     }
     assert!(n >= min, "{file}: only {n} cases in the key");
     assert!(bad == 0, "{file}: {bad} of {n} cases differ");
+}
+
+/// Whether two words of a case that the key holds whole differ. On x86-64: any bit. Elsewhere
+/// two NaNs that differ in their sign only are taken as the same (see [`fnv_nan`]).
+fn differ(want: u64, got: u64) -> bool {
+    if cfg!(target_arch = "x86_64") { return want != got; }
+    let nan = |w: u64| f64::from_bits(w).is_nan();
+    want != got && !(nan(want) && nan(got) && (want ^ got) == 1 << 63)
+}
+
+/// The hash of the words with the sign of every NaN cleared: what a key line holds after `n:`
+/// when its output has a NaN. The sign of a NaN that an invalid operation makes (0 / 0,
+/// Inf - Inf) is the processor's, negative on x86-64 and positive on arm64; the original ran on
+/// x86-64, where every bit is compared.
+fn fnv_nan(words: &[u64]) -> u64 {
+    let c: Vec<u64> = words.iter().map(|&w| if f64::from_bits(w).is_nan() { w & !(1 << 63) } else { w }).collect();
+    fnv(&c)
+}
+/// Whether the hashes of a key line (`h:<every bit>` and, with a NaN, ` n:<NaNs without their sign>`) are
+/// those of the words.
+fn hash_ok(h: &str, got: &[u64]) -> bool {
+    let (raw, canon) = match h.split_once(" n:") { Some((r, c)) => (r, Some(c)), None => (h, None) };
+    let hex = |t: &str| u64::from_str_radix(t.trim(), 16).unwrap();
+    if cfg!(target_arch = "x86_64") { return hex(raw) == fnv(got); }
+    match canon { Some(c) => hex(c) == fnv_nan(got), None => hex(raw) == fnv(got) }
 }
 
 fn dw(x: &[f64]) -> Vec<u64> { x.iter().map(|v| v.to_bits()).collect() }

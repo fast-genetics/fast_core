@@ -1,97 +1,97 @@
 # GSL 2.6 in GEMMA 0.98.5 (static): test_delta
-test_delta range=0 rep=0 seed=1 | h:ab420ae8443d8899
-test_delta range=0 rep=1 seed=2 | h:cbd5f37d1dde4855
-test_delta range=0 rep=2 seed=3 | h:5dbb96a621057b75
-test_delta range=0 rep=3 seed=4 | h:d8c58706dd9ff615
-test_delta range=0 rep=4 seed=5 | h:c3a96b384b2632d0
-test_delta range=0 rep=5 seed=6 | h:7165086ddda38db9
-test_delta range=0 rep=6 seed=7 | h:d8556089a5219f6c
-test_delta range=0 rep=7 seed=8 | h:60114eb519138fec
-test_delta range=0 rep=8 seed=9 | h:e841fa34a313ebb9
-test_delta range=0 rep=9 seed=10 | h:7e5cf8da5c3b51d5
-test_delta range=0 rep=10 seed=11 | h:4009b0659d24cf3c
-test_delta range=0 rep=11 seed=12 | h:a8d7049e26fcdb49
-test_delta range=0 rep=12 seed=13 | h:7619f5b0be4ea1c5
-test_delta range=0 rep=13 seed=14 | h:a6e149a0ac1a8d30
-test_delta range=0 rep=14 seed=15 | h:b7c81097df5e1355
-test_delta range=0 rep=15 seed=16 | h:b017275935d18f85
-test_delta range=1 rep=0 seed=17 | h:0358f238be0b7d45
-test_delta range=1 rep=1 seed=18 | h:c65ce6ec998ec9f9
-test_delta range=1 rep=2 seed=19 | h:24ebc1e9e58f90d9
-test_delta range=1 rep=3 seed=20 | h:67c6cd82e420c870
-test_delta range=1 rep=4 seed=21 | h:fd9aed8c7e2ac0a9
-test_delta range=1 rep=5 seed=22 | h:a324f3e85fc98d00
-test_delta range=1 rep=6 seed=23 | h:3bcca1bae4a8a195
-test_delta range=1 rep=7 seed=24 | h:c44a14c5ef25ccd9
-test_delta range=1 rep=8 seed=25 | h:7ffd57e3e7a934f9
-test_delta range=1 rep=9 seed=26 | h:95f18b1bb4bcb9bc
-test_delta range=1 rep=10 seed=27 | h:2381ba1d00776b30
-test_delta range=1 rep=11 seed=28 | h:bf5e9e61d384b435
-test_delta range=1 rep=12 seed=29 | h:e0c5fc5cd6edb3ec
-test_delta range=1 rep=13 seed=30 | h:13ff70936c256669
-test_delta range=1 rep=14 seed=31 | h:eaf9756a58621975
-test_delta range=1 rep=15 seed=32 | h:d370e59294b92e90
-test_delta range=2 rep=0 seed=33 | h:49dd17ce93e59580
-test_delta range=2 rep=1 seed=34 | h:6fdd5e1aa0da4150
-test_delta range=2 rep=2 seed=35 | h:3eeff078e96b8905
-test_delta range=2 rep=3 seed=36 | h:d17dcc1670b96c29
-test_delta range=2 rep=4 seed=37 | h:816d6ff4b643c8d0
-test_delta range=2 rep=5 seed=38 | h:714814bbc015f1c5
-test_delta range=2 rep=6 seed=39 | h:51a09962b6099f35
-test_delta range=2 rep=7 seed=40 | h:26c46500765167dc
-test_delta range=2 rep=8 seed=41 | h:d11ca965259b8b59
-test_delta range=2 rep=9 seed=42 | h:c81d03a6b86a7b25
-test_delta range=2 rep=10 seed=43 | h:29858f8eaf4a625c
-test_delta range=2 rep=11 seed=44 | h:eb8f4b3daf024770
-test_delta range=2 rep=12 seed=45 | h:57cc1be66f7da6c9
-test_delta range=2 rep=13 seed=46 | h:ff2ce651f768e599
-test_delta range=2 rep=14 seed=47 | h:ee80c82d0f219755
-test_delta range=2 rep=15 seed=48 | h:87bf8d72bc1a4cfc
-test_delta range=3 rep=0 seed=49 | h:625419ed2f172049
-test_delta range=3 rep=1 seed=50 | h:2566ff664fa37379
-test_delta range=3 rep=2 seed=51 | h:6508c9828ad5f719
-test_delta range=3 rep=3 seed=52 | h:be24fb0b64cefb95
-test_delta range=3 rep=4 seed=53 | h:8e52abfe86cf3a55
-test_delta range=3 rep=5 seed=54 | h:59cbdcb441b2ce2c
-test_delta range=3 rep=6 seed=55 | h:57991323e4b4ba1c
-test_delta range=3 rep=7 seed=56 | h:de8201eff851dce9
-test_delta range=3 rep=8 seed=57 | h:5764d92b57662c7c
-test_delta range=3 rep=9 seed=58 | h:201c70b0210b8c7c
-test_delta range=3 rep=10 seed=59 | h:2addb73d7770242c
-test_delta range=3 rep=11 seed=60 | h:e05784e269abaebc
-test_delta range=3 rep=12 seed=61 | h:352fa2a73de01a75
-test_delta range=3 rep=13 seed=62 | h:08a6c41a3a0d8bd0
-test_delta range=3 rep=14 seed=63 | h:2dccaadcf7d8b1f0
-test_delta range=3 rep=15 seed=64 | h:3b5f35a9a80e7a95
-test_delta range=4 rep=0 seed=65 | h:d10fcfbbf97b06a5
-test_delta range=4 rep=1 seed=66 | h:65b8e2dec009007c
-test_delta range=4 rep=2 seed=67 | h:216100cb93f61625
-test_delta range=4 rep=3 seed=68 | h:7020d8b45fdb4ac5
-test_delta range=4 rep=4 seed=69 | h:f4952183cc480650
-test_delta range=4 rep=5 seed=70 | h:b1086a4a5696e8c5
-test_delta range=4 rep=6 seed=71 | h:d19fed69e7ea7ac9
-test_delta range=4 rep=7 seed=72 | h:88c8157ffc4912e5
-test_delta range=4 rep=8 seed=73 | h:ce8867687e3c0fb5
-test_delta range=4 rep=9 seed=74 | h:9e8a49dd5e1ab595
-test_delta range=4 rep=10 seed=75 | h:e717c0dd993d50d9
-test_delta range=4 rep=11 seed=76 | h:c3bef71338676855
-test_delta range=4 rep=12 seed=77 | h:199be911b119ccd0
-test_delta range=4 rep=13 seed=78 | h:4c1e6647c7fea6c5
-test_delta range=4 rep=14 seed=79 | h:6a497a1c4a4566c5
-test_delta range=4 rep=15 seed=80 | h:d3ba52b9c92a0549
-test_delta range=5 rep=0 seed=81 | h:f45a7c3fe8177bc5
-test_delta range=5 rep=1 seed=82 | h:c440849560cc19f9
-test_delta range=5 rep=2 seed=83 | h:b18a8eaa29260a65
-test_delta range=5 rep=3 seed=84 | h:2b1f20a0f6135939
-test_delta range=5 rep=4 seed=85 | h:ea7669375031b895
-test_delta range=5 rep=5 seed=86 | h:800f4e4c63f12ea0
-test_delta range=5 rep=6 seed=87 | h:78f2c74d66f443cc
-test_delta range=5 rep=7 seed=88 | h:c39246ef32de1ff5
-test_delta range=5 rep=8 seed=89 | h:d078a66ce2224705
-test_delta range=5 rep=9 seed=90 | h:e654953ff484dac9
-test_delta range=5 rep=10 seed=91 | h:04c0b6114e1e4115
-test_delta range=5 rep=11 seed=92 | h:8e456eddcd0a46a9
-test_delta range=5 rep=12 seed=93 | h:bf9fd71c39ca2ccc
-test_delta range=5 rep=13 seed=94 | h:ca33001176530a40
-test_delta range=5 rep=14 seed=95 | h:44fca760ffdcb9b9
-test_delta range=5 rep=15 seed=96 | h:05888164b4988a0c
+test_delta range=0 rep=0 seed=1 | h:ab420ae8443d8899 n:1d6619c744bef899
+test_delta range=0 rep=1 seed=2 | h:cbd5f37d1dde4855 n:2a3e83d9515fa855
+test_delta range=0 rep=2 seed=3 | h:5dbb96a621057b75 n:493ede96ed2bac75
+test_delta range=0 rep=3 seed=4 | h:d8c58706dd9ff615 n:93b3be1458ccf115
+test_delta range=0 rep=4 seed=5 | h:c3a96b384b2632d0 n:2b61bfdc0c426550
+test_delta range=0 rep=5 seed=6 | h:7165086ddda38db9 n:09562d69d17479b9
+test_delta range=0 rep=6 seed=7 | h:d8556089a5219f6c n:962bbe16a3c1bbec
+test_delta range=0 rep=7 seed=8 | h:60114eb519138fec n:0bbb4482bba1066c
+test_delta range=0 rep=8 seed=9 | h:e841fa34a313ebb9 n:fa6e72d6fe8d05b9
+test_delta range=0 rep=9 seed=10 | h:7e5cf8da5c3b51d5 n:1e2bbf0bb9312bd5
+test_delta range=0 rep=10 seed=11 | h:4009b0659d24cf3c n:fab77dbb036322bc
+test_delta range=0 rep=11 seed=12 | h:a8d7049e26fcdb49 n:079677c45ec1a549
+test_delta range=0 rep=12 seed=13 | h:7619f5b0be4ea1c5 n:0c78b0b6b190a7c5
+test_delta range=0 rep=13 seed=14 | h:a6e149a0ac1a8d30 n:0a6d4e072f1cbdb0
+test_delta range=0 rep=14 seed=15 | h:b7c81097df5e1355 n:a8f19fc95eb4f655
+test_delta range=0 rep=15 seed=16 | h:b017275935d18f85 n:6c23255f36b54d85
+test_delta range=1 rep=0 seed=17 | h:0358f238be0b7d45 n:ccb7669aefb8cd45
+test_delta range=1 rep=1 seed=18 | h:c65ce6ec998ec9f9 n:5264feb708c2f2f9
+test_delta range=1 rep=2 seed=19 | h:24ebc1e9e58f90d9 n:133bbd01ac5aaad9
+test_delta range=1 rep=3 seed=20 | h:67c6cd82e420c870 n:308ccc32a73a56f0
+test_delta range=1 rep=4 seed=21 | h:fd9aed8c7e2ac0a9 n:eabe2bca3ae98ba9
+test_delta range=1 rep=5 seed=22 | h:a324f3e85fc98d00 n:1f9e22b61de65680
+test_delta range=1 rep=6 seed=23 | h:3bcca1bae4a8a195 n:c092f72b7d8b2295
+test_delta range=1 rep=7 seed=24 | h:c44a14c5ef25ccd9 n:5280e1e7d69d44d9
+test_delta range=1 rep=8 seed=25 | h:7ffd57e3e7a934f9 n:c8088556706a60f9
+test_delta range=1 rep=9 seed=26 | h:95f18b1bb4bcb9bc n:84a8eb2835cdf63c
+test_delta range=1 rep=10 seed=27 | h:2381ba1d00776b30 n:e8ee055c313bfbb0
+test_delta range=1 rep=11 seed=28 | h:bf5e9e61d384b435 n:1f9a77ad421da435
+test_delta range=1 rep=12 seed=29 | h:e0c5fc5cd6edb3ec n:d1a1793518b1166c
+test_delta range=1 rep=13 seed=30 | h:13ff70936c256669 n:09c605ebeb5cc469
+test_delta range=1 rep=14 seed=31 | h:eaf9756a58621975 n:09202c588dd7b075
+test_delta range=1 rep=15 seed=32 | h:d370e59294b92e90 n:3ced2ea17025ce10
+test_delta range=2 rep=0 seed=33 | h:49dd17ce93e59580 n:78e8132bb2504800
+test_delta range=2 rep=1 seed=34 | h:6fdd5e1aa0da4150 n:b48f4471b3a453d0
+test_delta range=2 rep=2 seed=35 | h:3eeff078e96b8905 n:faa2c68a7e75c405
+test_delta range=2 rep=3 seed=36 | h:d17dcc1670b96c29 n:a6fdcc2bc2fa5729
+test_delta range=2 rep=4 seed=37 | h:816d6ff4b643c8d0 n:a981a2b9cb94f750
+test_delta range=2 rep=5 seed=38 | h:714814bbc015f1c5 n:73d94f6f7dc57fc5
+test_delta range=2 rep=6 seed=39 | h:51a09962b6099f35 n:8294aadd74d96b35
+test_delta range=2 rep=7 seed=40 | h:26c46500765167dc n:f111b47f0a1d805c
+test_delta range=2 rep=8 seed=41 | h:d11ca965259b8b59 n:3d5b760b7a1c5c59
+test_delta range=2 rep=9 seed=42 | h:c81d03a6b86a7b25 n:871caefe04433d25
+test_delta range=2 rep=10 seed=43 | h:29858f8eaf4a625c n:a18444b23af698dc
+test_delta range=2 rep=11 seed=44 | h:eb8f4b3daf024770 n:edd2452ca0e201f0
+test_delta range=2 rep=12 seed=45 | h:57cc1be66f7da6c9 n:c71848edf36248c9
+test_delta range=2 rep=13 seed=46 | h:ff2ce651f768e599 n:0bbd996727d68099
+test_delta range=2 rep=14 seed=47 | h:ee80c82d0f219755 n:fcb2b53ff3774a55
+test_delta range=2 rep=15 seed=48 | h:87bf8d72bc1a4cfc n:2054181366e16a7c
+test_delta range=3 rep=0 seed=49 | h:625419ed2f172049 n:2e64a21b51133449
+test_delta range=3 rep=1 seed=50 | h:2566ff664fa37379 n:c15487ce46415179
+test_delta range=3 rep=2 seed=51 | h:6508c9828ad5f719 n:9dde676c9b0bf419
+test_delta range=3 rep=3 seed=52 | h:be24fb0b64cefb95 n:a5e93b76b0a21f95
+test_delta range=3 rep=4 seed=53 | h:8e52abfe86cf3a55 n:8f1363ce80e99d55
+test_delta range=3 rep=5 seed=54 | h:59cbdcb441b2ce2c n:1b4ea7cf1ccdaeac
+test_delta range=3 rep=6 seed=55 | h:57991323e4b4ba1c n:8abf00659244409c
+test_delta range=3 rep=7 seed=56 | h:de8201eff851dce9 n:2282ffa432e37ee9
+test_delta range=3 rep=8 seed=57 | h:5764d92b57662c7c n:fab73ca92bb476fc
+test_delta range=3 rep=9 seed=58 | h:201c70b0210b8c7c n:74749762022352fc
+test_delta range=3 rep=10 seed=59 | h:2addb73d7770242c n:ff58acce6b8c4bac
+test_delta range=3 rep=11 seed=60 | h:e05784e269abaebc n:11ac5f5e3edc973c
+test_delta range=3 rep=12 seed=61 | h:352fa2a73de01a75 n:51ba96e23aee5675
+test_delta range=3 rep=13 seed=62 | h:08a6c41a3a0d8bd0 n:7729601bf6538f50
+test_delta range=3 rep=14 seed=63 | h:2dccaadcf7d8b1f0 n:160840fcdef3d370
+test_delta range=3 rep=15 seed=64 | h:3b5f35a9a80e7a95 n:46129dc46d097d95
+test_delta range=4 rep=0 seed=65 | h:d10fcfbbf97b06a5 n:5862af08d36ad5a5
+test_delta range=4 rep=1 seed=66 | h:65b8e2dec009007c n:c40c1889fd97ddfc
+test_delta range=4 rep=2 seed=67 | h:216100cb93f61625 n:f6c170c53ba22625
+test_delta range=4 rep=3 seed=68 | h:7020d8b45fdb4ac5 n:7f8eaca256d04fc5
+test_delta range=4 rep=4 seed=69 | h:f4952183cc480650 n:1509491f775f00d0
+test_delta range=4 rep=5 seed=70 | h:b1086a4a5696e8c5 n:1c37c69c87d42ac5
+test_delta range=4 rep=6 seed=71 | h:d19fed69e7ea7ac9 n:7aa7d88db1c841c9
+test_delta range=4 rep=7 seed=72 | h:88c8157ffc4912e5 n:afb0a33f013fb5e5
+test_delta range=4 rep=8 seed=73 | h:ce8867687e3c0fb5 n:5ce7752143b752b5
+test_delta range=4 rep=9 seed=74 | h:9e8a49dd5e1ab595 n:9f1e332dd90fcc95
+test_delta range=4 rep=10 seed=75 | h:e717c0dd993d50d9 n:8bd8996a07bb17d9
+test_delta range=4 rep=11 seed=76 | h:c3bef71338676855 n:afe741ec983fda55
+test_delta range=4 rep=12 seed=77 | h:199be911b119ccd0 n:57d464946a57bd50
+test_delta range=4 rep=13 seed=78 | h:4c1e6647c7fea6c5 n:0eb93ca925358cc5
+test_delta range=4 rep=14 seed=79 | h:6a497a1c4a4566c5 n:64f7f567360414c5
+test_delta range=4 rep=15 seed=80 | h:d3ba52b9c92a0549 n:95214ccc5c9f9c49
+test_delta range=5 rep=0 seed=81 | h:f45a7c3fe8177bc5 n:11bf7294b0152fc5
+test_delta range=5 rep=1 seed=82 | h:c440849560cc19f9 n:39cb459d993f5cf9
+test_delta range=5 rep=2 seed=83 | h:b18a8eaa29260a65 n:b7453c5166d7d765
+test_delta range=5 rep=3 seed=84 | h:2b1f20a0f6135939 n:a687eafcbbda7839
+test_delta range=5 rep=4 seed=85 | h:ea7669375031b895 n:5d027c5507d0af95
+test_delta range=5 rep=5 seed=86 | h:800f4e4c63f12ea0 n:30e09ac98138bf20
+test_delta range=5 rep=6 seed=87 | h:78f2c74d66f443cc n:33e6df05d1dbd94c
+test_delta range=5 rep=7 seed=88 | h:c39246ef32de1ff5 n:c81220f6722c9cf5
+test_delta range=5 rep=8 seed=89 | h:d078a66ce2224705 n:a09a4566b6e72405
+test_delta range=5 rep=9 seed=90 | h:e654953ff484dac9 n:f57719ff5c42a5c9
+test_delta range=5 rep=10 seed=91 | h:04c0b6114e1e4115 n:c68a455703d62815
+test_delta range=5 rep=11 seed=92 | h:8e456eddcd0a46a9 n:ded91f366309c7a9
+test_delta range=5 rep=12 seed=93 | h:bf9fd71c39ca2ccc n:9942f0ccdbdf3a4c
+test_delta range=5 rep=13 seed=94 | h:ca33001176530a40 n:5acc9eb99d61d3c0
+test_delta range=5 rep=14 seed=95 | h:44fca760ffdcb9b9 n:e8ac2f854ec031b9
+test_delta range=5 rep=15 seed=96 | h:05888164b4988a0c n:3063df7c02d2ff8c

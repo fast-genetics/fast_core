@@ -1,36 +1,36 @@
 # glibc 2.31 in GEMMA 0.98.5 (static): libm_log1p
-log1p range=0 n=2048 seed=1 | h:5a6dc937fdfba339
-log1p range=0 n=2048 seed=2 | h:b3e123865dae51cf
-log1p range=0 n=2048 seed=3 | h:178c875856b6573c
-log1p range=0 n=2048 seed=4 | h:e624dd6660e2edab
-log1p range=0 n=2048 seed=5 | h:44255a60fac31124
-log1p range=0 n=2048 seed=6 | h:d926d9a6e918b3d2
-log1p range=0 n=2048 seed=7 | h:441e8e8101664140
-log1p range=0 n=2048 seed=8 | h:7b2001b03284667c
-log1p range=0 n=2048 seed=9 | h:bb749fcee27c1c4c
-log1p range=0 n=2048 seed=10 | h:cf028ffe87983a5d
-log1p range=0 n=2048 seed=11 | h:53c4cb192ff1d484
-log1p range=0 n=2048 seed=12 | h:aa85623404fb8c8d
-log1p range=0 n=2048 seed=13 | h:a12e7efd3ceddaba
-log1p range=0 n=2048 seed=14 | h:d6202cac2b483607
-log1p range=0 n=2048 seed=15 | h:ad0ef947c53f410d
-log1p range=0 n=2048 seed=16 | h:10064f88425b4c6d
-log1p range=1 n=2048 seed=17 | h:54a2163326d37303
-log1p range=1 n=2048 seed=18 | h:9fb0d2d07ff5e6c8
-log1p range=1 n=2048 seed=19 | h:45ec5907bb36982a
-log1p range=1 n=2048 seed=20 | h:3922fb45c4a02ef9
-log1p range=1 n=2048 seed=21 | h:037e66b83d8e1712
-log1p range=1 n=2048 seed=22 | h:eb0397acf18d10de
-log1p range=1 n=2048 seed=23 | h:0d1345eb49d3b854
-log1p range=1 n=2048 seed=24 | h:7772513c5d48f5cf
-log1p range=1 n=2048 seed=25 | h:f3b10319cc5816a7
-log1p range=1 n=2048 seed=26 | h:8a456ec50560be0c
-log1p range=1 n=2048 seed=27 | h:7c39e79df8b0a0cf
-log1p range=1 n=2048 seed=28 | h:5484d8be11d97bf2
-log1p range=1 n=2048 seed=29 | h:f699db6c57b8a070
-log1p range=1 n=2048 seed=30 | h:19240133eaaed1de
-log1p range=1 n=2048 seed=31 | h:4b5a9a3c4379077c
-log1p range=1 n=2048 seed=32 | h:d051fb0fef7f6c7f
+log1p range=0 n=2048 seed=1 | h:5a6dc937fdfba339 n:2c974799434ebb39
+log1p range=0 n=2048 seed=2 | h:b3e123865dae51cf n:90a80e84d208514f
+log1p range=0 n=2048 seed=3 | h:178c875856b6573c n:0d6fc848041e303c
+log1p range=0 n=2048 seed=4 | h:e624dd6660e2edab n:df377b60afc72fab
+log1p range=0 n=2048 seed=5 | h:44255a60fac31124 n:0f3dcd465a94c4a4
+log1p range=0 n=2048 seed=6 | h:d926d9a6e918b3d2 n:110a6d1895d31c52
+log1p range=0 n=2048 seed=7 | h:441e8e8101664140 n:ee947e84f45f9340
+log1p range=0 n=2048 seed=8 | h:7b2001b03284667c n:0d665cb2816f01fc
+log1p range=0 n=2048 seed=9 | h:bb749fcee27c1c4c n:4859619e2c3b744c
+log1p range=0 n=2048 seed=10 | h:cf028ffe87983a5d n:a5cbb8e0778c9a5d
+log1p range=0 n=2048 seed=11 | h:53c4cb192ff1d484 n:2d396734720b8f04
+log1p range=0 n=2048 seed=12 | h:aa85623404fb8c8d n:511143283944060d
+log1p range=0 n=2048 seed=13 | h:a12e7efd3ceddaba n:e09f829ee91ce6ba
+log1p range=0 n=2048 seed=14 | h:d6202cac2b483607 n:b478e8edb69bbd87
+log1p range=0 n=2048 seed=15 | h:ad0ef947c53f410d n:7a8d52a1245f1f0d
+log1p range=0 n=2048 seed=16 | h:10064f88425b4c6d n:3823a3d5d1337e6d
+log1p range=1 n=2048 seed=17 | h:54a2163326d37303 n:62f38dbe90e13783
+log1p range=1 n=2048 seed=18 | h:9fb0d2d07ff5e6c8 n:30268c201a017c48
+log1p range=1 n=2048 seed=19 | h:45ec5907bb36982a n:95e65796bdd315aa
+log1p range=1 n=2048 seed=20 | h:3922fb45c4a02ef9 n:a1754bd585a6aff9
+log1p range=1 n=2048 seed=21 | h:037e66b83d8e1712 n:03940b879c092812
+log1p range=1 n=2048 seed=22 | h:eb0397acf18d10de n:5dab870abc0be4de
+log1p range=1 n=2048 seed=23 | h:0d1345eb49d3b854 n:93fc2347b39c1e54
+log1p range=1 n=2048 seed=24 | h:7772513c5d48f5cf n:d38cce9f54f533cf
+log1p range=1 n=2048 seed=25 | h:f3b10319cc5816a7 n:3a2f9b2c0acdbea7
+log1p range=1 n=2048 seed=26 | h:8a456ec50560be0c n:f2cdcce08958d98c
+log1p range=1 n=2048 seed=27 | h:7c39e79df8b0a0cf n:24dd9ff1101f5acf
+log1p range=1 n=2048 seed=28 | h:5484d8be11d97bf2 n:3cadbebf74929a72
+log1p range=1 n=2048 seed=29 | h:f699db6c57b8a070 n:69db25d1f36d16f0
+log1p range=1 n=2048 seed=30 | h:19240133eaaed1de n:4e920b50347e685e
+log1p range=1 n=2048 seed=31 | h:4b5a9a3c4379077c n:84b88a2d39f8427c
+log1p range=1 n=2048 seed=32 | h:d051fb0fef7f6c7f n:06a75c14ec4b78ff
 log1p range=2 n=2048 seed=33 | h:7fc595d0455ea416
 log1p range=2 n=2048 seed=34 | h:7d6288c7c7aee32f
 log1p range=2 n=2048 seed=35 | h:4d746064547503e2
@@ -47,86 +47,86 @@ log1p range=2 n=2048 seed=45 | h:46a0d9d2178a8633
 log1p range=2 n=2048 seed=46 | h:416fc47865f0fca4
 log1p range=2 n=2048 seed=47 | h:66745677378cd9e6
 log1p range=2 n=2048 seed=48 | h:081cb2775783c946
-log1p range=3 n=2048 seed=49 | h:534ba14e578cd415
-log1p range=3 n=2048 seed=50 | h:9fb9e7351de26726
-log1p range=3 n=2048 seed=51 | h:2ad9b39d14f49f84
-log1p range=3 n=2048 seed=52 | h:dab1b7b3eb001cb0
-log1p range=3 n=2048 seed=53 | h:c565ae55175fd8b5
-log1p range=3 n=2048 seed=54 | h:56f37c1b39b99eef
-log1p range=3 n=2048 seed=55 | h:b8d732c7cbacbf3e
-log1p range=3 n=2048 seed=56 | h:2341966fd47e913b
-log1p range=3 n=2048 seed=57 | h:27138b0447b6d711
-log1p range=3 n=2048 seed=58 | h:e6e4ad8ad1302063
-log1p range=3 n=2048 seed=59 | h:9cad9823875e8e94
-log1p range=3 n=2048 seed=60 | h:8a8e9600d613a9a7
-log1p range=3 n=2048 seed=61 | h:4659127b065396a9
-log1p range=3 n=2048 seed=62 | h:f5975c54fe774db5
-log1p range=3 n=2048 seed=63 | h:dd56b30aa7c488de
-log1p range=3 n=2048 seed=64 | h:59c9718c7d55fda0
-log1p range=4 n=2048 seed=65 | h:2cb319652a5033f9
-log1p range=4 n=2048 seed=66 | h:48714d5017ad9591
-log1p range=4 n=2048 seed=67 | h:411e2d81333d5cfa
-log1p range=4 n=2048 seed=68 | h:b6b87566432428d4
-log1p range=4 n=2048 seed=69 | h:15ce24cd536bd6da
-log1p range=4 n=2048 seed=70 | h:a90d3027179be9bf
-log1p range=4 n=2048 seed=71 | h:365a5faf0efd2b38
-log1p range=4 n=2048 seed=72 | h:e7a5239747dcdc1a
-log1p range=4 n=2048 seed=73 | h:5594c88ec7f4be2b
-log1p range=4 n=2048 seed=74 | h:57f5c77c757fc264
-log1p range=4 n=2048 seed=75 | h:06c20520e227ff94
-log1p range=4 n=2048 seed=76 | h:597d72c80b6063c8
-log1p range=4 n=2048 seed=77 | h:128744dc196a99a9
-log1p range=4 n=2048 seed=78 | h:235d1404d4795f7f
-log1p range=4 n=2048 seed=79 | h:b62ff4576c0819a1
-log1p range=4 n=2048 seed=80 | h:0a097348c426a42e
-log1p range=5 n=2048 seed=81 | h:d5fab30d57f2cdb7
-log1p range=5 n=2048 seed=82 | h:ec3c1142ec595fad
-log1p range=5 n=2048 seed=83 | h:273794edb62dda3d
-log1p range=5 n=2048 seed=84 | h:a0ae1ac185d06527
-log1p range=5 n=2048 seed=85 | h:2c99a8311eb73571
-log1p range=5 n=2048 seed=86 | h:1547c03665832008
-log1p range=5 n=2048 seed=87 | h:9efa9f681683aac6
-log1p range=5 n=2048 seed=88 | h:8af26349025448f6
-log1p range=5 n=2048 seed=89 | h:f95d9fdb8d7eadf4
-log1p range=5 n=2048 seed=90 | h:83272e2c4687967d
-log1p range=5 n=2048 seed=91 | h:d5f0cc4c4469f216
-log1p range=5 n=2048 seed=92 | h:f82517c3a8ac9dda
-log1p range=5 n=2048 seed=93 | h:3c8a0a401d69b336
-log1p range=5 n=2048 seed=94 | h:a17fbfba990da4a7
-log1p range=5 n=2048 seed=95 | h:365fd4cf1304a2ab
-log1p range=5 n=2048 seed=96 | h:9995f1d779431df9
-log1p range=6 n=2048 seed=97 | h:a0760ce325ee2836
-log1p range=6 n=2048 seed=98 | h:9d0902c990f68026
-log1p range=6 n=2048 seed=99 | h:8cf68605c2944171
-log1p range=6 n=2048 seed=100 | h:7b66ebc1a9da476e
-log1p range=6 n=2048 seed=101 | h:74ac461e1d6cb3e2
-log1p range=6 n=2048 seed=102 | h:00eaa71dfc580cbd
-log1p range=6 n=2048 seed=103 | h:77362df76eb72868
-log1p range=6 n=2048 seed=104 | h:fbda5ffa7f221069
-log1p range=6 n=2048 seed=105 | h:193ace9f3d55d84a
-log1p range=6 n=2048 seed=106 | h:34a65a6467ae4e3f
-log1p range=6 n=2048 seed=107 | h:3f6e1d5763718b1d
-log1p range=6 n=2048 seed=108 | h:72a1826fe6d2ad89
-log1p range=6 n=2048 seed=109 | h:49a0fc76410e7f92
-log1p range=6 n=2048 seed=110 | h:2c9fffe30e278ef1
-log1p range=6 n=2048 seed=111 | h:9c2accae752e50ca
-log1p range=6 n=2048 seed=112 | h:568811e916e0f9b4
-log1p range=7 n=2048 seed=113 | h:be2e7fc8e08c9e1a
-log1p range=7 n=2048 seed=114 | h:567aed86bc29cbc2
-log1p range=7 n=2048 seed=115 | h:0946f1d2a9b52440
-log1p range=7 n=2048 seed=116 | h:b5947349018391d8
-log1p range=7 n=2048 seed=117 | h:7f5aa43fee9a15bb
-log1p range=7 n=2048 seed=118 | h:f20cba89a680579b
-log1p range=7 n=2048 seed=119 | h:94e8943dfc209527
-log1p range=7 n=2048 seed=120 | h:d6cbf855109764aa
-log1p range=7 n=2048 seed=121 | h:7cf0a05b1ad3fb18
-log1p range=7 n=2048 seed=122 | h:1d2eb9ff85bd855e
-log1p range=7 n=2048 seed=123 | h:d228fde241a2f43f
-log1p range=7 n=2048 seed=124 | h:a2849154f883e339
-log1p range=7 n=2048 seed=125 | h:989cfd154284663b
-log1p range=7 n=2048 seed=126 | h:3a8adb4258a4c8f8
-log1p range=7 n=2048 seed=127 | h:aa52de9f7931328e
-log1p range=7 n=2048 seed=128 | h:18c3551bbf3c70d9
+log1p range=3 n=2048 seed=49 | h:534ba14e578cd415 n:27eba645bb3bd295
+log1p range=3 n=2048 seed=50 | h:9fb9e7351de26726 n:55be5e29e7796826
+log1p range=3 n=2048 seed=51 | h:2ad9b39d14f49f84 n:34ca0686e8a4ca04
+log1p range=3 n=2048 seed=52 | h:dab1b7b3eb001cb0 n:e658048d85448230
+log1p range=3 n=2048 seed=53 | h:c565ae55175fd8b5 n:3f5a068368a33435
+log1p range=3 n=2048 seed=54 | h:56f37c1b39b99eef n:889017e592faa46f
+log1p range=3 n=2048 seed=55 | h:b8d732c7cbacbf3e n:fbc91dab0b132fbe
+log1p range=3 n=2048 seed=56 | h:2341966fd47e913b n:a85706b60745b4bb
+log1p range=3 n=2048 seed=57 | h:27138b0447b6d711 n:ac4c941450dc5891
+log1p range=3 n=2048 seed=58 | h:e6e4ad8ad1302063 n:95fcf0d1b41ed663
+log1p range=3 n=2048 seed=59 | h:9cad9823875e8e94 n:64e1012ae8196394
+log1p range=3 n=2048 seed=60 | h:8a8e9600d613a9a7 n:af017220cfd03427
+log1p range=3 n=2048 seed=61 | h:4659127b065396a9 n:774e94444243a429
+log1p range=3 n=2048 seed=62 | h:f5975c54fe774db5 n:893e5ecfb4bdb7b5
+log1p range=3 n=2048 seed=63 | h:dd56b30aa7c488de n:725278c247ce01de
+log1p range=3 n=2048 seed=64 | h:59c9718c7d55fda0 n:ae6f20b31f018e20
+log1p range=4 n=2048 seed=65 | h:2cb319652a5033f9 n:bb88264a0f2445f9
+log1p range=4 n=2048 seed=66 | h:48714d5017ad9591 n:d768783caf152a11
+log1p range=4 n=2048 seed=67 | h:411e2d81333d5cfa n:20fc2a33c5c18e7a
+log1p range=4 n=2048 seed=68 | h:b6b87566432428d4 n:bb1044fc934a46d4
+log1p range=4 n=2048 seed=69 | h:15ce24cd536bd6da n:90ebc0602282cada
+log1p range=4 n=2048 seed=70 | h:a90d3027179be9bf n:1e981eb5c49330bf
+log1p range=4 n=2048 seed=71 | h:365a5faf0efd2b38 n:a0c571a1173dfc38
+log1p range=4 n=2048 seed=72 | h:e7a5239747dcdc1a n:371346f351bc9f1a
+log1p range=4 n=2048 seed=73 | h:5594c88ec7f4be2b n:06843d8ca586362b
+log1p range=4 n=2048 seed=74 | h:57f5c77c757fc264 n:8080cd8fb58c5364
+log1p range=4 n=2048 seed=75 | h:06c20520e227ff94 n:0e61796037252b94
+log1p range=4 n=2048 seed=76 | h:597d72c80b6063c8 n:d8399084da2f93c8
+log1p range=4 n=2048 seed=77 | h:128744dc196a99a9 n:65328a2e9cc5fba9
+log1p range=4 n=2048 seed=78 | h:235d1404d4795f7f n:11ff2248f197997f
+log1p range=4 n=2048 seed=79 | h:b62ff4576c0819a1 n:c2d0ef423d88b121
+log1p range=4 n=2048 seed=80 | h:0a097348c426a42e n:f25bb063d5c9e72e
+log1p range=5 n=2048 seed=81 | h:d5fab30d57f2cdb7 n:8bd867ace2619cb7
+log1p range=5 n=2048 seed=82 | h:ec3c1142ec595fad n:0987c16c5206aead
+log1p range=5 n=2048 seed=83 | h:273794edb62dda3d n:b3cbfc73390d41bd
+log1p range=5 n=2048 seed=84 | h:a0ae1ac185d06527 n:217244b329b7dea7
+log1p range=5 n=2048 seed=85 | h:2c99a8311eb73571 n:4cbdbd9b34ac4bf1
+log1p range=5 n=2048 seed=86 | h:1547c03665832008 n:5aba1724b3c8e808
+log1p range=5 n=2048 seed=87 | h:9efa9f681683aac6 n:44464f395ca811c6
+log1p range=5 n=2048 seed=88 | h:8af26349025448f6 n:abaaca782b2537f6
+log1p range=5 n=2048 seed=89 | h:f95d9fdb8d7eadf4 n:7f5a904ab9284af4
+log1p range=5 n=2048 seed=90 | h:83272e2c4687967d n:54858f18d1171ffd
+log1p range=5 n=2048 seed=91 | h:d5f0cc4c4469f216 n:96a4e8776b85fb96
+log1p range=5 n=2048 seed=92 | h:f82517c3a8ac9dda n:2f65ad1dc24e23da
+log1p range=5 n=2048 seed=93 | h:3c8a0a401d69b336 n:b925d2b694a33836
+log1p range=5 n=2048 seed=94 | h:a17fbfba990da4a7 n:e8a0be5981b679a7
+log1p range=5 n=2048 seed=95 | h:365fd4cf1304a2ab n:723aef4df9cd322b
+log1p range=5 n=2048 seed=96 | h:9995f1d779431df9 n:45d034322c30faf9
+log1p range=6 n=2048 seed=97 | h:a0760ce325ee2836 n:abd1129a133cb4b6
+log1p range=6 n=2048 seed=98 | h:9d0902c990f68026 n:ca0f35084a79d6a6
+log1p range=6 n=2048 seed=99 | h:8cf68605c2944171 n:8c1fbeddcbb5ebf1
+log1p range=6 n=2048 seed=100 | h:7b66ebc1a9da476e n:8473ce23fe12016e
+log1p range=6 n=2048 seed=101 | h:74ac461e1d6cb3e2 n:5c31dc7e65635ce2
+log1p range=6 n=2048 seed=102 | h:00eaa71dfc580cbd n:20d5a00881ae123d
+log1p range=6 n=2048 seed=103 | h:77362df76eb72868 n:9cef9caa549b39e8
+log1p range=6 n=2048 seed=104 | h:fbda5ffa7f221069 n:860e8b94c1d11069
+log1p range=6 n=2048 seed=105 | h:193ace9f3d55d84a n:0f0ebcc4eb03feca
+log1p range=6 n=2048 seed=106 | h:34a65a6467ae4e3f n:f0181d6dcce57bbf
+log1p range=6 n=2048 seed=107 | h:3f6e1d5763718b1d n:69befca0835aaa1d
+log1p range=6 n=2048 seed=108 | h:72a1826fe6d2ad89 n:7620aa087826dd09
+log1p range=6 n=2048 seed=109 | h:49a0fc76410e7f92 n:4585c75386bd6e12
+log1p range=6 n=2048 seed=110 | h:2c9fffe30e278ef1 n:6bfbbb1e7e636271
+log1p range=6 n=2048 seed=111 | h:9c2accae752e50ca n:e2fd955a34eac8ca
+log1p range=6 n=2048 seed=112 | h:568811e916e0f9b4 n:fec8cc22084154b4
+log1p range=7 n=2048 seed=113 | h:be2e7fc8e08c9e1a n:68b8b305d41faa1a
+log1p range=7 n=2048 seed=114 | h:567aed86bc29cbc2 n:01dd1482d59eb6c2
+log1p range=7 n=2048 seed=115 | h:0946f1d2a9b52440 n:ef21766c77bc5540
+log1p range=7 n=2048 seed=116 | h:b5947349018391d8 n:d1b5d443cafa1158
+log1p range=7 n=2048 seed=117 | h:7f5aa43fee9a15bb n:8d5c4131e5a068bb
+log1p range=7 n=2048 seed=118 | h:f20cba89a680579b n:ae89f6803096b01b
+log1p range=7 n=2048 seed=119 | h:94e8943dfc209527 n:57610e15e8a07b27
+log1p range=7 n=2048 seed=120 | h:d6cbf855109764aa n:d2bf51f78021ca2a
+log1p range=7 n=2048 seed=121 | h:7cf0a05b1ad3fb18 n:632a794c4c96d598
+log1p range=7 n=2048 seed=122 | h:1d2eb9ff85bd855e n:9b1630023c60fb5e
+log1p range=7 n=2048 seed=123 | h:d228fde241a2f43f n:d312b9ee0812563f
+log1p range=7 n=2048 seed=124 | h:a2849154f883e339 n:dbb61896539a2839
+log1p range=7 n=2048 seed=125 | h:989cfd154284663b n:f6f7fad653bd92bb
+log1p range=7 n=2048 seed=126 | h:3a8adb4258a4c8f8 n:eab48629210d0ef8
+log1p range=7 n=2048 seed=127 | h:aa52de9f7931328e n:a79eab91d0e16c8e
+log1p range=7 n=2048 seed=128 | h:18c3551bbf3c70d9 n:930d3e30d8e132d9
 log1p range=8 n=2048 seed=129 | h:613f838703fccd2f
 log1p range=8 n=2048 seed=130 | h:60ab2694c8deb8f3
 log1p range=8 n=2048 seed=131 | h:8546ef523d3715fd
@@ -143,19 +143,19 @@ log1p range=8 n=2048 seed=141 | h:4951199e436a5248
 log1p range=8 n=2048 seed=142 | h:a85331cc634857f0
 log1p range=8 n=2048 seed=143 | h:f2121abc9701a001
 log1p range=8 n=2048 seed=144 | h:32701a3dbc6fdd05
-log1p range=9 n=2048 seed=145 | h:043feec5b9afca9a
-log1p range=9 n=2048 seed=146 | h:dfb157f6112e815d
-log1p range=9 n=2048 seed=147 | h:2745f8851c0b7c9a
-log1p range=9 n=2048 seed=148 | h:ab98a5d3aae44d9e
-log1p range=9 n=2048 seed=149 | h:d81b24f544960965
-log1p range=9 n=2048 seed=150 | h:377b08b89b643c56
-log1p range=9 n=2048 seed=151 | h:46612cc76dcbd4fa
-log1p range=9 n=2048 seed=152 | h:14bc2857ec92ab0b
-log1p range=9 n=2048 seed=153 | h:f789adf68f70aa2f
-log1p range=9 n=2048 seed=154 | h:3ee01628c40a87dd
-log1p range=9 n=2048 seed=155 | h:bea8011f7f5c381c
-log1p range=9 n=2048 seed=156 | h:967bb7989903ad74
-log1p range=9 n=2048 seed=157 | h:a4197b82a2dd3a28
-log1p range=9 n=2048 seed=158 | h:5e92086d38b66254
-log1p range=9 n=2048 seed=159 | h:704a6cd3d27786a2
-log1p range=9 n=2048 seed=160 | h:e4756051b23b362a
+log1p range=9 n=2048 seed=145 | h:043feec5b9afca9a n:02826529e871789a
+log1p range=9 n=2048 seed=146 | h:dfb157f6112e815d n:a837335376439cdd
+log1p range=9 n=2048 seed=147 | h:2745f8851c0b7c9a n:198be1cba38eff1a
+log1p range=9 n=2048 seed=148 | h:ab98a5d3aae44d9e n:3dfaadbda74d011e
+log1p range=9 n=2048 seed=149 | h:d81b24f544960965 n:08a88d0bb5cfaa65
+log1p range=9 n=2048 seed=150 | h:377b08b89b643c56 n:9e6a23e8d07081d6
+log1p range=9 n=2048 seed=151 | h:46612cc76dcbd4fa n:5f48eeafdb61f27a
+log1p range=9 n=2048 seed=152 | h:14bc2857ec92ab0b n:966d4c0e6300290b
+log1p range=9 n=2048 seed=153 | h:f789adf68f70aa2f n:e7c5a9aa02aa472f
+log1p range=9 n=2048 seed=154 | h:3ee01628c40a87dd n:82dced7cf0e6b65d
+log1p range=9 n=2048 seed=155 | h:bea8011f7f5c381c n:fa0567bdfa97689c
+log1p range=9 n=2048 seed=156 | h:967bb7989903ad74 n:fbd06dbf3cf8e4f4
+log1p range=9 n=2048 seed=157 | h:a4197b82a2dd3a28 n:3327aaef39c28528
+log1p range=9 n=2048 seed=158 | h:5e92086d38b66254 n:c48c2f2a0ab31354
+log1p range=9 n=2048 seed=159 | h:704a6cd3d27786a2 n:49faa17265ced322
+log1p range=9 n=2048 seed=160 | h:e4756051b23b362a n:1baeb7ea5a62e32a

@@ -61,18 +61,18 @@ sf_gamma_inc_p range=5 rep=8 n=256 seed=59 | h:ac8cefc2420b2325
 sf_gamma_inc_p range=5 rep=9 n=256 seed=60 | h:ac8cefc2420b2325
 sf_gamma_inc_p range=5 rep=10 n=256 seed=61 | h:ac8cefc2420b2325
 sf_gamma_inc_p range=5 rep=11 n=256 seed=62 | h:ac8cefc2420b2325
-sf_gamma_inc_p range=6 rep=0 n=256 seed=63 | h:cd202e2280fc3757
-sf_gamma_inc_p range=6 rep=1 n=256 seed=64 | h:880bbc8917c7fa5c
-sf_gamma_inc_p range=6 rep=2 n=256 seed=65 | h:85143a32102ebbe8
-sf_gamma_inc_p range=6 rep=3 n=256 seed=66 | h:d1ad1c8736c81bd0
-sf_gamma_inc_p range=6 rep=4 n=256 seed=67 | h:51422a32369d7143
-sf_gamma_inc_p range=6 rep=5 n=256 seed=68 | h:59c97a3c7b0b00fa
-sf_gamma_inc_p range=6 rep=6 n=256 seed=69 | h:6848e3a48492194b
-sf_gamma_inc_p range=6 rep=7 n=256 seed=70 | h:80c7dc03a47185e6
-sf_gamma_inc_p range=6 rep=8 n=256 seed=71 | h:e1e8c9de23409f67
-sf_gamma_inc_p range=6 rep=9 n=256 seed=72 | h:1f3e8bd12111d2c1
-sf_gamma_inc_p range=6 rep=10 n=256 seed=73 | h:0e276aa9885bc769
-sf_gamma_inc_p range=6 rep=11 n=256 seed=74 | h:49c586dc4899dda7
+sf_gamma_inc_p range=6 rep=0 n=256 seed=63 | h:cd202e2280fc3757 n:6b296cd2c628f857
+sf_gamma_inc_p range=6 rep=1 n=256 seed=64 | h:880bbc8917c7fa5c n:1d828ceeb7a5695c
+sf_gamma_inc_p range=6 rep=2 n=256 seed=65 | h:85143a32102ebbe8 n:4a0ca8dce642fbe8
+sf_gamma_inc_p range=6 rep=3 n=256 seed=66 | h:d1ad1c8736c81bd0 n:995ef9904c0ff8d0
+sf_gamma_inc_p range=6 rep=4 n=256 seed=67 | h:51422a32369d7143 n:60ad7d2521950343
+sf_gamma_inc_p range=6 rep=5 n=256 seed=68 | h:59c97a3c7b0b00fa n:4c580b88c664837a
+sf_gamma_inc_p range=6 rep=6 n=256 seed=69 | h:6848e3a48492194b n:e9194bf85ea77acb
+sf_gamma_inc_p range=6 rep=7 n=256 seed=70 | h:80c7dc03a47185e6 n:ea9feab762a73fe6
+sf_gamma_inc_p range=6 rep=8 n=256 seed=71 | h:e1e8c9de23409f67 n:508e14258b72c5e7
+sf_gamma_inc_p range=6 rep=9 n=256 seed=72 | h:1f3e8bd12111d2c1 n:b74d98f8656f5841
+sf_gamma_inc_p range=6 rep=10 n=256 seed=73 | h:0e276aa9885bc769 n:1c3f0cb39e0090e9
+sf_gamma_inc_p range=6 rep=11 n=256 seed=74 | h:49c586dc4899dda7 n:277b1fbd2b1e25a7
 sf_gamma_inc_p range=7 rep=0 n=256 seed=75 | h:fc361b1a3f74d5c6
 sf_gamma_inc_p range=7 rep=1 n=256 seed=76 | h:0adcd74492a72678
 sf_gamma_inc_p range=7 rep=2 n=256 seed=77 | h:dee49fc6199d2218

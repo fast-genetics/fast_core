@@ -1,20 +1,20 @@
 # glibc 2.31 in GEMMA 0.98.5 (static): libm_exp
-exp range=0 n=2048 seed=1 | h:93c0ae55f18b0a21
+exp range=0 n=2048 seed=1 | h:93c0ae55f18b0a21 n:93c0ae55f18b0a21
 exp range=0 n=2048 seed=2 | h:e390f7a3db31c0fc
-exp range=0 n=2048 seed=3 | h:b54f24a65ba77bbb
-exp range=0 n=2048 seed=4 | h:f7c0c95f07237e42
-exp range=0 n=2048 seed=5 | h:fa4dd24acf284ef9
-exp range=0 n=2048 seed=6 | h:b8bca629947f3b45
-exp range=0 n=2048 seed=7 | h:4efaa7f960c476dd
-exp range=0 n=2048 seed=8 | h:061495063023dd76
+exp range=0 n=2048 seed=3 | h:b54f24a65ba77bbb n:b54f24a65ba77bbb
+exp range=0 n=2048 seed=4 | h:f7c0c95f07237e42 n:7b09657f631290c2
+exp range=0 n=2048 seed=5 | h:fa4dd24acf284ef9 n:fa4dd24acf284ef9
+exp range=0 n=2048 seed=6 | h:b8bca629947f3b45 n:ae64b245bf9a5dc5
+exp range=0 n=2048 seed=7 | h:4efaa7f960c476dd n:4efaa7f960c476dd
+exp range=0 n=2048 seed=8 | h:061495063023dd76 n:85ebeb2d9db57476
 exp range=0 n=2048 seed=9 | h:3518c752944bcbb9
-exp range=0 n=2048 seed=10 | h:f14b9f2ae3795d70
-exp range=0 n=2048 seed=11 | h:3561769a26d03b4e
-exp range=0 n=2048 seed=12 | h:2fc2d8fff1326a67
-exp range=0 n=2048 seed=13 | h:791767e3051490d8
-exp range=0 n=2048 seed=14 | h:01376f6c412629e3
-exp range=0 n=2048 seed=15 | h:0da74df95e98077d
-exp range=0 n=2048 seed=16 | h:1e37dde465fe678d
+exp range=0 n=2048 seed=10 | h:f14b9f2ae3795d70 n:253a1632cba3bff0
+exp range=0 n=2048 seed=11 | h:3561769a26d03b4e n:058bd07dbcd118ce
+exp range=0 n=2048 seed=12 | h:2fc2d8fff1326a67 n:3c4b59910b720ce7
+exp range=0 n=2048 seed=13 | h:791767e3051490d8 n:791767e3051490d8
+exp range=0 n=2048 seed=14 | h:01376f6c412629e3 n:08b72ce246e36063
+exp range=0 n=2048 seed=15 | h:0da74df95e98077d n:b953ecca2a0787fd
+exp range=0 n=2048 seed=16 | h:1e37dde465fe678d n:da59ebe811e9bb0d
 exp range=1 n=2048 seed=17 | h:89a6276e31573331
 exp range=1 n=2048 seed=18 | h:d522774bd9287bf6
 exp range=1 n=2048 seed=19 | h:ef37c15e3350ec87

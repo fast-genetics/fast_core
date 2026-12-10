@@ -26,14 +26,14 @@
 use fast_libm::Glibc;
 use std::ops::{Index, IndexMut};
 
-mod aux;
+mod auxil;
 mod larr;
 mod lasq;
 mod stebz;
 mod stein;
 mod sterf;
 
-pub use aux::{dlae2, dlaev2, dlanst_m, dlapy2, dlarnv, dlaruv, dlascl_g, dlasrt};
+pub use auxil::{dlae2, dlaev2, dlanst_m, dlapy2, dlarnv, dlaruv, dlascl_g, dlasrt};
 pub use larr::{dlaneg, dlar1v, dlarra, dlarrb, dlarrc_t, dlarre_all, dlarrf, dlarrj, dlarrk, dlarrr, dlarrv, Lar1v};
 pub use lasq::{dlasq2, dlasq3, dlasq4, dlasq5, dlasq6, Sq};
 pub use stebz::{dlaebz, dstebz, Stebz};

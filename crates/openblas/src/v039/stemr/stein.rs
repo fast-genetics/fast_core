@@ -2,7 +2,7 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! `dstein` of LAPACK 3.9.0 with `dlagtf` and `dlagts`, and OpenBLAS 0.3.9's `idamax`:
 //! the eigenvectors of a symmetric tridiagonal matrix by inverse iteration.
-use super::aux::dlarnv;
+use super::auxil::dlarnv;
 use super::{fmax, Mat, EPS, EPS_E, IM, IV, M, SAFMIN, V};
 use crate::v039::{daxpy, ddot, dnrm2, dscal};
 
