@@ -2,7 +2,7 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! OpenBLAS 0.3.9 with the kernels of its Haswell core, one thread, as the static binary of
 //! GEMMA 0.98.5 holds it (built by GCC 7.5.0, with the LAPACK 3.9.0 it bundles): the routines
-//! GEMMA, GSL and LAPACK's `dsyevr` call, each in its order of operations.
+//! GEMMA, GSL and LAPACK's `dsyevr` and `dsyev` call, each in its order of operations.
 //!
 //! The answer key is `tests/fixtures/v039_*.txt`, made from that binary itself by
 //! `validation/openblas/make_key_v039.sh` (through `validation/pinned_gemma/inject.sh`).

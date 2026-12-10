@@ -220,8 +220,9 @@ OpenBLAS 0.3.9 and the drivers above them: `kernel/x86_64/dscal.c`, `ddot.c`, `d
 `dtrmm_kernel_4x8_haswell.c`, `dtrsm_kernel_RN_haswell.c`, `kernel/generic/trsm_kernel_*.c`,
 `interface/*.c`, `driver/level2/trmv_*.c`, `trsv_*.c`, `syr_k.c`, `syr2_k.c`,
 `driver/level3/gemm.c`, `level3.c`, `trmm_L.c`, `trmm_R.c`, `trsm_L.c`, `trsm_R.c`,
-`level3_syrk.c`, `level3_syr2k.c`, `kernel/x86_64/iamax_sse2.S`, `dsymv_U.c`, `dswap.c`. `v039/dense.rs`, `v039/syevr.rs` and `v039/stemr.rs` with
-the files under `v039/stemr/` follow the Fortran of `lapack-netlib/SRC`: `dsyevr.f`,
+`level3_syrk.c`, `level3_syr2k.c`, `kernel/x86_64/iamax_sse2.S`, `dsymv_U.c`, `dswap.c`. `v039/dense.rs`, `v039/syevr.rs`, `v039/syev.rs` and `v039/stemr.rs` with
+the files under `v039/stemr/` follow the Fortran of `lapack-netlib/SRC`: `dsyevr.f`, `dsyev.f`, `dorgtr.f`, `dorgqr.f`,
+`dorg2r.f`, `dsteqr.f`, `dlartg.f`, `dlasr.f`,
 `dsytrd.f`, `dsytd2.f`, `dlatrd.f`, `dlarfg.f`, `dlarf.f`, `dlarft.f`, `dlarfb.f`,
 `dormtr.f`, `dormql.f`, `dormqr.f`, `dorm2r.f`, `dlansy.f`, `dlapy2.f`, `dstemr.f`,
 `dlarre.f`, `dlarrv.f` and the `dlarr*.f` under them, `dlar1v.f`, `dlasq2.f` to `dlasq6.f`,
