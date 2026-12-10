@@ -11,6 +11,7 @@
 //! here.
 pub mod dense;
 pub mod level3;
+pub mod syev;
 pub mod syevr;
 
 pub use crate::v0334::{daxpy, ddot, dgemm, dnrm2, dtrsm_left};
