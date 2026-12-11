@@ -61,6 +61,33 @@ fn check(name: &str, allowed: usize, f: impl Fn(&[A]) -> f64) {
 #[test] fn pcauchy_() { check("pcauchy", 0, |a| pcauchy(a[0].f(), a[1].f(), a[2].f(), a[3].b(), a[4].b())); }
 #[test] fn pnorm_() { check("pnorm", 0, |a| pnorm(a[0].f(), 0., 1., a[1].b(), a[2].b())); }
 #[test] fn dpois_raw_through_dgamma() { check("dpois", 0, |a| dgamma(a[1].f(), a[0].f() + 1., 1., false)); }
+// 0.19.0 (validation/nmath_r452/make_key_dbeta.R)
+#[test] fn dbeta_() { check("dbeta", 0, |a| dbeta(a[0].f(), a[1].f(), a[2].f(), a[3].b())); }
+#[test] fn lbeta_() { check("lbeta", 0, |a| lbeta(a[0].f(), a[1].f())); }
+#[test] fn qnchisq_log_() { check("qnchisq_log", 0, |a| qnchisq_log(a[0].f(), a[1].f(), a[2].f(), a[3].b())); }
+
+/// `expl` here and `fast_libm::v231::x87::expl` (0.19.0) are the same routine of glibc 2.31:
+/// every bit on fresh arguments.
+#[test]
+fn expl_is_that_of_fast_libm() {
+    let mut st = 0x0E5B_1F00_u64;
+    let mut next = || { st = st.wrapping_add(0x9E37_79B9_7F4A_7C15); let mut z = st; z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9); z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB); z ^ (z >> 31) };
+    let mut n = 0;
+    for i in 0..60000 {
+        let r = next();
+        // finite values over the whole range, then values where expl is neither 0, 1 nor ∞
+        let x = if i % 3 == 0 {
+            F80::from_x87(r | 1 << 63, (next() as u16) & 0xbfff | 0x3000 * (i % 2 == 0) as u16)
+        } else {
+            let v = ((r >> 11) as f64 / (1u64 << 53) as f64 - 0.5) * 2.0 * [1.0, 50.0, 11400.0][i % 3];
+            F80::from_f64(v).add(F80::from_x87(next() >> 12 | 1 << 52, 0x3fbf))
+        };
+        let (a, b) = (expl(x).to_x87(), fast_libm::v231::x87::expl(x).to_x87());
+        assert_eq!(a, b, "expl({:?})", x.to_x87());
+        n += 1;
+    }
+    assert_eq!(n, 60000);
+}
 
 #[test]
 fn expl_() {
