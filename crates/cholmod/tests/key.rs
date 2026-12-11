@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
-//! fast_cholmod against the key of validation/cholmod/make_key.R: Matrix 1.7-6 under R 4.5.2.
+//! fast_cholmod against the keys of validation/cholmod/make_key.R and make_key_scan.R: Matrix
+//! 1.7-6 under R 4.5.2.
 mod common;
 use common::*;
-use fast_cholmod::matrix176::{dot_sparse, parse_real, read_mm, sparse_entries, tsort, Solver, SymCsc};
+use fast_cholmod::matrix176::{dot_sparse, parse_real, read_mm, read_mm_scan, sparse_entries, tsort, Solver, SymCsc};
 use fast_cholmod::v520::Error;
 
 fn ul(a: &SymCsc) -> &'static str { if a.upper { "U" } else { "L" } }
@@ -171,6 +172,76 @@ fn files_readmm_refuses_or_reads() {
         }
         Some(w.done())
     });
+}
+
+/// The file of the generator of make_key_scan.R: a lower triangle, each sample with relatives
+/// among the three before it.
+fn gtext(n: usize, seed: u64, sym: bool) -> String {
+    let r = rnd(seed, 3 * n);
+    let mut e = Vec::new();
+    for a in 1..=n {
+        for d in [3usize, 2, 1] {
+            let v = r[3 * (a - 1) + d - 1];
+            if a > d && v % 3 == 0 { e.push(format!("{a} {} 0.{:06}", a - d, v % 1000000)); }
+        }
+        e.push(format!("{a} {a} 1.{:03}", r[3 * (a - 1)] % 1000));
+    }
+    let body: String = e.iter().map(|l| format!("{l}\n")).collect();
+    format!("%%MatrixMarket matrix coordinate real {}\n{n} {n} {}\n{body}", if sym { "symmetric" } else { "general" }, e.len())
+}
+
+/// The text of a file as make_key_scan.R writes it in a line of its key.
+fn unescape(t: &str) -> String { t.replace("\\n", "\n").replace("\\r", "\r").replace("\\t", "\t").replace('_', " ") }
+
+/// Whole files, files cut at every byte, files longer than their header says, and NA, NaN,
+/// Inf and other words where numbers belong: R's matrix or its stop, and its warnings.
+#[test]
+fn damaged_files_as_readmm_scans_them() {
+    let (same, refused, n) = replay("readmm_scan", 519, |c, mut w| {
+        let text = if c.has("text") { unescape(c.s("text")) } else {
+            let full = gtext(c.n("n"), c.u("seed"), c.u("sym") == 1);
+            let cut: i64 = c.s("cut").parse().unwrap();
+            let mut t = if cut >= 0 { full[..cut as usize].to_string() } else { full };
+            if c.s("extra") != "-" { t.push_str(&unescape(c.s("extra"))); }
+            t
+        };
+        let got = read_mm_scan(text.as_bytes());
+        w.stage = "the warnings";
+        w.tok("W");
+        w.tok(&got.warnings.len().to_string());
+        for m in &got.warnings { w.tok(&m.replace(' ', "_")); }
+        match &got.result {
+            Err(e) if e.to_string().contains("not ported") => return None,
+            Err(e) => {
+                w.stage = "the error";
+                let want = w.rest();
+                if want != format!("E {}", e.to_string().split_whitespace().collect::<Vec<_>>().join(" ")) { w.ok = false; eprintln!("    R: {want}\n    here: {e}"); }
+                return Some(w.ok);
+            }
+            Ok(t) => {
+                w.stage = "the class";
+                w.tok(match (t.symmetric, got.pattern) { (true, false) => "dsTMatrixL", (false, false) => "dgTMatrix", (true, true) => "nsTMatrixL", (false, true) => "ngTMatrix" });
+                w.stage = "the rows";
+                w.ints(&t.i);
+                w.stage = "the columns";
+                w.ints(&t.j);
+                w.stage = "the values";
+                if got.pattern { w.tok("nox"); }
+                else if t.x.is_empty() { w.tok("-"); }
+                else if t.x.len() <= 8 { for v in &t.x { w.tok(&format!("{:016x}", v.to_bits())); } }
+                else {
+                    // the script's hash keeps NA (as 1) apart from NaN (as 0)
+                    let h: Vec<f64> = t.x.iter().map(|&v| if fast_base::is_na(v) { 1.0 } else if v.is_nan() { 0.0 } else { v }).collect();
+                    w.tok(&hash(&h));
+                    w.tok("last");
+                    w.tok(&format!("{:016x}", t.x[t.x.len() - 1].to_bits()));
+                }
+            }
+        }
+        Some(w.done())
+    });
+    eprintln!("readmm_scan: {same} identical, {refused} refused, {n} lines");
+    assert!(refused <= 6, "{refused} files refused");
 }
 
 /// A factorisation on the pattern of another matrix is the factorisation of the new one.

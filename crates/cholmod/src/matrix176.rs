@@ -7,6 +7,8 @@
 //! * [`read_mm`]: `readMM` of a MatrixMarket file in coordinate form. The numbers are read by
 //!   R's `scan`, which is not correctly rounded: it accumulates the digits in a `long double`
 //!   and scales by a power of ten ([`parse_real`], `R_strtod` of R's `arithmetic.c`).
+//! * [`read_mm_scan`]: the same for any file, also one that is cut short, longer than its
+//!   header says, or holds NA, `NaN` or `Inf`: R's matrix or its stop, with R's warnings.
 //! * [`SymCsc::from_triplets`]: a `dsTMatrix` to a `dsCMatrix` (`tsort` of Matrix's
 //!   `coerce.c`): entries of the same place are added in the order of the triplets, zeros stay.
 //! * [`SymCsc::subset`]: `x[i, i]` (`CsparseMatrix_subscript_2ary`), [`SymCsc::t`]: `t(x)`,
@@ -21,7 +23,8 @@
 //!   (`cholmod_sdmult`).
 //!
 //! The answer key is `tests/fixtures/{solve,pipe,tsort,readmm,readmm_bad}.txt`, made by
-//! `validation/cholmod/make_key.R`.
+//! `validation/cholmod/make_key.R`, and `tests/fixtures/readmm_scan.txt`, made by
+//! `validation/cholmod/make_key_scan.R`.
 use crate::v520::{analyze, Error, Factor, Sym};
 use fast_base::f80::F80;
 
@@ -195,6 +198,230 @@ pub fn read_mm(text: &[u8]) -> Result<Triplets, Error> {
         "skew-symmetric" => invalid("symmetry form 'skew-symmetric' not yet implemented for reading"),
         _ => invalid("symmetry form 'hermitian' not yet implemented for reading"),
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// readMM of any file, damaged ones too
+
+/// What [`read_mm_scan`] returns: the matrix, or R's message where `readMM` stops, and the
+/// warnings R gives on the way, in its order (also before a stop).
+#[derive(Debug, Clone, PartialEq)]
+pub struct MmScan {
+    pub result: Result<Triplets, Error>,
+    pub warnings: Vec<String>,
+    /// A file of `pattern` elements: R returns an `ngTMatrix` or `nsTMatrix`, which holds no
+    /// values; here every entry has the value 1 (what `as(<n..Matrix>, "dMatrix")` gives).
+    pub pattern: bool,
+}
+
+/// A size of the file: `scan()` returns nothing at the end of the file, NA for `NA`.
+#[derive(Clone, Copy, PartialEq)]
+enum Size { Missing, Na, Val(i64) }
+
+/// The words of a file as `scan()` with its default separator takes them: spaces, tabs, line
+/// feeds and carriage returns separate them.
+struct Words<'a> { s: &'a [u8], at: usize }
+impl<'a> Words<'a> {
+    fn space(c: u8) -> bool { matches!(c, b' ' | b'\t' | b'\n' | b'\r') }
+    fn next(&mut self) -> Option<&'a [u8]> {
+        while self.at < self.s.len() && Self::space(self.s[self.at]) { self.at += 1; }
+        if self.at >= self.s.len() { return None; }
+        let from = self.at;
+        while self.at < self.s.len() && !Self::space(self.s[self.at]) { self.at += 1; }
+        Some(&self.s[from..self.at])
+    }
+    /// Whether a line ends before the next word.
+    fn line_ends_before_next(&self) -> bool {
+        let mut k = self.at;
+        while k < self.s.len() && Self::space(self.s[k]) {
+            if self.s[k] == b'\n' || self.s[k] == b'\r' { return true; }
+            k += 1;
+        }
+        false
+    }
+    /// One word with `comment.char = "%"`: a `%` ends the word and the rest of its line is a
+    /// comment, which `scan()` takes with the word (it reads the separator after a word, and a
+    /// comment reads as the end of its line).
+    fn next_after_comments(&mut self) -> Option<&'a [u8]> {
+        let skip_line = |w: &mut Self| { while w.at < w.s.len() && w.s[w.at] != b'\n' && w.s[w.at] != b'\r' { w.at += 1; } };
+        loop {
+            while self.at < self.s.len() && Self::space(self.s[self.at]) { self.at += 1; }
+            if self.at >= self.s.len() { return None; }
+            if self.s[self.at] == b'%' { skip_line(self); continue; }
+            break;
+        }
+        let from = self.at;
+        while self.at < self.s.len() && !Self::space(self.s[self.at]) && self.s[self.at] != b'%' { self.at += 1; }
+        let word = &self.s[from..self.at];
+        let mut k = self.at;
+        while k < self.s.len() && (self.s[k] == b' ' || self.s[k] == b'\t') { k += 1; }
+        if k < self.s.len() && self.s[k] == b'%' { self.at = k; skip_line(self); }
+        Some(word)
+    }
+}
+
+fn lossy(t: &[u8]) -> String { String::from_utf8_lossy(t).into_owned() }
+
+/// `scan(what = integer())` of one word: `None` for NA.
+fn scan_int(t: &[u8]) -> Result<Option<i64>, Error> {
+    if t == b"NA" { return Ok(None); }
+    parse_int(t).map(Some).ok_or_else(|| Error::Invalid(format!("scan() expected 'an integer', got '{}'", lossy(t))))
+}
+
+/// `scan(what = numeric())` of one word (`R_strtod5` without its NA): `NA` is R's NA; `NaN`,
+/// `Inf` and `infinity` in any case and with a sign; decimal numbers by [`parse_real`].
+fn scan_real(t: &[u8]) -> Result<f64, Error> {
+    if t == b"NA" { return Ok(fast_base::NA_REAL); }
+    let (neg, rest) = match t.first() { Some(b'-') => (true, &t[1..]), Some(b'+') => (false, &t[1..]), _ => (false, t) };
+    // R's NaN times the sign: x86-64 keeps the NaN as it is
+    if rest.eq_ignore_ascii_case(b"nan") { return Ok(f64::from_bits(0x7FF8_0000_0000_0000)); }
+    if rest.eq_ignore_ascii_case(b"infinity") || rest.eq_ignore_ascii_case(b"inf") { return Ok(if neg { f64::NEG_INFINITY } else { f64::INFINITY }); }
+    if rest.len() > 2 && rest[0] == b'0' && (rest[1] == b'x' || rest[1] == b'X') {
+        return Err(Error::Invalid(format!("the hexadecimal number '{}': not ported", lossy(t))));
+    }
+    // R takes white space of Unicode after a number as blank: not ported
+    if !t.is_ascii() { return Err(Error::Invalid(format!("the number '{}' with other than ASCII: not ported", lossy(t)))); }
+    parse_real(t).ok_or_else(|| Error::Invalid(format!("scan() expected 'a real', got '{}'", lossy(t))))
+}
+
+/// `Matrix::readMM(file)` of the text of a file, also of one that is damaged, with the warnings
+/// R gives. Unlike [`read_mm`], which stops where R does not, this follows `readMM` and the
+/// `scan()` under it word by word:
+///
+/// * the entries are read as words across lines, as many as the header counts and the rest of
+///   the line of the last of them (all of them where the count is 0, negative or NA); entries
+///   on later lines are ignored;
+/// * a file that ends within an entry gives that entry NA where its words are missing, with
+///   `scan()`'s warning "number of items read is not a multiple of the number of columns"; a
+///   file with fewer entries than counted gives the warning "readMM(): expected n entries but
+///   found only k";
+/// * a row or column that is NA or outside the matrix stops (`readMM(): row indices 'i' are
+///   not in 1:nrow[=n]`), and where R's test of that is NA (a size that is NA) it stops with
+///   "missing value where TRUE/FALSE needed"; a size missing at the end of the file stops
+///   with "argument is of length zero";
+/// * values are read as `scan()` reads them: [`parse_real`], `NA` as R's NA
+///   ([`fast_base::NA_REAL`]), `NaN`, `Inf`, `infinity` in any case;
+/// * a `%` starts a comment only before the first size, as `readMM` asks `scan()` for it there.
+///
+/// A file of `pattern` elements is read as R reads it, with the value 1 for every entry
+/// ([`MmScan::pattern`]).
+///
+/// Not ported, as an `Err` whose message ends in "not ported": hexadecimal numbers, numbers
+/// with bytes other than ASCII, quotes in the words of the header, control characters other
+/// than tabs and line ends, a file without entries whose dimensions are NA and negative.
+pub fn read_mm_scan(text: &[u8]) -> MmScan {
+    let (mut warnings, mut pattern) = (Vec::new(), false);
+    let result = read_mm_scan_in(text, &mut warnings, &mut pattern);
+    MmScan { result, warnings, pattern }
+}
+
+fn read_mm_scan_in(text: &[u8], warnings: &mut Vec<String>, pattern: &mut bool) -> Result<Triplets, Error> {
+    const ZERO: &str = "argument is of length zero";
+    const NA_TEST: &str = "missing value where TRUE/FALSE needed";
+    if text.iter().any(|&c| c < 0x20 && !matches!(c, b'\t' | b'\n' | b'\r')) { return invalid("a control character in the file: not ported"); }
+    let mut w = Words { s: text, at: 0 };
+    // scan1(character()): the words of the header; at the end of the file R compares nothing
+    let header = |w: &mut Words, lower: bool| -> Result<String, Error> {
+        let t = w.next().ok_or_else(|| Error::Invalid(ZERO.into()))?;
+        if t.contains(&b'"') || t.contains(&b'\'') { return invalid(format!("quotes in the header ('{}'): not ported", lossy(t))); }
+        let s = lossy(t);
+        Ok(if lower { s.to_lowercase() } else { s })
+    };
+    if header(&mut w, false)? != "%%MatrixMarket" { return invalid("file is not a MatrixMarket file"); }
+    let typ = header(&mut w, true)?;
+    if typ != "matrix" { return invalid(format!("type '{typ}' not recognized")); }
+    let repr = header(&mut w, true)?;
+    if repr != "coordinate" && repr != "array" { return invalid(format!("representation '{repr}' not recognized")); }
+    let elt = header(&mut w, true)?;
+    if !["real", "complex", "integer", "pattern"].contains(&elt.as_str()) { return invalid(format!("element type '{elt}' not recognized")); }
+    let sym = header(&mut w, true)?;
+    if !["general", "symmetric", "skew-symmetric", "hermitian"].contains(&sym.as_str()) { return invalid(format!("symmetry form '{sym}' not recognized")); }
+    let size = |t: Option<&[u8]>| -> Result<Size, Error> {
+        match t { None => Ok(Size::Missing), Some(t) => Ok(match scan_int(t)? { None => Size::Na, Some(v) => Size::Val(v) }) }
+    };
+    let nr = size(w.next_after_comments())?;
+    let nc = size(w.next())?;
+    let nz = size(w.next())?;
+    if repr != "coordinate" { return invalid(format!("'readMM()' is not yet implemented for  representation '{repr}'")); }
+    if elt == "complex" { return invalid("element type 'complex' not yet implemented"); }
+    *pattern = elt == "pattern";
+    // scan(file, nmax = nz, what = list(i = integer(), j = integer(), x = numeric())), without x
+    // for a pattern
+    let per = if *pattern { 2 } else { 3 };
+    // scan() looks at `nmax` where a line ends: it reads on to the end of the line of the last
+    // entry counted, and an entry begun there is completed with NA
+    let nmax = match nz { Size::Val(k) if k > 0 => Some(k as usize), _ => None };
+    let (mut ri, mut rj, mut x): (Vec<Option<i64>>, Vec<Option<i64>>, Vec<f64>) = (Vec::new(), Vec::new(), Vec::new());
+    let mut words = 0usize;
+    loop {
+        if nmax.is_some_and(|k| words / per >= k) && w.line_ends_before_next() { break; }
+        let Some(t) = w.next() else { break };
+        match words % per {
+            0 => ri.push(scan_int(t)?),
+            1 => rj.push(scan_int(t)?),
+            _ => x.push(scan_real(t)?),
+        }
+        words += 1;
+    }
+    let k = ri.len();
+    if words % per != 0 {
+        warnings.push("number of items read is not a multiple of the number of columns".into());
+        rj.resize(k, None);
+        x.resize(k, fast_base::NA_REAL);
+    }
+    if *pattern { x = vec![1.0; k]; }
+    // checkIJ()
+    match nz {
+        Size::Missing => return invalid(ZERO),
+        Size::Na => return invalid(NA_TEST),
+        Size::Val(n) => if (k as i64) < n { warnings.push(format!("readMM(): expected {n} entries but found only {k}")); },
+    }
+    let (Size::Val(_) | Size::Na, Size::Val(_) | Size::Na) = (nr, nc) else { return invalid(ZERO) };
+    let shown = |s: Size| match s { Size::Val(v) => v.to_string(), _ => "NA".to_string() };
+    // any(is.na(v) | v < 1L | v > n), in R's logic of three values
+    let outside = |v: &[Option<i64>], n: Size| -> Option<bool> {
+        let mut na = false;
+        for e in v {
+            match (e, n) {
+                (None, _) => return Some(true),
+                (Some(a), _) if *a < 1 => return Some(true),
+                (Some(a), Size::Val(m)) => if *a > m { return Some(true) },
+                _ => na = true,
+            }
+        }
+        if na { None } else { Some(false) }
+    };
+    match outside(&ri, nr) {
+        Some(true) => return invalid(format!("readMM(): row indices 'i' are not in 1:nrow[={}]", shown(nr))),
+        None => return invalid(NA_TEST),
+        Some(false) => {}
+    }
+    match outside(&rj, nc) {
+        Some(true) => return invalid(format!("readMM(): column indices 'j' are not in 1:ncol[={}]", shown(nc))),
+        None => return invalid(NA_TEST),
+        Some(false) => {}
+    }
+    let class = match (sym.as_str(), *pattern) {
+        ("general", false) => "dgTMatrix",
+        ("symmetric", false) => "dsTMatrix",
+        ("general", true) => "ngTMatrix",
+        ("symmetric", true) => "nsTMatrix",
+        _ => return invalid(format!("symmetry form '{sym}' not yet implemented for reading")),
+    };
+    // new(): the validity of the class
+    let (Size::Val(nr), Size::Val(nc)) = (nr, nc) else {
+        if matches!((nr, nc), (Size::Val(v), _) | (_, Size::Val(v)) if v < 0) { return invalid("a dimension that is NA beside a negative one: not ported"); }
+        return invalid(format!("invalid class \u{201c}{class}\u{201d} object: 'Dim' slot contains NA"));
+    };
+    if nr < 0 || nc < 0 { return invalid(format!("invalid class \u{201c}{class}\u{201d} object: 'Dim' slot has negative elements")); }
+    let i: Vec<usize> = ri.iter().map(|v| v.unwrap() as usize - 1).collect();
+    let j: Vec<usize> = rj.iter().map(|v| v.unwrap() as usize - 1).collect();
+    let symmetric = sym == "symmetric";
+    if symmetric {
+        if nr != nc { return invalid(format!("invalid class \u{201c}{class}\u{201d} object: Dim[1] != Dim[2] (matrix is not square)")); }
+        if i.iter().zip(&j).any(|(a, b)| a < b) { return invalid(format!("invalid class \u{201c}{class}\u{201d} object: uplo=\"L\" but there are entries above the diagonal")); }
+    }
+    Ok(Triplets { nrow: nr as usize, ncol: nc as usize, symmetric, i, j, x })
 }
 
 // ---------------------------------------------------------------------------------------------

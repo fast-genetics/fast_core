@@ -131,6 +131,7 @@ pub fn key(name: &str) -> String {
 pub struct Case<'a> { p: HashMap<&'a str, &'a str> }
 impl Case<'_> {
     pub fn s(&self, k: &str) -> &str { self.p.get(k).unwrap_or_else(|| panic!("no {k}")) }
+    pub fn has(&self, k: &str) -> bool { self.p.contains_key(k) }
     pub fn u(&self, k: &str) -> u64 { self.s(k).parse().unwrap() }
     pub fn n(&self, k: &str) -> usize { self.s(k).parse().unwrap() }
     pub fn b(&self, k: &str) -> f64 { f64::from_bits(u64::from_str_radix(self.s(k), 16).unwrap()) }
