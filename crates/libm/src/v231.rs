@@ -19,7 +19,8 @@
 //! [`x87`]: the `long double` functions `expl`, `expm1l`, `logl`, `log1pl` and `powl`, on the
 //! x87 instructions under them taken as correctly rounded; their last bits on a real processor
 //! are its own, so the keys are per processor (`tests/v231_x87_<processor>.tsv`,
-//! validation/libm/gen_v231_x87.c) and not every line is identical.
+//! validation/libm/gen_v231_x87.c), with the lines where they differ listed beside the
+//! generator (`v231_x87_<processor>_known_differences.tsv`).
 use crate::{invalid, quiet};
 
 pub mod x87;

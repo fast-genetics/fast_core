@@ -96,6 +96,10 @@ int main(int argc, char **argv) {
         for (double x : {-0.0, -1e-300, 1.0000000000000002, nan, inf, -inf, 2.0, -0.5}) beta(1.0, 25.0, x);
         for (double x : {4.9406564584124654e-324, 1e-320, 1e-310}) { beta(0.01, 2.0, x); beta(0.001, 1.0, x); beta(0.5, 0.5, x); }
         beta(1e-300, 1.0, 0.5); beta(2.0, 1e-300, 0.5); beta(1e300, 1e300, 0.5); beta(1e15, 3.0, 1e-15);
+        // two densities that the AMD processors measured give otherwise than correctly rounded x87
+        // instructions would (found on a key made with 20 cases), so that the key holds them
+        beta(from_bits(0x3ff8000000000000ULL), from_bits(0x401d000000000000ULL), from_bits(0x3fe20d1b71758e22ULL));
+        beta(from_bits(0x40a0af259c0bbbe4ULL), from_bits(0x40bed51333f9b665ULL), from_bits(0x3fbe43d0588ba1d0ULL));
     } else {
         double locs[] = {0.0, 1.5, -2.0, 1e10, -1e-10};
         double scales[] = {1.0, 0.5, 3.0, 1e-8, 1e8};

@@ -1,0 +1,2 @@
+# line	x	x_se	key	key_se	port	port_se: the lines of crates/rlib/tests/fixtures/r452_expl.tsv where fast_rlib::nmath::r452::expl gives another result; values as the 64-bit significand and the sign with the exponent of the x87 format, in hexadecimal
+738	e6658e8741366f0d	4008	bdda7041f6ee7afb	4530	bdda7041f6ee7afc	4530

@@ -16,9 +16,11 @@
 //! not correctly rounded (up to 0.62 units of the 64-bit significand from the exact value),
 //! and about 3% of their results are the neighbour of the correctly rounded one; no rounding
 //! of the exact value to a wider precision gives them. The answer key holds what the
-//! processors return, and its test (tests/v231_x87.rs) counts the arguments on which this
-//! module gives another 64-bit significand; docs/releases/v0.19.0.md has the numbers. A
-//! program that rounds the result to double hides most of those differences.
+//! processors return; its test (tests/v231_x87.rs) compares every line exactly, and the lines
+//! where this module gives another 64-bit result are listed with both values in
+//! `validation/libm/v231_x87_<processor>_known_differences.tsv` (docs/releases/v0.19.0.md has
+//! the numbers). A program that rounds the result to double hides most of those differences.
+//! No Intel processor has been measured.
 //!
 //! [`expl`] gives the bits of `fast_rlib::nmath::r452::expl` (the same routine, which that
 //! crate holds for R's `pnchisq`; a test there compares the two on fresh arguments).

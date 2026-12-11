@@ -8,7 +8,8 @@
 //!   glibc's `expl`, `expm1l`, `logl`, `log1pl` and `powl`) and rounds the result to double.
 //!   Those functions rest on x87 instructions whose last bit depends on the processor
 //!   ([`fast_libm::v231::x87`]): this port gives the result of correctly rounded instructions,
-//!   and the key holds what processors gave (tests/v190.rs states how many may differ).
+//!   and the key holds what processors gave; the densities where the two differ are listed
+//!   with both values in `validation/boost/beta_pdf_<processor>_known_differences.tsv`.
 //! * [`cauchy_cdf`]: `cdf(cauchy_distribution<>(location, scale), x)` and its complement:
 //!   `atan2(1, ∓(x - location)/scale) / π` in double with glibc 2.31's `atan2`; every bit.
 //!
