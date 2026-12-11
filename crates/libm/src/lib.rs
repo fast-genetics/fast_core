@@ -33,6 +33,8 @@ mod sin_tables;
 mod tables;
 pub mod v231;
 mod atan;
+mod tan;
+mod tan_tables;
 mod atan_tables;
 
 /// Whether the processor has FMA; the answer is cached by std.

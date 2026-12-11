@@ -281,6 +281,8 @@ the copies of OpenBLAS 0.3.9, LAPACK 3.9.0, GSL 2.6 and glibc 2.31 it holds.
   `crates/openblas/src/v039` that give the same bits in this version; of OpenBLAS 0.3.34
   (BSD-3-Clause) `dsyr2k` and `dgemv` with a step in `y`, whose order of operations was read
   from the machine code of the library.
+* `crates/libm/src/tan.rs` gives the results of glibc 2.31's `s_tan.c` and `e_atan2.c` (the
+  correctly rounded values) by arithmetic of its own; no code of those files is followed.
 * `crates/libm/src/atan.rs`, `atan_tables.rs`, and `expm1` in `v231.rs`: glibc 2.31's
   `sysdeps/ieee754/dbl-64/s_atan.c`, `uatan.tbl`, `atnat.h`, `mpatan.c` (IBM Accurate
   Mathematical Library, LGPL-2.1 or later) and `s_expm1.c` (fdlibm, Sun Microsystems).

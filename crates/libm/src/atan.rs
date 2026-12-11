@@ -99,18 +99,18 @@ pub fn atan(x: f64) -> f64 {
 // the second stage: fixed point with one whole limb and seven fractional limbs of 64 bits,
 // least significant limb first
 
-const N: usize = 8;
-type Fx = [u64; N];
-const FRAC: u32 = 64 * (N as u32 - 1);
+pub(crate) const N: usize = 8;
+pub(crate) type Fx = [u64; N];
+pub(crate) const FRAC: u32 = 64 * (N as u32 - 1);
 
-fn from_table(t: &[u64; N]) -> Fx { let mut r = [0u64; N]; for i in 0..N { r[i] = t[N - 1 - i]; } r }
-fn add(a: &Fx, b: &Fx) -> Fx {
+pub(crate) fn from_table(t: &[u64; N]) -> Fx { let mut r = [0u64; N]; for i in 0..N { r[i] = t[N - 1 - i]; } r }
+pub(crate) fn add(a: &Fx, b: &Fx) -> Fx {
     let mut r = [0u64; N];
     let mut c = 0u128;
     for i in 0..N { let s = a[i] as u128 + b[i] as u128 + c; r[i] = s as u64; c = s >> 64; }
     r
 }
-fn sub(a: &Fx, b: &Fx) -> Fx {
+pub(crate) fn sub(a: &Fx, b: &Fx) -> Fx {
     let mut r = [0u64; N];
     let mut bw = 0u64;
     for i in 0..N {
@@ -121,10 +121,10 @@ fn sub(a: &Fx, b: &Fx) -> Fx {
     }
     r
 }
-fn less(a: &Fx, b: &Fx) -> bool { for i in (0..N).rev() { if a[i] != b[i] { return a[i] < b[i]; } } false }
-fn is_zero(a: &Fx) -> bool { a.iter().all(|&w| w == 0) }
+pub(crate) fn less(a: &Fx, b: &Fx) -> bool { for i in (0..N).rev() { if a[i] != b[i] { return a[i] < b[i]; } } false }
+pub(crate) fn is_zero(a: &Fx) -> bool { a.iter().all(|&w| w == 0) }
 /// a b, the bits below the last fractional one dropped.
-fn mul(a: &Fx, b: &Fx) -> Fx {
+pub(crate) fn mul(a: &Fx, b: &Fx) -> Fx {
     let mut w = [0u64; 2 * N];
     for i in 0..N {
         let mut c = 0u128;
@@ -139,14 +139,14 @@ fn mul(a: &Fx, b: &Fx) -> Fx {
     r.copy_from_slice(&w[N - 1..2 * N - 1]);
     r
 }
-fn div_small(a: &Fx, d: u64) -> Fx {
+pub(crate) fn div_small(a: &Fx, d: u64) -> Fx {
     let mut r = [0u64; N];
     let mut rem = 0u128;
     for i in (0..N).rev() { let cur = (rem << 64) | a[i] as u128; r[i] = (cur / d as u128) as u64; rem = cur % d as u128; }
     r
 }
 /// a / b for a < b * 2^64, the bits below the last fractional one dropped (shift and subtract).
-fn div(a: &Fx, b: &Fx) -> Fx {
+pub(crate) fn div(a: &Fx, b: &Fx) -> Fx {
     let mut rem = [0u64; N + 1];
     let mut q = [0u64; N];
     let total = 64 * N as u32 + FRAC;
@@ -182,8 +182,11 @@ fn from_f64(u: f64) -> Fx {
     r
 }
 /// The double nearest to a positive fixed-point number whose error is far below 2^-300.
-fn to_f64(a: &Fx) -> f64 {
-    let top = (0..N).rev().find(|&i| a[i] != 0).expect("atan is not zero here");
+pub(crate) fn to_f64(a: &Fx) -> f64 { to_f64_with(a, true) }
+/// The same; without `check`, a value at a rounding boundary is taken as it stands (for a
+/// caller that knows on which side the true value lies).
+pub(crate) fn to_f64_with(a: &Fx, check: bool) -> f64 {
+    let top = (0..N).rev().find(|&i| a[i] != 0).expect("the value is not zero here");
     let msb = 64 * top as u32 + 63 - a[top].leading_zeros();
     let bit = |p: i64| -> u64 { if p < 0 { 0 } else { (a[(p / 64) as usize] >> (p % 64)) & 1 } };
     let mut m = 0u64;
@@ -193,7 +196,7 @@ fn to_f64(a: &Fx) -> f64 {
     // rounding boundary, which no atan of a double is
     let (mut zeros, mut ones) = (true, true);
     for i in 54..134 { if bit(msb as i64 - i) == 1 { zeros = false } else { ones = false } }
-    assert!(!(zeros || ones), "fast_libm::v231::atan: a value too close to a rounding boundary");
+    assert!(!(check && (zeros || ones)), "fast_libm::v231: a value too close to a rounding boundary");
     if half == 1 { m += 1; }
     // m * 2^(msb - 52 - FRAC); m == 2^53 after a carry is still exact as a double
     let e = msb as i32 - 52 - FRAC as i32;
@@ -210,6 +213,15 @@ fn exact(u: f64) -> f64 {
     let one: Fx = { let mut r = [0u64; N]; r[N - 1] = 1; r };
     let big = u > 1.0;
     let t = if big { div(&one, &from_f64(u)) } else { from_f64(u) };
+    let a = atan_fx(&t);
+    let a = if big { sub(&from_table(&HALF_PI_FIXED), &a) } else { a };
+    to_f64(&a)
+}
+
+/// atan(t) for a fixed-point t in [0, 1].
+pub(crate) fn atan_fx(t: &Fx) -> Fx {
+    let t = *t;
+    let one: Fx = { let mut r = [0u64; N]; r[N - 1] = 1; r };
     // the nearest eighth
     let k = { let mut t8 = t; for _ in 0..3 { t8 = add(&t8, &t8); } let h = { let mut r = [0u64; N]; r[N - 2] = 1u64 << 63; r }; add(&t8, &h)[N - 1] } as usize;
     let (r, neg, base) = if k == 0 {
@@ -233,9 +245,7 @@ fn exact(u: f64) -> f64 {
         j += 1;
     }
     let series = sub(&pos, &negs);
-    let a = if neg { sub(&base, &series) } else { add(&base, &series) };
-    let a = if big { sub(&from_table(&HALF_PI_FIXED), &a) } else { a };
-    to_f64(&a)
+    if neg { sub(&base, &series) } else { add(&base, &series) }
 }
 
 /// The second stage alone, for the tests: it must agree with the first wherever that passes.

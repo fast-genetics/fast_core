@@ -9,10 +9,17 @@
 //!
 //! The answer key is tests/v231_fixture.tsv, made inside that executable by
 //! validation/libm/gen_v231.c.
+//!
+//! `atan`, `tan` and `atan2` are correctly rounded in glibc 2.31 (later versions drop the last
+//! stages that made them so) and are given here as the correctly rounded values; `expm1` is the
+//! build without fused multiply-adds. Their keys are tests/v231_dyn_fixture.tsv and
+//! tests/v231_tan_fixture.tsv, from the shared library of glibc 2.31
+//! (validation/libm/gen_v231_dyn.c, gen_v231_tan.c).
 use crate::{invalid, quiet};
 
 pub use crate::atan::atan_exact;
 pub use crate::atan_v231 as atan;
+pub use crate::tan::{atan2, tan};
 
 #[inline(always)]
 fn high(x: f64) -> i32 { (x.to_bits() >> 32) as u32 as i32 }

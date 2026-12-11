@@ -7,12 +7,15 @@
 #   OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=Haswell Rscript make_key.R <output directory> [scale] [thin]
 #
 # The inputs are synthetic. They are made from a small generator of integers that the test
-# (crates/skat/tests/key.rs) repeats, by operations that are exact or a single rounding, so
+# (crates/skat/tests/common/mod.rs) repeats, by operations that are exact or a single rounding, so
 # that a line holds only the parameters of its case and R's results. A double is written as
 # its 64 bits in hexadecimal, NA and NaN by name; a result of more than 8 numbers as "h:" and
 # a hash of its bits (FULL=1 in the environment writes every number).
 # The files kept in the repository are every third line of each (scale 1, thin 3); the test
-# reads a whole key from the directory FAST_SKAT_KEY names.
+# reads a whole key from the directory FAST_SKAT_KEY names. integrate.txt is kept in
+# crates/rstats/tests/fixtures, eigen.txt and chol.txt in crates/r_openblas/tests/fixtures and,
+# as v0334_r_eigen.txt and v0334_r_chol.txt, in crates/openblas/tests/fixtures: each beside the
+# test of the crate that holds the routine.
 args <- commandArgs(TRUE)
 out <- if (length(args) >= 1) args[1] else "."
 scale <- if (length(args) >= 2) as.numeric(args[2]) else 1
