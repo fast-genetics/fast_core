@@ -14,7 +14,11 @@ const PREFIX: &str = "v0334_r_";
 const GRID: [f64; 7] = [0.0, 0.1 * 0.1, 0.2 * 0.2, 0.3 * 0.3, 0.5 * 0.5, 0.5, 1.0];
 
 #[test]
-fn dsyevr() {
+fn dsyevr() { dsyevr_key() }
+/// The path of a processor without AVX2 and FMA: the same bits.
+#[test]
+fn dsyevr_portable_path() { fast_openblas::with_portable_path(dsyevr_key) }
+fn dsyevr_key() {
     replay("eigen", 100, |c, mut w| {
         let p = c.u("p") as usize;
         let mut a = make_phi(c.s("kind"), p, c.u("seed"));
@@ -29,7 +33,10 @@ fn dsyevr() {
 }
 
 #[test]
-fn dpstrf() {
+fn dpstrf() { dpstrf_key() }
+#[test]
+fn dpstrf_portable_path() { fast_openblas::with_portable_path(dpstrf_key) }
+fn dpstrf_key() {
     replay("chol", 100, |c, mut w| {
         let p = c.u("p") as usize;
         let mut a = if c.s("kind") == "rm" {
