@@ -184,7 +184,7 @@ pub fn dger(m: usize, n: usize, alpha: f64, x: &[f64], y: &[f64], a: &mut [f64],
 /// accumulators (term l of the first `8 * (k / 8)` goes to accumulator l mod 4, the rest to
 /// the first), added as (0 + 1) + (2 + 3).
 #[allow(clippy::too_many_arguments)]
-fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
+pub(crate) fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
     let (m4, l8) = (m & !3, k & !7);
     for j in 0..n {
         let bcol = &sb[j * k..(j + 1) * k];

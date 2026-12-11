@@ -255,3 +255,35 @@ the copies of OpenBLAS 0.3.9, LAPACK 3.9.0, GSL 2.6 and glibc 2.31 it holds.
 `crates/libm/src/v231.rs` follows `sysdeps/ieee754/dbl-64/s_log1p.c` and `e_hypot.c` of glibc
 2.31, as compiled for x86-64 without FMA. The answer key holds results computed by the glibc
 2.31 inside the static binary of GEMMA 0.98.5.
+
+## SKAT 2.2.5 (GPL-2 or later, Seunggeun Lee and contributors; `qfc.cpp` is Robert B. Davies' algorithm AS 155)
+
+* `crates/skat/src/v225/`: `R/SKAT_Meta_Optimal.R` (`Met_SKAT_Get_Pvalue`, `SKAT_META_Optimal*`),
+  `R/SKAT_Optimal.R` (`SKAT_Optimal_Each_Q`, the integrands, `SKAT_Optimal_PValue_Davies`,
+  `SKAT_Optimal_PValue_Liu`), `R/Function.R` (`Get_Lambda`, `Get_PValue.Lambda`, the Liu
+  parameters and p-values, `Get_Davies_PVal`, `Get_Liu_PVal`), `R/SKAT_CompQuadForm.R`
+  (`SKAT_davies`), `src/qfc.cpp`.
+
+## For fast_skat: R 4.5.2, QUADPACK, LAPACK 3.12.0, OpenBLAS 0.3.34, glibc 2.31
+
+* `crates/rstats/src/stats/integrate.rs`: R's `src/library/stats/R/integrate.R`,
+  `src/library/stats/src/integrate.c`, `src/appl/integrate.c` (GPL-2 or later; R's translation
+  of QUADPACK's `dqagse`, `dqagie`, `dqk21`, `dqk15i`, `dqelg`, `dqpsrt`, which is in the public
+  domain: R. Piessens, E. de Doncker-Kapenga, C. Ueberhuber, D. Kahaner).
+* `crates/rlib/src/nmath/r452/`: of R 4.5.2's `src/nmath` (GPL-2 or later) `pnchisq.c`,
+  `qnchisq.c`, `dchisq.c`, `pcauchy.c`, and the files named under R 4.3.3 above in the state
+  of 4.5.2 (`stirlerr.c`, `lgammacor.c`, `gamma.c`, `pgamma.c`, `pnorm.c`, `qgamma.c`,
+  `dpois.c`); `expl` follows glibc 2.31's `sysdeps/x86_64/fpu/e_expl.S` (LGPL-2.1 or later).
+* `crates/r_openblas/src/lib.rs` (`eigen_symmetric_values`, `chol_pivot`): R's
+  `src/modules/lapack/Lapack.c` (`La_rs`, `La_chol`), `src/library/base/R/eigen.R`, `chol.R`.
+* `crates/openblas/src/v0334/lapack.rs`: LAPACK 3.12.0 as OpenBLAS 0.3.34 bundles it (modified
+  BSD) `dsyevr`, `dsytrd`, `dlatrd`, `dpstrf`, `dpstf2`, with the routines of
+  `crates/openblas/src/v039` that give the same bits in this version; of OpenBLAS 0.3.34
+  (BSD-3-Clause) `dsyr2k` and `dgemv` with a step in `y`, whose order of operations was read
+  from the machine code of the library.
+* `crates/libm/src/tan.rs` gives the results of glibc 2.31's `s_tan.c` and `e_atan2.c` (the
+  correctly rounded values) by arithmetic of its own; no code of those files is followed.
+* `crates/libm/src/atan.rs`, `atan_tables.rs`, and `expm1` in `v231.rs`: glibc 2.31's
+  `sysdeps/ieee754/dbl-64/s_atan.c`, `uatan.tbl`, `atnat.h`, `mpatan.c` (IBM Accurate
+  Mathematical Library, LGPL-2.1 or later) and `s_expm1.c` (fdlibm, Sun Microsystems).
+

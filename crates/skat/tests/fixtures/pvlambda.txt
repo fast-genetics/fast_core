@@ -1,0 +1,240 @@
+pvlambda r=1 kind=0 seed=3116 f=1000 | 1284492bfc238798 1284492bfc238798 3ff0000000000000 -
+pvlambda r=1 kind=0 seed=3119 f=1.5 | 3fcc3ef58d4e04ce 3fcc3ef58d4e04ce 3ff0000000000000 -
+pvlambda r=1 kind=1 seed=3122 f=1.5 | 3fcc3ef58d4e04d0 3fcc3ef58d4e04d0 3ff0000000000000 -
+pvlambda r=1 kind=1 seed=3125 f=50 | 3d7b0c1a759f7580 3d7b0c1a759f7580 3ff0000000000000 -
+pvlambda r=1 kind=2 seed=3128 f=50 | 3d7b0c1a759f7736 3d7b0c1a759f7736 3ff0000000000000 -
+pvlambda r=1 kind=2 seed=3131 f=0.5 | 3fdeb02147ce245c 3fdeb02147ce245c 3ff0000000000000 -
+pvlambda r=1 kind=3 seed=3134 f=0.5 | 3f34a9a9f94f3fd0 3f34a9a9f94f3fd0 3ff0000000000000 -
+pvlambda r=1 kind=3 seed=3137 f=10 | 3f59a5c5e03484ea 3f59a5c5e03484ea 3ff0000000000000 -
+pvlambda r=1 kind=4 seed=3140 f=10 | 3f59a5c5e03484e7 3f59a5c5e03484e7 3ff0000000000000 -
+pvlambda r=1 kind=4 seed=3143 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=1 kind=5 seed=3146 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=1 kind=5 seed=3149 f=3 | 3fb550d2c7fcb8ec 3fb550d2c7fcb8ec 3ff0000000000000 -
+pvlambda r=1 kind=6 seed=3152 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=1 kind=6 seed=3155 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=1 kind=7 seed=3158 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=1 kind=7 seed=3161 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=1 kind=8 seed=3164 f=1.5 | 3fcc3ef58d4e04cd 3fcc3ef58d4e04cd 3ff0000000000000 -
+pvlambda r=1 kind=8 seed=3167 f=50 | 3d7b0c1a759f774e 3d7b0c1a759f774e 3ff0000000000000 -
+pvlambda r=1 kind=9 seed=3170 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=1 kind=9 seed=3173 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=2 kind=0 seed=3176 f=0.5 | 3fe262e599cbaaf9 3fe262e599cbaaf9 0000000000000000 -
+pvlambda r=2 kind=0 seed=3179 f=10 | 3f4b0d136ae2c400 3f4ae9ac0d5cc158 3ff0000000000000 -
+pvlambda r=2 kind=1 seed=3182 f=10 | 3f250756fdc22000 3f2304088318acc4 3ff0000000000000 -
+pvlambda r=2 kind=1 seed=3185 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=2 kind=2 seed=3188 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=2 kind=2 seed=3191 f=3 | 3faba6579f09c670 3fac6c0a8c95cf8a 3ff0000000000000 -
+pvlambda r=2 kind=3 seed=3194 f=3 | 3fb4eb5f54f15078 3fb4ebfd251ce19c 3ff0000000000000 -
+pvlambda r=2 kind=3 seed=3197 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=2 kind=4 seed=3200 f=1000 | 127bdf92e1522f01 127bdf92e1522f01 0000000000000000 -
+pvlambda r=2 kind=4 seed=3203 f=1.5 | 3fcc3cf9f740016b 3fcc3cf9f740016b 0000000000000000 -
+pvlambda r=2 kind=5 seed=3206 f=1.5 | 3fcc8f889a2978e0 3fcc8f87724b5c1d 3ff0000000000000 -
+pvlambda r=2 kind=5 seed=3209 f=50 | 3b6d257d547e07ca 3b6d257d547e07ca 0000000000000000 -
+pvlambda r=2 kind=6 seed=3212 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=2 kind=6 seed=3215 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=2 kind=7 seed=3218 f=0.5 | 3fdeb02147ce245c 3fdeb02147ce245c 0000000000000000 -
+pvlambda r=2 kind=7 seed=3221 f=10 | 3f59a5d47d028c00 3f59a5c5e03484e7 3ff0000000000000 -
+pvlambda r=2 kind=8 seed=3224 f=10 | 3f56549912377200 3f5653e5f74476f8 3ff0000000000000 -
+pvlambda r=2 kind=8 seed=3227 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=2 kind=9 seed=3230 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=2 kind=9 seed=3233 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=3 kind=0 seed=3236 f=3 | 3fb483c3b0e0c298 3fb48512494c3b4b 3ff0000000000000 -
+pvlambda r=3 kind=0 seed=3239 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=3 kind=1 seed=3242 f=1000 | 07d31db501dfb6b2 07d31db501dfb6b2 0000000000000000 -
+pvlambda r=3 kind=1 seed=3245 f=1.5 | 3fcaf019df90dbf8 3fca97271d41adf4 3ff0000000000000 -
+pvlambda r=3 kind=2 seed=3248 f=1.5 | 3fcabee0b7beaf14 3fca58b677bdb398 3ff0000000000000 -
+pvlambda r=3 kind=2 seed=3251 f=50 | 3b7e4ecf6ed90a8a 3b7e4ecf6ed90a8a 0000000000000000 -
+pvlambda r=3 kind=3 seed=3254 f=50 | 3e45edf048000000 3e33a8c420bee3de 3ff0000000000000 -
+pvlambda r=3 kind=3 seed=3257 f=0.5 | 3fe293e0eb756f53 3fe240497fd18304 3ff0000000000000 -
+pvlambda r=3 kind=4 seed=3260 f=0.5 | 3fdeb596f8c852e4 3fdeb596f8c852e4 0000000000000000 -
+pvlambda r=3 kind=4 seed=3263 f=10 | 3f5985bc9219f200 3f5985add841d03e 3ff0000000000000 -
+pvlambda r=3 kind=5 seed=3266 f=10 | 3eb76b58c8d00000 3eb7274cc0be1df6 3ff0000000000000 -
+pvlambda r=3 kind=5 seed=3269 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=3 kind=6 seed=3272 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=3 kind=6 seed=3275 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=3 kind=7 seed=3278 f=3 | 3fd1977eabfb42e9 3fd1977eabfb42e9 0000000000000000 -
+pvlambda r=3 kind=7 seed=3281 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=3 kind=8 seed=3284 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=3 kind=8 seed=3287 f=1.5 | 3fcba6e4c8090580 3fcb824b60bfca3b 3ff0000000000000 -
+pvlambda r=3 kind=9 seed=3290 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=3 kind=9 seed=3293 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=4 kind=0 seed=3296 f=50 | 39749be49982a9c7 39749be49982a9c7 0000000000000000 -
+pvlambda r=4 kind=0 seed=3299 f=0.5 | 3fe50bd97b73feed 3fe4bc9895a0b425 3ff0000000000000 -
+pvlambda r=4 kind=1 seed=3302 f=0.5 | 3fe3a5cce1ecbc85 3fe293e5f0b10884 3ff0000000000000 -
+pvlambda r=4 kind=1 seed=3305 f=10 | 3ed6a463e7440000 3eccda93aee81d17 3ff0000000000000 -
+pvlambda r=4 kind=2 seed=3308 f=10 | 3efc619d6f8b8000 3ef5ab10fb4b934c 3ff0000000000000 -
+pvlambda r=4 kind=2 seed=3311 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=4 kind=3 seed=3314 f=0 | 3fee258e6a625182 3ff0000000000000 3ff0000000000000 -
+pvlambda r=4 kind=3 seed=3317 f=3 | 3ef0ab31355c0000 3f321709886b69a1 3ff0000000000000 -
+pvlambda r=4 kind=4 seed=3320 f=3 | 3fb5467aef957eb0 3fb54679d47345e6 3ff0000000000000 -
+pvlambda r=4 kind=4 seed=3323 f=1000 | 127a09e2b04b7b7e 127a09e2b04b7b7e 0000000000000000 -
+pvlambda r=4 kind=5 seed=3326 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=4 kind=5 seed=3329 f=1.5 | 3fc97db0c5710ec8 3fc97db0ccceb0b0 3ff0000000000000 -
+pvlambda r=4 kind=6 seed=3332 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=4 kind=6 seed=3335 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=4 kind=7 seed=3338 f=50 | 3aad808da03d059d 3aad808da03d059d 0000000000000000 -
+pvlambda r=4 kind=7 seed=3341 f=0.5 | 3fdab8a6604bc179 3fdab8a6604bc179 0000000000000000 -
+pvlambda r=4 kind=8 seed=3344 f=0.5 | 3fe5d6cd4cb76160 3fe58e2a832721a4 3ff0000000000000 -
+pvlambda r=4 kind=8 seed=3347 f=10 | 3f2fb44a8c82b000 3f2ddbd9f49977f9 3ff0000000000000 -
+pvlambda r=4 kind=9 seed=3350 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=4 kind=9 seed=3353 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=5 kind=0 seed=3356 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=5 kind=0 seed=3359 f=3 | 3f899cfa60bf4a80 3f89f9879e3d478b 3ff0000000000000 -
+pvlambda r=5 kind=1 seed=3362 f=3 | 3f947497c0ff75e0 3f94db451f4db8f8 3ff0000000000000 -
+pvlambda r=5 kind=1 seed=3365 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=5 kind=2 seed=3368 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=5 kind=2 seed=3371 f=1.5 | 3fc96bb67531f64c 3fc9238295dfb296 3ff0000000000000 -
+pvlambda r=5 kind=3 seed=3374 f=1.5 | 3fca3dd1da1cb698 3fca2a15b85cb543 3ff0000000000000 -
+pvlambda r=5 kind=3 seed=3377 f=50 | 39e0e763e5fa50b0 39e0e763e5fa50b0 0000000000000000 -
+pvlambda r=5 kind=4 seed=3380 f=50 | 3d7a57218473c947 3d7a57218473c947 0000000000000000 -
+pvlambda r=5 kind=4 seed=3383 f=0.5 | 3fdeb630fd7f3d3a 3fdeb630fd7f3d3a 0000000000000000 -
+pvlambda r=5 kind=5 seed=3386 f=0.5 | 3fe8d90c2d9797ac 3fe8d90c30ff5b0e 3ff0000000000000 -
+pvlambda r=5 kind=5 seed=3389 f=10 | 3e17cecd17a09a86 3e17cecd17a09a86 0000000000000000 -
+pvlambda r=5 kind=6 seed=3392 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=5 kind=6 seed=3395 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=5 kind=7 seed=3398 f=0 | 3fd51bb8abaf4f1a 3fd51bb8abaf4f1a 0000000000000000 -
+pvlambda r=5 kind=7 seed=3401 f=3 | 3fb13cf10695c978 3fb1b1183235d45d 3ff0000000000000 -
+pvlambda r=5 kind=8 seed=3404 f=3 | 3fa46d79c3f25960 3fa562e1a2069965 3ff0000000000000 -
+pvlambda r=5 kind=8 seed=3407 f=1000 | 00000000000001bd 00000000000001bd 0000000000000000 -
+pvlambda r=5 kind=9 seed=3410 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=5 kind=9 seed=3413 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=7 kind=0 seed=3416 f=1.5 | 3fc58dc401eac7e8 3fc59e5dd2ea2cbf 3ff0000000000000 -
+pvlambda r=7 kind=0 seed=3419 f=50 | 35793654fe517a44 35793654fe517a44 0000000000000000 -
+pvlambda r=7 kind=1 seed=3422 f=50 | 3871fb595685f083 3871fb595685f083 0000000000000000 -
+pvlambda r=7 kind=1 seed=3425 f=0.5 | 3fe70cceb21a034f 3fe69423d1dd19b2 3ff0000000000000 -
+pvlambda r=7 kind=2 seed=3428 f=0.5 | 3fe645ff52cc9604 3fe5a17b0c254da5 3ff0000000000000 -
+pvlambda r=7 kind=2 seed=3431 f=10 | 3ef1003c61a40000 3ee8b4a33424be97 3ff0000000000000 -
+pvlambda r=7 kind=3 seed=3434 f=10 | 3ea1f0e45ee00000 3ea32bbdb26b4ae6 3ff0000000000000 -
+pvlambda r=7 kind=3 seed=3437 f=0 | 3fefe57f314c30f0 3ff0000000000000 3ff0000000000000 -
+pvlambda r=7 kind=4 seed=3440 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=7 kind=4 seed=3443 f=3 | 3fb539abb5bdb700 3fb539aba6464291 3ff0000000000000 -
+pvlambda r=7 kind=5 seed=3446 f=3 | 3f6ee29690ace800 3f6ee293e5764178 3ff0000000000000 -
+pvlambda r=7 kind=5 seed=3449 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=7 kind=6 seed=3452 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=7 kind=6 seed=3455 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=7 kind=7 seed=3458 f=1.5 | 3fbb16b97a75e280 3fc239fc5bdd0f03 3ff0000000000000 -
+pvlambda r=7 kind=7 seed=3461 f=50 | 3d36268d3bcab219 3d36268d3bcab219 0000000000000000 -
+pvlambda r=7 kind=8 seed=3464 f=50 | 3cfaecf32d3b78f6 3cfaecf32d3b78f6 0000000000000000 -
+pvlambda r=7 kind=8 seed=3467 f=0.5 | 3fe7e7534043c10e 3fe7b9d67edd6a61 3ff0000000000000 -
+pvlambda r=7 kind=9 seed=3470 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=7 kind=9 seed=3473 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=10 kind=0 seed=3476 f=10 | 3da98a52ea56a2d8 3da98a52ea56a2d8 0000000000000000 -
+pvlambda r=10 kind=0 seed=3479 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=10 kind=1 seed=3482 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=10 kind=1 seed=3485 f=3 | 3f6c173fc40e0e00 3f6c407a2117dc0f 3ff0000000000000 -
+pvlambda r=10 kind=2 seed=3488 f=3 | 3f9fc2b419753900 3fa0cab6e9abd6a7 3ff0000000000000 -
+pvlambda r=10 kind=2 seed=3491 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=10 kind=3 seed=3494 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=10 kind=3 seed=3497 f=1.5 | 3fc67ee197ba81a4 3fc68b4c74ca5343 3ff0000000000000 -
+pvlambda r=10 kind=4 seed=3500 f=1.5 | 3fcc34396439454c 3fcc34394d678d12 3ff0000000000000 -
+pvlambda r=10 kind=4 seed=3503 f=50 | 3d7837984253312b 3d7837984253312b 0000000000000000 -
+pvlambda r=10 kind=5 seed=3506 f=50 | 2b18b83e94e4ece2 2b18b83e94e4ece2 0000000000000000 -
+pvlambda r=10 kind=5 seed=3509 f=0.5 | 3fec8487c0f4eb38 3fec8487c3c4cfaa 3ff0000000000000 -
+pvlambda r=10 kind=6 seed=3512 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=10 kind=6 seed=3515 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=10 kind=7 seed=3518 f=10 | 3f389c141273f000 3f5c6cb21a4ad743 3ff0000000000000 -
+pvlambda r=10 kind=7 seed=3521 f=0 | 3fe41b75e50a1e26 3fe083f65a132d1c 3ff0000000000000 -
+pvlambda r=10 kind=8 seed=3524 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=10 kind=8 seed=3527 f=3 | 3f860b14ac7f9300 3f86f7cc3cea0fe6 3ff0000000000000 -
+pvlambda r=10 kind=9 seed=3530 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=10 kind=9 seed=3533 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=20 kind=0 seed=3536 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=20 kind=0 seed=3539 f=1.5 | 3fb94f8b32ce6740 3fb984eb1aed5256 3ff0000000000000 -
+pvlambda r=20 kind=1 seed=3542 f=1.5 | 3fbe94dc486644b0 3fbeee3ab5584668 3ff0000000000000 -
+pvlambda r=20 kind=1 seed=3545 f=50 | 2c1318db1dd3f9a1 2c1318db1dd3f9a1 0000000000000000 -
+pvlambda r=20 kind=2 seed=3548 f=50 | 3ad8879137641b71 3ad8879137641b71 0000000000000000 -
+pvlambda r=20 kind=2 seed=3551 f=0.5 | 3fe6605bd2478b9e 3fe5bf226d7b7f32 3ff0000000000000 -
+pvlambda r=20 kind=3 seed=3554 f=0.5 | 3fea1634dfd63f14 3fe9e1bcc36d9106 3ff0000000000000 -
+pvlambda r=20 kind=3 seed=3557 f=10 | 3dae299f8be2998a 3dae299f8be2998a 0000000000000000 -
+pvlambda r=20 kind=4 seed=3560 f=10 | 3f583afbca83a600 3f583aecff164f18 3ff0000000000000 -
+pvlambda r=20 kind=4 seed=3563 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=20 kind=5 seed=3566 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=20 kind=5 seed=3569 f=3 | 3eddb5b05e7e0000 3edddeebf89001ca 3ff0000000000000 -
+pvlambda r=20 kind=6 seed=3572 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=20 kind=6 seed=3575 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=20 kind=7 seed=3578 f=1000 | 069af6e012ae2bbf 069af6e012ae2bbf 0000000000000000 -
+pvlambda r=20 kind=7 seed=3581 f=1.5 | 3fd70f69c3678086 3fd6145f755eaafb 3ff0000000000000 -
+pvlambda r=20 kind=8 seed=3584 f=1.5 | 3fc9028905ae2fdc 3fc911e459614b76 3ff0000000000000 -
+pvlambda r=20 kind=8 seed=3587 f=50 | 3830204095b485ed 3830204095b485ed 0000000000000000 -
+pvlambda r=20 kind=9 seed=3590 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=20 kind=9 seed=3593 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=30 kind=0 seed=3596 f=0.5 | 3fef5a36afb67f63 3fef674941a07b8d 3ff0000000000000 -
+pvlambda r=30 kind=0 seed=3599 f=10 | 3955cbfd4c6c2b2b 3955cbfd4c6c2b2b 0000000000000000 -
+pvlambda r=30 kind=1 seed=3602 f=10 | 3b522ab91fea11ba 3b522ab91fea11ba 0000000000000000 -
+pvlambda r=30 kind=1 seed=3605 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=30 kind=2 seed=3608 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=30 kind=2 seed=3611 f=3 | 3f9fb003252bd7c0 3fa0c0efe30c42d4 3ff0000000000000 -
+pvlambda r=30 kind=3 seed=3614 f=3 | 3f82f0b93175c400 3f85aa350d855bd3 3ff0000000000000 -
+pvlambda r=30 kind=3 seed=3617 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=30 kind=4 seed=3620 f=1000 | 11e28ef9192a6512 11e28ef9192a6512 0000000000000000 -
+pvlambda r=30 kind=4 seed=3623 f=1.5 | 3fcc188763049270 3fcc188962fad307 3ff0000000000000 -
+pvlambda r=30 kind=5 seed=3626 f=1.5 | 3fa3c39b0fd44790 3fa3c39c12a4d416 3ff0000000000000 -
+pvlambda r=30 kind=5 seed=3629 f=50 | 0264b8c2dffc2e29 0264b8c2dffc2e29 0000000000000000 -
+pvlambda r=30 kind=6 seed=3632 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=30 kind=6 seed=3635 f=0.5 | E missing value where TRUE/FALSE needed
+pvlambda r=30 kind=7 seed=3638 f=0.5 | 3fbae5e5a1f75a08 3fc09d06c0e3b6e6 3ff0000000000000 -
+pvlambda r=30 kind=7 seed=3641 f=10 | 3fc81c554a1173b8 3fc8e5f2a5e047f8 3ff0000000000000 -
+pvlambda r=30 kind=8 seed=3644 f=10 | 3e521e1eb597c8ff 3e521e1eb597c8ff 0000000000000000 -
+pvlambda r=30 kind=8 seed=3647 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=30 kind=9 seed=3650 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=30 kind=9 seed=3653 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=60 kind=0 seed=3656 f=3 | 3dcc07eba13fef67 3dcc07eba13fef67 0000000000000000 -
+pvlambda r=60 kind=0 seed=3659 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=60 kind=1 seed=3662 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=60 kind=1 seed=3665 f=1.5 | 3f9d2fef608dc7e0 3f9db170c7aaa6a7 3ff0000000000000 -
+pvlambda r=60 kind=2 seed=3668 f=1.5 | 3fc8ee78104721a8 3fc8af60cff6357f 3ff0000000000000 -
+pvlambda r=60 kind=2 seed=3671 f=50 | 3ad8873cfb866240 3ad8873cfb866240 0000000000000000 -
+pvlambda r=60 kind=3 seed=3674 f=50 | 1c221e787bca46f4 1c221e787bca46f4 0000000000000000 -
+pvlambda r=60 kind=3 seed=3677 f=0.5 | 3fed784c926a73d1 3fed864812e6cfca 3ff0000000000000 -
+pvlambda r=60 kind=4 seed=3680 f=0.5 | 3fdf21cdef1c418e 3fdf21920a6b54d9 3ff0000000000000 -
+pvlambda r=60 kind=4 seed=3683 f=10 | 3f565a7fa01cec00 3f565a6f3fc09f98 3ff0000000000000 -
+pvlambda r=60 kind=5 seed=3686 f=10 | 2d6203f05b26aeb1 2d6203f05b26aeb1 0000000000000000 -
+pvlambda r=60 kind=5 seed=3689 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=60 kind=6 seed=3692 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=60 kind=6 seed=3695 f=3 | E missing value where TRUE/FALSE needed
+pvlambda r=60 kind=7 seed=3698 f=3 | 3fd01b14d6e4bd10 3fcf14bbdd2bfa68 3ff0000000000000 -
+pvlambda r=60 kind=7 seed=3701 f=1000 | 07ce811712d6051b 07ce811712d6051b 0000000000000000 -
+pvlambda r=60 kind=8 seed=3704 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=60 kind=8 seed=3707 f=1.5 | 3fb32353d7a49f20 3fb4b48394b41c53 3ff0000000000000 -
+pvlambda r=60 kind=9 seed=3710 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=60 kind=9 seed=3713 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=100 kind=0 seed=3716 f=50 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=100 kind=0 seed=3719 f=0.5 | 3fefff7a7d3285b6 3fefffad7630b57c 3ff0000000000000 -
+pvlambda r=100 kind=1 seed=3722 f=0.5 | 3feffd3322da8c9c 3feffe75f01d8abb 3ff0000000000000 -
+pvlambda r=100 kind=1 seed=3725 f=10 | 3201677cfa1b20a9 3201677cfa1b20a9 0000000000000000 -
+pvlambda r=100 kind=2 seed=3728 f=10 | 3eefb06625b20000 3ee6cf91e32693f7 3ff0000000000000 -
+pvlambda r=100 kind=2 seed=3731 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=100 kind=3 seed=3734 f=0 | 3ff0000000000000 3feffffffffffffd 3ff0000000000000 -
+pvlambda r=100 kind=3 seed=3737 f=3 | 3e74e48e1d000000 3e72f0ee5542f6a9 3ff0000000000000 -
+pvlambda r=100 kind=4 seed=3740 f=3 | 3fb3fb9f9674a3f8 3fb3fbb5ba1901a8 3ff0000000000000 -
+pvlambda r=100 kind=4 seed=3743 f=1000 | 1024fdb3840ce844 1024fdb3840ce844 0000000000000000 -
+pvlambda r=100 kind=5 seed=3746 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=100 kind=5 seed=3749 f=1.5 | 3f4d9f01414a3000 3f4d9ebb47a4ce39 3ff0000000000000 -
+pvlambda r=100 kind=6 seed=3752 f=1.5 | E missing value where TRUE/FALSE needed
+pvlambda r=100 kind=6 seed=3755 f=50 | E missing value where TRUE/FALSE needed
+pvlambda r=100 kind=7 seed=3758 f=50 | 38f540bb2cc12d7b 38f540bb2cc12d7b 0000000000000000 -
+pvlambda r=100 kind=7 seed=3761 f=0.5 | 3fda9519f1e2a31c 3fd8f151d11579ff 3ff0000000000000 -
+pvlambda r=100 kind=8 seed=3764 f=0.5 | 3feed227efc7d42a 3fef7131831a9beb 3ff0000000000000 -
+pvlambda r=100 kind=8 seed=3767 f=10 | 3e8a6e6da3000000 3e797d5ca8d71b32 3ff0000000000000 -
+pvlambda r=100 kind=9 seed=3770 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=100 kind=9 seed=3773 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=300 kind=0 seed=3776 f=0 | 3ff0000000000000 3ff0000000000000 3ff0000000000000 -
+pvlambda r=300 kind=0 seed=3779 f=3 | 37019dc936c64f94 37019dc936c64f94 0000000000000000 -
+pvlambda r=300 kind=1 seed=3782 f=3 | 3982004a9281e97b 3982004a9281e97b 0000000000000000 -
+pvlambda r=300 kind=1 seed=3785 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=300 kind=2 seed=3788 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=300 kind=2 seed=3791 f=1.5 | 3fc8ee78104721a8 3fc8af60cff6357f 3ff0000000000000 -
+pvlambda r=300 kind=3 seed=3794 f=1.5 | 3f510bbd47664400 3f521efe30c6bdb5 3ff0000000000000 -
+pvlambda r=300 kind=3 seed=3797 f=50 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=300 kind=4 seed=3800 f=50 | 3d208de5fa0fbc50 3d208de5fa0fbc50 0000000000000000 -
+pvlambda r=300 kind=4 seed=3803 f=0.5 | 3fe0749e0ffa19fa 3fe073eb1d1fc1ff 3ff0000000000000 -
+pvlambda r=300 kind=5 seed=3806 f=0.5 | 3ff0000000000000 3fefffffffffff69 3ff0000000000000 -
+pvlambda r=300 kind=5 seed=3809 f=10 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=300 kind=6 seed=3812 f=10 | E missing value where TRUE/FALSE needed
+pvlambda r=300 kind=6 seed=3815 f=0 | E missing value where TRUE/FALSE needed
+pvlambda r=300 kind=7 seed=3818 f=0 | 3fdbb9eff889a428 3fdaa49761cd575d 3ff0000000000000 -
+pvlambda r=300 kind=7 seed=3821 f=3 | 3fd47ae01196292c 3fd3ce506ad4f974 3ff0000000000000 -
+pvlambda r=300 kind=8 seed=3824 f=3 | 3f6f93910d718200 3f70253d017b3ecd 3ff0000000000000 -
+pvlambda r=300 kind=8 seed=3827 f=1000 | 0000000000000000 0000000000000000 0000000000000000 Pvalue_<_1.000000e-100
+pvlambda r=300 kind=9 seed=3830 f=1000 | E missing value where TRUE/FALSE needed
+pvlambda r=300 kind=9 seed=3833 f=1.5 | E missing value where TRUE/FALSE needed
