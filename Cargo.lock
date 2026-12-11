@@ -31,25 +31,25 @@ dependencies = [
 
 [[package]]
 name = "fast_base"
-version = "0.15.0"
+version = "0.16.0"
 
 [[package]]
 name = "fast_dcdflib"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_eigen"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_gsl"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_libm",
  "fast_openblas",
@@ -57,11 +57,11 @@ dependencies = [
 
 [[package]]
 name = "fast_libm"
-version = "0.15.0"
+version = "0.16.0"
 
 [[package]]
 name = "fast_mpfr"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "num-bigint",
  "num-integer",
@@ -70,14 +70,14 @@ dependencies = [
 
 [[package]]
 name = "fast_numpy"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
 name = "fast_openblas"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -85,14 +85,14 @@ dependencies = [
 
 [[package]]
 name = "fast_pandas"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_numpy",
 ]
 
 [[package]]
 name = "fast_r_openblas"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -102,7 +102,7 @@ dependencies = [
 
 [[package]]
 name = "fast_rlib"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -110,7 +110,7 @@ dependencies = [
 
 [[package]]
 name = "fast_rstats"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_base",
  "fast_libm",
@@ -119,21 +119,32 @@ dependencies = [
 
 [[package]]
 name = "fast_scipy"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_libm",
 ]
 
 [[package]]
+name = "fast_skat"
+version = "0.16.0"
+dependencies = [
+ "fast_base",
+ "fast_libm",
+ "fast_r_openblas",
+ "fast_rlib",
+ "fast_rstats",
+]
+
+[[package]]
 name = "fast_superlu"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "fast_openblas",
 ]
 
 [[package]]
 name = "fast_tabix"
-version = "0.15.0"
+version = "0.16.0"
 dependencies = [
  "flate2",
 ]
