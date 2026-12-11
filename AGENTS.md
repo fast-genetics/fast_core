@@ -4,12 +4,12 @@
 parts of R's runtime reproduced bit for bit, 80-bit arithmetic, the reader for
 tabix-indexed tables, and the answer-key harness. The tools depend on it by a pinned tag.
 
-**State: `v0.16.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
+**State: `v0.17.0`.** The crates `base`, `rlib` and `rstats`, taken from mr_fast at commit `15666e7`; `libm` (glibc's maths functions, so that every
 platform gives the same bits); `tabix`, taken from susie_fast; `fast_rstats::text` (for
 coloc_fast); `dcdflib` (cojo_fast's p-value). `plink` and `plink2` were here up to 0.12.0 and
 are now in [plink_fast](https://github.com/fast-genetics/plink_fast) (issues 32 and 67). mr_fast
 is built on it; susie_fast and cojo_fast moved with 0.12.0. 0.15.0 adds what a port of GEMMA rests
-on (`fast_openblas::v039`, `fast_gsl`, `fast_libm::v231`; fast-genetics/skills, issue 55); 0.16.0 what SAIGE's set tests rest on (`fast_skat`, R's `integrate`, eigenvalues and pivoted Cholesky of OpenBLAS 0.3.34, `fast_rlib::nmath::r452`; issue 86). The plan
+on (`fast_openblas::v039`, `fast_gsl`, `fast_libm::v231`; fast-genetics/skills, issue 55); 0.16.0 what SAIGE's set tests rest on (`fast_skat`, R's `integrate`, eigenvalues and pivoted Cholesky of OpenBLAS 0.3.34, `fast_rlib::nmath::r452`; issue 86); 0.17.0 the sparse solve of R's Matrix package (`fast_cholmod`) and run-time dispatch for the kernels of `fast_openblas::v0334`. The plan
 and its state are in
 [fast-genetics/skills, issue 19](https://github.com/fast-genetics/skills/issues/19). Read it
 before doing anything here.
