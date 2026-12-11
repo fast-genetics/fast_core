@@ -40,6 +40,7 @@ the crate, and what of the original is not here. The sizes of the keys are those
 | `fast_pandas` | pandas 2.3.3 | `tests/io.rs`, `stats.rs`, `display.rs` | ldsc_fast | the engines of `read_csv` other than the C engine; what of pandas the README does not list |
 | `fast_mpfr` | Rmpfr 0.9-5 on MPFR 4.2.1 | `tests/mpfr.rs` | hyprcoloc_fast | precisions above 128 bits; rounding other than to nearest; functions other than `exp` and `log` |
 | `fast_eigen` | Eigen 3.3.9 as RcppEigen 0.3.3.9.4 carries it, SSE2 without FMA | `tests/redux.rs`, `dense.rs` | hyprcoloc_fast | other builds of Eigen (AVX, FMA); matrices above 120 rows in the triangular solve |
+| `fast_skat` | SKAT 2.2.5 under R 4.5.2 with OpenBLAS 0.3.34 (Haswell kernels, one thread) on glibc 2.31 | `tests/key.rs`; under it `fast_rlib` `tests/nmath_r452.rs`, `fast_libm` `tests/v231_dyn.rs`, `fast_openblas` `tests/v0334_lapack.rs` | none yet (for saige_fast) | resampling (`Score.Resampling`), `p.val.log`, `isFast`; `dsyevr`'s fallback to bisection when `dsterf` fails (never reached); of R's noncentral chi-squared the `log.p` forms; glibc 2.31's `tan`; `expl` is identical only where the x87 `f2xm1` is correctly rounded (99.75% of 400,020 arguments), which no result of the keys depends on |
 
 A crate holds the part of its original that the tools call, and no more. A routine that a new
 tool needs is added with its own key (`AGENTS.md`, "Rules for a change"); what a crate lacks

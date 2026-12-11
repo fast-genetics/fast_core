@@ -21,6 +21,7 @@ mod pgamma;
 mod pnorm;
 mod qbeta;
 mod qgamma;
+pub mod r452;
 pub mod tests_stat;
 mod toms708;
 

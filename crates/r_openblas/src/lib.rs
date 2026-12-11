@@ -172,3 +172,46 @@ pub fn solve(a: &Matrix, b: &Matrix) -> Result<Matrix, String> {
 
 /// `solve(a)`: the inverse, `solve(a, diag(1, nrow(a)))`.
 pub fn solve_inverse(a: &Matrix) -> Result<Matrix, String> { solve(a, &Matrix::identity(a.nrow)) }
+
+/// `eigen(x, symmetric = TRUE, only.values = TRUE)$values`: the eigenvalues of the symmetric
+/// matrix in the lower triangle of `x`, largest first (`La_rs` of src/modules/lapack/Lapack.c:
+/// LAPACK's `dsyevr` for all eigenvalues without vectors, with the workspace it asks for).
+/// R's errors come back as their messages.
+pub fn eigen_symmetric_values(x: &Matrix) -> Result<Vec<f64>, String> {
+    let n = x.nrow;
+    if n == 0 { return Err("0 x 0 matrix".to_string()); }
+    if n != x.ncol { return Err("non-square matrix in 'eigen'".to_string()); }
+    if !finite(x) { return Err("infinite or missing values in 'x'".to_string()); }
+    let mut a = x.data.clone();
+    let mut w = vec![0.0f64; n];
+    let info = ob::lapack::dsyevr_values_lower(n, &mut a, n, &mut w);
+    if info != 0 { return Err(format!("error code {info} from Lapack routine 'dsyevr'")); }
+    w.reverse();
+    Ok(w)
+}
+
+/// What `chol(x, pivot = TRUE)` returns.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CholPivot {
+    /// The factor: the upper triangle as LAPACK leaves it and zeros below. Where the rank is
+    /// short, the rows from `rank` on are not a factor of anything (R returns them as they
+    /// are, and so does this).
+    pub r: Matrix,
+    /// `attr(, "pivot")`, counted from 1.
+    pub pivot: Vec<i32>,
+    /// `attr(, "rank")`.
+    pub rank: usize,
+    /// True where R warns "the matrix is either rank-deficient or not positive definite".
+    pub warning: bool,
+}
+
+/// `chol(x, pivot = TRUE)` with the default `tol = -1` (`La_chol`: LAPACK's `dpstrf` on the
+/// upper triangle).
+pub fn chol_pivot(x: &Matrix) -> Result<CholPivot, String> {
+    let n = x.nrow;
+    if n != x.ncol { return Err("'a' must be a square matrix".to_string()); }
+    let mut r = x.clone();
+    for j in 0..n { for i in j + 1..n { r.data[i + j * n] = 0.0; } }
+    let p = ob::lapack::dpstrf_upper(n, &mut r.data, n.max(1), -1.0);
+    Ok(CholPivot { r, pivot: p.piv, rank: p.rank, warning: p.info > 0 })
+}

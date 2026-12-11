@@ -1,0 +1,15 @@
+[package]
+name = "fast_skat"
+description = "fast_core: the p-values of the R package SKAT 2.2.5 from a score vector and its covariance (Davies, Liu, SKAT-O), bit for bit under R 4.5.2 with OpenBLAS 0.3.34"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }
+fast_libm = { path = "../libm" }
+fast_rlib = { path = "../rlib" }
+fast_rstats = { path = "../rstats" }
+fast_r_openblas = { path = "../r_openblas" }

@@ -32,6 +32,8 @@ mod sin;
 mod sin_tables;
 mod tables;
 pub mod v231;
+mod atan;
+mod atan_tables;
 
 /// Whether the processor has FMA; the answer is cached by std.
 #[cfg(target_arch = "x86_64")]
@@ -86,6 +88,10 @@ public!(/// log|Γ(x)| for x >= 0, for |x| < 2^-70, and for ±inf and NaN.
     /// On a negative x of magnitude at least 2^-70, which is not ported (R's `lbeta`, the only
     /// caller, never passes one).
     lgamma = lgamma::lgamma; (x));
+
+public!(/// The arc tangent of glibc 2.31, correctly rounded ([`v231::atan`]).
+    #[doc(hidden)]
+    atan_v231 = atan::atan; (x));
 
 #[inline(always)]
 pub(crate) fn asuint64(x: f64) -> u64 { x.to_bits() }
