@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/base", "crates/libm", "crates/rlib", "crates/rstats", "crates/tabix", "crates/numpy", "crates/pandas", "crates/scipy", "crates/dcdflib", "crates/mpfr", "crates/eigen", "crates/openblas", "crates/r_openblas", "crates/superlu", "crates/cholmod", "crates/gsl", "crates/skat"]
 
 [workspace.package]
-version = "0.17.0"
+version = "0.18.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/fast-genetics/fast_core"

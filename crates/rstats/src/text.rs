@@ -2,8 +2,9 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! What R does with text on the way to a result: the order `order()` gives to character
 //! vectors, numbers written as text (`as.character()`, `format()`), and, built on both, the
-//! rows that `merge()` of two data frames returns and their order. The order of the rows
-//! decides the order of every sum taken over them afterwards, so it is part of the result.
+//! rows that `merge()` of two data frames returns and their order (`merge_rows`; with keys that
+//! repeat, `merge_rows_with_repeats`). The order of the rows decides the order of every sum
+//! taken over them afterwards, so it is part of the result.
 //!
 //! R 4.3.3 in a UTF-8 locale orders text with the ICU library, by the Unicode collation
 //! (CLDR root): first by the characters without regard to case, punctuation before digits
@@ -216,4 +217,67 @@ pub fn merge_rows(x: &[Key], y: &[Key], sort: bool) -> Result<(Vec<usize>, Vec<u
         rows = o.into_iter().map(|k| rows[k]).collect();
     }
     Ok(rows.into_iter().unzip())
+}
+
+/// R's `isort_with_index` (src/main/util.c, R 4.5.2), the sort `merge()` gives its match
+/// indices: a Shell sort with the gaps 1, 4, 13, ... up to a ninth of the length, which does
+/// not keep the order of equal values in a vector of 9 or more.
+fn isort_with_index(x: &mut [i64], indx: &mut [usize]) {
+    let n = x.len();
+    let mut h = 1usize;
+    while h <= n / 9 { h = 3 * h + 1; }
+    while h > 0 {
+        for i in h..n {
+            let (v, iv) = (x[i], indx[i]);
+            let mut j = i;
+            while j >= h && x[j - h] > v { x[j] = x[j - h]; indx[j] = indx[j - h]; j -= h; }
+            x[j] = v;
+            indx[j] = iv;
+        }
+        h /= 3;
+    }
+}
+
+/// `merge(x, y, by = <one character column>, sort = FALSE)` as R 4.5.2 does it, where a key may
+/// occur more than once in either table and may be NA (`None`): the rows of x and of y that the
+/// result holds (from 0), in the order of the result. NA matches NA and "" matches "", as
+/// `match()` has it. Each key of x that y holds gets the place of its first occurrence among
+/// them (`match(bx, bxy)`); `do_merge` sorts those places of x and of y with
+/// `isort_with_index` and pairs, for each key in turn, every row of x that holds it with every
+/// row of y that does, in the order that sort left them. That order is part of the result: in a
+/// table of 9 or more rows the sort does not keep the order of the rows of equal keys.
+///
+/// Sorting these pairs stably by the row of x gives `merge(x, y, sort = TRUE)` then `order()`
+/// of the row of x (as SAIGE 1.5.3 orders the samples of its sparse relationship matrix),
+/// whatever R's order of the keys. [`merge_rows`] is the merge of unique keys, with
+/// `sort = TRUE` in R's order of names.
+pub fn merge_rows_with_repeats(x: &[Option<&str>], y: &[Option<&str>]) -> (Vec<usize>, Vec<usize>) {
+    if x.is_empty() || y.is_empty() { return (Vec::new(), Vec::new()); }
+    let in_y: std::collections::HashSet<Option<&str>> = y.iter().copied().collect();
+    // xinds and yinds: the place in bxy (the keys of x that y holds, in the order of x)
+    let mut place: HashMap<Option<&str>, i64> = HashMap::new();
+    let mut k = 0i64;
+    for &key in x { if in_y.contains(&key) { k += 1; place.entry(key).or_insert(k); } }
+    let mut xi: Vec<i64> = x.iter().map(|key| place.get(key).copied().unwrap_or(0)).collect();
+    let mut yi: Vec<i64> = y.iter().map(|key| place.get(key).copied().unwrap_or(0)).collect();
+    let mut ix: Vec<usize> = (0..x.len()).collect();
+    let mut iy: Vec<usize> = (0..y.len()).collect();
+    isort_with_index(&mut xi, &mut ix);
+    isort_with_index(&mut yi, &mut iy);
+    let (nx, ny) = (xi.len(), yi.len());
+    let (mut rx, mut ry) = (Vec::new(), Vec::new());
+    let mut i = xi.iter().position(|&v| v > 0).unwrap_or(nx);
+    let mut j = yi.iter().position(|&v| v > 0).unwrap_or(ny);
+    while i < nx {
+        let v = xi[i];
+        let mut nnx = i;
+        while nnx < nx && xi[nnx] == v { nnx += 1; }
+        while j < ny && yi[j] < v { j += 1; }
+        let mut nny = j;
+        while nny < ny && yi[nny] == v { nny += 1; }
+        for &a in &ix[i..nnx] { for &b in &iy[j..nny] { rx.push(a); ry.push(b); } }
+        i = nnx;
+        j = nny;
+    }
+    (rx, ry)
 }
