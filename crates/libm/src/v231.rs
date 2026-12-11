@@ -15,7 +15,15 @@
 //! build without fused multiply-adds. Their keys are tests/v231_dyn_fixture.tsv and
 //! tests/v231_tan_fixture.tsv, from the shared library of glibc 2.31
 //! (validation/libm/gen_v231_dyn.c, gen_v231_tan.c).
+//!
+//! [`x87`]: the `long double` functions `expl`, `expm1l`, `logl`, `log1pl` and `powl`, on the
+//! x87 instructions under them taken as correctly rounded; their last bits on a real processor
+//! are its own, so the keys are per processor (`tests/v231_x87_<processor>.tsv`,
+//! validation/libm/gen_v231_x87.c), with the lines where they differ listed beside the
+//! generator (`v231_x87_<processor>_known_differences.tsv`).
 use crate::{invalid, quiet};
+
+pub mod x87;
 
 pub use crate::atan::atan_exact;
 pub use crate::atan_v231 as atan;

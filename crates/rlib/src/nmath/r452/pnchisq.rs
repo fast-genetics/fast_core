@@ -4,7 +4,8 @@
 //! qnchisq.c, with their `long double` variables in 80-bit arithmetic
 //! ([`fast_base::f80::F80`]) and glibc 2.31's `expl` for x86-64.
 //!
-//! `log.p = TRUE` is not ported (one branch of it needs `logl`).
+//! `log.p = TRUE` is not ported for `pnchisq` (one branch of it needs `logl`); `qnchisq_log`
+//! is `qnchisq` with `log.p = TRUE`.
 //!
 //! `expl` (sysdeps/x86_64/fpu/e_expl.S) is x87 arithmetic around the instruction `f2xm1`,
 //! whose result is the processor's. Here that instruction is taken to return the correctly
@@ -333,6 +334,71 @@ pub fn qnchisq(p: f64, df: f64, ncp: f64, lower_tail: bool) -> f64 {
     let p = if !lower_tail && ncp >= 80. {
         lower_tail = true;
         0.5 - p + 0.5
+    } else {
+        pp
+    };
+    let raw = |x: f64, e: f64, r: f64, it: i32, lower: bool| pnchisq_raw(x, df, ncp, e, r, it, lower).0;
+    pp = fmin2(1. - DBL_EPSILON, p * (1. + EPS));
+    let mut lx;
+    if lower_tail {
+        while ux < DBL_MAX && raw(ux, EPS, REPS, 10000, true) < pp { ux *= 2.; }
+        pp = p * (1. - EPS);
+        lx = fmin2(ux0, DBL_MAX);
+        while lx > DBL_MIN && raw(lx, EPS, REPS, 10000, true) > pp { lx *= 0.5; }
+    } else {
+        while ux < DBL_MAX && raw(ux, EPS, REPS, 10000, false) > pp { ux *= 2.; }
+        pp = p * (1. - EPS);
+        lx = fmin2(ux0, DBL_MAX);
+        while lx > DBL_MIN && raw(lx, EPS, REPS, 10000, false) < pp { lx *= 0.5; }
+    }
+    let mut nx;
+    if lower_tail {
+        loop {
+            nx = 0.5 * (lx + ux);
+            if raw(nx, ACCU, RACC, 100000, true) > p { ux = nx } else { lx = nx }
+            if !((ux - lx) / nx > ACCU) { break; }
+        }
+    } else {
+        loop {
+            nx = 0.5 * (lx + ux);
+            if raw(nx, ACCU, RACC, 100000, false) < p { ux = nx } else { lx = nx }
+            if !((ux - lx) / nx > ACCU) { break; }
+        }
+    }
+    0.5 * (ux + lx)
+}
+
+/// qnchisq(p, df, ncp, lower_tail, log_p = TRUE): R's `qchisq(p, df, ncp = , lower.tail = ,
+/// log.p = TRUE)`, where `p` is a logarithm. The same search as [`qnchisq`]; the probability is
+/// `exp(p)`, and `-expm1(p)` (glibc 2.31's) where the upper tail is turned into the lower one.
+pub fn qnchisq_log(p: f64, df: f64, ncp: f64, lower_tail: bool) -> f64 {
+    const ACCU: f64 = 1e-13;
+    const RACC: f64 = 4. * DBL_EPSILON;
+    const EPS: f64 = 1e-11;
+    const REPS: f64 = 1e-10;
+    if let Some(v) = nan_in(&[p, df, ncp]) { return v; }
+    if !df.is_finite() { return f64::NAN; }
+    if df < 0. || ncp < 0. { return f64::NAN; }
+    // R_Q_P01_boundaries(p, 0, ML_POSINF) for a logarithm
+    if p > 0. { return f64::NAN; }
+    if p == 0. { return if lower_tail { f64::INFINITY } else { 0. }; }
+    if p == f64::NEG_INFINITY { return if lower_tail { 0. } else { f64::INFINITY }; }
+    let mut pp = p.glibc_exp();
+    if pp > 1. - DBL_EPSILON { return if lower_tail { f64::INFINITY } else { 0. }; }
+    let mut ux;
+    let ux0;
+    {
+        let b = (ncp * ncp) / (df + 3. * ncp);
+        let c = (df + 3. * ncp) / (df + 2. * ncp);
+        let ff = (df + 2. * ncp) / (c * c);
+        ux = b + c * qchisq(p, ff, lower_tail, true);
+        if ux <= 0. { ux = 1.; }
+        ux0 = ux;
+    }
+    let mut lower_tail = lower_tail;
+    let p = if !lower_tail && ncp >= 80. {
+        lower_tail = true;
+        -p.glibc_exp_m1()
     } else {
         pp
     };

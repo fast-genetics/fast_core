@@ -1,5 +1,6 @@
 // crates/rstats/src/text.rs against R 4.3.3 (tests/fixtures/text_*.txt, made by text_gen.R), and
-// merge_rows_with_repeats against R 4.5.2 (text_merge_dup.txt, made by text_merge_dup_gen.R).
+// merge_rows_with_repeats against R 4.5.2 (text_merge_dup.txt, made by text_merge_dup_gen.R),
+// as_numeric against R 4.5.2 (text_as_numeric.tsv, made by text_as_numeric_gen.R).
 use fast_rstats::text::{collate, format_real, merge_rows, merge_rows_with_repeats, order_chr, Key};
 fn lines(f: &str) -> Vec<String> {
     std::fs::read_to_string(format!("{}/tests/fixtures/{f}", env!("CARGO_MANIFEST_DIR"))).unwrap().lines().map(|s| s.to_string()).collect()
@@ -105,4 +106,21 @@ fn rows_of_merge_with_repeats() {
         pairs += gx.len();
     }
     eprintln!("{} cases ({long} with 9 or more keys in the first table), {pairs} pairs", starts.len());
+}
+
+#[test]
+fn as_numeric_() {
+    let (mut n, mut bad) = (0usize, Vec::new());
+    for l in lines("text_as_numeric.tsv") {
+        let f: Vec<&str> = l.split('\t').collect();
+        let bytes: Vec<u8> = (0..f[0].len() / 2).map(|i| u8::from_str_radix(&f[0][2 * i..2 * i + 2], 16).unwrap()).collect();
+        let want = (u64::from_str_radix(f[1], 16).unwrap(), f[2] == "W");
+        let got = fast_rstats::text::as_numeric(&bytes).map(|(v, w)| (v.to_bits(), w));
+        n += 1;
+        if got != Some(want) && bad.len() < 10 { bad.push(format!("{:?}: R {:016x} {}, port {got:x?}", String::from_utf8_lossy(&bytes), want.0, want.1)); }
+    }
+    eprintln!("as_numeric: {n} lines");
+    assert!(n > 3000);
+    assert!(bad.is_empty(), "{bad:#?}");
+    assert_eq!(fast_rstats::text::as_numeric("1\u{a0}".as_bytes()), None);
 }

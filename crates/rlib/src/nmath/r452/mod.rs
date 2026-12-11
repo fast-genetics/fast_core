@@ -9,7 +9,9 @@
 //! things differ here: R 4.4 rewrote `stirlerr` (which `dpois_raw`, and through it `pgamma`
 //! and `dgamma`, call) and moved the limit below which `pnorm` is zero, and glibc 2.31 has
 //! another `log1p` and `expm1` ([`fast_libm::v231`]). The files of this module are copies of
-//! the parent's with those changes; `pnchisq`, `qnchisq` and `pcauchy` are new.
+//! the parent's with those changes; `pnchisq`, `qnchisq` and `pcauchy` are new, and so are
+//! (0.19.0) `dbeta`, `lbeta` (with the `bd0` of R 4.4) and `qnchisq_log` (`log.p = TRUE`).
+mod dbeta;
 mod dpois;
 mod gamma;
 mod pgamma;
@@ -17,10 +19,11 @@ mod pnchisq;
 mod pnorm;
 mod qgamma;
 
+pub use dbeta::{dbeta, lbeta};
 pub use dpois::dpois_raw;
 pub use gamma::{gammafn, lgammacor, lgammafn, stirlerr};
 pub use pgamma::{dgamma, lgamma1p, log1pmx, logspace_add, logspace_sub, pchisq, pgamma};
-pub use pnchisq::{expl, pnchisq, pnchisq_raw, qnchisq};
+pub use pnchisq::{expl, pnchisq, pnchisq_raw, qnchisq, qnchisq_log};
 pub use pnorm::{dnorm, pnorm, pnorm_both, qnorm};
 pub use qgamma::{qchisq, qgamma};
 

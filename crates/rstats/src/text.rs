@@ -4,7 +4,8 @@
 //! vectors, numbers written as text (`as.character()`, `format()`), and, built on both, the
 //! rows that `merge()` of two data frames returns and their order (`merge_rows`; with keys that
 //! repeat, `merge_rows_with_repeats`). The order of the rows decides the order of every sum
-//! taken over them afterwards, so it is part of the result.
+//! taken over them afterwards, so it is part of the result. And the other way, text read as a
+//! number by `as.numeric()` of R 4.5.2 (`as_numeric`).
 //!
 //! R 4.3.3 in a UTF-8 locale orders text with the ICU library, by the Unicode collation
 //! (CLDR root): first by the characters without regard to case, punctuation before digits
@@ -280,4 +281,135 @@ pub fn merge_rows_with_repeats(x: &[Option<&str>], y: &[Option<&str>]) -> (Vec<u
         j = nny;
     }
     (rx, ry)
+}
+
+/// `as.numeric(x)` of a character string under R 4.5.2 on x86-64 (`RealFromString` of
+/// src/main/coerce.c with `R_strtod` of src/main/util.c): the number, NaN, `Inf` or NA (as
+/// R's NA_real_), and whether R warns "NAs introduced by coercion". R gathers the digits in a
+/// `long double` (80 bits, `F80` here, within the range of that format) and scales them by
+/// powers of ten (decimal text) or two (hexadecimal text, `0x1.8p3`), also in `long double`,
+/// so a number of more than 19 digits or with a large exponent is not always the double
+/// nearest to the text. White space around the number is allowed; "NaN", "Inf" and
+/// "infinity" in any case, with a sign; "NA" is not a number here (R gives NA with a warning).
+/// A string that is empty or white space only is NA without a warning; so is NA_character_,
+/// which the caller handles.
+///
+/// `None` for text with a byte outside ASCII: whether it is white space then depends on the
+/// locale's wide characters, which are not ported. Text ends at a NUL byte, as in C.
+pub fn as_numeric(text: &[u8]) -> Option<(f64, bool)> {
+    let text = match text.iter().position(|&c| c == 0) { Some(i) => &text[..i], None => text };
+    if !text.is_ascii() { return None; }
+    // isspace of the C library: space, \t, \n, \v, \f, \r
+    let space = |c: u8| matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r');
+    let blank = |s: &[u8]| s.iter().all(|&c| space(c));
+    if blank(text) { return Some((fast_base::NA_REAL, false)); }
+    let (v, end) = r_strtod(text);
+    if blank(&text[end..]) { Some((v, false)) } else { Some((fast_base::NA_REAL, true)) }
+}
+
+/// `R_strtod5(str, &endp, '.', NA = FALSE, exact = FALSE)`: the value and the number of bytes
+/// read (0 where R backs out with NA).
+fn r_strtod(s: &[u8]) -> (f64, usize) {
+    let at = |i: usize| -> u8 { s.get(i).copied().unwrap_or(0) };
+    let ci = |i: usize, w: &[u8]| -> bool { s.len() >= i + w.len() && s[i..i + w.len()].eq_ignore_ascii_case(w) };
+    let ld = F80::from_f64;
+    // a long double operation within the range of the format (overflow to infinity; below
+    // 2^-16382 the denormals of the format, from the rounded quotient)
+    let mul = |a: F80, b: F80| a.mul_x87(b);
+    let div = |a: F80, b: F80| a.div(b).mul_x87(ld(1.0));
+    // R_NaN
+    let r_nan = f64::from_bits(0x7ff8_0000_0000_0000);
+    let mut p = 0usize;
+    while matches!(at(p), b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r') { p += 1; }
+    let mut sign = 1.0f64;
+    match at(p) { b'-' => { sign = -1.0; p += 1; } b'+' => { p += 1; } _ => {} }
+    // `sign * (double) ans`: x86-64 leaves a NaN as it is
+    let done = |ans: f64, p: usize| -> (f64, usize) { (if ans.is_nan() { ans } else { sign * ans }, p) };
+    if ci(p, b"nan") { return done(r_nan, p + 3); }
+    if ci(p, b"infinity") { return done(f64::INFINITY, p + 8); }
+    if ci(p, b"inf") { return done(f64::INFINITY, p + 3); }
+    let mut ans = F80::ZERO;
+    let mut expn: i64 = 0;
+    const MAX_EXPONENT_PREFIX: i64 = 9999;
+    // the digits of an exponent: None where there are none
+    let exponent = |p: &mut usize| -> Option<i64> {
+        let mut expsign = 1;
+        match at(*p) { b'-' => { expsign = -1; *p += 1; } b'+' => { *p += 1; } _ => {} }
+        let (mut n, mut ndig) = (0i64, 0);
+        while at(*p).is_ascii_digit() {
+            n = if n < MAX_EXPONENT_PREFIX { n * 10 + (at(*p) - b'0') as i64 } else { n };
+            *p += 1;
+            ndig += 1;
+        }
+        if ndig == 0 { None } else { Some(expsign * n) }
+    };
+    if s.len() - p > 2 && at(p) == b'0' && (at(p + 1) == b'x' || at(p + 1) == b'X') {
+        let mut exph: i64 = -1;
+        p += 2;
+        loop {
+            let c = at(p);
+            let d = match c {
+                b'0'..=b'9' => c - b'0',
+                b'a'..=b'f' => c - b'a' + 10,
+                b'A'..=b'F' => c - b'A' + 10,
+                b'.' => { exph = 0; p += 1; continue; }
+                _ => break,
+            };
+            ans = mul(ld(16.0), ans).add(ld(d as f64));
+            if exph >= 0 { exph += 4; }
+            p += 1;
+        }
+        if at(p) == b'p' || at(p) == b'P' {
+            p += 1;
+            match exponent(&mut p) { Some(e) => expn += e, None => return (fast_base::NA_REAL, 0) }
+        }
+        if !ans.is_zero() {
+            // 2^n by squaring a double: 2^1024 and above is infinite
+            let pow2 = |n: i64| -> F80 {
+                let (mut fac, mut p2, mut n) = (ld(1.0), 2.0f64, n);
+                while n != 0 {
+                    if n & 1 == 1 { fac = mul(fac, ld(p2)); }
+                    n >>= 1;
+                    p2 *= p2;
+                }
+                fac
+            };
+            if exph > 0 {
+                if expn - exph < -122 { ans = div(ans, pow2(exph)); } else { expn -= exph; }
+            }
+            if expn < 0 { ans = div(ans, pow2(-expn)); } else { ans = mul(ans, pow2(expn)); }
+        }
+        return done(ans.to_f64(), p);
+    }
+    let mut ndigits: i64 = 0;
+    while at(p).is_ascii_digit() { ans = mul(ld(10.0), ans).add(ld((at(p) - b'0') as f64)); p += 1; ndigits += 1; }
+    if at(p) == b'.' {
+        p += 1;
+        while at(p).is_ascii_digit() { ans = mul(ld(10.0), ans).add(ld((at(p) - b'0') as f64)); p += 1; ndigits += 1; expn -= 1; }
+    }
+    if ndigits == 0 { return (fast_base::NA_REAL, 0); }
+    if at(p) == b'e' || at(p) == b'E' {
+        p += 1;
+        match exponent(&mut p) { Some(e) => expn += e, None => return (fast_base::NA_REAL, 0) }
+    }
+    if expn + ndigits < -300 {
+        for _ in 0..ndigits { ans = div(ans, ld(10.0)); }
+        expn += ndigits;
+    }
+    let (mut p10, mut fac) = (ld(10.0), ld(1.0));
+    if expn < -307 {
+        let mut n = -expn;
+        while n != 0 { if n & 1 == 1 { fac = div(fac, p10); } n >>= 1; p10 = mul(p10, p10); }
+        ans = mul(ans, fac);
+    } else if expn < 0 {
+        let mut n = -expn;
+        while n != 0 { if n & 1 == 1 { fac = mul(fac, p10); } n >>= 1; p10 = mul(p10, p10); }
+        ans = div(ans, fac);
+    } else if !ans.is_zero() {
+        let mut n = expn;
+        while n != 0 { if n & 1 == 1 { fac = mul(fac, p10); } n >>= 1; p10 = mul(p10, p10); }
+        ans = mul(ans, fac);
+    }
+    if ans.gt(ld(f64::MAX)) { return (if sign > 0.0 { f64::INFINITY } else { f64::NEG_INFINITY }, p); }
+    done(ans.to_f64(), p)
 }
