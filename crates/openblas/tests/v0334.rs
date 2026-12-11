@@ -69,6 +69,9 @@ fn replay(routine: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
         let p: HashMap<&str, &str> = it.map(|kv| kv.split_once('=').unwrap()).collect();
         let case = Case { p, line };
         let got = f(&case);
+        // the portable path (what a processor without AVX2 and FMA runs) must give the same words
+        let plain = fast_openblas::with_portable_path(|| f(&case));
+        assert!(plain == got, "{}: the portable path gives other bits", head.trim());
         n += 1;
         let out = out.trim();
         let ok = if let Some(h) = out.strip_prefix("h:") {

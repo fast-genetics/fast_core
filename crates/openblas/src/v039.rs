@@ -59,7 +59,7 @@ pub fn dgemv(trans: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x
 /// `m & 3` rows are added to every `y` as a plain sum of products.
 fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let n4 = n & !3;
-    row_blocks(m, 2048, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 2048) {
         for j in 0..n4 {
             let c = &a[r0 + j * lda..r0 + j * lda + nb];
             let mut acc = [0.0f64; 4];
@@ -83,7 +83,7 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
             for i in 0..nb { acc[i & 3] += c[i] * x[r0 + i]; }
             y[j] += ((acc[0] + acc[2]) + (acc[1] + acc[3])) * alpha;
         }
-    });
+    }
     let m3 = m & 3;
     if m3 == 0 { return; }
     let r0 = m - m3;

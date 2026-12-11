@@ -33,6 +33,11 @@ fn fma(a: f64, b: f64, c: f64) -> f64 { a.mul_add(b, c) }
 pub fn ddot(n: usize, x: &[f64], incx: usize, y: &[f64], incy: usize) -> f64 {
     if n == 0 { return 0.0; }
     if incx == 1 && incy == 1 {
+        #[cfg(target_arch = "x86_64")]
+        if n >= 16 && crate::hw_fma() {
+            // SAFETY: the processor has the features; the slices hold n elements
+            return unsafe { ddot_unit_avx2(&x[..n], &y[..n]) };
+        }
         let n1 = n & !15;
         let mut dot = 0.0f64;
         if n1 > 0 {
@@ -71,6 +76,53 @@ pub fn ddot(n: usize, x: &[f64], incx: usize, y: &[f64], incy: usize) -> f64 {
     t1 + t2
 }
 
+/// The unit-step [`ddot`] with the four accumulators as four registers: the same operations
+/// in the same order.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn ddot_unit_avx2(x: &[f64], y: &[f64]) -> f64 {
+    use std::arch::x86_64::*;
+    let n = x.len();
+    let n1 = n & !15;
+    let (px, py) = (x.as_ptr(), y.as_ptr());
+    let z = _mm256_setzero_pd();
+    let (mut a0, mut a1, mut a2, mut a3) = (z, z, z, z);
+    let mut i = 0;
+    while i < n1 {
+        a0 = _mm256_fmadd_pd(_mm256_loadu_pd(px.add(i)), _mm256_loadu_pd(py.add(i)), a0);
+        a1 = _mm256_fmadd_pd(_mm256_loadu_pd(px.add(i + 4)), _mm256_loadu_pd(py.add(i + 4)), a1);
+        a2 = _mm256_fmadd_pd(_mm256_loadu_pd(px.add(i + 8)), _mm256_loadu_pd(py.add(i + 8)), a2);
+        a3 = _mm256_fmadd_pd(_mm256_loadu_pd(px.add(i + 12)), _mm256_loadu_pd(py.add(i + 12)), a3);
+        i += 16;
+    }
+    // the upper half of each onto its lower half, then (0 + 1) + (2 + 3), then the two lanes
+    let t0 = _mm_add_pd(_mm256_castpd256_pd128(a0), _mm256_extractf128_pd(a0, 1));
+    let t1 = _mm_add_pd(_mm256_castpd256_pd128(a1), _mm256_extractf128_pd(a1, 1));
+    let t2 = _mm_add_pd(_mm256_castpd256_pd128(a2), _mm256_extractf128_pd(a2, 1));
+    let t3 = _mm_add_pd(_mm256_castpd256_pd128(a3), _mm256_extractf128_pd(a3, 1));
+    let w = _mm_add_pd(_mm_add_pd(t0, t1), _mm_add_pd(t2, t3));
+    let mut dot = _mm_cvtsd_f64(w) + _mm_cvtsd_f64(_mm_unpackhi_pd(w, w));
+    for i in n1..n { dot += y[i] * x[i]; }
+    dot
+}
+
+/// The unit-step kernel of [`daxpy`], four elements to a register: the same operations.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn daxpy_unit_avx2(alpha: f64, x: &[f64], y: &mut [f64]) {
+    use std::arch::x86_64::*;
+    let n = x.len();
+    let n1 = n & !15;
+    let (px, py) = (x.as_ptr(), y.as_mut_ptr());
+    let al = _mm256_set1_pd(alpha);
+    let mut i = 0;
+    while i < n1 {
+        _mm256_storeu_pd(py.add(i), _mm256_fmadd_pd(al, _mm256_loadu_pd(px.add(i)), _mm256_loadu_pd(py.add(i))));
+        i += 4;
+    }
+    for i in n1..n { y[i] += alpha * x[i]; }
+}
+
 /// `daxpy(n, alpha, x, incx, y, incy)`: `y += alpha * x` (kernel/x86_64/daxpy.c with
 /// daxpy_microk_haswell-2.c). With both steps 1 the first `n & -16` elements with a fused
 /// multiply-add, the rest with a product and a sum; with another step always the latter.
@@ -85,6 +137,12 @@ pub fn daxpy(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: 
 pub(crate) fn daxpy_k(n: usize, alpha: f64, x: &[f64], incx: usize, y: &mut [f64], incy: usize) {
     if n == 0 { return; }
     if incx == 1 && incy == 1 {
+        #[cfg(target_arch = "x86_64")]
+        if n >= 16 && crate::hw_fma() {
+            // SAFETY: the processor has the features; the slices hold n elements
+            unsafe { daxpy_unit_avx2(alpha, &x[..n], &mut y[..n]) };
+            return;
+        }
         let n1 = n & !15;
         for i in 0..n1 { y[i] = fma(alpha, x[i], y[i]); }
         for i in n1..n { y[i] += alpha * x[i]; }
@@ -123,22 +181,28 @@ pub fn dnrm2(n: usize, x: &[f64], incx: usize) -> f64 {
 // gemv
 
 /// The row blocks of the gemv kernels: at most `nbmax` rows each (a multiple of four), over
-/// the first `m & -4` rows. Calls `f(first row, rows)` for each.
-pub(crate) fn row_blocks(m: usize, nbmax: usize, mut f: impl FnMut(usize, usize)) {
+/// the first `m & -4` rows, as (first row, rows).
+#[inline(always)]
+pub(crate) fn row_blocks(m: usize, nbmax: usize) -> RowBlocks {
     let m3 = m & 3;
-    let mut m1 = (m & !3) as isize;
-    let m2 = (m & (nbmax - 1)) - m3;
-    let mut nb = nbmax;
-    let mut r0 = 0;
-    loop {
-        m1 -= nb as isize;
-        if m1 < 0 {
-            if m2 == 0 { break; }
-            nb = m2;
+    RowBlocks { m1: (m & !3) as isize, m2: (m & (nbmax - 1)) - m3, nb: nbmax, nbmax, r0: 0, done: false }
+}
+
+pub(crate) struct RowBlocks { m1: isize, m2: usize, nb: usize, nbmax: usize, r0: usize, done: bool }
+impl Iterator for RowBlocks {
+    type Item = (usize, usize);
+    #[inline(always)]
+    fn next(&mut self) -> Option<(usize, usize)> {
+        if self.done { return None; }
+        self.m1 -= self.nb as isize;
+        if self.m1 < 0 {
+            if self.m2 == 0 { self.done = true; return None; }
+            self.nb = self.m2;
         }
-        f(r0, nb);
-        r0 += nb;
-        if nb != nbmax { break; }
+        let out = (self.r0, self.nb);
+        self.r0 += self.nb;
+        if self.nb != self.nbmax { self.done = true; }
+        Some(out)
     }
 }
 
@@ -146,6 +210,7 @@ macro_rules! gemv_impl {
     ($t:ty, $gemv:ident, $gemv_n:ident, $gemv_t:ident, $tail_n:ident, $tail_t:ident, $fused:expr) => {
         /// The last `m & 3` rows of `y += alpha * A x`: a sum over the columns for each row, with
         /// a product and a sum per term, in pairs of terms when the matrix has exactly these rows.
+        #[inline(always)]
         fn $tail_n(m: usize, n: usize, alpha: $t, a: &[$t], lda: usize, x: &[$t], y: &mut [$t]) {
             let m3 = m & 3;
             if m3 == 0 { return; }
@@ -172,6 +237,7 @@ macro_rules! gemv_impl {
         }
 
         /// The last `m & 3` rows of `y += alpha * A' x`.
+        #[inline(always)]
         fn $tail_t(m: usize, n: usize, alpha: $t, a: &[$t], lda: usize, x: &[$t], y: &mut [$t]) {
             let m3 = m & 3;
             if m3 == 0 { return; }
@@ -222,11 +288,17 @@ macro_rules! gemv_impl {
 gemv_impl!(f64, dgemv, dgemv_n, dgemv_t, dtail_n, dtail_t, true);
 gemv_impl!(f32, sgemv, sgemv_n, sgemv_t, stail_n, stail_t, false);
 
-/// `y += alpha * A x` (kernel/x86_64/dgemv_n_4.c with dgemv_n_microk_haswell-4.c). Rows in
-/// fours: the columns four at a time, `y += alpha * ((a0 x0 + a2 x2) + (a1 x1 + a3 x3))` with
-/// the second product of each bracket and the last step fused; then two columns
-/// (`y += alpha * (a0 x0 + a1 x1)`, the last step fused), then one (`y += a * (x alpha)`).
-pub(crate) fn dgemv_n(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+dispatch! {
+    /// `y += alpha * A x` (kernel/x86_64/dgemv_n_4.c with dgemv_n_microk_haswell-4.c). Rows in
+    /// fours: the columns four at a time, `y += alpha * ((a0 x0 + a2 x2) + (a1 x1 + a3 x3))` with
+    /// the second product of each bracket and the last step fused; then two columns
+    /// (`y += alpha * (a0 x0 + a1 x1)`, the last step fused), then one (`y += a * (x alpha)`).
+    pub(crate) fn dgemv_n = dgemv_n_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn dgemv_n_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let mb = m & !3;
     let n4 = n & !3;
     for i in 0..mb {
@@ -250,15 +322,21 @@ pub(crate) fn dgemv_n(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: 
     dtail_n(m, n, alpha, a, lda, x, y);
 }
 
-/// `y += alpha * A' x` (kernel/x86_64/dgemv_t_4.c with dgemv_t_microk_haswell-4.c). The rows
-/// in blocks of at most 2048; within a block each column's dot product with `x` in four
-/// accumulators by row modulo four (fused for the columns taken four at a time, a product and
-/// a sum for the last one to three columns, where two columns use two accumulators), folded
-/// as (0 + 2) + (1 + 3), times `alpha`, added to `y` (fused for those last columns: the C
-/// code of this file is compiled with contraction, see also the last rows).
-fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+dispatch! {
+    /// `y += alpha * A' x` (kernel/x86_64/dgemv_t_4.c with dgemv_t_microk_haswell-4.c). The rows
+    /// in blocks of at most 2048; within a block each column's dot product with `x` in four
+    /// accumulators by row modulo four (fused for the columns taken four at a time, a product and
+    /// a sum for the last one to three columns, where two columns use two accumulators), folded
+    /// as (0 + 2) + (1 + 3), times `alpha`, added to `y` (fused for those last columns: the C
+    /// code of this file is compiled with contraction, see also the last rows).
+    fn dgemv_t = dgemv_t_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn dgemv_t_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let n4 = n & !3;
-    row_blocks(m, 2048, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 2048) {
         for j in 0..n4 {
             let c = &a[r0 + j * lda..r0 + j * lda + nb];
             let mut acc = [0.0f64; 4];
@@ -282,19 +360,25 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
             for i in 0..nb { acc[i & 3] += c[i] * x[r0 + i]; }
             y[j] = fma((acc[0] + acc[2]) + (acc[1] + acc[3]), alpha, y[j]);
         }
-    });
+    }
     dtail_t(m, n, alpha, a, lda, x, y);
 }
 
-/// `y += alpha * A x` in single precision (kernel/x86_64/sgemv_n_4.c with
-/// sgemv_n_microk_haswell-4.c). The rows in blocks of at most 4096. The first `nb & 12` rows
-/// of a block take the columns of a group in two fused chains (even and odd columns) and
-/// then `y + (chains) * alpha` with a product and a sum; the other rows take one fused chain
-/// over the group and a fused `y += alpha * chain`. Groups of eight columns, then four, then
-/// two (`(y + a0 (x0 alpha)) + a1 (x1 alpha)`), then one.
-fn sgemv_n(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
+dispatch! {
+    /// `y += alpha * A x` in single precision (kernel/x86_64/sgemv_n_4.c with
+    /// sgemv_n_microk_haswell-4.c). The rows in blocks of at most 4096. The first `nb & 12` rows
+    /// of a block take the columns of a group in two fused chains (even and odd columns) and
+    /// then `y + (chains) * alpha` with a product and a sum; the other rows take one fused chain
+    /// over the group and a fused `y += alpha * chain`. Groups of eight columns, then four, then
+    /// two (`(y + a0 (x0 alpha)) + a1 (x1 alpha)`), then one.
+    fn sgemv_n = sgemv_n_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn sgemv_n_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
     let n8 = n & !7;
-    row_blocks(m, 4096, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 4096) {
         let head = nb & 12;
         for ii in 0..nb {
             let i = r0 + ii;
@@ -319,19 +403,25 @@ fn sgemv_n(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: 
             if n & 1 != 0 { yi += at(j) * (x[j] * alpha); }
             y[i] = yi;
         }
-    });
+    }
     stail_n(m, n, alpha, a, lda, x, y);
 }
 
-/// `y += alpha * A' x` in single precision (kernel/x86_64/sgemv_t_4.c with
-/// sgemv_t_microk_haswell-4.c). The rows in blocks of at most 4096; a block's first `nb & 4`
-/// rows go to the first four of a column's accumulators, the rows after them to eight
-/// accumulators in turn (fused, for the columns taken four at a time; the last one to three
-/// columns use four accumulators with a product and a sum, the very last column two sets of
-/// four in turn).
-fn sgemv_t(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
+dispatch! {
+    /// `y += alpha * A' x` in single precision (kernel/x86_64/sgemv_t_4.c with
+    /// sgemv_t_microk_haswell-4.c). The rows in blocks of at most 4096; a block's first `nb & 4`
+    /// rows go to the first four of a column's accumulators, the rows after them to eight
+    /// accumulators in turn (fused, for the columns taken four at a time; the last one to three
+    /// columns use four accumulators with a product and a sum, the very last column two sets of
+    /// four in turn).
+    fn sgemv_t = sgemv_t_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn sgemv_t_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
     let n4 = n & !3;
-    row_blocks(m, 4096, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 4096) {
         let q = nb & 4;
         for j in 0..n4 {
             let c = &a[r0 + j * lda..r0 + j * lda + nb];
@@ -362,7 +452,7 @@ fn sgemv_t(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: 
             let h = [p[0] + s[0], p[1] + s[1], p[2] + s[2], p[3] + s[3]];
             y[j] += ((h[0] + h[1]) + (h[2] + h[3])) * alpha;
         }
-    });
+    }
     stail_t(m, n, alpha, a, lda, x, y);
 }
 
@@ -370,15 +460,23 @@ fn sgemv_t(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: 
 // gemm
 
 /// The chunks into which the level-3 driver (driver/level3/level3.c) cuts the inner dimension
-/// `k`: `q` at a time while at least `2 q` remain; a remainder between `q` and `2 q` is halved
-/// (rounded up to a multiple of `unroll`).
-fn k_chunks(k: usize, q: usize, unroll: usize, mut f: impl FnMut(usize, usize)) {
-    let mut ls = 0;
-    while ls < k {
-        let mut min_l = k - ls;
+/// `k`, as (first, length): `q` at a time while at least `2 q` remain; a remainder between `q`
+/// and `2 q` is halved (rounded up to a multiple of `unroll`).
+#[inline(always)]
+fn k_chunks(k: usize, q: usize, unroll: usize) -> KChunks { KChunks { k, q, unroll, ls: 0 } }
+
+struct KChunks { k: usize, q: usize, unroll: usize, ls: usize }
+impl Iterator for KChunks {
+    type Item = (usize, usize);
+    #[inline(always)]
+    fn next(&mut self) -> Option<(usize, usize)> {
+        if self.ls >= self.k { return None; }
+        let (q, unroll) = (self.q, self.unroll);
+        let mut min_l = self.k - self.ls;
         if min_l >= 2 * q { min_l = q; } else if min_l > q { min_l = ((min_l / 2 + unroll - 1) / unroll) * unroll; }
-        f(ls, min_l);
-        ls += min_l;
+        let out = (self.ls, min_l);
+        self.ls += min_l;
+        Some(out)
     }
 }
 
@@ -404,23 +502,28 @@ fn beta_step<T: Copy + PartialEq + std::ops::MulAssign + From<f32>>(m: usize, n:
     }
 }
 
-/// `dgemm(transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc)`:
-/// `C = alpha op(A) op(B) + beta C`, with one thread (interface/gemm.c, driver/level3/level3.c
-/// and kernel/x86_64/dgemm_kernel_4x8_haswell.S). `C` is scaled by `beta` first (set to zero
-/// for `beta == 0`). Then, for each chunk of the inner dimension in turn, every element of
-/// the product is summed over the chunk in one accumulator with fused multiply-adds,
-/// multiplied by `alpha` and added to `C` (a product and a sum). One place differs: in the
-/// last column of an odd number of columns, the rows in whole fours use four accumulators
-/// (term l of the first `8 * (chunk / 8)` terms goes to accumulator l mod 4, the rest to the
-/// first), added as (0 + 1) + (2 + 3). `transa` and `transb` are `b'N'` or `b'T'`.
+dispatch! {
+    /// `dgemm(transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc)`:
+    /// `C = alpha op(A) op(B) + beta C`, with one thread (interface/gemm.c, driver/level3/level3.c
+    /// and kernel/x86_64/dgemm_kernel_4x8_haswell.S). `C` is scaled by `beta` first (set to zero
+    /// for `beta == 0`). Then, for each chunk of the inner dimension in turn, every element of
+    /// the product is summed over the chunk in one accumulator with fused multiply-adds,
+    /// multiplied by `alpha` and added to `C` (a product and a sum). One place differs: in the
+    /// last column of an odd number of columns, the rows in whole fours use four accumulators
+    /// (term l of the first `8 * (chunk / 8)` terms goes to accumulator l mod 4, the rest to the
+    /// first), added as (0 + 1) + (2 + 3). `transa` and `transb` are `b'N'` or `b'T'`.
+    pub fn dgemm = dgemm_impl(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, a: &[f64], lda: usize, b: &[f64], ldb: usize, beta: f64, c: &mut [f64], ldc: usize)
+}
+
+#[inline(always)]
 #[allow(clippy::too_many_arguments)]
-pub fn dgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, a: &[f64], lda: usize, b: &[f64], ldb: usize, beta: f64, c: &mut [f64], ldc: usize) {
+fn dgemm_impl(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, a: &[f64], lda: usize, b: &[f64], ldb: usize, beta: f64, c: &mut [f64], ldc: usize) {
     if m == 0 || n == 0 { return; }
     beta_step(m, n, beta, c, ldc);
     if k == 0 || alpha == 0.0 { return; }
     let (ta, tb) = (transa != b'N', transb != b'N');
     let m4 = m & !3;
-    k_chunks(k, 256, 4, |ls, min_l| {
+    for (ls, min_l) in k_chunks(k, 256, 4) {
         let mut bcol = vec![0.0f64; min_l];
         let mut arow = vec![0.0f64; min_l];
         let l8 = min_l & !7;
@@ -442,22 +545,27 @@ pub fn dgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, a
                 c[i + j * ldc] += alpha * total;
             }
         }
-    });
+    }
 }
 
-/// `sgemm(...)`: as [`dgemm`] in single precision (kernel/x86_64/sgemm_kernel_8x4_haswell_2.c),
-/// where the last step is fused (`C = alpha * sum + C` in one operation) and the places with
-/// more than one accumulator are others. The kernel takes the columns it is given twelve at a
-/// time, then eight, four, two, one, and the rows eight at a time, then four, two, one. Two
-/// accumulators (even and odd terms of the first `8 * (chunk / 8)`, the rest to the first)
-/// are used for a group of eight rows in a block of four columns, and in a block of twelve
-/// columns with at least sixteen rows for the first group of eight rows in the left six
-/// columns and for the last group of eight rows in the left six (an even number of groups)
-/// or the right six (an odd number). The driver hands the first block of rows its columns
-/// in pieces of twelve and then of four, later blocks of rows all columns at once, so the
-/// place of a block of four columns depends on the block of rows.
+dispatch! {
+    /// `sgemm(...)`: as [`dgemm`] in single precision (kernel/x86_64/sgemm_kernel_8x4_haswell_2.c),
+    /// where the last step is fused (`C = alpha * sum + C` in one operation) and the places with
+    /// more than one accumulator are others. The kernel takes the columns it is given twelve at a
+    /// time, then eight, four, two, one, and the rows eight at a time, then four, two, one. Two
+    /// accumulators (even and odd terms of the first `8 * (chunk / 8)`, the rest to the first)
+    /// are used for a group of eight rows in a block of four columns, and in a block of twelve
+    /// columns with at least sixteen rows for the first group of eight rows in the left six
+    /// columns and for the last group of eight rows in the left six (an even number of groups)
+    /// or the right six (an odd number). The driver hands the first block of rows its columns
+    /// in pieces of twelve and then of four, later blocks of rows all columns at once, so the
+    /// place of a block of four columns depends on the block of rows.
+    pub fn sgemm = sgemm_impl(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a: &[f32], lda: usize, b: &[f32], ldb: usize, beta: f32, c: &mut [f32], ldc: usize)
+}
+
+#[inline(always)]
 #[allow(clippy::too_many_arguments)]
-pub fn sgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a: &[f32], lda: usize, b: &[f32], ldb: usize, beta: f32, c: &mut [f32], ldc: usize) {
+fn sgemm_impl(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a: &[f32], lda: usize, b: &[f32], ldb: usize, beta: f32, c: &mut [f32], ldc: usize) {
     if m == 0 || n == 0 { return; }
     beta_step(m, n, beta, c, ldc);
     if k == 0 || alpha == 0.0 { return; }
@@ -485,7 +593,7 @@ pub fn sgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a
     let mut later_kinds = Vec::with_capacity(n);
     tile(0, n, &mut later_kinds);
     let rows = row_chunks(m, 320, 8);
-    k_chunks(k, 320, 8, |ls, min_l| {
+    for (ls, min_l) in k_chunks(k, 320, 8) {
         let mut bcol = vec![0.0f32; min_l];
         let mut arow = vec![0.0f32; min_l];
         let l8 = min_l & !7;
@@ -519,7 +627,7 @@ pub fn sgemm(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f32, a
                 }
             }
         }
-    });
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -619,7 +727,7 @@ pub fn dtrsv(uplo: u8, trans: u8, diag: u8, n: usize, a: &[f64], lda: usize, x: 
 /// One accumulated product of the gemm kernel for `C -= A X` inside the triangular routines:
 /// the terms in the order given, fused; with `four` (a group of four rows in a single column)
 /// in four accumulators, as [`dgemm`] describes.
-#[inline]
+#[inline(always)]
 fn chain_d(len: usize, four: bool, mut term: impl FnMut(usize) -> (f64, f64)) -> f64 {
     if four {
         let l8 = len & !7;
@@ -634,21 +742,26 @@ fn chain_d(len: usize, four: bool, mut term: impl FnMut(usize) -> (f64, f64)) ->
     }
 }
 
-/// `dtrsm('L', uplo, trans, diag, m, n, alpha, A, lda, B, ldb)`: solve `op(A) X = alpha B` in
-/// place, for a triangular `A`, with one thread (driver/level3/trsm_L.c with the generic
-/// kernels kernel/generic/trsm_kernel_LT.c and trsm_kernel_LN.c and the gemm kernel).
-///
-/// `B` is scaled by `alpha` first. The triangle is taken in diagonal blocks of 256 (from the
-/// top for a forward solve, from the bottom for a backward one). Within a block the rows go
-/// in groups of four (then two, then one; a backward solve takes the odd rows at the bottom
-/// first): a group first receives the product with the rows of the block already solved, one
-/// fused accumulator per element as in [`dgemm`] (with its four accumulators for a group of
-/// four rows in the last of an odd number of columns), and is then solved row by row, each
-/// value times the reciprocal of the diagonal element and the rows of the group after it
-/// updated with a product and a difference. After a block the rest of `B` receives the
-/// product with the block's solved rows, again as [`dgemm`] with `alpha = -1`.
+dispatch! {
+    /// `dtrsm('L', uplo, trans, diag, m, n, alpha, A, lda, B, ldb)`: solve `op(A) X = alpha B` in
+    /// place, for a triangular `A`, with one thread (driver/level3/trsm_L.c with the generic
+    /// kernels kernel/generic/trsm_kernel_LT.c and trsm_kernel_LN.c and the gemm kernel).
+    ///
+    /// `B` is scaled by `alpha` first. The triangle is taken in diagonal blocks of 256 (from the
+    /// top for a forward solve, from the bottom for a backward one). Within a block the rows go
+    /// in groups of four (then two, then one; a backward solve takes the odd rows at the bottom
+    /// first): a group first receives the product with the rows of the block already solved, one
+    /// fused accumulator per element as in [`dgemm`] (with its four accumulators for a group of
+    /// four rows in the last of an odd number of columns), and is then solved row by row, each
+    /// value times the reciprocal of the diagonal element and the rows of the group after it
+    /// updated with a product and a difference. After a block the rest of `B` receives the
+    /// product with the block's solved rows, again as [`dgemm`] with `alpha = -1`.
+    pub fn dtrsm_left = dtrsm_left_impl(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, b: &mut [f64], ldb: usize)
+}
+
+#[inline(always)]
 #[allow(clippy::too_many_arguments)]
-pub fn dtrsm_left(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, b: &mut [f64], ldb: usize) {
+fn dtrsm_left_impl(uplo: u8, trans: u8, diag: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, b: &mut [f64], ldb: usize) {
     if m == 0 || n == 0 { return; }
     if alpha != 1.0 {
         beta_step(m, n, alpha, b, ldb);
@@ -799,6 +912,54 @@ fn dgetf2(a: &mut [f64], lda: usize, m: usize, c0: usize, c1: usize, ipiv: &mut 
     info
 }
 
+dispatch! {
+    /// The step of [`dgetrf`] after a block of `jb` columns from `d0` is factorised: the columns
+    /// `t0..c1` solved against the block's unit lower triangle and the rows below updated.
+    fn getrf_update = getrf_update_impl(a: &mut [f64], lda: usize, m: usize, d0: usize, jb: usize, t0: usize, c1: usize)
+}
+
+#[inline(always)]
+fn getrf_update_impl(a: &mut [f64], lda: usize, m: usize, d0: usize, jb: usize, t0: usize, c1: usize) {
+    let trailing = c1 - t0;
+    let last_odd = |c: usize| trailing & 1 == 1 && c == c1 - 1;
+    // L11 X = A12: rows of the block in fours, then two, then one
+    let mut groups = Vec::new();
+    let mut r = 0;
+    while r + 4 <= jb { groups.push((r, 4)); r += 4; }
+    if jb & 2 != 0 { groups.push((r, 2)); r += 2; }
+    if jb & 1 != 0 { groups.push((r, 1)); }
+    for c in t0..c1 {
+        let (left, right) = a.split_at_mut(c * lda);
+        let col = &mut right[..m];
+        let l = |i: usize, k: usize| left[d0 + i + (d0 + k) * lda];
+        for &(g0, gr) in &groups {
+            if g0 > 0 {
+                for i in g0..g0 + gr {
+                    let acc = chain_d(g0, gr == 4 && last_odd(c), |k| (l(i, k), col[d0 + k]));
+                    col[d0 + i] += -1.0 * acc;
+                }
+            }
+            for i in g0..g0 + gr {
+                let bb = col[d0 + i] * 1.0;
+                col[d0 + i] = bb;
+                for k in i + 1..g0 + gr { col[d0 + k] -= bb * l(k, i); }
+            }
+        }
+        // the rows below the block: A22 -= L21 U12, in chunks of 512 rows
+        let mut is = d0 + jb;
+        while is < m {
+            let imin = (m - is).min(512);
+            let i4 = imin & !3;
+            for ii in 0..imin {
+                let i = is + ii;
+                let acc = chain_d(jb, ii < i4 && last_odd(c), |k| (left[i + (d0 + k) * lda], col[d0 + k]));
+                col[i] += -1.0 * acc;
+            }
+            is += imin;
+        }
+    }
+}
+
 fn dgetrf_range(a: &mut [f64], lda: usize, m: usize, c0: usize, c1: usize, ipiv: &mut [i32]) -> usize {
     let (mm, nn) = (m - c0, c1 - c0);
     if mm == 0 || nn == 0 { return 0; }
@@ -814,45 +975,8 @@ fn dgetrf_range(a: &mut [f64], lda: usize, m: usize, c0: usize, c1: usize, ipiv:
         if iinfo != 0 && info == 0 { info = iinfo + j; }
         if j + jb < nn {
             let (d0, t0) = (c0 + j, c0 + j + jb);          // the diagonal block starts at row and column d0; trailing columns from t0
-            let trailing = c1 - t0;
-            let last_odd = |c: usize| trailing & 1 == 1 && c == c1 - 1;
             laswp(a, lda, t0, c1, d0, d0 + jb, ipiv);
-            // L11 X = A12: rows of the block in fours, then two, then one
-            let mut groups = Vec::new();
-            let mut r = 0;
-            while r + 4 <= jb { groups.push((r, 4)); r += 4; }
-            if jb & 2 != 0 { groups.push((r, 2)); r += 2; }
-            if jb & 1 != 0 { groups.push((r, 1)); }
-            for c in t0..c1 {
-                let (left, right) = a.split_at_mut(c * lda);
-                let col = &mut right[..m];
-                let l = |i: usize, k: usize| left[d0 + i + (d0 + k) * lda];
-                for &(g0, gr) in &groups {
-                    if g0 > 0 {
-                        for i in g0..g0 + gr {
-                            let acc = chain_d(g0, gr == 4 && last_odd(c), |k| (l(i, k), col[d0 + k]));
-                            col[d0 + i] += -1.0 * acc;
-                        }
-                    }
-                    for i in g0..g0 + gr {
-                        let bb = col[d0 + i] * 1.0;
-                        col[d0 + i] = bb;
-                        for k in i + 1..g0 + gr { col[d0 + k] -= bb * l(k, i); }
-                    }
-                }
-                // the rows below the block: A22 -= L21 U12, in chunks of 512 rows
-                let mut is = d0 + jb;
-                while is < m {
-                    let imin = (m - is).min(512);
-                    let i4 = imin & !3;
-                    for ii in 0..imin {
-                        let i = is + ii;
-                        let acc = chain_d(jb, ii < i4 && last_odd(c), |k| (left[i + (d0 + k) * lda], col[d0 + k]));
-                        col[i] += -1.0 * acc;
-                    }
-                    is += imin;
-                }
-            }
+            getrf_update(a, lda, m, d0, jb, t0, c1);
         }
         j += blocking;
     }
@@ -916,20 +1040,32 @@ fn sdot_strided(n: usize, x: &[f32], incx: usize, y: &[f32], incy: usize) -> f32
     dot as f32
 }
 
-/// The kernel of `saxpy` for unit steps, also for `alpha == 0`.
-fn saxpy_k(n: usize, alpha: f32, x: &[f32], y: &mut [f32]) {
+dispatch! {
+    /// The kernel of `saxpy` for unit steps, also for `alpha == 0`.
+    fn saxpy_k = saxpy_k_impl(n: usize, alpha: f32, x: &[f32], y: &mut [f32])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn saxpy_k_impl(n: usize, alpha: f32, x: &[f32], y: &mut [f32]) {
     let n1 = n & !31;
     for i in 0..n1 { y[i] = alpha.mul_add(x[i], y[i]); }
     for i in n1..n { y[i] += alpha * x[i]; }
 }
 
-/// The kernel of `sgemv('N')` when `x` is not contiguous (kernel/x86_64/sgemv_n_4.c): the
-/// columns go four at a time and then one at a time, where a contiguous `x` takes eight, four,
-/// two and one.
-fn sgemv_n_xstride(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
+dispatch! {
+    /// The kernel of `sgemv('N')` when `x` is not contiguous (kernel/x86_64/sgemv_n_4.c): the
+    /// columns go four at a time and then one at a time, where a contiguous `x` takes eight, four,
+    /// two and one.
+    fn sgemv_n_xstride = sgemv_n_xstride_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32])
+}
+
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn sgemv_n_xstride_impl(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f32], y: &mut [f32]) {
     if m == 0 || n == 0 { return; }
     let n4 = n & !3;
-    row_blocks(m, 4096, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 4096) {
         let head = nb & 12;
         for ii in 0..nb {
             let i = r0 + ii;
@@ -951,7 +1087,7 @@ fn sgemv_n_xstride(m: usize, n: usize, alpha: f32, a: &[f32], lda: usize, x: &[f
             while j < n { yi += at(j) * (x[j] * alpha); j += 1; }
             y[i] = yi;
         }
-    });
+    }
     let m3 = m & 3;
     let r0 = m - m3;
     for r in 0..m3 {

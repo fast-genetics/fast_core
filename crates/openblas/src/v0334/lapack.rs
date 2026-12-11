@@ -82,19 +82,24 @@ pub fn dsyr2k_lower(trans: u8, n: usize, k: usize, alpha: f64, a: &[f64], lda: u
     }
 }
 
-/// `y += alpha * A' x` where `y` has a step other than 1 (kernel/x86_64/dgemv_t_4.c): the
-/// sums of the columns as with a step of 1, but every addition to `y` is in C that this build
-/// contracts: `y = fma(sum, alpha, y)`.
-///
-/// The last three rows of a row count that leaves three over four are added by a loop that
-/// the compiler wrote twice: for more than 15 columns, where the memory of `A` and of `y` do
-/// not overlap (`apart`), four columns at a time with the first product rounded and the other
-/// two fused onto it, and otherwise (and for the columns left over) with the second product
-/// rounded. LAPACK's `dpstf2` calls it on a row of the matrix itself, where they overlap.
+dispatch! {
+    /// `y += alpha * A' x` where `y` has a step other than 1 (kernel/x86_64/dgemv_t_4.c): the
+    /// sums of the columns as with a step of 1, but every addition to `y` is in C that this build
+    /// contracts: `y = fma(sum, alpha, y)`.
+    ///
+    /// The last three rows of a row count that leaves three over four are added by a loop that
+    /// the compiler wrote twice: for more than 15 columns, where the memory of `A` and of `y` do
+    /// not overlap (`apart`), four columns at a time with the first product rounded and the other
+    /// two fused onto it, and otherwise (and for the columns left over) with the second product
+    /// rounded. LAPACK's `dpstf2` calls it on a row of the matrix itself, where they overlap.
+    fn dgemv_t_step_y = dgemv_t_step_y_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64], incy: usize, apart: bool)
+}
+
+#[inline(always)]
 #[allow(clippy::too_many_arguments)]
-fn dgemv_t_step_y(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64], incy: usize, apart: bool) {
+fn dgemv_t_step_y_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64], incy: usize, apart: bool) {
     let n4 = n & !3;
-    row_blocks(m, 2048, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 2048) {
         for j in 0..n4 {
             let c = &a[r0 + j * lda..r0 + j * lda + nb];
             let mut acc = [0.0f64; 4];
@@ -118,7 +123,7 @@ fn dgemv_t_step_y(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f6
             for i in 0..nb { acc[i & 3] += c[i] * x[r0 + i]; }
             y[j * incy] = fma((acc[0] + acc[2]) + (acc[1] + acc[3]), alpha, y[j * incy]);
         }
-    });
+    }
     let m3 = m & 3;
     if m3 == 0 { return; }
     let r0 = m - m3;
