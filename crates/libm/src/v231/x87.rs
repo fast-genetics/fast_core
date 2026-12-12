@@ -20,7 +20,10 @@
 //! where this module gives another 64-bit result are listed with both values in
 //! `validation/libm/v231_x87_<processor>_known_differences.tsv` (docs/releases/v0.19.0.md has
 //! the numbers). A program that rounds the result to double hides most of those differences.
-//! No Intel processor has been measured.
+//!
+//! [`native`] (since 0.20.0) runs the three instructions on the processor's own x87 unit on
+//! x86-64, around the same code, and so gives the processor's result: the bits of glibc on the
+//! machine the program runs on. The functions of this module stay as they were released.
 //!
 //! [`expl`] gives the bits of `fast_rlib::nmath::r452::expl` (the same routine, which that
 //! crate holds for R's `pnchisq`; a test there compares the two on fresh arguments).
@@ -240,6 +243,23 @@ pub fn f2xm1(f: F80) -> F80 {
     F80::from_parts(neg, m, e)
 }
 
+/// The three instructions under the functions: correctly rounded ([`Rounded`], the functions
+/// above) or the processor's own ([`native`]). The sequences of glibc below are written once,
+/// over this.
+trait Unit {
+    fn f2xm1(f: F80) -> F80;
+    fn fyl2x(x: F80, y: F80) -> F80;
+    fn fyl2xp1(x: F80, y: F80) -> F80;
+}
+
+/// The instructions correctly rounded.
+struct Rounded;
+impl Unit for Rounded {
+    fn f2xm1(f: F80) -> F80 { f2xm1(f) }
+    fn fyl2x(x: F80, y: F80) -> F80 { fyl2x(x, y) }
+    fn fyl2xp1(x: F80, y: F80) -> F80 { fyl2xp1(x, y) }
+}
+
 // ---------------------------------------------------------------------------------------------
 // the other instructions and constants of the sources
 
@@ -317,7 +337,8 @@ fn integer(x: F80) -> Option<u64> {
 // the functions
 
 /// `expl(x)`.
-pub fn expl(x: F80) -> F80 {
+pub fn expl(x: F80) -> F80 { expl_on::<Rounded>(x) }
+fn expl_on<U: Unit>(x: F80) -> F80 {
     if x.is_nan() { return x.add(x); }
     let (_, se) = x.to_x87();
     let neg = se >> 15 == 1;
@@ -334,7 +355,7 @@ pub fn expl(x: F80) -> F80 {
     let xf = x.sub(xi);
     f = f.add(c0.mul(xf));
     f = f.add(c1.mul(x));
-    let r = f2xm1(f).add(one);
+    let r = U::f2xm1(f).add(one);
     // fscale by the integer i
     let iv = i.to_f64();
     if iv > 20000.0 { return F80::from_f64(f64::INFINITY); }
@@ -343,10 +364,11 @@ pub fn expl(x: F80) -> F80 {
 }
 
 /// `expm1l(x)`: e_expl.S built as `__expm1l`.
-pub fn expm1l(x: F80) -> F80 {
+pub fn expm1l(x: F80) -> F80 { expm1l_on::<Rounded>(x) }
+fn expm1l_on<U: Unit>(x: F80) -> F80 {
     let s = se(x);
     // positive and at least 128 (NaN and +∞ too): expl
-    if s ^ 0x8000 >= 0xc006 { return expl(x); }
+    if s ^ 0x8000 >= 0xc006 { return expl_on::<U>(x); }
     if s >= 0xc006 {
         // at most -128, -∞, or a negative NaN
         return if x.is_nan() { quiet(x) } else { one().neg() };
@@ -361,7 +383,7 @@ pub fn expm1l(x: F80) -> F80 {
     let xf = x.sub(xi);
     f = f.add(c0.mul(xf));
     f = f.add(c1.mul(x));
-    let r = f2xm1(f);
+    let r = U::f2xm1(f);
     let n = to_i64(i);
     let a = scale(r, n);
     let b = scale(one(), n).sub(one());
@@ -371,33 +393,35 @@ pub fn expm1l(x: F80) -> F80 {
 /// `logl(x)`, as a program calls it: glibc's wrapper (math/w_logl_compat.c with
 /// sysdeps/ieee754/k_standard.c) gives -∞ for ±0 and a positive NaN for x < 0 (also -∞);
 /// e_logl.S otherwise.
-pub fn logl(x: F80) -> F80 {
+pub fn logl(x: F80) -> F80 { logl_on::<Rounded>(x) }
+fn logl_on<U: Unit>(x: F80) -> F80 {
     if !x.is_nan() && (x.is_zero() || sign(x)) {
         return if x.is_zero() { inf(true) } else { F80::from_x87(0xC000_0000_0000_0000, 0x7fff) };
     }
-    ieee754_logl(x)
+    ieee754_logl_on::<U>(x)
 }
 
 /// `__ieee754_logl(x)` (e_logl.S).
-fn ieee754_logl(x: F80) -> F80 {
+fn ieee754_logl_on<U: Unit>(x: F80) -> F80 {
     if x.is_nan() { return quiet(x); }
     // at most -2: x itself, else x - 1 (also for ±∞)
     let t = if !is_inf(x) && se(x) >= 0xc000 { x } else { x.sub(one()) };
-    if abs(t).gt(ld(0.29)) { return fyl2x(x, ln2_80()); }
+    if abs(t).gt(ld(0.29)) { return U::fyl2x(x, ln2_80()); }
     let t = if t.is_zero() { F80::ZERO } else { t };
-    fyl2xp1(t, ln2_80())
+    U::fyl2xp1(t, ln2_80())
 }
 
 /// `log1pl(x)` (s_log1pl.S).
-pub fn log1pl(x: F80) -> F80 {
+pub fn log1pl(x: F80) -> F80 { log1pl_on::<Rounded>(x) }
+fn log1pl_on<U: Unit>(x: F80) -> F80 {
     if x.is_nan() { return quiet(x); }
     let limit = F80::from_x87(0x947a_e147_ae14_7ae1, 0x3ffd); // .tfloat 0.29
     if limit.lt(abs(x)) {
         // 1 + x, unless x is positive and at least 2^65
         let y = if se(x) ^ 0x8000 >= 0xc040 { x } else { x.add(one()) };
-        fyl2x(y, ln2_80())
+        U::fyl2x(y, ln2_80())
     } else {
-        fyl2xp1(x, ln2_80())
+        U::fyl2xp1(x, ln2_80())
     }
 }
 
@@ -446,7 +470,7 @@ fn acc_split(hi: F80, lo: F80, x: F80) -> (F80, F80) {
 }
 
 /// `__powl_helper(x, y)`: x finite and non-zero, 2^-79 <= |y| <= 2^78.
-fn powl_helper(x: F80, y: F80) -> F80 {
+fn powl_helper_on<U: Unit>(x: F80, y: F80) -> F80 {
     static TABLE: OnceLock<Vec<F80>> = OnceLock::new();
     let table = TABLE.get_or_init(|| POWL_LOG_TABLE.iter().map(|s| hx(s)).collect());
     let mut x = x;
@@ -455,7 +479,7 @@ fn powl_helper(x: F80, y: F80) -> F80 {
         let absy = abs(y);
         if absy.lt(ld(18446744073709551616.0)) {
             match integer(absy) {
-                None => return expl(y.mul(ieee754_logl(x))),
+                None => return expl_on::<U>(y.mul(ieee754_logl_on::<U>(x))),
                 Some(n) => negate = n & 1 == 1,
             }
         }
@@ -504,7 +528,7 @@ fn powl_helper(x: F80, y: F80) -> F80 {
     let l2lo1 = lo64.mul(log2e_hi).add(hi.mul(log2e_lo));
     let mut l2hi = l2hi1.add(l2lo1);
     let mut l2lo = l2hi1.sub(l2hi).add(l2lo1);
-    let log2_1p_w_lo = fyl2xp1(w_lo.div(one().add(w_hi)), one());
+    let log2_1p_w_lo = U::fyl2xp1(w_lo.div(one().add(w_hi)), one());
     (l2hi, l2lo) = acc_split(l2hi, l2lo, log2_1p_w_lo);
     (l2hi, l2lo) = acc_split(l2hi, l2lo, x_frac_low.mul(log2e_80()));
     let xe = if x_int_exponent < 0 { F80::from_u64((-x_int_exponent) as u64).neg() } else { F80::from_u64(x_int_exponent as u64) };
@@ -519,7 +543,7 @@ fn powl_helper(x: F80, y: F80) -> F80 {
     let res_int = roundl(res_hi);
     let mut res_frac = res_hi.sub(res_int).add(res_lo);
     if abs(res_int).gt(ld(16500.0)) { res_frac = F80::ZERO; }
-    let mut res = f2xm1(res_frac).add(one());
+    let mut res = U::f2xm1(res_frac).add(one());
     if negate { res = res.neg(); }
     scale80(res, res_int)
 }
@@ -548,7 +572,8 @@ fn int_of_rem(y: F80) -> Option<i64> {
 /// `powl(x, y)` (e_powl.S with powl_helper.c), for every x and y. glibc's wrapper around it
 /// changes no result: it gives ±∞ and ±0 the signs e_powl.S gives them, and pow(sNaN, 0) is
 /// the quiet NaN in the key (a wrapper in POSIX mode would give 1).
-pub fn powl(x: F80, y: F80) -> F80 {
+pub fn powl(x: F80, y: F80) -> F80 { powl_on::<Rounded>(x, y) }
+fn powl_on<U: Unit>(x: F80, y: F80) -> F80 {
     let p63 = ld(9223372036854775808.0);
     let p64 = ld(18446744073709551616.0);
     let one = one();
@@ -613,5 +638,140 @@ pub fn powl(x: F80, y: F80) -> F80 {
         let m79 = ld(2f64.powi(-79));
         if !ay.lt(m79) { y } else if sign(y) { m79 } else { m79.neg() }
     };
-    powl_helper(x, y)
+    powl_helper_on::<U>(x, y)
+}
+
+/// The same functions on the processor's own instructions: on x86-64 (every operating system)
+/// `f2xm1`, `fyl2x` and `fyl2xp1` run on the x87 unit of the processor the program runs on,
+/// and everything around them is the code of the module above, so each result is the one
+/// glibc 2.31 gives on that processor: the bits of a C or C++ program that calls these
+/// functions on the same machine. On other targets there is no x87 unit, and these are the
+/// functions of the module above (the instructions correctly rounded).
+///
+/// This is the one exception to the rule that every platform gives the same bits: the result
+/// depends on the processor, as glibc's does. The keys are per processor
+/// (tests/v231_x87_<processor>.tsv); on a processor with a key every line is the key's, with no
+/// list of differences (tests/v231_x87_native.rs).
+pub mod native {
+    use super::{Unit, F80};
+
+    #[cfg(target_arch = "x86_64")]
+    struct Native;
+    #[cfg(target_arch = "x86_64")]
+    impl Unit for Native {
+        fn f2xm1(f: F80) -> F80 { unit::f2xm1(f) }
+        fn fyl2x(x: F80, y: F80) -> F80 { unit::fyl2x(x, y) }
+        fn fyl2xp1(x: F80, y: F80) -> F80 { unit::fyl2xp1(x, y) }
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    type Native = super::Rounded;
+
+    /// The instruction `f2xm1`, 2^f - 1, of this processor (for -1 <= f <= 1).
+    pub fn f2xm1(f: F80) -> F80 { Native::f2xm1(f) }
+    /// The instruction `fyl2x`, y log2(x), of this processor.
+    pub fn fyl2x(x: F80, y: F80) -> F80 { Native::fyl2x(x, y) }
+    /// The instruction `fyl2xp1`, y log2(1 + x), of this processor (for |x| < 1 - √2/2).
+    pub fn fyl2xp1(x: F80, y: F80) -> F80 { Native::fyl2xp1(x, y) }
+    /// `expl(x)`.
+    pub fn expl(x: F80) -> F80 { super::expl_on::<Native>(x) }
+    /// `expm1l(x)`.
+    pub fn expm1l(x: F80) -> F80 { super::expm1l_on::<Native>(x) }
+    /// `logl(x)`, with glibc's wrapper.
+    pub fn logl(x: F80) -> F80 { super::logl_on::<Native>(x) }
+    /// `log1pl(x)`.
+    pub fn log1pl(x: F80) -> F80 { super::log1pl_on::<Native>(x) }
+    /// `powl(x, y)`.
+    pub fn powl(x: F80, y: F80) -> F80 { super::powl_on::<Native>(x, y) }
+
+    /// The three instructions on the x87 unit. Each block saves the control word, sets it to
+    /// 0x037f (every exception masked, 64-bit precision, rounding to nearest: what Linux starts a
+    /// process with; Windows starts at 53 bits) and restores it.
+    #[cfg(target_arch = "x86_64")]
+    mod unit {
+        use fast_base::f80::F80;
+        use std::arch::asm;
+
+        /// An 80-bit value as the x87 unit loads and stores it (`fld`/`fstp tbyte`), padded.
+        #[repr(C, align(16))]
+        struct Ld([u8; 16]);
+        impl Ld {
+            fn of(v: F80) -> Ld { let (m, se) = v.to_x87(); let mut b = [0u8; 16]; b[..8].copy_from_slice(&m.to_le_bytes()); b[8..10].copy_from_slice(&se.to_le_bytes()); Ld(b) }
+            fn get(&self) -> F80 { F80::from_x87(u64::from_le_bytes(self.0[..8].try_into().unwrap()), u16::from_le_bytes([self.0[8], self.0[9]])) }
+        }
+        const CW: u16 = 0x037f;
+
+        macro_rules! x87 {
+            ($($body:tt)*) => {
+                asm!($($body)*,
+                    out("st(0)") _, out("st(1)") _, out("st(2)") _, out("st(3)") _,
+                    out("st(4)") _, out("st(5)") _, out("st(6)") _, out("st(7)") _,
+                    options(nostack))
+            };
+        }
+
+        pub fn f2xm1(f: F80) -> F80 {
+            let (a, mut out) = (Ld::of(f), Ld([0; 16]));
+            let (mut saved, cw) = (0u16, CW);
+            // SAFETY: reads 10 bytes of a, writes 10 bytes of out; the x87 stack is left empty and
+            // the control word as it was.
+            unsafe {
+                x87!(
+                    "fnstcw word ptr [{sv}]",
+                    "fldcw word ptr [{cw}]",
+                    "fld tbyte ptr [{a}]",
+                    "f2xm1",
+                    "fstp tbyte ptr [{o}]",
+                    "fldcw word ptr [{sv}]",
+                    a = in(reg) a.0.as_ptr(),
+                    o = in(reg) out.0.as_mut_ptr(),
+                    sv = in(reg) &mut saved as *mut u16,
+                    cw = in(reg) &cw as *const u16
+                );
+            }
+            out.get()
+        }
+
+        /// `fyl2x` (`p1` false) or `fyl2xp1` (`p1` true): st(1) = y, st(0) = x.
+        fn two(x: F80, y: F80, p1: bool) -> F80 {
+            let (a, b, mut out) = (Ld::of(x), Ld::of(y), Ld([0; 16]));
+            let (mut saved, cw) = (0u16, CW);
+            // SAFETY: as in f2xm1; the instruction pops one of the two values loaded, fstp the other.
+            unsafe {
+                if p1 {
+                    x87!(
+                        "fnstcw word ptr [{sv}]",
+                        "fldcw word ptr [{cw}]",
+                        "fld tbyte ptr [{b}]",
+                        "fld tbyte ptr [{a}]",
+                        "fyl2xp1",
+                        "fstp tbyte ptr [{o}]",
+                        "fldcw word ptr [{sv}]",
+                        a = in(reg) a.0.as_ptr(),
+                        b = in(reg) b.0.as_ptr(),
+                        o = in(reg) out.0.as_mut_ptr(),
+                        sv = in(reg) &mut saved as *mut u16,
+                        cw = in(reg) &cw as *const u16
+                    );
+                } else {
+                    x87!(
+                        "fnstcw word ptr [{sv}]",
+                        "fldcw word ptr [{cw}]",
+                        "fld tbyte ptr [{b}]",
+                        "fld tbyte ptr [{a}]",
+                        "fyl2x",
+                        "fstp tbyte ptr [{o}]",
+                        "fldcw word ptr [{sv}]",
+                        a = in(reg) a.0.as_ptr(),
+                        b = in(reg) b.0.as_ptr(),
+                        o = in(reg) out.0.as_mut_ptr(),
+                        sv = in(reg) &mut saved as *mut u16,
+                        cw = in(reg) &cw as *const u16
+                    );
+                }
+            }
+            out.get()
+        }
+        pub fn fyl2x(x: F80, y: F80) -> F80 { two(x, y, false) }
+        pub fn fyl2xp1(x: F80, y: F80) -> F80 { two(x, y, true) }
+    }
 }
