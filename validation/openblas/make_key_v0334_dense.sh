@@ -19,7 +19,7 @@ mkdir -p "$OUT"
 BIN=$(mktemp -d)
 export OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=Haswell
 $CC -O1 "$HERE/gen_v0334_dense.c" -o "$BIN/gen_v0334_dense" ${LIB:+-L$LIB -Wl,-rpath,$LIB} -lopenblas -lm
-for r in ${ONLY:-qr syrk}; do
+for r in ${ONLY:-qr syrk potrf}; do
   "$BIN/gen_v0334_dense" "$r" ${MODE:-} > "$OUT/v0334_$r.txt"
   echo "$r: $(($(wc -l < "$OUT/v0334_$r.txt") - 1)) cases, $(wc -c < "$OUT/v0334_$r.txt") bytes; $(head -1 "$OUT/v0334_$r.txt" | cut -c3-)"
 done

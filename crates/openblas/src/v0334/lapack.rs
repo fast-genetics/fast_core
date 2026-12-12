@@ -27,14 +27,20 @@
 //! lower; that triangle is not always the one of `dgemm('T', 'N')` (in 205 of the key's 1,180
 //! such calls on finite data it differs: the two cut the inner dimension differently).
 //!
+//! And, since 0.21.0, the inverse of a positive definite matrix of order up to 32 from its
+//! lower triangle, as Armadillo's `inv_sympd` calls it when its own 2 x 2 formula does not apply
+//! (`dpotrf_lower_small`, `dpotri_lower_small`: OpenBLAS's own `potrf`, LAPACK's `dpotri` on
+//! OpenBLAS's `dtrtri` and `dlauum`), with its own key (`tests/fixtures/v0334_potrf.txt`).
+//!
 //! The sign of a NaN. Where one of these routines gives a NaN, the library gives one in the
 //! same place with the same payload, but not always with the same sign. When two NaNs meet,
 //! x86-64 returns one of them by the place of each operand in the instruction (for a fused
 //! multiply-add: the two factors before the addend), and the library's kernels, partly
 //! compiled C, put the operands in different places from one piece of code to the next; the
 //! kernels here follow the order of the operations, not those places. The keys hold such
-//! inputs (NaN, infinities) and the tests compare every bit of `dgeqrf` and `dorgqr` except that
-//! sign. In SAIGE these routines are given finite numbers only.
+//! inputs (NaN, infinities); the tests compare every bit of the QR and of `dpotrf_lower_small`
+//! and `dpotri_lower_small` except that sign (`dsyrk` gives it too). In SAIGE these routines are
+//! given finite numbers only.
 use super::{daxpy, ddot, dgemv, dnrm2, dscal, row_blocks};
 pub use crate::v039::dense::{dlansy_max_lower, dlarfg, dsytd2_lower};
 pub use crate::v039::level3::{dswap, dsyr, dsyr2, dsyrk};
@@ -555,4 +561,119 @@ pub fn dorg2r(m: usize, n: usize, k: usize, a: &mut [f64], lda: usize, tau: &[f6
 pub fn dorgqr(m: usize, n: usize, k: usize, a: &mut [f64], lda: usize, tau: &[f64]) {
     assert!(k <= 32, "fast_openblas::v0334::lapack::dorgqr: k = {k} is above 32, where LAPACK may take its blocked code, which is not ported");
     dorg2r(m, n, k, a, lda, tau);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The inverse of a small positive definite matrix: dpotrf and dpotri of the lower triangle
+
+/// `y += alpha * A x` (the `gemv` kernel without transposition, kernel/x86_64/dgemv_n_4.c)
+/// where the library's `x` has a step other than 1 (here copied to `x`): the rows in whole
+/// fours take the columns four at a time as with a step of 1, but then each column left over
+/// on its own (`y += a (x alpha)`), never two together; the last `m & 3` rows as always.
+#[allow(clippy::too_many_arguments)]
+fn dgemv_n_xstride(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    if m == 0 || n == 0 { return; }
+    let n4 = n & !3;
+    for i in 0..m & !3 {
+        let at = |j: usize| a[i + j * lda];
+        let mut yi = y[i];
+        let mut j = 0;
+        while j < n4 {
+            let t4 = fma(at(j + 2), x[j + 2], at(j) * x[j]);
+            let t5 = fma(at(j + 3), x[j + 3], at(j + 1) * x[j + 1]);
+            yi = fma(alpha, t5 + t4, yi);
+            j += 4;
+        }
+        while j < n { yi += at(j) * (x[j] * alpha); j += 1; }
+        y[i] = yi;
+    }
+    super::dtail_n(m, n, alpha, a, lda, x, y);
+}
+
+/// `dpotrf('L', n, A, lda, info)` for `n <= 32`, where OpenBLAS 0.3.34 (its own `potrf`, not
+/// LAPACK's) factorises column by column (lapack/potrf/potrf_L_single.c hands an order up to
+/// half its `DTB_ENTRIES` of 64 to lapack/potf2/potf2_L.c). For each column `j`:
+/// `ajj = A(j, j) - L(j, :j) . L(j, :j)` ([`super::ddot`] along the row); if `ajj <= 0` the
+/// routine stops with `info = j + 1` and `ajj` in `A(j, j)` (a NaN does not stop it); else
+/// `L(j, j) = sqrt(ajj)` and the column below it is `A(j+1:, j) - L(j+1:, :j) L(j, :j)'`
+/// (the `gemv` kernel, with the row as a vector of step `lda`) times `1 / L(j, j)` (`dscal`
+/// as the library calls it inside: +0 for a factor of 0). The upper triangle is not touched.
+/// Returns `info`.
+pub fn dpotrf_lower_small(n: usize, a: &mut [f64], lda: usize) -> usize {
+    assert!(n <= 32, "fast_openblas::v0334::lapack::dpotrf_lower_small: n = {n} is above 32, where OpenBLAS takes its blocked code, which is not ported");
+    let mut xrow = vec![0.0f64; n];
+    for j in 0..n {
+        let d = ddot(j, &a[j..], lda, &a[j..], lda);
+        let ajj = a[j + j * lda] - d;
+        if ajj <= 0.0 { a[j + j * lda] = ajj; return j + 1; }
+        let ajj = ajj.sqrt();
+        a[j + j * lda] = ajj;
+        let i = n - j - 1;
+        if i > 0 {
+            if j > 0 {
+                for k in 0..j { xrow[k] = a[j + k * lda]; }
+                let (left, right) = a.split_at_mut(j * lda);
+                dgemv_n_xstride(i, j, -1.0, &left[j + 1..], lda, &xrow[..j], &mut right[j + 1..j + 1 + i]);
+            }
+            crate::v039::dscal(i, 1.0 / ajj, &mut a[j + 1 + j * lda..], 1);
+        }
+    }
+    0
+}
+
+/// `dpotri('L', n, A, lda, info)` for `n <= 32`, after [`dpotrf_lower_small`]. The library's
+/// `dpotri` is LAPACK's (dpotri.f), which calls OpenBLAS 0.3.34's own `dtrtri` and `dlauum`.
+/// `dtrtri` (interface/lapack/trtri.c) first looks for a zero on the diagonal: if there is one,
+/// `info` is its place (from 1) and `A` is left as it is. Otherwise, for these orders column by
+/// column, the inverse of the triangle (lapack/trti2/trti2_L.c), from the last column:
+/// `L(j, j) = 1 / L(j, j)`, the column below it times the inverse of the triangle after it
+/// (`dtrmv`, driver/level2/trmv_L.c: from the bottom, [`super::daxpy`]'s kernel and a product
+/// per element) and times `-L(j, j)`. Then its product with its transpose
+/// (lapack/lauu2/lauu2_L.c), row by row: the row up to the diagonal times its diagonal
+/// element, the diagonal plus the dot product of the column below it with itself, and the row
+/// plus the product of the transposed rows below with that column (the `gemv` kernel with a
+/// step of `lda` in `y`). The lower triangle holds the inverse, the upper one is not touched.
+/// Returns `info`. (Where the diagonal holds both a zero and a NaN, the library's search may
+/// not find the zero; that case is not in the key.)
+pub fn dpotri_lower_small(n: usize, a: &mut [f64], lda: usize) -> usize {
+    assert!(n <= 32, "fast_openblas::v0334::lapack::dpotri_lower_small: n = {n} is above 32, where OpenBLAS takes its blocked code, which is not ported");
+    if let Some(j) = (0..n).find(|&j| a[j + j * lda] == 0.0) { return j + 1; }
+    let mut x = vec![0.0f64; n];
+    for j in (0..n).rev() {
+        let ajj = 1.0 / a[j + j * lda];
+        a[j + j * lda] = ajj;
+        let m = n - j - 1;
+        if m == 0 { continue; }
+        x[..m].copy_from_slice(&a[j + 1 + j * lda..n + j * lda]);
+        for i in 0..m {
+            let d = m - 1 - i;
+            let col = &a[(j + 1 + d) * lda + j + 1..];
+            if i > 0 {
+                let xd = x[d];
+                let (_, tail) = x.split_at_mut(d + 1);
+                super::daxpy_k(i, xd, &col[d + 1..d + 1 + i], 1, &mut tail[..i], 1);
+            }
+            x[d] *= col[d];
+        }
+        a[j + 1 + j * lda..n + j * lda].copy_from_slice(&x[..m]);
+        crate::v039::dscal(m, -ajj, &mut a[j + 1 + j * lda..], 1);
+    }
+    let mut yrow = vec![0.0f64; 2 * n];
+    for i in 0..n {
+        let aii = a[i + i * lda];
+        crate::v039::dscal(i + 1, aii, &mut a[i..], lda);
+        if i + 1 < n {
+            let m = n - i - 1;
+            let col: Vec<f64> = a[i + 1 + i * lda..n + i * lda].to_vec();
+            let d = ddot(m, &col, 1, &col, 1);
+            a[i + i * lda] += d;
+            if i > 0 {
+                for k in 0..i { yrow[2 * k] = a[i + k * lda]; }
+                // y is a row of A itself: the library's memory of A and of y overlap
+                dgemv_t_step_y(m, i, 1.0, &a[i + 1..], lda, &col, &mut yrow, 2, false);
+                for k in 0..i { a[i + k * lda] = yrow[2 * k]; }
+            }
+        }
+    }
+    0
 }

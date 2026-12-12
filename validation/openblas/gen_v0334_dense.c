@@ -31,6 +31,8 @@ extern void dgeqrf_(int *, int *, double *, int *, double *, double *, int *, in
 extern void dorgqr_(int *, int *, int *, double *, int *, double *, double *, int *, int *);
 extern void dsyrk_(char *, char *, int *, int *, double *, double *, int *, double *, double *, int *);
 extern void dgemm_(char *, char *, int *, int *, int *, double *, double *, int *, double *, int *, double *, double *, int *);
+extern void dpotrf_(char *, int *, double *, int *, int *);
+extern void dpotri_(char *, int *, double *, int *, int *);
 
 // splitmix64
 static uint64_t st;
@@ -213,6 +215,78 @@ static void syrk(void) {
     fprintf(stderr, "syrk U T, alpha 1, beta 0: the upper triangle is that of dgemm T N in %d of %d cases\n", gemm_same, gemm_cases);
 }
 
+// A symmetric matrix of order n (leading dimension lda; the rows below n stay random), by
+// kind: 0 B'B of a random n x n B (positive definite); 1 the same with two equal columns of B
+// (singular); 2 B'B of a 50 x n B whose columns are the first one plus 2^-26 of noise (a
+// determinant near zero, as Firth's information of a marker that is nearly constant); 3 B'B
+// times 2^-1000; 4 B'B with B times 2^14 (a 2 x 2 determinant above 1 / eps); 5 random
+// (indefinite); 6 diagonal with positive elements; 7 zero; 8 as 0 with one NaN, in both
+// triangles. B'B is summed in plain double, in the order of the loops.
+static double *sym(int n, int lda, int kind) {
+    double *A = dv((long)lda * n);
+    if (kind == 5) { for (int j = 0; j < n; j++) for (int i = j; i < n; i++) A[i + (long)j * lda] = A[j + (long)i * lda] = rd(); return A; }
+    if (kind == 6) { for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) A[i + (long)j * lda] = i == j ? fabs(rd()) : 0.0; return A; }
+    if (kind == 7) { for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) A[i + (long)j * lda] = 0.0; return A; }
+    int k = kind == 2 ? 50 : n;
+    double *B = dv((long)k * n);
+    if (kind == 1 && n >= 2) for (int i = 0; i < k; i++) B[i + (long)(n - 1) * k] = B[i];
+    if (kind == 2) for (int j = 1; j < n; j++) for (int i = 0; i < k; i++) B[i + (long)j * k] = B[i] + B[i + (long)j * k] * 0x1p-26;
+    if (kind == 3 || kind == 4) for (long i = 0; i < (long)k * n; i++) B[i] *= kind == 3 ? 0x1p-500 : 0x1p14;
+    for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+        double s = 0.0;
+        for (int l = 0; l < k; l++) s += B[l + (long)i * k] * B[l + (long)j * k];
+        A[i + (long)j * lda] = s;
+    }
+    if (kind == 8) {
+        int i = (int)(next() % n), j = (int)(next() % n);
+        A[i + (long)j * lda] = from_bits(QNAN); A[j + (long)i * lda] = from_bits(QNAN);
+    }
+    free(B);
+    return A;
+}
+
+// dpotrf('L') and, when it succeeds, dpotri('L') (call=potrf), as Armadillo's inv_sympd calls
+// them. Output: A after dpotrf, then A after dpotri (lda x n each).
+static void potrf_case(int n, int lda, int kind) {
+    uint64_t s = fresh();
+    double *A = sym(n, lda, kind);
+    char l = 'L'; int info = 0, info2 = -1;
+    dpotrf_(&l, &n, A, &lda, &info);
+    out_reset(); out_d(A, (long)lda * n);
+    if (info == 0) { dpotri_(&l, &n, A, &lda, &info2); out_d(A, (long)lda * n); }
+    printf("potrf call=potrf n=%d lda=%d kind=%d info=%d info2=%d seed=%llu |", n, lda, kind, info, info2, (unsigned long long)s);
+    out_write();
+    free(A);
+}
+
+// dpotri('L') alone (call=potri) of any lower triangle (the upper part random and left
+// alone), by kind: 0 random;
+// 1 a zero on the diagonal; 2 times 2^-1000; 3 one NaN in the triangle. Output: A (lda x n).
+static void potri_case(int n, int lda, int kind) {
+    uint64_t s = fresh();
+    double *A = dv((long)lda * n);
+    if (kind == 1) { int i = (int)(next() % n); A[i + (long)i * lda] = 0.0; }
+    if (kind == 2) for (int j = 0; j < n; j++) for (int i = j; i < n; i++) A[i + (long)j * lda] *= 0x1p-1000;
+    if (kind == 3) { int j = (int)(next() % n); int i = j + (int)(next() % (n - j)); A[i + (long)j * lda] = from_bits(QNAN); }
+    char l = 'L'; int info = 0;
+    dpotri_(&l, &n, A, &lda, &info);
+    printf("potrf call=potri n=%d lda=%d kind=%d info=%d seed=%llu |", n, lda, kind, info, (unsigned long long)s);
+    out_reset(); out_d(A, (long)lda * n); out_write();
+    free(A);
+}
+
+static void potrf(void) {
+    static const int NS[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 31, 32};
+    for (unsigned a = 0; a < sizeof(NS) / 4; a++) for (int kind = 0; kind <= 8; kind++) for (int rep = 0; rep < (NS[a] <= 4 ? 12 : 3); rep++) {
+        int n = NS[a];
+        potrf_case(n, n + (rep % 3 == 2 ? 3 : 0), kind);
+    }
+    for (unsigned a = 0; a < sizeof(NS) / 4; a++) for (int kind = 0; kind <= 3; kind++) for (int rep = 0; rep < (NS[a] <= 4 ? 6 : 2); rep++) {
+        int n = NS[a];
+        potri_case(n, n + (rep % 2 ? 2 : 0), kind);
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "usage: gen_v0334_dense <routine> [full]\n"); return 2; }
     full = argc > 2 && !strcmp(argv[2], "full");
@@ -222,6 +296,7 @@ int main(int argc, char **argv) {
     const char *w = argv[1];
     if (!strcmp(w, "qr")) qr();
     else if (!strcmp(w, "syrk")) syrk();
+    else if (!strcmp(w, "potrf")) potrf();
     else { fprintf(stderr, "unknown routine %s\n", w); return 2; }
     return 0;
 }

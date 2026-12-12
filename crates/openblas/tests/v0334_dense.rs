@@ -179,3 +179,62 @@ fn syrk() {
         dw(&cm)
     });
 }
+
+/// The symmetric matrix of a case of dpotrf (`sym` of gen_v0334_dense.c).
+fn sym(g: &mut Gen, n: usize, lda: usize, kind: usize) -> Vec<f64> {
+    let mut a = g.dv(lda * n);
+    match kind {
+        5 => { for j in 0..n { for i in j..n { let v = g.rd(); a[i + j * lda] = v; a[j + i * lda] = v; } } return a; }
+        6 => { for j in 0..n { for i in 0..n { a[i + j * lda] = if i == j { g.rd().abs() } else { 0.0 }; } } return a; }
+        7 => { for j in 0..n { for i in 0..n { a[i + j * lda] = 0.0; } } return a; }
+        _ => {}
+    }
+    let k = if kind == 2 { 50 } else { n };
+    let mut b = g.dv(k * n);
+    if kind == 1 && n >= 2 { for i in 0..k { b[i + (n - 1) * k] = b[i]; } }
+    if kind == 2 { for j in 1..n { for i in 0..k { b[i + j * k] = b[i] + b[i + j * k] * p2(-26); } } }
+    if kind == 3 || kind == 4 { let s = if kind == 3 { p2(-500) } else { p2(14) }; for v in b.iter_mut() { *v *= s; } }
+    for j in 0..n {
+        for i in 0..n {
+            let mut s = 0.0f64;
+            for l in 0..k { s += b[l + i * k] * b[l + j * k]; }
+            a[i + j * lda] = s;
+        }
+    }
+    if kind == 8 {
+        let i = (g.next() % n as u64) as usize;
+        let j = (g.next() % n as u64) as usize;
+        a[i + j * lda] = QNAN;
+        a[j + i * lda] = QNAN;
+    }
+    a
+}
+
+#[test]
+fn potrf() {
+    replay("potrf", 850, |c| {
+        let (n, lda, kind) = (c.u("n"), c.u("lda"), c.u("kind"));
+        let mut g = c.gen();
+        if c.p["call"] == "potri" {
+            let mut a = g.dv(lda * n);
+            if kind == 1 { let i = (g.next() % n as u64) as usize; a[i + i * lda] = 0.0; }
+            if kind == 2 { for j in 0..n { for i in j..n { a[i + j * lda] *= p2(-1000); } } }
+            if kind == 3 {
+                let j = (g.next() % n as u64) as usize;
+                let i = j + (g.next() % (n - j) as u64) as usize;
+                a[i + j * lda] = QNAN;
+            }
+            assert_eq!(ob::dpotri_lower_small(n, &mut a, lda), c.u("info"), "{}", c.line);
+            return dw(&a);
+        }
+        let mut a = sym(&mut g, n, lda, kind);
+        let info = ob::dpotrf_lower_small(n, &mut a, lda);
+        assert_eq!(info, c.u("info"), "{}", &c.line[..c.line.find('|').unwrap()]);
+        let mut out = dw(&a);
+        if info == 0 {
+            assert_eq!(ob::dpotri_lower_small(n, &mut a, lda), c.u("info2"));
+            out.extend(dw(&a));
+        }
+        out
+    });
+}
