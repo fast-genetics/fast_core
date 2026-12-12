@@ -2,10 +2,10 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //
 // The answer key of the dense routines of fast_openblas::v0334::lapack that Armadillo calls in
-// SAIGE 1.5.3: routines of OpenBLAS 0.3.34 and of the LAPACK it bundles, called through their
-// Fortran entries as Armadillo calls them, on inputs both sides make from a seed (the
-// generator and the matrices below are repeated in crates/openblas/tests/v0334_dense.rs),
-// with one thread. A line of the key:
+// SAIGE 1.5.3 (qr, syrk, potrf, svd): routines of OpenBLAS 0.3.34 and of the LAPACK it
+// bundles, called through their Fortran entries as Armadillo calls them, on inputs both
+// sides make from a seed (the generator and the matrices below are repeated in
+// crates/openblas/tests/v0334_dense.rs), with one thread. A line of the key:
 //
 //   <routine> <name=value ...> | <every output word in hexadecimal>
 //   <routine> <name=value ...> | h:<hash of the words> [n:<hash with the sign of every NaN cleared>]
@@ -23,6 +23,9 @@
 #include <string.h>
 #include <stdint.h>
 #include <math.h>
+#include <signal.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 extern char *openblas_get_corename(void);
 extern char *openblas_get_config(void);
@@ -33,6 +36,7 @@ extern void dsyrk_(char *, char *, int *, int *, double *, double *, int *, doub
 extern void dgemm_(char *, char *, int *, int *, int *, double *, double *, int *, double *, int *, double *, double *, int *);
 extern void dpotrf_(char *, int *, double *, int *, int *);
 extern void dpotri_(char *, int *, double *, int *, int *);
+extern void dgesdd_(char *, int *, int *, double *, int *, double *, double *, int *, double *, int *, double *, int *, int *, int *);
 
 // splitmix64
 static uint64_t st;
@@ -287,6 +291,87 @@ static void potrf(void) {
     }
 }
 
+// The n x n matrix of a case of dgesdd (leading dimension lda), by kind: 0 to 12 `matrix`
+// above; 13 to 21 `sym` above (kinds 0 to 8); 22 random with A(i, j) times 2^(3 (i + j))
+// (graded, growing down the diagonal) and 23 times 2^(-3 (i + j)); 24 the product of random
+// n x r and r x n matrices, r = max(1, n / 2), summed in plain double (rank r); 25 a signed
+// permutation (row i has +1 or -1 in column i + 1 mod n); 26 upper bidiagonal (random on
+// the diagonal and above it); 27 random with the last row zero and row 1 equal to row 0.
+static double *svd_matrix(int n, int lda, int kind) {
+    if (kind <= 12) return matrix(n, n, lda, kind);
+    if (kind <= 21) return sym(n, lda, kind - 13);
+    double *a = dv((long)lda * n);
+    if (kind == 22 || kind == 23) {
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) a[i + (long)j * lda] = ldexp(a[i + (long)j * lda], (kind == 22 ? 3 : -3) * (i + j));
+    } else if (kind == 24) {
+        int r = n / 2 > 1 ? n / 2 : 1;
+        double *b = dv((long)n * r), *c = dv((long)r * n);
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
+            double s = 0.0;
+            for (int l = 0; l < r; l++) s += b[i + (long)l * n] * c[l + (long)j * r];
+            a[i + (long)j * lda] = s;
+        }
+        free(b); free(c);
+    } else if (kind == 25) {
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) a[i + (long)j * lda] = 0.0;
+        for (int i = 0; i < n; i++) a[i + (long)((i + 1) % n) * lda] = (next() & 1) ? -1.0 : 1.0;
+    } else if (kind == 26) {
+        for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) if (i != j && i + 1 != j) a[i + (long)j * lda] = 0.0;
+    } else if (kind == 27) {
+        for (int j = 0; j < n; j++) {
+            a[n - 1 + (long)j * lda] = 0.0;
+            if (n >= 3) a[1 + (long)j * lda] = a[(long)j * lda];
+        }
+    }
+    return a;
+}
+
+// dgesdd('S') of an n x n matrix as Armadillo's svd_dc_econ calls it (pinv): lwork =
+// 4 n^2 + 7 n, without a query below 1024 elements; ldu = ldvt = ld. s, U and VT start
+// random. Output: A after the call (lda x n), s, U and VT (ld x n each).
+static void svd_case(int n, int lda, int ld, int kind) {
+    uint64_t s = fresh();
+    double *A = svd_matrix(n, lda, kind);
+    double *S = dv(n), *U = dv((long)ld * n), *VT = dv((long)ld * n);
+    int lwork = 4 * n * n + 7 * n, info = 0;
+    double *work = malloc(8L * lwork);
+    int *iwork = malloc(4L * 8 * n);
+    char jz = 'S';
+    dgesdd_(&jz, &n, &n, A, &lda, S, U, &ld, VT, &ld, work, &lwork, iwork, &info);
+    out_reset(); out_d(A, (long)lda * n); out_d(S, n); out_d(U, (long)ld * n); out_d(VT, (long)ld * n);
+    printf("svd n=%d lda=%d ld=%d kind=%d info=%d seed=%llu |", n, lda, ld, kind, info, (unsigned long long)s);
+    out_write();
+    free(A); free(S); free(U); free(VT); free(work); free(iwork);
+}
+
+// Kind 10 (an infinity) is not in the key: dgesdd scales A by zero, which makes NaNs, and its
+// dbdsqr can then loop for ever (svd_inf below shows where). The port refuses an infinity.
+static void svd(void) {
+    for (int n = 1; n <= 25; n++) for (int kind = 0; kind <= 27; kind++) {
+        if (kind == 10) continue;
+        int reps = n <= 6 ? 4 : (n <= 12 ? 2 : 1);
+        for (int rep = 0; rep < reps; rep++) {
+            int pad = rep % 3 == 2;
+            svd_case(n, n + 2 * pad, n + pad, kind);
+        }
+        if (n >= 13 && (kind == 0 || kind == 13)) svd_case(n, n + 2, n + 1, kind);
+    }
+}
+
+// Not a key: matrices of kind 10 (+Inf and -Inf among random numbers), each in a child
+// process given 10 seconds; a line for each, the case's own or one that says it did not return.
+static void svd_inf(void) {
+    for (int n = 1; n <= 25; n++) for (int rep = 0; rep < 4; rep++) {
+        fflush(stdout);
+        pid_t pid = fork();
+        if (pid == 0) { alarm(10); svd_case(n, n, n, 10); fflush(stdout); _exit(0); }
+        fresh();
+        int st = 0;
+        waitpid(pid, &st, 0);
+        if (WIFSIGNALED(st)) printf("svd n=%d lda=%d ld=%d kind=10 seed=%llu | did not return in 10 s (signal %d)\n", n, n, n, (unsigned long long)seed_no, WTERMSIG(st));
+    }
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "usage: gen_v0334_dense <routine> [full]\n"); return 2; }
     full = argc > 2 && !strcmp(argv[2], "full");
@@ -297,6 +382,8 @@ int main(int argc, char **argv) {
     if (!strcmp(w, "qr")) qr();
     else if (!strcmp(w, "syrk")) syrk();
     else if (!strcmp(w, "potrf")) potrf();
+    else if (!strcmp(w, "svd")) svd();
+    else if (!strcmp(w, "svd_inf")) svd_inf();
     else { fprintf(stderr, "unknown routine %s\n", w); return 2; }
     return 0;
 }
