@@ -10,8 +10,11 @@
 //! except the sign of a NaN: these routines give a NaN where the library does, with its
 //! payload, but not always with its sign (see the module documentation of
 //! `fast_openblas::v0334::lapack`); the number of lines that differ in that sign alone is
-//! printed. Any other difference fails, in a NaN (its payload, a NaN for a number) or not. `FAST_OPENBLAS_KEY=<directory>` reads full keys (`MODE=full`), which name the
-//! first word that differs.
+//! printed. Any other difference fails, in a NaN (its payload, a NaN for a number) or not.
+//! The routines added since (`dgesdd_s_small`, and `arma156::pinv` against Armadillo 15.6
+//! itself, `v0334_arma156_pinv.txt` by `make_key_arma156_pinv.sh`) are compared in every bit,
+//! the sign of NaNs too. `FAST_OPENBLAS_KEY=<directory>` reads full keys (`MODE=full`), which
+//! name the first word that differs.
 use fast_openblas::v0334::lapack as ob;
 use std::collections::HashMap;
 
@@ -74,7 +77,14 @@ impl Case<'_> {
 }
 
 /// Run every case of a key through `f`, which returns the output words; at least `min` cases.
-fn replay(routine: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
+/// The sign of a NaN may differ (the routines of 0.21.0, see the module documentation).
+fn replay(routine: &str, min: usize, f: impl FnMut(&Case) -> Vec<u64>) { replay_with(routine, min, true, f) }
+
+/// [`replay`] with every bit compared, the sign of NaNs too (every routine added after 0.21.0).
+fn replay_exact(routine: &str, min: usize, f: impl FnMut(&Case) -> Vec<u64>) { replay_with(routine, min, false, f) }
+
+fn replay_with(routine: &str, min: usize, nan_sign: bool, mut f: impl FnMut(&Case) -> Vec<u64>) {
+    let eq = |want: u64, got: u64| if nan_sign { same(want, got) } else { want == got };
     let text = key(routine);
     let (mut n, mut bad, mut sign, mut paths) = (0usize, 0usize, 0usize, 0usize);
     for line in text.lines().filter(|l| !l.starts_with('#') && !l.is_empty()) {
@@ -86,7 +96,7 @@ fn replay(routine: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
         let got = f(&case);
         // the portable path (what a processor without AVX2 and FMA runs) must give the same words
         let plain = fast_openblas::with_portable_path(|| f(&case));
-        if plain.len() != got.len() || (0..got.len()).any(|i| !same(got[i], plain[i])) {
+        if plain.len() != got.len() || (0..got.len()).any(|i| !eq(got[i], plain[i])) {
             paths += 1;
             if paths < 6 { eprintln!("{}: the portable path gives other bits", head.trim()); }
         }
@@ -94,19 +104,24 @@ fn replay(routine: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
         let out = out.trim();
         let (exact, ok) = if let Some(h) = out.strip_prefix("h:") {
             let (exact, ok) = hash_ok(h, &got);
+            let ok = ok && (nan_sign || exact);
             if !ok && bad < 12 { eprintln!("{}: the hash differs", head.trim()); }
             (exact, ok)
         } else {
             let want: Vec<u64> = out.split_whitespace().map(|w| u64::from_str_radix(w, 16).unwrap()).collect();
             if want.len() != got.len() { eprintln!("{}: {} words, the key has {}", head.trim(), got.len(), want.len()); (false, false) }
-            else if let Some(i) = (0..want.len()).find(|&i| !same(want[i], got[i])) {
-                if bad < 12 { eprintln!("{}: word {i} of {} is {:016x}, the library gives {:016x} ({} words differ)", head.trim(), want.len(), got[i], want[i], (0..want.len()).filter(|&i| !same(want[i], got[i])).count()); }
+            else if let Some(i) = (0..want.len()).find(|&i| !eq(want[i], got[i])) {
+                if bad < 12 { eprintln!("{}: word {i} of {} is {:016x}, the library gives {:016x} ({} words differ)", head.trim(), want.len(), got[i], want[i], (0..want.len()).filter(|&i| !eq(want[i], got[i])).count()); }
                 (false, false)
             } else { (want == got, true) }
         };
         if !ok { bad += 1; } else if !exact { sign += 1; }
     }
-    eprintln!("{routine}: {n} cases, {bad} differ, {sign} more in the sign of a NaN only; {paths} where the two paths differ");
+    if nan_sign {
+        eprintln!("{routine}: {n} cases, {bad} differ, {sign} more in the sign of a NaN only; {paths} where the two paths differ");
+    } else {
+        eprintln!("{routine}: {n} cases, {bad} differ; {paths} where the two paths differ");
+    }
     assert!(n >= min, "{routine}: only {n} cases in the key");
     assert!(bad == 0 && paths == 0, "{routine}: {bad} of {n} cases differ, {paths} between the paths");
 }
@@ -237,4 +252,157 @@ fn potrf() {
         }
         out
     });
+}
+
+/// The n x n matrix of a case of dgesdd (`svd_matrix` of gen_v0334_dense.c).
+fn svd_matrix(g: &mut Gen, n: usize, lda: usize, kind: usize) -> Vec<f64> {
+    if kind <= 12 { return matrix(g, n, n, lda, kind); }
+    if kind <= 21 { return sym(g, n, lda, kind - 13); }
+    let mut a = g.dv(lda * n);
+    match kind {
+        22 | 23 => {
+            let e = if kind == 22 { 3 } else { -3 };
+            for j in 0..n { for i in 0..n { a[i + j * lda] *= p2(e * (i + j) as i32); } }
+        }
+        24 => {
+            let r = (n / 2).max(1);
+            let b = g.dv(n * r);
+            let c = g.dv(r * n);
+            for j in 0..n {
+                for i in 0..n {
+                    let mut s = 0.0f64;
+                    for l in 0..r { s += b[i + l * n] * c[l + j * r]; }
+                    a[i + j * lda] = s;
+                }
+            }
+        }
+        25 => {
+            for j in 0..n { for i in 0..n { a[i + j * lda] = 0.0; } }
+            for i in 0..n { a[i + ((i + 1) % n) * lda] = if g.next() & 1 == 1 { -1.0 } else { 1.0 }; }
+        }
+        26 => for j in 0..n { for i in 0..n { if i != j && i + 1 != j { a[i + j * lda] = 0.0; } } },
+        27 => for j in 0..n {
+            a[n - 1 + j * lda] = 0.0;
+            if n >= 3 { a[1 + j * lda] = a[j * lda]; }
+        },
+        _ => {}
+    }
+    a
+}
+
+#[test]
+fn svd() {
+    replay_exact("svd", 1300, |c| {
+        let (n, lda, ld, kind) = (c.u("n"), c.u("lda"), c.u("ld"), c.u("kind"));
+        let want: i32 = c.p["info"].parse().unwrap();
+        let mut g = c.gen();
+        let mut a = svd_matrix(&mut g, n, lda, kind);
+        let mut s = g.dv(n);
+        let mut u = g.dv(ld * n);
+        let mut vt = g.dv(ld * n);
+        let info = ob::dgesdd_s_small(n, &mut a, lda, &mut s, &mut u, ld, &mut vt, ld);
+        assert_eq!(info, want, "{}", &c.line[..c.line.find('|').unwrap()]);
+        let mut out = dw(&a);
+        out.extend(dw(&s));
+        out.extend(dw(&u));
+        out.extend(dw(&vt));
+        out
+    });
+}
+
+#[test]
+#[should_panic(expected = "n = 26 is above 25")]
+fn svd_refuses_above_25() {
+    let n = 26;
+    let mut g = Gen::seeded(1);
+    let mut a = g.dv(n * n);
+    let (mut s, mut u, mut vt) = (vec![0.0; n], vec![0.0; n * n], vec![0.0; n * n]);
+    ob::dgesdd_s_small(n, &mut a, n, &mut s, &mut u, n, &mut vt, n);
+}
+
+#[test]
+#[should_panic(expected = "an infinity in A")]
+fn svd_refuses_an_infinity() {
+    let n = 3;
+    let mut a = Gen::seeded(3).dv(n * n);
+    a[4] = f64::INFINITY;
+    let (mut s, mut u, mut vt) = (vec![0.0; n], vec![0.0; n * n], vec![0.0; n * n]);
+    ob::dgesdd_s_small(n, &mut a, n, &mut s, &mut u, n, &mut vt, n);
+}
+
+/// The q x q matrix of a case of pinv (`pinv_matrix` of gen_arma156_pinv.cpp).
+fn pinv_matrix(g: &mut Gen, q: usize, kind: usize) -> Vec<f64> {
+    let mut a = g.dv(q * q);
+    let diag = |a: &mut Vec<f64>| for j in 0..q { for i in 0..q { if i != j { a[i + j * q] = 0.0; } } };
+    let gram = |a: &mut Vec<f64>, k: usize, p: &[f64]| for j in 0..q {
+        for i in 0..q {
+            let mut s = 0.0f64;
+            for l in 0..k { s += p[i + l * q] * p[j + l * q]; }
+            a[i + j * q] = s;
+        }
+    };
+    let qq = q as u64;
+    match kind {
+        1 | 2 | 3 | 14 => {
+            let k = match kind { 3 => (q / 2).max(1), 14 => q, _ => 60 };
+            let mut p = g.dv(q * k);
+            if kind == 2 { for l in 0..k { p[q - 1 + l * q] = p[l * q]; } }
+            if kind == 14 { for l in 0..k { for i in 0..q { p[i + l * q] *= p2(-8 * l as i32); } } }
+            gram(&mut a, k, &p);
+        }
+        4 => { diag(&mut a); for i in 0..q { a[i + i * q] = if i % 3 == 2 { 0.0 } else { a[i + i * q].abs() }; } }
+        5 => { diag(&mut a); if q >= 2 { a[q * q - 1] = a[0] * p2(-60); } }
+        6 => a.iter_mut().for_each(|v| *v = 0.0),
+        7 | 8 => {
+            let i = (g.next() % qq) as usize;
+            let j = if q > 1 { (i + 1 + (g.next() % (qq - 1)) as usize) % q } else { i };
+            a[i + j * q] = if kind == 7 { QNAN } else { f64::INFINITY };
+        }
+        9 => { diag(&mut a); let i = (g.next() % qq) as usize; a[i + i * q] = QNAN; }
+        10 => {
+            diag(&mut a);
+            let i = (g.next() % qq) as usize;
+            a[i + i * q] = f64::NEG_INFINITY;
+            if q > 1 { let k = (i + 1) % q; a[k + k * q] = f64::INFINITY; }
+        }
+        11 => a.iter_mut().for_each(|v| *v *= p2(-1000)),
+        12 => a.iter_mut().for_each(|v| *v *= p2(1000)),
+        13 => {
+            let mut b = g.dv(50 * q);
+            for j in 1..q { for i in 0..50 { b[i + j * 50] = b[i] + b[i + j * 50] * p2(-26); } }
+            for j in 0..q {
+                for i in 0..q {
+                    let mut s = 0.0f64;
+                    for l in 0..50 { s += b[l + i * 50] * b[l + j * 50]; }
+                    a[i + j * q] = s;
+                }
+            }
+        }
+        15 => for j in 0..q { for i in j..q { let v = g.rd(); a[i + j * q] = v; a[j + i * q] = v; } },
+        _ => {}
+    }
+    a
+}
+
+#[test]
+fn pinv() {
+    use fast_openblas::v0334::arma156::{pinv, PinvError};
+    replay_exact("arma156_pinv", 1150, |c| {
+        let (q, kind) = (c.u("q"), c.u("kind"));
+        let a = pinv_matrix(&mut c.gen(), q, kind);
+        match pinv(q, &a) {
+            Ok(p) => { assert_eq!(c.u("ok"), 1, "{}", c.line); dw(&p) }
+            Err(e) => { assert_eq!((e, c.u("ok")), (PinvError::SvdFailed, 0), "{}", c.line); Vec::new() }
+        }
+    });
+}
+
+#[test]
+fn pinv_refuses_above_25() {
+    use fast_openblas::v0334::arma156::{pinv, PinvError};
+    let q = 26;
+    let mut a = Gen::seeded(2).dv(q * q);
+    assert_eq!(pinv(q, &a), Err(PinvError::NotPorted));
+    for j in 0..q { for i in 0..q { if i != j { a[i + j * q] = 0.0; } } }
+    assert!(pinv(q, &a).is_ok());
 }

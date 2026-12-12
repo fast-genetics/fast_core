@@ -43,7 +43,17 @@
 //! 878 of `v0334_potrf.txt` differ in it alone; `dsyrk` gives it too), and any other difference,
 //! of a NaN or not, fails. In SAIGE these routines are given finite numbers only, so the sign
 //! does not reach its output.
+//!
+//! Since 0.22.0, the singular value decomposition of a square matrix of order up to 25, as
+//! Armadillo's `svd_dc_econ` (and with it `pinv`, [`crate::v0334::arma156`]) calls it:
+//! [`dgesdd_s_small`], `dgesdd` with `jobz = 'S'` through `dgebd2`, `dbdsdc` (which hands such
+//! an order to `dlasdq` and `dbdsqr`), `dormbr` and, for order 1, `dgeqrf` and `dorgqr`, with
+//! its own key (`tests/fixtures/v0334_svd.txt`). Every bit of it is compared, the sign of
+//! NaNs too. Above 25, where `dbdsdc` divides and conquers, it stops with a message.
 use super::{daxpy, ddot, dgemv, dnrm2, dscal, row_blocks};
+
+mod svd;
+pub use svd::{dgesdd_s_small, SMLSIZ as DGESDD_S_SMALL_MAX};
 pub use crate::v039::dense::{dlansy_max_lower, dlarfg, dsytd2_lower};
 pub use crate::v039::level3::{dswap, dsyr, dsyr2, dsyrk};
 pub use crate::v039::stemr::{dstebz, dsterf};

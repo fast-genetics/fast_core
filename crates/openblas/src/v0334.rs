@@ -17,6 +17,7 @@
 //! problems the library does not split (vectors of at most 10,000 elements for `dot`).
 use fast_base::f80::F80;
 
+pub mod arma156;
 pub mod lapack;
 
 pub use crate::v0330::sdot_haswell as sdot;
