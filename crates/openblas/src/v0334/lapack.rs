@@ -13,7 +13,22 @@
 //! here: `dsyr2k` (the diagonal blocks are of 8, the Haswell kernel's larger unrolling, not
 //! of 32), `dgemv` with a step in `y` under transposition (its C parts are contracted in
 //! this build), and with them the blocked `dsytrd`.
-use super::{daxpy, ddot, dgemv, dscal, row_blocks};
+//!
+//! Since 0.21.0 also the QR factorisation of a matrix of up to 32 columns, as Armadillo's
+//! `qr_econ` calls it (`dgeqrf`, `dorgqr`, through the unblocked `dgeqr2` and `dorg2r` of the
+//! bundled LAPACK, with its `dlarfg`, `dlapy2` and `dlarf1f`: the copy in 0.3.34 is 3.12.0
+//! with later changes, of which `dlarf1f` is one), with its own key
+//! (`tests/fixtures/v0334_qr.txt`, `validation/openblas/make_key_v0334_dense.sh`).
+//!
+//! The sign of a NaN. Where one of these routines gives a NaN, the library gives one in the
+//! same place with the same payload, but not always with the same sign. When two NaNs meet,
+//! x86-64 returns one of them by the place of each operand in the instruction (for a fused
+//! multiply-add: the two factors before the addend), and the library's kernels, partly
+//! compiled C, put the operands in different places from one piece of code to the next; the
+//! kernels here follow the order of the operations, not those places. The keys hold such
+//! inputs (NaN, infinities) and the tests compare every bit except that sign. In SAIGE these
+//! routines are given finite numbers only.
+use super::{daxpy, ddot, dgemv, dnrm2, dscal, row_blocks};
 pub use crate::v039::dense::{dlansy_max_lower, dlarfg, dsytd2_lower};
 pub use crate::v039::level3::{dswap, dsyr, dsyr2, dsyrk};
 pub use crate::v039::stemr::{dstebz, dsterf};
@@ -364,4 +379,173 @@ pub fn dpstrf_upper(n: usize, a: &mut [f64], lda: usize, tol: f64) -> Pstrf {
         k += nb;
     }
     Pstrf { piv, rank: n, info: 0 }
+}
+
+// ---------------------------------------------------------------------------------------------
+// QR of a matrix of up to 32 columns: dgeqrf and dorgqr, through dgeqr2 and dorg2r
+
+/// `DLAMCH('Overflow')`.
+const HUGEVAL: f64 = f64::MAX;
+
+/// `DNRM2(n, x, incx)` through the library's interface (interface/nrm2.c): `|x[0]|` for one
+/// element, else [`super::dnrm2`] (the x87 kernel). The two differ for one element only in
+/// the sign of a NaN.
+fn dnrm2_interface(n: usize, x: &[f64], incx: usize) -> f64 {
+    if n == 1 { return x[0].abs(); }
+    dnrm2(n, x, incx)
+}
+
+/// `dlapy2(x, y)` of the LAPACK that OpenBLAS 0.3.34 bundles: `sqrt(x^2 + y^2)` without
+/// unnecessary overflow. A NaN argument is the result (`y` before `x`); where the larger
+/// magnitude is infinite the result is +Inf (that of LAPACK 3.9.0,
+/// [`crate::v039::dense::dlapy2`], is NaN when both are infinite).
+pub fn dlapy2(x: f64, y: f64) -> f64 {
+    if y.is_nan() { return y; }
+    if x.is_nan() { return x; }
+    let (xa, ya) = (x.abs(), y.abs());
+    let w = if xa >= ya { xa } else { ya };
+    let z = if xa <= ya { xa } else { ya };
+    if z == 0.0 || w > HUGEVAL { w } else { let q = z / w; w * (1.0 + q * q).sqrt() }
+}
+
+/// `dlarfg(n, alpha, x, incx, tau)` of the bundled LAPACK on the BLAS of 0.3.34: the
+/// elementary reflector `H = I - tau v v'` with `H (alpha, x)' = (beta, 0)'`; `alpha` becomes
+/// `beta`, the `n - 1` elements of `x` (step `incx`) the rest of `v`, and `tau` is returned.
+/// The norm is [`super::dnrm2`] (the x87 kernel), the scaling [`super::dscal`].
+///
+/// [`dlarfg`] (0.3.9's, kept for [`dsytrd_lower`]) gives the same bits except where both
+/// `alpha` and the norm are infinite (its `dlapy2`) or `1 / (alpha - beta)` is zero (its
+/// `dscal` sets the elements to zero, 0.3.34's multiplies).
+pub fn dlarfg_inc(n: usize, alpha: &mut f64, x: &mut [f64], incx: usize) -> f64 {
+    if n <= 1 { return 0.0; }
+    let mut xnorm = dnrm2_interface(n - 1, x, incx);
+    if xnorm == 0.0 { return 0.0; }
+    // BETA = -SIGN(DLAPY2(ALPHA, XNORM), ALPHA), as the compiled code keeps it: t = SIGN(...)
+    // and BETA = -t; TAU = (BETA - ALPHA) / BETA as -(BETA - ALPHA) / t, and
+    // 1 / (ALPHA - BETA) as 1 / (t + ALPHA), which are the same numbers
+    let mut t = dlapy2(*alpha, xnorm).copysign(*alpha);
+    let safmin = SAFMIN / EPS;
+    let mut knt = 0;
+    if t.abs() < safmin {
+        let rsafmn = 1.0 / safmin;
+        loop {
+            knt += 1;
+            dscal(n - 1, rsafmn, x, incx);
+            t *= rsafmn;
+            *alpha *= rsafmn;
+            if !(t.abs() < safmin && knt < 20) { break; }
+        }
+        xnorm = dnrm2_interface(n - 1, x, incx);
+        t = dlapy2(*alpha, xnorm).copysign(*alpha);
+    }
+    let mut beta = -t;
+    let tau = -(beta - *alpha) / t;
+    dscal(n - 1, 1.0 / (t + *alpha), x, incx);
+    for _ in 0..knt { beta *= safmin; }
+    *alpha = beta;
+    tau
+}
+
+/// `ILADLC(m, n, A, lda)`: the number of the last column of `A` with an element that is not
+/// zero (a NaN is not zero), 0 if there is none.
+fn iladlc(m: usize, n: usize, a: &[f64], lda: usize) -> usize {
+    if n == 0 { return 0; }
+    if a[(n - 1) * lda] != 0.0 || a[m - 1 + (n - 1) * lda] != 0.0 { return n; }
+    for j in (0..n).rev() {
+        if (0..m).any(|i| a[i + j * lda] != 0.0) { return j + 1; }
+    }
+    0
+}
+
+/// `dlarf1f('L', m, n, v, incv, tau, C, ldc, work)` (dlarf1f.f): `C = (I - tau v v') C` for
+/// the `m x n` matrix `C`, where the first element of `v` is taken to be 1 and not read.
+/// Nothing is done for `tau == 0`. Trailing zeros of `v` and trailing zero columns of `C`
+/// are left out; with `v` of one element `C`'s first row is scaled by `1 - tau`
+/// ([`super::dscal`]); otherwise `w = C(2:, :)' v(2:)` ([`super::dgemv`]), `w += C(1, :)'`
+/// and `C(1, :) -= tau w'` ([`super::daxpy`]), and `C(2:, :) -= tau v(2:) w'` (`dger`).
+/// `work` holds at least `n` elements.
+#[allow(clippy::too_many_arguments)]
+pub fn dlarf1f_left(m: usize, n: usize, v: &[f64], incv: usize, tau: f64, c: &mut [f64], ldc: usize, work: &mut [f64]) {
+    let mut lastv = 1usize;
+    let mut lastc = 0usize;
+    if tau != 0.0 {
+        lastv = m;
+        let mut i = (lastv - 1) * incv;
+        while lastv > 1 && v[i] == 0.0 { lastv -= 1; i -= incv; }
+        lastc = iladlc(lastv, n, c, ldc);
+    }
+    if lastc == 0 { return; }
+    if lastv == 1 {
+        dscal(lastc, 1.0 - tau, c, ldc);
+        return;
+    }
+    let copy: Vec<f64>;
+    let vt: &[f64] = if incv == 1 { &v[1..lastv] } else { copy = (1..lastv).map(|i| v[i * incv]).collect(); &copy };
+    dgemv(b'T', lastv - 1, lastc, 1.0, &c[1..], ldc, vt, 0.0, &mut work[..lastc]);
+    daxpy(lastc, 1.0, c, ldc, work, 1);
+    daxpy(lastc, -tau, work, 1, c, ldc);
+    dger(lastv - 1, lastc, -tau, vt, &work[..lastc], &mut c[1..], ldc);
+}
+
+/// `dgeqr2(m, n, A, lda, tau, work, info)` (dgeqr2.f): the QR factorisation `A = Q R` column
+/// by column, each column's reflector by [`dlarfg_inc`] and applied to the columns right of
+/// it by [`dlarf1f_left`]. `R` is left in the upper triangle, the reflectors below it, their
+/// factors in `tau` (`min(m, n)` elements).
+pub fn dgeqr2(m: usize, n: usize, a: &mut [f64], lda: usize, tau: &mut [f64]) {
+    let k = m.min(n);
+    let mut work = vec![0.0f64; n];
+    for i in 0..k {
+        {
+            let col = &mut a[i * lda..];
+            let (head, tail) = col.split_at_mut(i + 1);
+            tau[i] = dlarfg_inc(m - i, &mut head[i], tail, 1);
+        }
+        if i + 1 < n {
+            let (left, right) = a.split_at_mut((i + 1) * lda);
+            dlarf1f_left(m - i, n - i - 1, &left[i + i * lda..], 1, tau[i], &mut right[i..], lda, &mut work);
+        }
+    }
+}
+
+/// `dgeqrf(m, n, A, lda, tau, work, lwork, info)` (dgeqrf.f) for `min(m, n) <= 32`, where
+/// the routine takes the unblocked [`dgeqr2`] whatever the workspace (the block size is 32).
+/// A matrix with more columns and rows is not ported (a panic).
+pub fn dgeqrf(m: usize, n: usize, a: &mut [f64], lda: usize, tau: &mut [f64]) {
+    let k = m.min(n);
+    assert!(k <= 32, "fast_openblas::v0334::lapack::dgeqrf: min(m, n) = {k} is above 32, where LAPACK may take its blocked code, which is not ported");
+    if k == 0 { return; }
+    dgeqr2(m, n, a, lda, tau);
+}
+
+/// `dorg2r(m, n, k, A, lda, tau, work, info)` (dorg2r.f): the first `n` columns of the
+/// orthogonal matrix `Q` of `k` reflectors as [`dgeqr2`] leaves them (`k <= n <= m`),
+/// overwriting `A`: columns `k + 1..n` start as those of the unit matrix, then each
+/// reflector from the last is applied by [`dlarf1f_left`] and its own column formed.
+pub fn dorg2r(m: usize, n: usize, k: usize, a: &mut [f64], lda: usize, tau: &[f64]) {
+    assert!(n <= m && k <= n, "dorg2r: k <= n <= m");
+    if n == 0 { return; }
+    for j in k..n {
+        for l in 0..m { a[l + j * lda] = 0.0; }
+        a[j + j * lda] = 1.0;
+    }
+    let mut work = vec![0.0f64; n];
+    for i in (0..k).rev() {
+        if i + 1 < n {
+            let (left, right) = a.split_at_mut((i + 1) * lda);
+            dlarf1f_left(m - i, n - i - 1, &left[i + i * lda..], 1, tau[i], &mut right[i..], lda, &mut work);
+        }
+        if i + 1 < m { dscal(m - i - 1, -tau[i], &mut a[i + 1 + i * lda..], 1); }
+        a[i + i * lda] = 1.0 - tau[i];
+        for l in 0..i { a[l + i * lda] = 0.0; }
+    }
+}
+
+/// `dorgqr(m, n, k, A, lda, tau, work, lwork, info)` (dorgqr.f) for `k <= 32`, where the
+/// routine takes the unblocked [`dorg2r`] whatever the workspace: after [`dgeqrf`] the first
+/// `n` columns of `Q` (`k <= n <= m`). Armadillo's `qr_econ(Q, R, X)` of a tall `X` is
+/// [`dgeqrf`] on `X`, `R` taken from the upper triangle, and this with `n = k` = columns.
+/// More reflectors are not ported (a panic).
+pub fn dorgqr(m: usize, n: usize, k: usize, a: &mut [f64], lda: usize, tau: &[f64]) {
+    assert!(k <= 32, "fast_openblas::v0334::lapack::dorgqr: k = {k} is above 32, where LAPACK may take its blocked code, which is not ported");
+    dorg2r(m, n, k, a, lda, tau);
 }

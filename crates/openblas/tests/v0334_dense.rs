@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
+//! The dense routines of fast_openblas::v0334::lapack that Armadillo calls in SAIGE 1.5.3,
+//! against OpenBLAS 0.3.34 itself, every bit (tests/fixtures/v0334_<routine>.txt, made by
+//! validation/openblas/make_key_v0334_dense.sh in the image of SAIGE 1.5.3 with the Haswell
+//! kernels on one thread; the generator of its inputs, gen_v0334_dense.c, is repeated here).
+//!
+//! A line of a key holds every output word, or a hash of them (`h:`) and, when the output
+//! holds a NaN, a second hash with the sign of every NaN cleared (`n:`). Every bit is compared,
+//! except the sign of a NaN: these routines give a NaN where the library does, with its
+//! payload, but not always with its sign (see the module documentation of
+//! `fast_openblas::v0334::lapack`); the number of lines that differ in that sign alone is
+//! printed. `FAST_OPENBLAS_KEY=<directory>` reads full keys (`MODE=full`), which name the
+//! first word that differs.
+use fast_openblas::v0334::lapack as ob;
+use std::collections::HashMap;
+
+struct Gen(u64);
+impl Gen {
+    fn seeded(no: u64) -> Gen { Gen(0x1234567u64.wrapping_add(7919u64.wrapping_mul(no))) }
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9E3779B97F4A7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D049BB133111EB);
+        z ^ (z >> 31)
+    }
+    fn rd(&mut self) -> f64 {
+        let u = self.next();
+        let e = 1023 + ((u >> 52) & 0x7ff) % 17 - 8;
+        f64::from_bits((u & 0x800F_FFFF_FFFF_FFFF) | (e << 52))
+    }
+    fn dv(&mut self, n: usize) -> Vec<f64> { (0..n).map(|_| self.rd()).collect() }
+}
+
+fn fnv(words: &[u64]) -> u64 {
+    let mut h = 0xcbf29ce484222325u64;
+    for w in words { for b in w.to_le_bytes() { h ^= b as u64; h = h.wrapping_mul(0x100000001b3); } }
+    h
+}
+
+fn fnv_nan(words: &[u64]) -> u64 {
+    let c: Vec<u64> = words.iter().map(|&w| if f64::from_bits(w).is_nan() { w & !(1 << 63) } else { w }).collect();
+    fnv(&c)
+}
+
+/// The hash of a line against the words: the one without the sign of NaNs where there is one.
+fn hash_ok(h: &str, got: &[u64]) -> (bool, bool) {
+    let (raw, canon) = match h.split_once(" n:") { Some((r, c)) => (r, Some(c)), None => (h, None) };
+    let hex = |t: &str| u64::from_str_radix(t.trim(), 16).unwrap();
+    let exact = hex(raw) == fnv(got);
+    (exact, exact || canon.is_some_and(|c| hex(c) == fnv_nan(got)))
+}
+
+/// Two words are the same, or two NaNs that differ in their sign only.
+fn same(want: u64, got: u64) -> bool {
+    let nan = |w: u64| f64::from_bits(w).is_nan();
+    want == got || (nan(want) && nan(got) && (want ^ got) == 1 << 63)
+}
+
+fn key(routine: &str) -> String {
+    if let Ok(dir) = std::env::var("FAST_OPENBLAS_KEY") {
+        let p = std::path::Path::new(&dir).join(format!("v0334_{routine}.txt"));
+        if let Ok(s) = std::fs::read_to_string(&p) { return s; }
+    }
+    let p = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures").join(format!("v0334_{routine}.txt"));
+    std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("{}: {e}", p.display()))
+}
+
+struct Case<'a> { p: HashMap<&'a str, &'a str>, line: &'a str }
+impl Case<'_> {
+    fn u(&self, k: &str) -> usize { self.p.get(k).unwrap_or_else(|| panic!("no {k} in: {}", &self.line[..self.line.len().min(120)])).parse().unwrap() }
+    fn gen(&self) -> Gen { Gen::seeded(self.p["seed"].parse().unwrap()) }
+}
+
+/// Run every case of a key through `f`, which returns the output words; at least `min` cases.
+fn replay(routine: &str, min: usize, mut f: impl FnMut(&Case) -> Vec<u64>) {
+    let text = key(routine);
+    let (mut n, mut bad, mut sign, mut paths) = (0usize, 0usize, 0usize, 0usize);
+    for line in text.lines().filter(|l| !l.starts_with('#') && !l.is_empty()) {
+        let (head, out) = line.split_once('|').expect("a key line has a bar");
+        let mut it = head.split_whitespace();
+        assert_eq!(it.next(), Some(routine));
+        let p: HashMap<&str, &str> = it.map(|kv| kv.split_once('=').unwrap()).collect();
+        let case = Case { p, line };
+        let got = f(&case);
+        // the portable path (what a processor without AVX2 and FMA runs) must give the same words
+        let plain = fast_openblas::with_portable_path(|| f(&case));
+        if plain.len() != got.len() || (0..got.len()).any(|i| !same(got[i], plain[i])) {
+            paths += 1;
+            if paths < 6 { eprintln!("{}: the portable path gives other bits", head.trim()); }
+        }
+        n += 1;
+        let out = out.trim();
+        let (exact, ok) = if let Some(h) = out.strip_prefix("h:") {
+            let (exact, ok) = hash_ok(h, &got);
+            if !ok && bad < 12 { eprintln!("{}: the hash differs", head.trim()); }
+            (exact, ok)
+        } else {
+            let want: Vec<u64> = out.split_whitespace().map(|w| u64::from_str_radix(w, 16).unwrap()).collect();
+            if want.len() != got.len() { eprintln!("{}: {} words, the key has {}", head.trim(), got.len(), want.len()); (false, false) }
+            else if let Some(i) = (0..want.len()).find(|&i| !same(want[i], got[i])) {
+                if bad < 12 { eprintln!("{}: word {i} of {} is {:016x}, the library gives {:016x} ({} words differ)", head.trim(), want.len(), got[i], want[i], (0..want.len()).filter(|&i| !same(want[i], got[i])).count()); }
+                (false, false)
+            } else { (want == got, true) }
+        };
+        if !ok { bad += 1; } else if !exact { sign += 1; }
+    }
+    eprintln!("{routine}: {n} cases, {bad} differ, {sign} more in the sign of a NaN only; {paths} where the two paths differ");
+    assert!(n >= min, "{routine}: only {n} cases in the key");
+    assert!(bad == 0 && paths == 0, "{routine}: {bad} of {n} cases differ, {paths} between the paths");
+}
+
+fn dw(x: &[f64]) -> Vec<u64> { x.iter().map(|v| v.to_bits()).collect() }
+
+const QNAN: f64 = f64::from_bits(0x7ff8_0000_0000_0000);
+
+/// 2^e, for a normal power.
+fn p2(e: i32) -> f64 { f64::from_bits(((1023 + e) as u64) << 52) }
+
+/// The m x n matrix of a case, by kind (`matrix` of gen_v0334_dense.c).
+fn matrix(g: &mut Gen, m: usize, n: usize, lda: usize, kind: usize) -> Vec<f64> {
+    let mut a = g.dv(lda * n);
+    let mn = (m * n) as u64;
+    match kind {
+        1 => for i in 0..m {
+            let w = a[i].abs() * p2(-9);
+            a[i] = w;
+            for j in 1..n { a[i + j * lda] = w * (g.next() % 3) as f64; }
+        },
+        2 => { let j0 = (g.next() % n as u64) as usize; for i in 0..m { a[i + j0 * lda] = 0.0; } }
+        3 => if n >= 2 { for i in 0..m { a[i + lda] = 3.0 * a[i]; } },
+        4 => if n >= 3 { for i in 0..m { a[i + (n - 1) * lda] = a[i] + a[i + lda]; } } else if n == 2 { for i in 0..m { a[i + lda] = a[i] * 0.5; } },
+        5..=7 => {
+            let s = match kind { 5 => p2(-1000), 6 => p2(1000), _ => p2(1015) };
+            for j in 0..n { for i in 0..m { a[i + j * lda] *= s; } }
+        }
+        8 => for j in 0..n { for i in (m + 1) / 2..m { a[i + j * lda] = 0.0; } },
+        9 => { let p = (g.next() % mn) as usize; a[p % m + (p / m) * lda] = QNAN; }
+        10 => {
+            let p = (g.next() % mn) as usize; a[p % m + (p / m) * lda] = f64::INFINITY;
+            let q = (g.next() % mn) as usize; a[q % m + (q / m) * lda] = f64::NEG_INFINITY;
+        }
+        11 => for j in 0..n { for i in 0..m { if i != j { a[i + j * lda] = 0.0; } } },
+        12 => for j in 0..n { for i in 0..m { a[i + j * lda] = ((g.next() % 5) as i64 - 2) as f64; } },
+        _ => {}
+    }
+    a
+}
+
+#[test]
+fn qr() {
+    replay("qr", 2500, |c| {
+        let (m, n, lda, kind) = (c.u("m"), c.u("n"), c.u("lda"), c.u("kind"));
+        let mut g = c.gen();
+        let mut a = matrix(&mut g, m, n, lda, kind);
+        let k = m.min(n);
+        let mut tau = vec![0.0f64; k];
+        ob::dgeqrf(m, n, &mut a, lda, &mut tau);
+        let mut out = dw(&a);
+        out.extend(dw(&tau));
+        ob::dorgqr(m, k, k, &mut a, lda, &tau);
+        for j in 0..k { out.extend(dw(&a[j * lda..j * lda + m])); }
+        out
+    });
+}
