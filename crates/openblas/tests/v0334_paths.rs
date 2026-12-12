@@ -3,7 +3,8 @@
 //! The level-1 and level-2 routines of fast_openblas::v0334 as they were before they chose
 //! between a copy built for AVX2 and FMA and the portable one (release 0.16.0), kept here as
 //! the reference: on fresh random inputs the routines of the library must give their bits on
-//! both paths. The keys of tests/v0334*.rs are held against both paths as well.
+//! both paths. The keys of tests/v0334*.rs are held against both paths as well. And `dnrm2`,
+//! which runs on the x87 unit since 0.23.0, on both paths against its form of 0.22.0.
 #![allow(clippy::all, dead_code)]
 use fast_openblas::v0334 as ob;
 
@@ -246,6 +247,21 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
     dtail_t(m, n, alpha, a, lda, x, y);
 }
 
+/// `dnrm2` as it was up to release 0.22.0, on every platform: the 80-bit arithmetic of the
+/// kernel in integers.
+pub fn dnrm2(n: usize, x: &[f64], incx: usize) -> f64 {
+    use fast_base::f80::F80;
+    if n == 0 || incx == 0 { return 0.0; }
+    let mut acc = [F80::from_f64(0.0); 4];
+    let sq = |v: f64| { let e = F80::from_f64(v); e.mul_x87(e) };
+    let n8 = n & !7;
+    let mut ix = 0;
+    for i in 0..n8 { acc[i & 3] = acc[i & 3].add(sq(x[ix])); ix += incx; }
+    for _ in n8..n { acc[0] = acc[0].add(sq(x[ix])); ix += incx; }
+    let s = acc[2].add(acc[0]).add(acc[1]);
+    acc[3].add(s).sqrt().to_f64()
+}
+
 }
 
 struct Rng(u64);
@@ -325,8 +341,57 @@ fn dgemv_as_before_on_both_paths() {
     }
 }
 
+/// A double of a kind: 0 random (2^-8 to 2^8); 1 near the largest; 2 near the smallest normal;
+/// 3 subnormal or zero; 4 a signed zero; 5 a quiet NaN of any sign and payload; 6 a signalling
+/// NaN; 7 an infinity of either sign.
+fn special(g: &mut Rng, kind: usize) -> f64 {
+    let sm = g.next() & 0x800F_FFFF_FFFF_FFFF;
+    match kind {
+        0 => g.d(),
+        1 => f64::from_bits(sm | ((2046 - g.below(40) as u64) << 52)),
+        2 => f64::from_bits(sm | ((1 + g.below(40) as u64) << 52)),
+        3 => f64::from_bits(sm),
+        4 => if g.next() & 1 == 1 { -0.0 } else { 0.0 },
+        5 => f64::from_bits(0x7FF8_0000_0000_0000 | (sm & 0x8007_FFFF_FFFF_FFFF)),
+        6 => f64::from_bits(0x7FF0_0000_0000_0001 | (sm & 0x8007_FFFF_FFFF_FFFF)),
+        _ => if g.next() & 1 == 1 { f64::INFINITY } else { f64::NEG_INFINITY },
+    }
+}
+
+/// `dnrm2` on the x87 unit (x86-64) and on the portable path gives the bits of `dnrm2` as it
+/// was up to 0.22.0 (`old::dnrm2`): lengths 0 to 10^6, steps 1 to 4, values near overflow and
+/// underflow, subnormal, zeros, NaNs (quiet and signalling, of any sign and payload),
+/// infinities, and mixtures.
+#[test]
+fn dnrm2_on_both_paths() {
+    let mut g = Rng(seed() ^ 0x2545F4914F6CDD1D);
+    let mut nan = 0;
+    for round in 0..6000 {
+        let n = match round { 0..=79 => round, _ if round % 1000 == 0 => [1_000_000, 400_000, 123_457, 65_543, 8_191][round / 1000 - 1], _ if round % 40 == 0 => 1000 + g.below(20_000), _ => g.below(300) };
+        let incx = if round % 3 == 0 { 1 + g.below(4) } else { 1 };
+        let base = if round % 2 == 0 { 0 } else { g.below(5) };
+        let mut x: Vec<f64> = (0..n * incx + 1).map(|_| special(&mut g, base)).collect();
+        // a few elements of another kind, NaN and infinities among them
+        if n > 0 && round % 4 != 0 {
+            for _ in 0..1 + g.below(3) {
+                let (i, k) = (g.below(n) * incx, g.below(8));
+                x[i] = special(&mut g, k);
+            }
+        }
+        let want = old::dnrm2(n, &x, incx);
+        let a = ob::dnrm2(n, &x, incx);
+        let b = fast_openblas::with_portable_path(|| ob::dnrm2(n, &x, incx));
+        assert_eq!(a.to_bits(), want.to_bits(), "dnrm2 n={n} incx={incx} base={base}: {a:e} on the path in use, {want:e} as before");
+        assert_eq!(b.to_bits(), want.to_bits(), "dnrm2, portable path, n={n} incx={incx} base={base}: {b:e}, {want:e} as before");
+        if a.is_nan() { nan += 1; }
+    }
+    assert!(nan > 100, "only {nan} NaN results");
+}
+
 #[test]
 fn the_portable_path_can_be_chosen() {
+    assert!(!fast_openblas::with_portable_path(fast_openblas::x87_path_in_use));
+    assert_eq!(fast_openblas::x87_path_in_use(), cfg!(target_arch = "x86_64"));
     assert!(!fast_openblas::with_portable_path(fast_openblas::fma_path_in_use));
     #[cfg(target_arch = "x86_64")]
     assert_eq!(fast_openblas::fma_path_in_use(), std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma"));

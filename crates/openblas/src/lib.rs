@@ -23,9 +23,20 @@ pub(crate) fn hw_fma() -> bool {
     { false }
 }
 
+/// Whether the routines that the library computes on the x87 unit ([`v0334::dnrm2`]) run on
+/// it: on x86-64, unless the thread is inside [`with_portable_path`]. Elsewhere, and there,
+/// the same arithmetic in integers (`fast_base::f80::F80`), with the same bits.
+#[inline]
+pub(crate) fn hw_x87() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    { !PORTABLE.with(|p| p.get()) }
+    #[cfg(not(target_arch = "x86_64"))]
+    { false }
+}
+
 /// Runs `f` with the portable path of every routine on this thread: what a processor without
-/// AVX2 and FMA runs. For the tests, which hold both paths against the keys, and for
-/// measurements.
+/// AVX2 and FMA runs, and the arithmetic of the x87 unit in integers. For the tests, which
+/// hold both paths against the keys, and for measurements.
 #[doc(hidden)]
 pub fn with_portable_path<R>(f: impl FnOnce() -> R) -> R {
     let old = PORTABLE.with(|p| p.replace(true));
@@ -37,6 +48,10 @@ pub fn with_portable_path<R>(f: impl FnOnce() -> R) -> R {
 /// Whether this thread now takes the copies built for AVX2 and FMA.
 #[doc(hidden)]
 pub fn fma_path_in_use() -> bool { hw_fma() }
+
+/// Whether this thread now runs the x87 routines on the x87 unit.
+#[doc(hidden)]
+pub fn x87_path_in_use() -> bool { hw_x87() }
 
 /// A public routine that is `$imp` built twice: once for AVX2 and FMA, where a fused
 /// multiply-add is one instruction, and once for every processor. The choice is made at run

@@ -166,8 +166,21 @@ pub fn dscal(n: usize, alpha: f64, x: &mut [f64], incx: usize) {
 /// groups of eight last, the last `n mod 8` elements go to the first); the four are added as
 /// ((a2 + a0) + a1) + a3, and the square root is taken in 80 bits and rounded to double.
 /// There is no scaling: the squares do not overflow in 80 bits.
+///
+/// On x86-64 this runs on the x87 unit itself, with the kernel's instructions and the control
+/// word set to 0x037f (64-bit precision, to nearest, as Linux starts a process) for the loop
+/// and restored after it (since 0.23.0); elsewhere, and inside [`crate::with_portable_path`],
+/// the same arithmetic in integers (`F80`). The operations are exact IEEE ones (`fld`, `fmul`,
+/// `fadd`, `fsqrt`, the store to double), so the two give the same bits.
 pub fn dnrm2(n: usize, x: &[f64], incx: usize) -> f64 {
     if n == 0 || incx == 0 { return 0.0; }
+    #[cfg(target_arch = "x86_64")]
+    if crate::hw_x87() { return dnrm2_x87(n, x, incx); }
+    dnrm2_f80(n, x, incx)
+}
+
+/// [`dnrm2`] in integer arithmetic (`n > 0`, `incx > 0`).
+fn dnrm2_f80(n: usize, x: &[f64], incx: usize) -> f64 {
     let mut acc = [F80::from_f64(0.0); 4];
     let sq = |v: f64| { let e = F80::from_f64(v); e.mul_x87(e) };
     let n8 = n & !7;
@@ -176,6 +189,76 @@ pub fn dnrm2(n: usize, x: &[f64], incx: usize) -> f64 {
     for _ in n8..n { acc[0] = acc[0].add(sq(x[ix])); ix += incx; }
     let s = acc[2].add(acc[0]).add(acc[1]);
     acc[3].add(s).sqrt().to_f64()
+}
+
+/// [`dnrm2`] on the x87 unit (`n > 0`, `incx > 0`): the loops of kernel/x86_64/nrm2.S, the
+/// four accumulators on the register stack, one loop for every step (the kernel's loops for a
+/// step of 1 and for another differ in their addressing only).
+#[cfg(target_arch = "x86_64")]
+fn dnrm2_x87(n: usize, x: &[f64], incx: usize) -> f64 {
+    use std::arch::asm;
+    assert!((n - 1).checked_mul(incx).is_some_and(|last| last < x.len()), "dnrm2: x holds fewer than 1 + (n - 1) * incx elements");
+    let mut out = 0.0f64;
+    let (mut saved, cw) = (0u16, 0x037fu16);
+    // SAFETY: reads the n doubles x[k * incx] (checked above) and writes out; the register
+    // stack is empty again at the end, and the control word is restored.
+    unsafe {
+        asm!(
+            "fnstcw word ptr [{sv}]",
+            "fldcw word ptr [{cw}]",
+            "fldz",
+            "fldz",
+            "fldz",
+            "fldz",
+            "test {g}, {g}",
+            "jz 3f",
+            "2:",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "faddp st(7), st(0)",
+            "faddp st(5), st(0)",
+            "faddp st(3), st(0)",
+            "faddp st(1), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "faddp st(7), st(0)",
+            "faddp st(5), st(0)",
+            "faddp st(3), st(0)",
+            "faddp st(1), st(0)",
+            "dec {g}",
+            "jnz 2b",
+            "3:",
+            "test {t}, {t}",
+            "jz 5f",
+            "4:",
+            "fld qword ptr [{p}]", "add {p}, {s}", "fmul st(0), st(0)",
+            "faddp st(1), st(0)",
+            "dec {t}",
+            "jnz 4b",
+            "5:",
+            "faddp st(2), st(0)",
+            "faddp st(1), st(0)",
+            "faddp st(1), st(0)",
+            "fsqrt",
+            "fstp qword ptr [{o}]",
+            "fldcw word ptr [{sv}]",
+            p = inout(reg) x.as_ptr() => _,
+            s = in(reg) incx * 8,
+            g = inout(reg) n >> 3 => _,
+            t = inout(reg) n & 7 => _,
+            o = in(reg) &mut out as *mut f64,
+            sv = in(reg) &mut saved as *mut u16,
+            cw = in(reg) &cw as *const u16,
+            out("st(0)") _, out("st(1)") _, out("st(2)") _, out("st(3)") _,
+            out("st(4)") _, out("st(5)") _, out("st(6)") _, out("st(7)") _,
+            options(nostack),
+        );
+    }
+    out
 }
 
 // ---------------------------------------------------------------------------------------------
