@@ -3,8 +3,11 @@
 # Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 #
 # The keys that rest on the processor's x87 instructions, made on an Intel processor: those of
-# fast_libm::v231::x87 and fast_boost::v190 (beta_pdf, and cauchy_cdf beside it). The keys in
-# the repository were made on AMD processors only. Run in the image of SAIGE 1.5.3
+# fast_libm::v231::x87 and fast_boost::v190 (beta_pdf, and cauchy_cdf beside it); since 0.20.0
+# the native modules compare every line of the key of the processor they run on. The keys of
+# intel_f6m85 and amd_f23m49 (0.20.0) were made by the same two programs, compiled in the image
+# and run with the image's glibc 2.31 and libstdc++ (its loader and libraries copied beside
+# them), which gives the bytes of a run in the image. Run in the image of SAIGE 1.5.3
 # (container/original/saige_1.5.3.def):
 #   apptainer exec saige_1.5.3.sif bash validation/intel_keys.sh <directory>
 # It prints the processor's vendor, family and model, and stops there (exit status 0) on any
