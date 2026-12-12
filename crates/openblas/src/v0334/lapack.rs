@@ -39,8 +39,10 @@
 //! compiled C, put the operands in different places from one piece of code to the next; the
 //! kernels here follow the order of the operations, not those places. The keys hold such
 //! inputs (NaN, infinities); the tests compare every bit of the QR and of `dpotrf_lower_small`
-//! and `dpotri_lower_small` except that sign (`dsyrk` gives it too). In SAIGE these routines are
-//! given finite numbers only.
+//! and `dpotri_lower_small` except that sign (349 of the 2,614 lines of the QR key and 46 of the
+//! 878 of `v0334_potrf.txt` differ in it alone; `dsyrk` gives it too), and any other difference,
+//! of a NaN or not, fails. In SAIGE these routines are given finite numbers only, so the sign
+//! does not reach its output.
 use super::{daxpy, ddot, dgemv, dnrm2, dscal, row_blocks};
 pub use crate::v039::dense::{dlansy_max_lower, dlarfg, dsytd2_lower};
 pub use crate::v039::level3::{dswap, dsyr, dsyr2, dsyrk};

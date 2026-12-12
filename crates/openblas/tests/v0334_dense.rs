@@ -10,7 +10,7 @@
 //! except the sign of a NaN: these routines give a NaN where the library does, with its
 //! payload, but not always with its sign (see the module documentation of
 //! `fast_openblas::v0334::lapack`); the number of lines that differ in that sign alone is
-//! printed. `FAST_OPENBLAS_KEY=<directory>` reads full keys (`MODE=full`), which name the
+//! printed. Any other difference fails, in a NaN (its payload, a NaN for a number) or not. `FAST_OPENBLAS_KEY=<directory>` reads full keys (`MODE=full`), which name the
 //! first word that differs.
 use fast_openblas::v0334::lapack as ob;
 use std::collections::HashMap;
