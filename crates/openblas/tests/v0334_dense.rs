@@ -164,3 +164,18 @@ fn qr() {
         out
     });
 }
+
+#[test]
+fn syrk() {
+    replay("syrk", 2000, |c| {
+        let (ul, tr) = (c.p["uplo"].as_bytes()[0], c.p["trans"].as_bytes()[0]);
+        let (n, k, lda, ldc, kind, v) = (c.u("n"), c.u("k"), c.u("lda"), c.u("ldc"), c.u("kind"), c.u("variant"));
+        let mut g = c.gen();
+        let (ar, ac) = if tr == b'T' { (k, n) } else { (n, k) };
+        let a = matrix(&mut g, ar, ac, lda, kind);
+        let mut cm = g.dv(ldc * n);
+        let (al, be) = match v { 0 => (1.0, 0.0), 1 => (-1.0, 1.0), _ => { let x = g.rd(); (x, g.rd()) } };
+        ob::dsyrk(ul, tr, n, k, al, &a, lda, be, &mut cm, ldc);
+        dw(&cm)
+    });
+}

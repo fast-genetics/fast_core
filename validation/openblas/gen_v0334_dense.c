@@ -29,6 +29,8 @@ extern char *openblas_get_config(void);
 extern void openblas_set_num_threads(int);
 extern void dgeqrf_(int *, int *, double *, int *, double *, double *, int *, int *);
 extern void dorgqr_(int *, int *, int *, double *, int *, double *, double *, int *, int *);
+extern void dsyrk_(char *, char *, int *, int *, double *, double *, int *, double *, double *, int *);
+extern void dgemm_(char *, char *, int *, int *, int *, double *, double *, int *, double *, int *, double *, double *, int *);
 
 // splitmix64
 static uint64_t st;
@@ -167,6 +169,50 @@ static void qr(void) {
     }
 }
 
+// dsyrk(uplo, trans, n, k, alpha, A, lda, beta, C, ldc): A is the k x n matrix of the data
+// (trans T, as Armadillo's A.t() * A calls it: alpha 1, beta 0) or n x k (trans N), made by
+// `matrix` above; C starts random. Output: C (ldc x n). For Armadillo's call the upper
+// triangle is also compared with dgemm('T', 'N') of the same data, and the count written to
+// stderr.
+static int gemm_same = 0, gemm_cases = 0;
+static void syrk_case(char ul, char tr, int n, int k, int pad, int kind, int v) {
+    uint64_t s = fresh();
+    int ar = tr == 'T' ? k : n, ac = tr == 'T' ? n : k, lda = ar + pad, ldc = n + pad;
+    double *A = matrix(ar, ac, lda, kind), *C = dv((long)ldc * n);
+    double al = v == 0 ? 1.0 : (v == 1 ? -1.0 : rd()), be = v == 0 ? 0.0 : (v == 1 ? 1.0 : rd());
+    dsyrk_(&ul, &tr, &n, &k, &al, A, &lda, &be, C, &ldc);
+    printf("syrk uplo=%c trans=%c n=%d k=%d lda=%d ldc=%d kind=%d variant=%d seed=%llu |", ul, tr, n, k, lda, ldc, kind, v, (unsigned long long)s);
+    out_reset(); out_d(C, (long)ldc * n); out_write();
+    if (ul == 'U' && tr == 'T' && v == 0) {
+        double *D = malloc(8L * n * n), one = 1.0, zero = 0.0; char t = 'T', nn = 'N';
+        dgemm_(&t, &nn, &n, &n, &k, &one, A, &lda, A, &lda, &zero, D, &n);
+        int same = 1;
+        for (int j = 0; j < n; j++) for (int i = 0; i <= j; i++) if (bits(D[i + (long)j * n]) != bits(C[i + (long)j * ldc])) same = 0;
+        gemm_cases++; gemm_same += same;
+        if (!same && kind != 9 && kind != 10) fprintf(stderr, "syrk U T differs from dgemm T N: n=%d k=%d kind=%d\n", n, k, kind);
+        free(D);
+    }
+    free(A); free(C);
+}
+
+static void syrk(void) {
+    static const int NN[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 17, 33};
+    static const int KK[] = {1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 100, 255, 256, 257, 300, 301, 511, 512, 513, 514, 767, 768, 769, 1000, 1002, 1023, 1024, 1025, 2049, 4099, 10007, 100003, 400009};
+    static const int KS[] = {1, 2, 3, 7, 8, 9, 33, 257, 301, 1002, 10007};
+    static const int NS[] = {1, 2, 3, 5, 8};
+    // Armadillo's call on random data, every order and length
+    for (unsigned a = 0; a < sizeof(NN) / 4; a++) for (unsigned b = 0; b < sizeof(KK) / 4; b++) syrk_case('U', 'T', NN[a], KK[b], 0, 0, 0);
+    // the other kinds of data
+    for (unsigned a = 0; a < sizeof(NS) / 4; a++) for (unsigned b = 0; b < sizeof(KS) / 4; b++) for (int kind = 1; kind <= 12; kind++) syrk_case('U', 'T', NS[a], KS[b], 0, kind, 0);
+    // other alpha and beta, leading dimensions, and the other three forms
+    const char *forms[] = {"UT", "UN", "LT", "LN"};
+    for (int f = 0; f < 4; f++) for (int n = 1; n <= 8; n++) for (unsigned b = 0; b < sizeof(KS) / 4; b++) for (int v = 0; v < 3; v++) {
+        if (f == 0 && v == 0) continue;
+        syrk_case(forms[f][0], forms[f][1], n, KS[b], (n + b + v) % 3 == 0 ? 3 : 0, 0, v);
+    }
+    fprintf(stderr, "syrk U T, alpha 1, beta 0: the upper triangle is that of dgemm T N in %d of %d cases\n", gemm_same, gemm_cases);
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "usage: gen_v0334_dense <routine> [full]\n"); return 2; }
     full = argc > 2 && !strcmp(argv[2], "full");
@@ -175,6 +221,7 @@ int main(int argc, char **argv) {
     printf("# OpenBLAS core %s, one thread\n", openblas_get_corename());
     const char *w = argv[1];
     if (!strcmp(w, "qr")) qr();
+    else if (!strcmp(w, "syrk")) syrk();
     else { fprintf(stderr, "unknown routine %s\n", w); return 2; }
     return 0;
 }

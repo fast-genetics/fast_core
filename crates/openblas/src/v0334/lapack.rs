@@ -20,14 +20,21 @@
 //! with later changes, of which `dlarf1f` is one), with its own key
 //! (`tests/fixtures/v0334_qr.txt`, `validation/openblas/make_key_v0334_dense.sh`).
 //!
+//! `dsyrk` (0.3.9's, above) has a key of its own too since 0.21.0
+//! (`tests/fixtures/v0334_syrk.txt`): orders 1 to 33 and inner dimensions 1 to 400,009, all
+//! four forms, every bit. Armadillo's `A.t() * A` (of more than 48 elements, not a vector) is
+//! `dsyrk('U', 'T')` with `alpha = 1` and `beta = 0`, then a copy of the upper triangle to the
+//! lower; that triangle is not always the one of `dgemm('T', 'N')` (in 205 of the key's 1,180
+//! such calls on finite data it differs: the two cut the inner dimension differently).
+//!
 //! The sign of a NaN. Where one of these routines gives a NaN, the library gives one in the
 //! same place with the same payload, but not always with the same sign. When two NaNs meet,
 //! x86-64 returns one of them by the place of each operand in the instruction (for a fused
 //! multiply-add: the two factors before the addend), and the library's kernels, partly
 //! compiled C, put the operands in different places from one piece of code to the next; the
 //! kernels here follow the order of the operations, not those places. The keys hold such
-//! inputs (NaN, infinities) and the tests compare every bit except that sign. In SAIGE these
-//! routines are given finite numbers only.
+//! inputs (NaN, infinities) and the tests compare every bit of `dgeqrf` and `dorgqr` except that
+//! sign. In SAIGE these routines are given finite numbers only.
 use super::{daxpy, ddot, dgemv, dnrm2, dscal, row_blocks};
 pub use crate::v039::dense::{dlansy_max_lower, dlarfg, dsytd2_lower};
 pub use crate::v039::level3::{dswap, dsyr, dsyr2, dsyrk};
