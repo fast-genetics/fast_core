@@ -163,3 +163,72 @@ pub fn pchisq1(x: f64) -> f64 {
     }
 }
 
+/// DCDFLIB built without optimisation, as PWCoCo 1.1.1's README builds its own copy (no `-O`).
+/// The code is the same, but without optimisation g++ calls glibc's `pow` for `pow(1.0/x, 2.0)`
+/// in `erfc1`, where at `-O3` it multiplies; glibc's `pow` (here `fast_libm::pow`) is not always
+/// the correctly rounded square. Of the 24,826 arguments of the key one gives another last bit
+/// than [`crate::pchisq1`] (`tests/pchisq1_o0_fixture.tsv`, made by
+/// `validation/dcdflib/make_key_o0.sh`). The functions above are left as they are; this module
+/// repeats the two that change.
+pub mod o0 {
+    use super::{erf1, exparg1, C, P, Q, R, S};
+    use fast_libm::exp as c_exp;
+
+    /// DCDFLIB erfc1 with ind = 0, with `pow(1.0/x, 2.0)` by glibc's `pow`.
+    fn erfc1_ind0(x: f64) -> f64 {
+        let ax = x.abs();
+        let mut erfc1: f64;
+        if !(ax > 0.5) {
+            return super::erfc1_ind0(x);
+        }
+        if !(ax > 4.0) {
+            let top = ((((((P[0] * ax + P[1]) * ax + P[2]) * ax + P[3]) * ax + P[4]) * ax + P[5]) * ax + P[6]) * ax + P[7];
+            let bot = ((((((Q[0] * ax + Q[1]) * ax + Q[2]) * ax + Q[3]) * ax + Q[4]) * ax + Q[5]) * ax + Q[6]) * ax + Q[7];
+            erfc1 = top / bot;
+        } else {
+            if x <= -5.6 {
+                return 2.0;
+            }
+            if x > 100.0 {
+                return 0.0;
+            }
+            if x * x > -exparg1() {
+                return 0.0;
+            }
+            let t = fast_libm::pow(1.0 / x, 2.0);
+            let top = (((R[0] * t + R[1]) * t + R[2]) * t + R[3]) * t + R[4];
+            let bot = (((S[0] * t + S[1]) * t + S[2]) * t + S[3]) * t + 1.0;
+            erfc1 = (C - t * top / bot) / ax;
+        }
+        let w = x * x;
+        let t = w;
+        let e = w - t;
+        erfc1 = (0.5 + (0.5 - e)) * c_exp(-t) * erfc1;
+        if x < 0.0 {
+            erfc1 = 2.0 - erfc1;
+        }
+        erfc1
+    }
+
+    /// PWCoCo's `pchisq(x, 1)` (`src/helper_funcs.cpp`, the same code as GCTA's
+    /// `StatFunc::pchisq`) built without optimisation: P(chi-square with 1 df > x), -9 for x < 0.
+    pub fn pchisq1(x: f64) -> f64 {
+        if x < 0.0 {
+            return -9.0;
+        }
+        let a: f64 = 0.5;
+        let xx = x * 0.5;
+        if xx <= 0.0 {
+            return 1.0;
+        }
+        if a * xx == 0.0 {
+            return 1.0;
+        }
+        if xx >= 0.25 {
+            erfc1_ind0(xx.sqrt())
+        } else {
+            let ans = erf1(xx.sqrt());
+            0.5 + (0.5 - ans)
+        }
+    }
+}
