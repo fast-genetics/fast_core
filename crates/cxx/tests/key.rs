@@ -124,7 +124,9 @@ fn streams_of_bim_and_fam_lines() {
 
 /// cojo_fast's `atof`, `atoi` and `has_number_prefix` (moved unchanged) against glibc: the
 /// lines where they differ are listed in validation/cxx/fmtg_known_differences.tsv with both
-/// values; every other line must agree, and a listed line must still give the listed value.
+/// values; every other line must agree, and a listed line must still give the listed value
+/// (one of the values separated by `|` where cojo_fast's `atof` depends on the platform: it scales
+/// a hexadecimal mantissa by `2f64.powi(e)`, whose underflow differs between platforms).
 #[test]
 fn moved_atof_atoi_against_glibc() {
     let known = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../../validation/cxx/fmtg_known_differences.tsv")).unwrap();
@@ -147,7 +149,7 @@ fn moved_atof_atoi_against_glibc() {
         n += 1;
         for (name, want, got) in pairs {
             match known.get(&(name.to_string(), f[1].to_string())) {
-                Some((kw, kg)) => { listed += 1; if *kw != want || *kg != got { bad.push(format!("{name} {}: listed {kw} {kg}, now {want} {got}", f[1])); } }
+                Some((kw, kg)) => { listed += 1; if *kw != want || !kg.split('|').any(|k| k == got) { bad.push(format!("{name} {}: listed {kw} {kg}, now {want} {got}", f[1])); } }
                 None => if want != got { bad.push(format!("{name}\t{}\t{want}\t{got}", f[1])); },
             }
         }
