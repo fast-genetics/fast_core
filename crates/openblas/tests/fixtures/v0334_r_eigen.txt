@@ -1,0 +1,216 @@
+eigen kind=unif p=1 seed=2246 e=600 | 65269661dc3bfa50
+eigen kind=rare p=1 seed=2249 e=0 | 3fefd70a3d70a3d7
+eigen kind=ident1 p=1 seed=2252 e=0 | 4000000000000000
+eigen kind=zero p=1 seed=2255 e=0 | 0000000000000000
+eigen kind=unif p=2 seed=2258 e=600 | 6539990be81ecaff e5551ac5fc695682
+eigen kind=rare p=2 seed=2261 e=0 | 3fefd773164d4198 3fdfad42c9280c2c
+eigen kind=ident1 p=2 seed=2264 e=0 | 4008000000000000 3ff0000000000000
+eigen kind=zero p=2 seed=2267 e=0 | 0000000000000000 0000000000000000
+eigen kind=unif p=3 seed=2270 e=600 | 65624b5074dc021e e5482a4e201efda2 e557cc5d10c6216c
+eigen kind=rare p=3 seed=2273 e=0 | 400fd7225e43eb7c 3fefd6eeb4537a04 3fdc4cd47b20a811
+eigen kind=ident1 p=3 seed=2276 e=0 | 400ffffffffffffd 3ff0000000000000 3feffffffffffffa
+eigen kind=zero p=3 seed=2279 e=0 | 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=4 seed=2282 e=600 | 6565e9d152fb054e 655cac8c42a683f1 6524a3d90489834d e56b51660fcfb4c3
+eigen kind=rare p=4 seed=2285 e=0 | 3fffd714cb57a714 3fc9968790017524 3fa19b75d7dd7647 bca09d4203c00000
+eigen kind=ident1 p=4 seed=2288 e=0 | 4014000000000000 3ff0000000000000 3ff0000000000000 3feffffffffffffc
+eigen kind=zero p=4 seed=2291 e=0 | 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=5 seed=2294 e=600 | 656955c25ee10f10 6539c5324f6aa3c0 e549b7081dc7e9a6 e5605d0c5bfba6f7 e56f968179a86326
+eigen kind=rare p=5 seed=2297 e=0 | 3fffae2f69662b84 3fcfd6d837b618c7 3fbc4cfe49677362 3fafd63bbb510094 3fa45fa379628917
+eigen kind=ident1 p=5 seed=2300 e=0 | 4017fffffffffffc 3ff0000000000000 3ff0000000000000 3ff0000000000000 3fefffffffffffed
+eigen kind=zero p=5 seed=2303 e=0 | 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=6 seed=2306 e=600 | 6570f1f19142711d 655e74f34d0eb655 654becdc99cc0c0b e52c505da3ce594f e560c529cbcd0195 e56c0174bd83edd0
+eigen kind=rare p=6 seed=2309 e=0 | 3fefd7e57acc2715 3fe340c09d2440f8 3fe1019b5384864b 3fb643b7ea428278 3f9c4c6cbda7acad 3c93ffffffffffff
+eigen kind=ident1 p=6 seed=2312 e=0 | 401bffffffffffff 3ff0000000000001 3ff0000000000000 3ff0000000000000 3feffffffffffffa 3feffffffffffff9
+eigen kind=zero p=6 seed=2315 e=0 | 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=7 seed=2318 e=600 | 657530bda69ded69 6565e298f1a26009 6560cdb682ee663d 65378c804a0f7c61 e55529fc55af4aca e56221afa2eb0aa3 e570800fc6b617e8
+eigen kind=rare p=7 seed=2321 e=0 | 3fffae80da684744 3fdfaddbcf031da2 3fcc274c31418c34 3fb4cabfbd6d002e 3fafd52cdff33430 3fa45f6caed8b6a6 3f9c4ad8446852ef
+eigen kind=ident1 p=7 seed=2324 e=0 | 4020000000000000 3ff0000000000001 3ff0000000000000 3fefffffffffffff 3feffffffffffffe 3feffffffffffffa 3fefffffffffffed
+eigen kind=zero p=7 seed=2327 e=0 | 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=8 seed=2330 e=600 | 657489a339078bec 656d394a5c8fcead 6563a0c74f23468f 65568a7da6e58e89 e542300376e2e515 e55fa450387f803a e571de00c52c1b26 e5757a4ec91bc108
+eigen kind=rare p=8 seed=2333 e=0 | 400118242e274488 3fffa3232391e4fd 3fd99852ab560f5e 3fc13871e62f9604 3fb19c3a8c088028 3fb11d7d7d46d658 3f812cecebcbc66b 3c6fffffffff9a82
+eigen kind=ident1 p=8 seed=2336 e=0 | 4022000000000001 3ff0000000000003 3ff0000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000 3feffffffffffff5
+eigen kind=zero p=8 seed=2339 e=0 | 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+eigen kind=unif p=9 seed=2342 e=600 | h:2fb34513393ecea7
+eigen kind=rare p=9 seed=2345 e=0 | h:48ae9bbf36356918
+eigen kind=ident1 p=9 seed=2348 e=0 | h:6e62cae366cd0da6
+eigen kind=zero p=9 seed=2351 e=0 | h:0000000002df440c
+eigen kind=unif p=10 seed=2354 e=600 | h:0dc63f6c64353309
+eigen kind=rare p=10 seed=2357 e=0 | h:3f09018c32ea7901
+eigen kind=ident1 p=10 seed=2360 e=0 | h:124b3cec0ddcfa36
+eigen kind=zero p=10 seed=2363 e=0 | h:000000003cd237c8
+eigen kind=unif p=11 seed=2366 e=600 | h:6b57776964be7c67
+eigen kind=rare p=11 seed=2369 e=0 | h:51837333732b3c2b
+eigen kind=ident1 p=11 seed=2372 e=0 | h:7c7b3a7f1ac75552
+eigen kind=zero p=11 seed=2375 e=0 | h:000000007d5b296e
+eigen kind=unif p=12 seed=2378 e=600 | h:7ed942d46d5da2a0
+eigen kind=rare p=12 seed=2381 e=0 | h:5093d3a7633197f9
+eigen kind=ident1 p=12 seed=2384 e=0 | h:69164f6d552f65b5
+eigen kind=zero p=12 seed=2387 e=0 | h:00000000034d010d
+eigen kind=unif p=13 seed=2390 e=600 | h:58b761074e78f6af
+eigen kind=rare p=13 seed=2393 e=0 | h:0c8359e807cdaac3
+eigen kind=ident1 p=13 seed=2396 e=0 | h:3708480869f2bda6
+eigen kind=zero p=13 seed=2399 e=0 | h:0000000036a050dd
+eigen kind=unif p=14 seed=2402 e=600 | h:3b619ed860939ae5
+eigen kind=rare p=14 seed=2405 e=0 | h:0219673a6a66f5fc
+eigen kind=ident1 p=14 seed=2408 e=0 | h:571165e47249f46a
+eigen kind=zero p=14 seed=2411 e=0 | h:0000000049799a25
+eigen kind=unif p=15 seed=2414 e=600 | h:5f8509b5625037d3
+eigen kind=rare p=15 seed=2417 e=0 | h:076c643f48da369e
+eigen kind=ident1 p=15 seed=2420 e=0 | h:681610ea2d100eae
+eigen kind=zero p=15 seed=2423 e=0 | h:00000000210e0b85
+eigen kind=unif p=16 seed=2426 e=600 | h:1ddff39106fe68c8
+eigen kind=rare p=16 seed=2429 e=0 | h:5bb431093741965b
+eigen kind=ident1 p=16 seed=2432 e=0 | h:2969b41a70add3c4
+eigen kind=zero p=16 seed=2435 e=0 | h:000000000cfed613
+eigen kind=unif p=17 seed=2438 e=600 | h:115e32ab660cbe3c
+eigen kind=rare p=17 seed=2441 e=0 | h:331f1b91790be5df
+eigen kind=ident1 p=17 seed=2444 e=0 | h:1cc83d05234e29fe
+eigen kind=zero p=17 seed=2447 e=0 | h:000000006251fc61
+eigen kind=unif p=18 seed=2450 e=600 | h:0cc725ee4d546ef9
+eigen kind=rare p=18 seed=2453 e=0 | h:1bc2373b770b4e44
+eigen kind=ident1 p=18 seed=2456 e=0 | h:7e5605e449777377
+eigen kind=zero p=18 seed=2459 e=0 | h:000000005df77055
+eigen kind=unif p=19 seed=2462 e=600 | h:4ef2d2123766ae2b
+eigen kind=rare p=19 seed=2465 e=0 | h:7ef34b9507173fbc
+eigen kind=ident1 p=19 seed=2468 e=0 | h:7509f3e2260cee5f
+eigen kind=zero p=19 seed=2471 e=0 | h:0000000012856100
+eigen kind=unif p=20 seed=2474 e=600 | h:521ba0c26798b860
+eigen kind=rare p=20 seed=2477 e=0 | h:16ca590325e74f6f
+eigen kind=ident1 p=20 seed=2480 e=0 | h:174a47c118ae3603
+eigen kind=zero p=20 seed=2483 e=0 | h:00000000277fdc1c
+eigen kind=unif p=21 seed=2486 e=600 | h:3d3905f87f6a0a32
+eigen kind=rare p=21 seed=2489 e=0 | h:53e3ab67186155a1
+eigen kind=ident1 p=21 seed=2492 e=0 | h:0aab630b066b0a56
+eigen kind=zero p=21 seed=2495 e=0 | h:00000000476442a0
+eigen kind=unif p=22 seed=2498 e=600 | h:38c87ab938153742
+eigen kind=rare p=22 seed=2501 e=0 | h:634778b903eb9b14
+eigen kind=ident1 p=22 seed=2504 e=0 | h:5a82540f4115549f
+eigen kind=zero p=22 seed=2507 e=0 | h:000000002e58d71e
+eigen kind=unif p=23 seed=2510 e=600 | h:2a457d98696eab1e
+eigen kind=rare p=23 seed=2513 e=0 | h:39f680dc0bfc8456
+eigen kind=ident1 p=23 seed=2516 e=0 | h:3bd8c0ec7833b137
+eigen kind=zero p=23 seed=2519 e=0 | h:000000007d3b39c3
+eigen kind=unif p=24 seed=2522 e=600 | h:33a012610c67ab23
+eigen kind=rare p=24 seed=2525 e=0 | h:75e4c1ee10f6dea3
+eigen kind=ident1 p=24 seed=2528 e=0 | h:33c889d24b148c00
+eigen kind=zero p=24 seed=2531 e=0 | h:000000002660d8e0
+eigen kind=unif p=25 seed=2534 e=600 | h:7f0d745514ae3862
+eigen kind=rare p=25 seed=2537 e=0 | h:46d643f62b460fb0
+eigen kind=ident1 p=25 seed=2540 e=0 | h:4568f64c79c1965d
+eigen kind=zero p=25 seed=2543 e=0 | h:000000007b0e2843
+eigen kind=unif p=26 seed=2546 e=600 | h:61c5a3f16699130f
+eigen kind=rare p=26 seed=2549 e=0 | h:615d5cac58b7f304
+eigen kind=ident1 p=26 seed=2552 e=0 | h:4baa92264629ac8e
+eigen kind=zero p=26 seed=2555 e=0 | h:0000000043a715a2
+eigen kind=unif p=27 seed=2558 e=600 | h:65f660f928b10abd
+eigen kind=rare p=27 seed=2561 e=0 | h:05fceab37b572873
+eigen kind=ident1 p=27 seed=2564 e=0 | h:37ee6cf12a411bd0
+eigen kind=zero p=27 seed=2567 e=0 | h:0000000053ef36f0
+eigen kind=unif p=28 seed=2570 e=600 | h:5fd4840472e43935
+eigen kind=rare p=28 seed=2573 e=0 | h:6a100c45696404cd
+eigen kind=ident1 p=28 seed=2576 e=0 | h:1a326ced6d439984
+eigen kind=zero p=28 seed=2579 e=0 | h:000000000851f3c8
+eigen kind=unif p=29 seed=2582 e=600 | h:1799d082655fc9bc
+eigen kind=rare p=29 seed=2585 e=0 | h:09b204a23bf4d4dd
+eigen kind=ident1 p=29 seed=2588 e=0 | h:281c004d13076c96
+eigen kind=zero p=29 seed=2591 e=0 | h:000000006e5ed85b
+eigen kind=unif p=30 seed=2594 e=600 | h:059e0fa21144c517
+eigen kind=rare p=30 seed=2597 e=0 | h:1458ac3658c384f1
+eigen kind=ident1 p=30 seed=2600 e=0 | h:05a3284810d68236
+eigen kind=zero p=30 seed=2603 e=0 | h:000000002b701a9d
+eigen kind=unif p=31 seed=2606 e=600 | h:7070c9283aa992e2
+eigen kind=rare p=31 seed=2609 e=0 | h:5ef9618f16af73e8
+eigen kind=ident1 p=31 seed=2612 e=0 | h:5ecc0d4940ca5d21
+eigen kind=zero p=31 seed=2615 e=0 | h:000000001b63f2a9
+eigen kind=unif p=32 seed=2618 e=600 | h:2ac620502a3afad2
+eigen kind=rare p=32 seed=2621 e=0 | h:56e062d129046fe8
+eigen kind=ident1 p=32 seed=2624 e=0 | h:65cdb2e41b4ab91a
+eigen kind=zero p=32 seed=2627 e=0 | h:0000000061cf2ffc
+eigen kind=unif p=33 seed=2630 e=600 | h:5d96b3777db3374d
+eigen kind=rare p=33 seed=2633 e=0 | h:2314d21e11406887
+eigen kind=ident1 p=33 seed=2636 e=0 | h:5beb0a364bc7d920
+eigen kind=zero p=33 seed=2639 e=0 | h:000000007995daf8
+eigen kind=unif p=34 seed=2642 e=600 | h:1ae3b49215400b90
+eigen kind=rare p=34 seed=2645 e=0 | h:626fecd55f32fd52
+eigen kind=ident1 p=34 seed=2648 e=0 | h:7a0a09596c3e9231
+eigen kind=zero p=34 seed=2651 e=0 | h:000000000e9feb5c
+eigen kind=unif p=35 seed=2654 e=600 | h:116895043d377fac
+eigen kind=rare p=35 seed=2657 e=0 | h:1476412b63a23069
+eigen kind=ident1 p=35 seed=2660 e=0 | h:2bb74efa18b55a8b
+eigen kind=zero p=35 seed=2663 e=0 | h:0000000000a7d22a
+eigen kind=unif p=36 seed=2666 e=600 | h:0457887349d47694
+eigen kind=rare p=36 seed=2669 e=0 | h:4540d4fe49cb3df6
+eigen kind=ident1 p=36 seed=2672 e=0 | h:6f24c7b6696f2b3b
+eigen kind=zero p=36 seed=2675 e=0 | h:000000005a8fa3c6
+eigen kind=unif p=37 seed=2678 e=600 | h:75adfd0106960d3c
+eigen kind=rare p=37 seed=2681 e=0 | h:093e53560956beaf
+eigen kind=ident1 p=37 seed=2684 e=0 | h:523bbfbd0ffe6d5f
+eigen kind=zero p=37 seed=2687 e=0 | h:0000000029baaf8f
+eigen kind=unif p=38 seed=2690 e=600 | h:54a1e61469879e44
+eigen kind=rare p=38 seed=2693 e=0 | h:5a3c13503998e719
+eigen kind=ident1 p=38 seed=2696 e=0 | h:199c327300952716
+eigen kind=zero p=38 seed=2699 e=0 | h:00000000341bc188
+eigen kind=unif p=39 seed=2702 e=600 | h:62a15fdc2bf1e181
+eigen kind=rare p=39 seed=2705 e=0 | h:6099029b3bdbfc62
+eigen kind=ident1 p=39 seed=2708 e=0 | h:70d425b321d27221
+eigen kind=zero p=39 seed=2711 e=0 | h:000000007d269798
+eigen kind=unif p=40 seed=2714 e=600 | h:1a9924680d700525
+eigen kind=rare p=40 seed=2717 e=0 | h:1cfa2b2c6ff89cd1
+eigen kind=ident1 p=40 seed=2720 e=0 | h:600ac1471e843fb0
+eigen kind=zero p=40 seed=2723 e=0 | h:000000004d532ff8
+eigen kind=unif p=47 seed=2726 e=600 | h:425541377c3767e1
+eigen kind=rare p=47 seed=2729 e=0 | h:698b1587086d8fd6
+eigen kind=ident1 p=47 seed=2732 e=0 | h:19ce3754333e6e3f
+eigen kind=zero p=47 seed=2735 e=0 | h:0000000013ebdc7f
+eigen kind=unif p=48 seed=2738 e=600 | h:30ccfeba3d04b3cb
+eigen kind=rare p=48 seed=2741 e=0 | h:751a15ed387984dd
+eigen kind=ident1 p=48 seed=2744 e=0 | h:77af5fc86d718ea0
+eigen kind=zero p=48 seed=2747 e=0 | h:000000000fc15b8e
+eigen kind=unif p=49 seed=2750 e=600 | h:5e4201d85a820c80
+eigen kind=rare p=49 seed=2753 e=0 | h:39920b1767decd7d
+eigen kind=ident1 p=49 seed=2756 e=0 | h:1574278c0d31d599
+eigen kind=zero p=49 seed=2759 e=0 | h:0000000042c03849
+eigen kind=unif p=63 seed=2762 e=600 | h:5196a3652f7721b9
+eigen kind=rare p=63 seed=2765 e=0 | h:1a91742d6acd8fe9
+eigen kind=ident1 p=63 seed=2768 e=0 | h:0b2520d43f15b6f1
+eigen kind=zero p=63 seed=2771 e=0 | h:000000005add7a84
+eigen kind=unif p=64 seed=2774 e=600 | h:5518b4703dd8f7f0
+eigen kind=rare p=64 seed=2777 e=0 | h:49d4744d6bc827bc
+eigen kind=ident1 p=64 seed=2780 e=0 | h:6d26de9b78eee0c5
+eigen kind=zero p=64 seed=2783 e=0 | h:00000000023a1a03
+eigen kind=unif p=65 seed=2786 e=600 | h:28f8a65779aa2520
+eigen kind=rare p=65 seed=2789 e=0 | h:78404895521bdde7
+eigen kind=cluster p=65 seed=2792 e=0 | h:65e3e76247a49b22
+eigen kind=unif p=96 seed=2795 e=600 | h:12f3aa714884a1b2
+eigen kind=rare p=96 seed=2798 e=0 | h:6ac2022c7ad6d32f
+eigen kind=cluster p=96 seed=2801 e=0 | h:7784845907d16fb6
+eigen kind=unif p=97 seed=2804 e=600 | h:3bb661a30382c530
+eigen kind=rare p=97 seed=2807 e=0 | h:0da224af11432cbc
+eigen kind=cluster p=97 seed=2810 e=0 | h:5da2384c5080c65e
+eigen kind=unif p=128 seed=2813 e=600 | h:7a1365770e3f5a2a
+eigen kind=rare p=128 seed=2816 e=0 | h:2fe5ff907a66380e
+eigen kind=cluster p=128 seed=2819 e=0 | h:60424d540551ab0c
+eigen kind=unif p=129 seed=2822 e=600 | h:1929eda660ba1b8b
+eigen kind=rare p=129 seed=2825 e=0 | h:5e80095259ac288e
+eigen kind=cluster p=129 seed=2828 e=0 | h:7e6c29ff2ce392bc
+eigen kind=unif p=130 seed=2831 e=600 | h:68a4688819bc0e9c
+eigen kind=rare p=130 seed=2834 e=0 | h:00cbfdc9022cc496
+eigen kind=cluster p=130 seed=2837 e=0 | h:385290cf60068e1c
+eigen kind=unif p=160 seed=2840 e=600 | h:2daa0b5132b6c023
+eigen kind=rare p=160 seed=2843 e=0 | h:7a622805304922d9
+eigen kind=cluster p=160 seed=2846 e=0 | h:47b9fa5a1c59a2b4
+eigen kind=unif p=200 seed=2849 e=600 | h:263a340239cc4854
+eigen kind=rare p=200 seed=2852 e=0 | h:2669483426f26523
+eigen kind=cluster p=200 seed=2855 e=0 | h:5bf43a434384f064
+eigen kind=unif p=255 seed=2858 e=600 | h:36a83ca03dd1c3b9
+eigen kind=rare p=255 seed=2861 e=0 | h:03893f3825d85e62
+eigen kind=cluster p=255 seed=2864 e=0 | h:1707eb0f48aaf8c9
+eigen kind=unif p=256 seed=2867 e=600 | h:412d81b96658bcb9
+eigen kind=rare p=256 seed=2870 e=0 | h:67169a12148b58a9
+eigen kind=cluster p=256 seed=2873 e=0 | h:1181e54b247168ee
+eigen kind=unif p=257 seed=2876 e=600 | h:43132eb639d4bac7
+eigen kind=rare p=257 seed=2879 e=0 | h:31d907b341f388fb
+eigen kind=cluster p=257 seed=2882 e=0 | h:3e14bdce16e69c69
+eigen kind=unif p=300 seed=2885 e=600 | h:2485d0d62307aa65
+eigen kind=rare p=300 seed=2888 e=0 | h:6adbc06c1b23c9d5
+eigen kind=cluster p=300 seed=2891 e=0 | h:1eddf1fe3116ceae

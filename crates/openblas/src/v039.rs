@@ -60,7 +60,7 @@ pub fn dgemv(trans: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x
 /// `m & 3` rows are added to every `y` as a plain sum of products.
 fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let n4 = n & !3;
-    row_blocks(m, 2048, |r0, nb| {
+    for (r0, nb) in row_blocks(m, 2048) {
         for j in 0..n4 {
             let c = &a[r0 + j * lda..r0 + j * lda + nb];
             let mut acc = [0.0f64; 4];
@@ -84,7 +84,7 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
             for i in 0..nb { acc[i & 3] += c[i] * x[r0 + i]; }
             y[j] += ((acc[0] + acc[2]) + (acc[1] + acc[3])) * alpha;
         }
-    });
+    }
     let m3 = m & 3;
     if m3 == 0 { return; }
     let r0 = m - m3;
@@ -185,7 +185,7 @@ pub fn dger(m: usize, n: usize, alpha: f64, x: &[f64], y: &[f64], a: &mut [f64],
 /// accumulators (term l of the first `8 * (k / 8)` goes to accumulator l mod 4, the rest to
 /// the first), added as (0 + 1) + (2 + 3).
 #[allow(clippy::too_many_arguments)]
-fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
+pub(crate) fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
     let (m4, l8) = (m & !3, k & !7);
     for j in 0..n {
         let bcol = &sb[j * k..(j + 1) * k];

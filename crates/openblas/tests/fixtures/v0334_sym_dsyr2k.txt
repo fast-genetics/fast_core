@@ -1,0 +1,617 @@
+# OpenBLAS core Haswell, one thread, DTB_ENTRIES 64
+dsyr2k uplo=L trans=N n=1 k=1 ldc=1 variant=0 seed=1 | 3fd9115157a6c78a
+dsyr2k uplo=L trans=T n=1 k=1 ldc=1 variant=1 seed=2 | c02fe484743d0575
+dsyr2k uplo=L trans=N n=1 k=2 ldc=1 variant=1 seed=3 | 40acefb37b13d3d7
+dsyr2k uplo=L trans=T n=1 k=2 ldc=2 variant=2 seed=4 | c046d63bc81c9164 bfea084379b0d652
+dsyr2k uplo=L trans=N n=1 k=3 ldc=2 variant=2 seed=5 | 4062e81eeb0e14e2 40122a562978eb8e
+dsyr2k uplo=L trans=T n=1 k=3 ldc=1 variant=0 seed=6 | 4043bb68bc17c51c
+dsyr2k uplo=L trans=N n=1 k=5 ldc=1 variant=0 seed=7 | 4089eb174e45ab1a
+dsyr2k uplo=L trans=T n=1 k=5 ldc=1 variant=1 seed=8 | 4051dd455fde9983
+dsyr2k uplo=L trans=N n=1 k=8 ldc=1 variant=1 seed=9 | bfc120fbef7a7218
+dsyr2k uplo=L trans=T n=1 k=8 ldc=2 variant=2 seed=10 | 4087ff8170fbba4d 40111e70f31ca4c1
+dsyr2k uplo=L trans=N n=1 k=9 ldc=2 variant=2 seed=11 | c0f1beedc89c00dd c0099b75efada04d
+dsyr2k uplo=L trans=T n=1 k=9 ldc=1 variant=0 seed=12 | 40a8d3d0d74149f9
+dsyr2k uplo=L trans=N n=1 k=28 ldc=1 variant=0 seed=13 | c1025afb4c87f82e
+dsyr2k uplo=L trans=T n=1 k=28 ldc=1 variant=1 seed=14 | 40e39d3272aad291
+dsyr2k uplo=L trans=N n=1 k=32 ldc=1 variant=1 seed=15 | c03935ee7fcf5528
+dsyr2k uplo=L trans=T n=1 k=32 ldc=2 variant=2 seed=16 | 41574826bbeb6102 4012dd36ac7ad78f
+dsyr2k uplo=L trans=N n=1 k=33 ldc=2 variant=2 seed=17 | c132b0811f7934e2 3f96e771f6ab10c9
+dsyr2k uplo=L trans=T n=1 k=33 ldc=1 variant=0 seed=18 | c1024fb6b270e8f4
+dsyr2k uplo=L trans=N n=1 k=300 ldc=1 variant=0 seed=19 | c10397ad8d6d98ee
+dsyr2k uplo=L trans=T n=1 k=300 ldc=1 variant=1 seed=20 | c08f5d5864f2ab18
+dsyr2k uplo=L trans=N n=1 k=520 ldc=1 variant=1 seed=21 | 40eb4449f6a0271d
+dsyr2k uplo=L trans=T n=1 k=520 ldc=2 variant=2 seed=22 | 40a77106296464ff bfc59df78e306c92
+dsyr2k uplo=L trans=N n=2 k=1 ldc=2 variant=1 seed=23 | 407899c9b2b59e48 401b25b38372d546 3f8a4b4abadd1c05 bff2455be47f5b6e
+dsyr2k uplo=L trans=T n=2 k=1 ldc=3 variant=2 seed=24 | c00775259da62757 bfc1e1ea876391fe 40136ec134eb335d c06f6b961c1644d2 c02b1b87e91c534d bff129e609cb7200
+dsyr2k uplo=L trans=N n=2 k=2 ldc=3 variant=2 seed=25 | c04a8a099c2faf4a c06fc0db6800679a 40152117814cf2e6 40025aa930df99e2 3fc2535601cafa4f 3fee70f46b3b14e2
+dsyr2k uplo=L trans=T n=2 k=2 ldc=2 variant=0 seed=26 | c030ea3e9e1ef521 c0b736383aba9b00 bf77e92115d9741d c0d24246c94b9e73
+dsyr2k uplo=L trans=N n=2 k=3 ldc=2 variant=0 seed=27 | 408785d2f0edd7af c0ea8e208265fc3c c006ce274c59683a c0d9104a980cdb91
+dsyr2k uplo=L trans=T n=2 k=3 ldc=2 variant=1 seed=28 | 4163e75fa0257db2 418547290f83d206 c0168b56e2408ca1 c18e7dcdd808d52f
+dsyr2k uplo=L trans=N n=2 k=5 ldc=2 variant=1 seed=29 | 40658b8aa3a3b08c 40819de9e28ed1b2 40047e6ba5cd071d 403ff19ddcf92a81
+dsyr2k uplo=L trans=T n=2 k=5 ldc=3 variant=2 seed=30 | 41035943570eda69 4142bf0fddfeb2e8 3fc55abbdf30744d c03b9cf9ece270e3 c0c98e84440e8f76 bf92a4c2a4a31eba
+dsyr2k uplo=L trans=N n=2 k=8 ldc=3 variant=2 seed=31 | c18ca569e343ceb3 c15f2abb1b53f191 bfd12d51ec3c269e 3fe51680055b8671 4121927a05f44a8f bf81b568fe592b42
+dsyr2k uplo=L trans=T n=2 k=8 ldc=2 variant=0 seed=32 | 40535007d84bded6 40caa6af25f56fcf c04a3ce51146481d c090e71b3f23835e
+dsyr2k uplo=L trans=N n=2 k=9 ldc=2 variant=0 seed=33 | 40cd5db60d8b5a3f c104a2ae90061449 c02e4c9413e335fc c09e46d6152183fd
+dsyr2k uplo=L trans=T n=2 k=9 ldc=2 variant=1 seed=34 | 407c14b2ff1134e9 c0a161ea73317dda c0711d85a9704506 3fd4f26cccbe4ad6
+dsyr2k uplo=L trans=N n=2 k=28 ldc=2 variant=1 seed=35 | 4115d42609032d99 c0fbd3120021edb4 c00d34dae7031b57 c0f71107ae52cd52
+dsyr2k uplo=L trans=T n=2 k=28 ldc=3 variant=2 seed=36 | c126c3dc8b664095 4171f9a3797bd534 bf9eefb727126706 407fe50019402206 4135cddbfd20a0b1 c030652e630010ce
+dsyr2k uplo=L trans=N n=2 k=32 ldc=3 variant=2 seed=37 | 416ce8cd66a1177b c14b4c35ccadee07 3fea4fd2bfda7d3c c07b3d1675353aaf c16b3499dbe29b14 bfdee2584dbbbd73
+dsyr2k uplo=L trans=T n=2 k=32 ldc=2 variant=0 seed=38 | 40c5f1c4827f0da0 40e56132e1b7d40e bfbe914a105ce492 40ffe915507d5a8a
+dsyr2k uplo=L trans=N n=2 k=33 ldc=2 variant=0 seed=39 | c0e5422aeffbc20e c0d9c75cab7ae704 4072673c5981036a 40e11483eab4a380
+dsyr2k uplo=L trans=T n=2 k=33 ldc=2 variant=1 seed=40 | c0fa6b706d0249da 40a0a1e4e86a57ac 4047dd7841ee8811 c11596a48612e69a
+dsyr2k uplo=L trans=N n=2 k=300 ldc=2 variant=1 seed=41 | 4160410018bd344c c1487a09a825eaf4 c05c42b0a86014e9 c15d13fdc3c74466
+dsyr2k uplo=L trans=T n=2 k=300 ldc=3 variant=2 seed=42 | c0f2bd03d4716c1a 410dff33e10a238e 3f7a3c584e3bfbbc 40456eb3650a6379 c0f5db66cf3738c6 4026c58dc30d65a6
+dsyr2k uplo=L trans=N n=2 k=520 ldc=3 variant=2 seed=43 | c1779d7f4c3cfb44 c1851289d2d4be22 c05ba54e32150052 bf91fd14e7a77770 c15d327fdbdc15dc 404e857607019e2d
+dsyr2k uplo=L trans=T n=2 k=520 ldc=2 variant=0 seed=44 | c106b69d8f88e266 c1064af7a9041e1c c044afd291c70e18 c115a61e77a1604f
+dsyr2k uplo=L trans=N n=3 k=1 ldc=4 variant=2 seed=45 | bfe78b5937fba5e2 c08fefcdfe9c14e5 40922fa7298ca274 3fdc0912e7685fee 40515c9f5e12a841 c07e345c066e518c c0aece41ce8fb9c7 c0185e7e4dce8aec 3fc019de2250750d bfe31d6580ec908c c0115575c35613b3 3f86f7ac4553577a
+dsyr2k uplo=L trans=T n=3 k=1 ldc=3 variant=0 seed=46 | 40523b9c95de2c58 40d2dcd18ba8e106 c061bf7711c86402 bff8b63fd6a0b52f bffcb0fc2ee7d03e c0a1a24d877a62ab 4060954ac1b15a74 407b761abc33dfce c07808c4614a1fd8
+dsyr2k uplo=L trans=N n=3 k=2 ldc=3 variant=0 seed=47 | 40702c3dc59012bc c0c48e0ef8e36315 407a5bc76c1c2c72 bfc9bfe6c447e171 40b07c80ba9048bc c0732127c4609d46 3fd2067027593107 40538f6016d8b89c c0120a3ead3505f6
+dsyr2k uplo=L trans=T n=3 k=2 ldc=3 variant=1 seed=48 | 401ec672b5b6d5f1 40d2e998a63ce533 40dc482bccfc8c64 bfb08a2fb15560d9 413adc80c417c3cc c15b71b01c5677d3 3f7cf4f6c64386c8 3ff30b428f41a8ae c0aa6466ed9e172d
+dsyr2k uplo=L trans=N n=3 k=3 ldc=3 variant=1 seed=49 | 4041fff3f1b6a0e2 4065bb8375d3601a c085edf8428c6432 3f97bb6cc77424cc c0101da811a3919b 4060477453814702 3fcd75150fbb717b 40114ef4ed70a9bc c02130c190ebfb72
+dsyr2k uplo=L trans=T n=3 k=3 ldc=4 variant=2 seed=50 | c04da033ff828c0c 40769a60b8da31f8 4021d3a461fca893 bff2512199c5340b c04b5e9b5dc6dce4 c047b24a5baa7bcc c0a44d384c129773 3f819ee7dd0526ae 3f8965cf6c7626a1 c07d50f1f44383e9 c0472b26e3e80d3e 3fdefbd47b751479
+dsyr2k uplo=L trans=N n=3 k=5 ldc=4 variant=2 seed=51 | 40f7c5c9ed15a9a8 40a2e5b4765a04a8 412bf4fa79126d30 c00de342611b4537 bfe10e9c3ddfa9b6 c0b492020933de0c c0ef8377515c66f4 c057f823a63488ac bf7671f0b20b4804 bf9eac6b24bc64a2 c0bca30c8e53578c c02af11e1aa7ac8f
+dsyr2k uplo=L trans=T n=3 k=5 ldc=3 variant=0 seed=52 | 402892dec99a94d2 c0a3c1229807be6b c099543f997d176a c06d8fbf30dc12da c0aee95f0afe974d c0ed638f5df9a68b c0698a84a93670f3 bfd0917b9b9372be c0f63510972003ea
+dsyr2k uplo=L trans=N n=3 k=8 ldc=3 variant=0 seed=53 | 408b7eb7c428dbc0 c091f341227619d2 c0abc00eb135dcde c00651e8b21c0f1d 40b627bd416ca7ae 4094ef28bc177440 c0455e71806df047 4057477f9f552149 404d10d08634dcf7
+dsyr2k uplo=L trans=T n=3 k=8 ldc=3 variant=1 seed=54 | c0b214d428e1c40e 4147123433ba9c46 40ec01cd1fbb8a36 c025db001489aaca c0a8f2276d5aea43 c14baf0601c85283 3fd65d52734ec57e c074608255cd9e2c 4114672754f1f124
+dsyr2k uplo=L trans=N n=3 k=9 ldc=3 variant=1 seed=55 | c0b48a7d9e4a8e15 405fbeb404cef418 406fc93c89ef31b3 3ff4e0e8ce3f795d 4065d8af14946bfb 406bfc186f6bd109 3f8b9e6f37a6fa01 bff3adbfd4dff33d c09bf43e504f4161
+dsyr2k uplo=L trans=T n=3 k=9 ldc=4 variant=2 seed=56 | c0d09a85e0a791be 40eff5674cb9c145 c0b8b1daa89d9703 bfc40c2a87fb71be 4064c5a5bef16013 408cf2ad25253092 c0811c61e8fbde8f 3fe01e90d5a7e29d bfb04136cf36c742 3fc838ffd7f54708 c063e34dd088ca92 407b9999a63caaf9
+dsyr2k uplo=L trans=N n=3 k=28 ldc=4 variant=2 seed=57 | 4165a842bf3f5b53 c1743b2b64139f5e 415b1defd4634ced 3fd7637b8d83af99 c03c4bb2e16b01e0 419f6d4d0328bced 40e7bd15e9fc7f8e bfd1a64e68d5ecbc 40168a82d0e3157a bfff81e44762ccd2 c171044fdfde9de4 bf9332945b3fb897
+dsyr2k uplo=L trans=T n=3 k=28 ldc=3 variant=0 seed=58 | 40e3c4334ef6ce3a 40c9ff546830d0f9 c0ea836ce8592e2e c04d48e5b2114b19 40d12e98e1f4f01e c0ce81d34d069b7a 3fac23eb9cdacd46 c05b8c7ec8b34fdf 40f0fc3c33ba8122
+dsyr2k uplo=L trans=N n=3 k=32 ldc=3 variant=0 seed=59 | 41065b8da7ad462f c106974e3f8c0c67 c0f30a348d0eac17 bfc594bc5eccd945 c0df23b3728dd4ae c0e49a4ead3d96a7 c02077b24ec39ca4 c02c50ea46516e07 40e12ad8a576d1ff
+dsyr2k uplo=L trans=T n=3 k=32 ldc=3 variant=1 seed=60 | c08aeadd9b04e5a8 4041b331a1d92224 40879a0f86a2db18 3fa9d39c735ce7e6 4085ee393a059d76 4094835c09905b7c 3fc5cacee9e569f5 3ffd3f6f9f49b658 402daf3c12d17fc6
+dsyr2k uplo=L trans=N n=3 k=33 ldc=3 variant=1 seed=61 | 40f9ab1df42e30e6 c0e5c13fa25341c6 40e89f337a06b45a 3f74a5e0308a95af 40f99ef088ca1fe4 40c08891604ec9c7 3fd49a0766289984 c00aa0cf6b74f2b7 c0a164878ba63745
+dsyr2k uplo=L trans=T n=3 k=33 ldc=4 variant=2 seed=62 | c0fdef9b9defbc07 410c374cebaa0eaa c12d6f1acd7ab66a 3fda28f155a66dd7 c03ef8227aa4c50b 4104b20f7b863636 c116d517b86f2388 bfae395ea4103fc1 403807bc738ffe36 bfe445cfa130e027 c121380c0090e06f 3fcfe518aa019f24
+dsyr2k uplo=L trans=N n=3 k=300 ldc=4 variant=2 seed=63 | 40cda470908f8e4d 409b0b3346a7f254 40a408aecdcbe386 c00400c47847b2fb 402ee6a7ba2940fe c0a0ecf9ebd5aa54 40b971bc786d2efa 3fe53321dfac83a4 bfacb0fc008a872a bf9510f35cdf60dc c0bafa4ed6216634 bfc17e9bee0ecfd1
+dsyr2k uplo=L trans=T n=3 k=300 ldc=3 variant=0 seed=64 | c10ff89bbc6feca6 c10bea8082ae1ab6 40d5b76d638974a4 4050575e08111c0b 4119429cecffaa68 c112f9090cbe242b bf842e1ec0641365 bfcff352c81697b6 c11ee8cb7dfee6af
+dsyr2k uplo=L trans=N n=3 k=520 ldc=3 variant=0 seed=65 | 40e5fad916e733d0 c11b4c3b5bda6f8d c10acd871edc7d30 3fe000cc8ec5be28 410accef16d0dd04 c103b275849ab0d8 bff19ee1f0dcc4d0 bfc679a59e0cbd96 c10e0f04a8e93d19
+dsyr2k uplo=L trans=T n=3 k=520 ldc=3 variant=1 seed=66 | c0c93221cde8217d 40c5b0971d2e9447 40a896ba4b098a64 3fbb60de174948d7 c0b90b4859ae84ae 40ba54a8a39e0fa3 bf92b8c6e3bd041a bf705e6ef6365dab 40b1d9d62747d52c
+dsyr2k uplo=L trans=N n=4 k=1 ldc=4 variant=0 seed=67 | 40b4375e7c392426 c0a2d1ca2eb2b4c4 4072ef0067cf44bb c0cf9afe80b5d621 407a7a1a511159c9 c08559406c4dc311 40433f50e0556c3c 40d29ef6a0baba20 bfe5b5011ba6a14a 4073bb16a72ac50e bfa902db175b63f7 c0a05b3ec4a84320 402e664cff2dae12 407c5c1d705dcf85 403355a47da5d586 c0d382e0fd39c35e
+dsyr2k uplo=L trans=T n=4 k=1 ldc=4 variant=1 seed=68 | 408f5d1f277900cb 406a0e2f5cb774af c122bdc448d597b1 c0b7dbb30f3bd33c 3f89591e1628a25b c00b9b395f1f9103 40b37280843b718a 40709d345a66c51a bfc1d70541a697cf c0244869d99a0e4f 40e47a1f7e59c9c5 c122b40817ef6d71 bfbff105f3089e32 3fe20cf67b077568 c07068a38b3677fc c0c9c5e7080cc31e
+dsyr2k uplo=L trans=N n=4 k=2 ldc=4 variant=1 seed=69 | c09b5bd3117a7566 407d11132efe5d68 c0a51638ab5ef23d c0fb21b970759f94 bfca35d698592a08 40a1dd0dd35c1b3c 409490b51b4609ce 40ef7adbe4792f56 3f9e133431408a8e c0449654a54daf00 c07b8630b20b7a79 c01078c2c9ebfe80 40107561213a07e6 c028d4f64aa04ff3 bff2782e73351f63 c08482918ad469a6
+dsyr2k uplo=L trans=T n=4 k=2 ldc=5 variant=2 seed=70 | 4129bfd750df814c 41029836053dd56a c13cf4e22022b0e2 41394d2da2776d9d c068b8ad08baab00 bf84843a682b33a9 40b916d2bcfe5804 40d0304495091c6c 41236b34c78dd0b0 c025d223f0a3ee3d bf8c2b1374c3f1da c076b8ecb962aaeb c11918bcafcfef4e 40f36f1478396110 4040fe342a2a088b c06a6ba6f161e714 bf83b0213cdfae0c 3fa2723c4cf48260 410a7b0e52dcb4d7 bfef2c8ae6eb98d8
+dsyr2k uplo=L trans=N n=4 k=3 ldc=5 variant=2 seed=71 | c035509e4f2ec4a4 40a42521570baf40 404fad4b78437a57 40a4b62d7c7c6bc7 407edc6655a2be74 c04bc7e143d33d74 c0e581312f6b3452 c09c4b540d5aba4a 4071eb7336f7b1d3 3ff4b1c0c6ed07d6 c0733087d5ba4c19 403674f42c088b94 40bf999a08e2917a 404662ed01245aaa 3fcf14f5876877f9 c0781f9612769a0d 3fdb85ea1e1bfbe6 bf7dd2c129973eb3 c0326bdc2d5846ed 3fc1d99be9d964d9
+dsyr2k uplo=L trans=T n=4 k=3 ldc=4 variant=0 seed=72 | 40459884cf2e2118 c05848d6fcc4881c c02f470346b6d62e c08b103b50596fac c06fd0195546a90c c03831b007e24b08 40b63c506d0de8c0 3fe84ce9c4631e2c 40471cc9c315a249 c0407c199968dd3b 406a38ea55d130a0 c075a5545c640ddf 40106da01f2df245 c050c1f01c91e9e6 c01ec70e33ae33bc c0993ebf27397992
+dsyr2k uplo=L trans=N n=4 k=5 ldc=4 variant=0 seed=73 | 40450275fc2791b2 402e4ef09d150a0d 405e498799ae6348 40616473d77f30b5 bf99e551adaafa84 c05893ae75a2ae90 404f91f3b8302ce1 c05898248045487f bf834a69099cb1bb 4069c3f5c4524ca1 c079209d577d752f 406688219fab1690 403045e11ea8325a 401024c5ba4a8c7d bfbf02602c229788 c05bc2d45e503b64
+dsyr2k uplo=L trans=T n=4 k=5 ldc=4 variant=1 seed=74 | 40553978d723fa9f 40fc98bc969db9f7 41016792c92d98ec 411a4ed4eb14b9ca 4050f6502042e17b c0eef7c29f0726ad c0cd0896d8561deb 410407ece58d531f bf9053523e61a51d 3ff89487a439398d c0d0b13dbf4e9273 c12b3138c6dead0e c066ad49abb406b8 3fa1b824c841f187 bfcafeef7d0c346c 4100fdd0c4247c87
+dsyr2k uplo=L trans=N n=4 k=8 ldc=4 variant=1 seed=75 | 402c218862023093 c02bfd635254196e c06c57587af0674a 4076e5859368e4ce 407ac5ced9c1df47 40468e2e52707d0c 40398730bd50a795 c027e904011ad2a1 bfe006e94538ba2c 3f924675ab8664a3 c0798207049623ca c0703051e7d5cc0a bf768b219f1421d8 405b57b235c10a06 c0010850439a73f9 403cba725f55600f
+dsyr2k uplo=L trans=T n=4 k=8 ldc=5 variant=2 seed=76 | c0dae22d2de69a05 40ed481b447571d7 c12b3512a6509ef2 c0e6b68c7b3dcaa1 c0668f2efc3c65e4 3f74d9a17c808569 c0d9c444e3023dad c1135d5f8370335f c10e30d84cee6dc7 4035082ff0f21b12 bf89a38e685491a3 c06310725dec6c67 c14514a041adc270 411d052737f6aa72 3fae022e690cf951 bfc1ea178d1c5769 bfd19d41a9b7716d 3fa9bead5ce5d9a4 411c4f59d93327f0 400fbb58a4addd36
+dsyr2k uplo=L trans=N n=4 k=9 ldc=5 variant=2 seed=77 | 40e4bd5e54158fd7 c1119046dc7b71f4 40f7a8dc98e1eb54 412d3be9260da66f bfe6fc83fca66622 c00793db8a19096f 40cd8536ad4c83b2 4105e76debed0ab0 c112f30a17285313 c0578b5bc9c4b544 bffbfc44c1c315b5 c05917f4461a76c4 c0f13dd05696a190 c0e41ee979d5218e 407b78d5f9b546ce 3fcf8d3a88415e8c bf75ce4e5e900e17 c00f06c476bc140e c0f3be2e94648c8e bfde96576f5d60c2
+dsyr2k uplo=L trans=T n=4 k=9 ldc=4 variant=0 seed=78 | 40317f111d4c8bb6 c095785d1d122498 40978861a0fd54ad c0cada25ecef02c3 3fe2ba2002dccdd4 40ac12e88a20b7b2 40b88327bbd1597b 40bbb7b34498c057 bfb759be72b70796 bf9caeb5f15ab520 c0e27bd4cb1f9424 40ce82ba3fcff603 400a99bada29e136 3fa570998abd711a 406cb4f5b9252ae0 40b00fdf720ff299
+dsyr2k uplo=L trans=N n=4 k=28 ldc=4 variant=0 seed=79 | 40e14898663e6044 40f223012be7896b 40cdd33724543ee1 c0cdcbfb9a0765f6 c0478762db03b4dd c101da094967f511 c0d004fe0af8f5af 40d74e9cf91fcf7b 3f7945c8ae41642d bfd3b90f5169fab9 c0e3a4a64a936ed9 40edaab1ca750656 bf8177b3f34c3845 3feaa14a22f3a5ae c07235a2d79a8af7 40fd095afe5198fd
+dsyr2k uplo=L trans=T n=4 k=28 ldc=4 variant=1 seed=80 | c10187470333190e 41246eb34f16b698 411a7e10ff85449e c12b12f7adb9dfb5 c01cc09a732e02e1 414ac8a15b9e9411 4140f75df7a9e40b 4136dcc205cbb540 c024e74f8e2f879a 400bdd454a48c7ef c14241ea0ec9ad09 c0f761199e1f220a c02164b9373cf53e 3fa2b69113653e3c 3fe19d2ea26b8981 c101a06ddeafbc30
+dsyr2k uplo=L trans=N n=4 k=32 ldc=4 variant=1 seed=81 | 415122d1977be470 4131305eb8962f88 c1423dcb1ac5cd0d c1324b5117673cc9 bf84c36e17217ad7 c0fd954fd6a5cb41 c137ee04399a73db c12e4d19fe668672 3ffb0d964bd70a00 40448d6899eb6f6f 410841c32a74c999 40c8d69f02b7c304 400f54ffbd0b97b1 3fe3c57e73467e37 bfafd79a814381ce 411d56c3f4a4a5f4
+dsyr2k uplo=L trans=T n=4 k=32 ldc=5 variant=2 seed=82 | c0c66b8abc956378 40a04f38fcf2b889 40b5533f04216b56 c0d0a1855bcae00d bf756ce8bb65c8e8 3f7daba1ba8aa763 c0a3c5d4c7563caf 40b62d08eaacd25e 40c98b84be28acd7 3faf4c7a928d9a25 40014ecaa5562029 bfa6eeaa516faa94 40d6947592566889 c040e59da9243db0 4012b414966ab1bc bf82ba08c7ce201a bfeb151ef42aa1a9 4037f853acf3f6d5 c0dd4714fefbb8e1 c074e4221b29983c
+dsyr2k uplo=L trans=N n=4 k=33 ldc=5 variant=2 seed=83 | c17a31b9896cd3fc 41522b9a96ddf341 4181e193e134a926 414b6e5ba95bc87d 3f95b353614ee628 c03ed0e3924c5729 c1a0ab73daf92228 c13288f29162f397 41524d54bed8805e 3fcde7759e5246f0 400da9b1b1a61c19 3f9c75b945c465a9 41408f78763a64a7 4158d8bc60d2732e c053aa4041d72e72 3fe56a9ac72752a2 3fa36b6a85f8d4c6 40618bee1892bea3 c117bd587e768486 bfe81b2589f6b20a
+dsyr2k uplo=L trans=T n=4 k=33 ldc=4 variant=0 seed=84 | c0fae9c0b73b8812 4111a8ce0558d6f7 c0ed0d6d9d675e81 c0f9704daa768fa0 40001d9fc66b9391 c0e15945ea71bd51 40accc7bae72febc 41037aba4ee3874c c075b48f064c24e9 bf93f7c88f1bbe7f c0f5af068a8faeaa c0e37304fa4359e6 c0126758dfb4d85b c0383f9d556ed132 3fa0d4a35ed580d0 40dffe17471ea547
+dsyr2k uplo=L trans=N n=4 k=300 ldc=4 variant=0 seed=85 | 40f8a08802aebad0 c112ea47eefabc4e c1185e46d9fdffbf c10566888ff731dc 400bcc462e8c30bb 40bec15556762e60 c1203399818e8f56 40eb6e33253fe9ac bf710c786f9f8ea4 bf9634fc388ac0c1 4119c8a825dc6ef0 c1197efe8e68119c c03001d8b494d96f 401cfc9d8d86052f 3f8f065607c75f5e 40e4a4a7f4c96a8b
+dsyr2k uplo=L trans=T n=4 k=300 ldc=4 variant=1 seed=86 | 41613ca217abea32 41462a10f24ffe1e c112d9b195ae48e0 c157efb6bffdbbec 405e64f057a9ccd0 c1424e25cddefc59 c1250bc4be1efe84 413b3f9eededde3f bf937242acc9979b 40115c7043def685 c145b970755fe0c0 413e0a70446547c0 c06899393f1e253c 3fcae7945db9bf39 3fcd6adc43e05e4b 415a48d9298f7a32
+dsyr2k uplo=L trans=N n=4 k=520 ldc=4 variant=1 seed=87 | 409026554e006e16 40c2313596a135ed 40bcaabe762f9f14 c0c6408b59b20e4e 3faa7d5c6a7fb374 40eab6e930ad4f3a 40d08de7f41ae615 40950f089c9547d8 bfe7b86bc01d4232 c00928351a34b769 c0db2a82715033b7 40d0986dba0ad14e 3fa113974cd99bdd 3fb4c747d7f4cacb c000cde422c8a32c c0e110c183237134
+dsyr2k uplo=L trans=T n=4 k=520 ldc=5 variant=2 seed=88 | 41932ed50e552c3d 4174850971469926 414495e7831848c8 c180fe4b226dd7dc c03a24d6afc2d363 bf7577bb33aaa65f 416e468aad377508 415df3ab11bd6893 416f83a440d59d74 406c5039024696b2 407a25a7fee9b29d 3f9e5c6954b1cf77 c179135566773eeb c16febe55293cae6 bfce1bc241e8c63a 401c49bf79bf3319 3fcec3301db103ef 404df20c4472a114 c1832cb28b993f04 c0448647506a87ea
+dsyr2k uplo=L trans=N n=5 k=1 ldc=5 variant=1 seed=89 | c0084608320a6a63 3f868ee3e390f4b7 3fe6274d23f1a0e0 bf82d7ce2b559728 40362ce88a9817df 402cf023fa73f9fe bf0000ac8b93a8f6 bf54bbbb472007b4 bf1108b3798f57e2 bfa900c62b54f065 c0179a88b80ae65a bfbe6b762345c168 3f7ad92c64681a77 bf86442e9213d737 bfec4c35b1adcb02 3f8151bcc9858790 bf888069eac32394 bfc957465dcd3f57 3f504cd1941a9997 bfd0c4330b52957e 4041efb83073512d bfd160d2dd208984 3fa511fa1166631a bf7224624cce0bed c04c0c9126cad249
+dsyr2k uplo=L trans=T n=5 k=1 ldc=6 variant=2 seed=90 | 40baa2f040e9ead9 c055c027085c2413 c092d87e9612ca35 c0949911aa1e919a 4011b3af5d517eda 4076e45f43d838f3 c00dc0fccb867afd 3fc08d127e5b58a0 c00090d86bdb6e07 405124a672370cf8 c00d5665309f2e2c 3feade24e5b188f3 3f93729149d6be3b 402a9c7aa5d3925e bfa0485976e32f5f 4080a9b8bfaf9d22 c02b4ba149f70369 bfaef34fb753aebd c03376f395e2e473 c04f5be2b32c6978 3fd6b23f40261320 c064e0d8f8eb374e c03fbdee714ba607 c04b289ea49b9a60 3fc8531ef8e0b759 402c8fd3b79239e0 bf9e4de71b0f084a bfbee85c94b4669b 40214c565eb20a0f c040f3a45a72c1dc
+dsyr2k uplo=L trans=N n=5 k=2 ldc=6 variant=2 seed=91 | 40f64963227538a2 4165ad930107d6d1 c0c1b7395091a89e c143e6243c4911b6 41156251d3b60cd8 c03bf282c0b6fcbd 4069cb9c4c28a7bc c1744f465e1d1999 40b90a1948f15ff8 413cbb8e52779600 c113c6dfbe88e401 4036eb439b646d3d bfa264f3a3ab4efe bfec19ca10a8d537 c0051f8fc5d67f50 40b26b0dcf16cc9c c04ba80d18f7b747 3fe6d309c74fc7fa c036f375db8d4729 3f9942fd44a91ce1 c057a39e7a1c0e68 4148e3e07915ae43 c0dd6223322f4519 bfd5a62de458e816 404f1b4605251a5f bfe67316fabb03c3 c04c6bd41aa3b016 bfea8046eb628892 4065a1656cf5ef1d 3fdf7d94b62c9ecb
+dsyr2k uplo=L trans=T n=5 k=2 ldc=5 variant=0 seed=92 | 404d51b2d028b049 4033684e5f0ee714 c062c1a9b4611750 402ec1a187a6c65f 40c1f3b4ffd11b21 3ff5601f9dcd836a 3fe1b7d6cc7eda50 c0a7f501fd978c03 40632625e243c7ab 40b10e1eb7009ec3 3fde4e2c63650224 c029f5da59f17ff9 40e99d2b0e0846c4 c061d2f4e013c905 c0e3f21e40bb6431 c005705d611a4de7 bf849b97dff36ec1 bfe5fe74174f4ec7 c0687bd9d6a446e6 c0ad4f828e5c3c43 c06b6aa3919e12bf bf72a3c397334e4e bf9dd0ac82dac1ea 3f7d702ab012c957 409024a55e787025
+dsyr2k uplo=L trans=N n=5 k=3 ldc=5 variant=0 seed=93 | c0fad474d41ad0f1 40aa4bfcc97d675a c0f08b466b8a5026 c0fb7dbeabedd3c6 c0d380b6da13a258 40700a564e021397 c07a05de57747936 40822b50d90b0f25 c027502d8e11a59b c077dcc7f5cce1e4 3fa96036cef02f93 bf74705fbfed3c5d 40e16a907b6a5308 40a8cee52e1c91d7 40b39416ca9311fe 4044aa7c664c6312 bfc65f315f0bde52 3fe220d5aa7518d6 40741899d5ab532a 407dab13d08f1d03 405e93ca4c210831 c00537d6ec17eae2 c06ce31578a35f87 c053d8006d4d355c 40543423f53c05bc
+dsyr2k uplo=L trans=T n=5 k=3 ldc=5 variant=1 seed=94 | 404a123ceeb7c699 401b2cb88bf501a7 c08632cd158f6fbf c06de129245a211a 406566e6a1687bcb bfe1eadb756f246a c0502d187d1df418 c053a25d3fddb253 c0a4fc948d22a223 c0b45c978ca98fcc 4052b293e2995c7c bfaab4044a088a3d 40170388a6a770ae 40a1e2aee0a18736 c0469451ae11f783 bfd0f7147c11b9b3 c0787e2e7d2c6b40 c051290aa30e77c4 40b25665d865fa22 408957f7a094384e bfba4a20ee6219c5 c034bd370d323fe8 3f71d78cd981951a 405fd5a6838ebacd 40ad3af0354df031
+dsyr2k uplo=L trans=N n=5 k=5 ldc=5 variant=1 seed=95 | c0a25ddbbfe53204 40e13a13cabf8cce 40b38a0e586de693 40cc56cb7b526817 c0e3511993b118ea 4054e6ae98885aab 40e38362ab922a2b 40973402caa13b01 c0fbe34d93a4dbb2 40923a1a0458db15 4056869625e09feb bfa67a83aa3ae676 409a7de164939322 c0644aca08da0eda c08ae8cc643c012f bfdcb2226ac2008d bf7cad4919067ee6 405ed2bafed3c39c 405b636f7ae71182 c0c760f5b95bfe52 c0538aa0b4b1798f bfe3d47e302ce1d1 c0564b02c12143c7 c05781ba67562bb8 40d6b92b21912736
+dsyr2k uplo=L trans=T n=5 k=5 ldc=6 variant=2 seed=96 | c082b28a2ff4c3e9 c013c0d227f55505 c061debdaf10879a 40a0e6fb3214e950 c00763d08ec97c4e c00c6168dd4b4d8c 4002b2ccfbde1c6a 409b44c87a20f9ca 4053b2d98fe447ff 403462302dc8c32b c061a25b4576f34a 4014533cf3894a04 c01afabfab2de560 404a1864367fef68 c0901670060e0b81 402bf3f8048dbe66 c0707519b5916065 bfacd77bfd96aa40 3f9fd6812a8bc397 404621e294d07a13 4043d72a863b272c c072c8e871f37e3e bff29809f23bc877 bfb43cfff0e783e6 4015c9f178b35b4c bf8318698fd9d987 c0622253906e374d bfcd909204adcc28 40b282529dd61e01 3fc73e657812a5ae
+dsyr2k uplo=L trans=N n=5 k=8 ldc=6 variant=2 seed=97 | c042f744d0b4e6b5 4024ab4b37b47bda c0a581c68acf37bd c03326505416cfdf 408a5386a5e43471 c0174cde061a1c6e bf7c8b07f3f89d98 c0896024d484f22c c09fb8c9e27c7d9f 403e3e178319a208 c0991186d4aa7b35 4047412f9c91882f 3fb7e7f9c8a4eef7 c06075baf87dda13 c01b3cae34301dae c0837c7b0c101cb0 40a1e983ce1f8664 bfbe8d6caee95092 c0710533904a2602 bf8727333d2e2597 bfa69e37ffd124ee c06c7f8e93afe5d1 c09378c0b6f012d7 3fde8a7d61fe9a4a 3fd396c79f60581d 3fa3a395c8c82625 c01f4fcdb380abbc bfcb8095d1c2db00 c0b0f5ca3340e20e bfcdce0fe369eeb4
+dsyr2k uplo=L trans=T n=5 k=8 ldc=5 variant=0 seed=98 | 40b9cc9eb0ecdc46 4090a4a8dec7c31a 40bbf6d4fbbb6659 40eab06cb626b58f 40974d970aa4fc1c 403482e50787c8dd 4076782fe0d4601c 40ebaa5e766a9faa c0e17beaab62cb0a c0a578543b59d1b6 3f76e7fdee2d41cf 3fb1fb559d285f2c 40a45c4b8141cfed 40a865eaacb3a0a8 c08d28d90062511d c0252b742ac4f8fa 40444ee0f8c83235 bfc36ccd08903505 4094608df8cc7e88 40b1babc97456326 bf9ff18668d686dc bf8413d0d09b75e3 c0615e8c0e014f1f 3feb138c86fc0d00 409e677715ff66af
+dsyr2k uplo=L trans=N n=5 k=9 ldc=5 variant=0 seed=99 | 4062fce80349d7e5 407715068d89e1b5 c098b3de11760ae4 40d5a50c32603134 c061f3a353616422 c05b337a682fd11d 40fa17d5aa3cab04 410f21b6c772ed4e 40e3eef98903fe11 40c1bf050619b77d bfcb4938bcf59c69 c01ef856f2d2bff5 40d410fa32f864dc 40ec31b99ead2903 c031dd1b29c5b6e0 40546723ebf3eb9b bfb2824edf78bc11 bfad9e0b56b3670a 40f6fcf4799edeff 40a89f6ee88febb6 c0798e7551ddbd7e c01736782c8970b6 3f77dfbe24073f3f 3fb7ccc2ba5175da c06304be171174e2
+dsyr2k uplo=L trans=T n=5 k=9 ldc=5 variant=1 seed=100 | c090953e0c5bf789 4072621c91805a7d 40a1ff12aca6748a 408a243642f54ae3 c065de3a087c8338 c05736ba66b3f3f1 c080ca266245dcee 408b91ffac18b6db 4069e45a9afec042 c0c0381d70b7d2bd 3fe62ca1351b8d67 40472ef8d870bbe0 c09dd44f15946526 406b0a2ef9d5cdc8 40d18f44112bd660 3fa36307e3037027 4078b0c2e4836acb bf9168f68122f287 4097ce25577ac5d9 40c8c600ae37d331 bfc55d663efc5eb9 3ff256f85dd2c91d c02c5fc4ddbda3a7 c016431812495565 c002b8c6bba713a6
+dsyr2k uplo=L trans=N n=5 k=28 ldc=5 variant=1 seed=101 | c121cef835d7647d c1720114327a06f6 417215affc7f0ce1 c15152d903d3dca2 4161f8ec8d97570c 407ffdfea90d5d2f c17657e70a1e4be1 4151b8d36f6d95ba 4177a9becd6a4f88 4165a23c5fc077f5 bfba2e48fe9a8b7e 3fcb977a734e062f 414d1ca533eeecbd 414c05b5b9ed1004 c176ae7dee05f3d5 bfe00e5408994d01 bfc820163866abbd 402429133962f507 41780ee4deb7d969 4175b953532715ba c0491e335a5b3067 3fc4fb0e392bb970 4043b75cae5babe6 bfe662bc966da1bc c184f050cdaefef1
+dsyr2k uplo=L trans=T n=5 k=28 ldc=6 variant=2 seed=102 | c162d1a528eb3379 c135ed397a0e5d2d c1403186430c5d70 414b7aa1a1e8691e c148a1493970dd71 3fcef070e86d2b48 c038ec2edf832fd8 413c2ee6c3635568 c0ec4f99bc439bc4 c13c8c6b04544c38 c1425f500d911ccb c058d96c8ff7bc3a 4017ca3428a908a5 4033623b4a498e5c 41609a065d6d15d4 414d2189114a8f67 c13da10a54419b73 c04437f984b1095f c04a16e49b63f9ed bfae7bac4ebf05f7 c05bdead9e722c2b c123152bb1e5e513 c140fb57947bd153 c056898ff032bbf0 40008783c845fa71 402e25bcc091cbbf 405a4d53108ce0f2 4064d27125fa7f65 c11a34555003c5bc bfad6ceae6299585
+dsyr2k uplo=L trans=N n=5 k=32 ldc=6 variant=2 seed=103 | c11d7b8032d419d9 c136003705eff484 c136bc149401413e c1304cab6127595a 414d8e74187ff989 c05554c1ee82d2fe bfe8c507cf1eef82 4135c087b7778133 c11cc282542b73e1 4126c95a49b6b2c4 c121c6c1ebd130c0 401c05371516ce1a c004623cc49d4397 c0230f9e3b0dddcb 413a1a75938911ca c13e58011f5568b1 c12e62adf4e6875a 3fa8cde30bc753ef 3feaf932f2f59980 3fdaa8dcff899b28 c049db8295d6732d c106d203b7ed309a c144bfbfe8fd8895 c009c5c95e591c9b 3fc5305773fd680b 3fc951422b735b20 c06dc12878d9d153 c02d94fa9c6d8ec3 412150bbdb31cf4e bfc9ba3d91c3f393
+dsyr2k uplo=L trans=T n=5 k=32 ldc=5 variant=0 seed=104 | 410699878bb7a597 40d7ec5c82829953 c1019234b599aae0 40f6ed60475f3ee5 c0d9bd16b99bcedd c029bb68b369aba9 40b1041d53d60ae6 40b44916cf778adc c0a01d4a0507d121 40ecdf496dae5915 3f962a162bbfa9a1 bff0e55a7ceefb96 c0a18cc9a3f66cad 40c85db63068458f 40f402fe594e6181 bf85b2036601a543 bf76245666ada3c9 3fd4a17b3a393f82 c0b93ea673df0883 40de2dbb418ccf54 bf97d5680ba410ea 3fcc63a61903fe08 c05c17508ea1bea2 bff4f29842fd31d2 40a7075ca9b52a44
+dsyr2k uplo=L trans=N n=5 k=33 ldc=5 variant=0 seed=105 | 40d69a53cdf3c40d c0f081e64915f5fd c0c6f20d02988260 c0d33cf69929bd73 c0d90ce75c22a66a c07f3236f5559946 40f216099eaec481 40ad1b38d8eb74b2 40fb3161bb3b801d 411337ffbde0646e 3fe38e5d69a02477 bfe18c12a2afedef c114c7d3e36bc936 c0c3957cdcd65abe c0a2c7c6d2502ffc c037ea7cf6a61e26 bff09d7a51baedd0 bff26d83e857aa5c 4114c0f51155de97 c0e52e4c63b30e20 bfcc7e479c15a62f c05d1f1a8e89a75f c01c83d33acbede1 c02d19df4d237d1b c0b40bc9224263cb
+dsyr2k uplo=L trans=T n=5 k=33 ldc=5 variant=1 seed=106 | 4115705d61575289 4107a1618095f283 c132bad97f6f3ee2 411e54d50f0ea2e4 4126315011dc8337 c02f58b0b6983180 c129d9c2863c33fe c1065c64d5ac9258 c12511398dae18d8 c0e6fa72b2b21a40 401e3d325f1bbd18 c07289b0dc027f68 412a49a0d9b34d64 c0d1373b8d76ce10 c11ba55ff862ddc7 4013976503bbb17d 3fe1b44514b19f64 c0225c69b26bf2b6 c129d5da26d2160c c12c7aedf612447d 3fee8fc34fd0c053 bffb42ab1d65478c 3f77818838d0d7f9 c03717321ca252f3 c0a3180ef1d4c4ad
+dsyr2k uplo=L trans=N n=5 k=300 ldc=5 variant=1 seed=107 | c1a11356c27fc7de 41c0534f0b8ac288 4192b927b2b51946 c1879a393dca6bbe c1862ed8659fe542 4004389b2d5f1516 c1a7a08270ae256f 418e0c3e1fe8a32a 41873b52f00fd3b7 c1678274d63c6418 c0284a3f47a118e7 4062a3acbffd7888 c1b44899f2ce9f94 c1849cd502f5c3d6 c19256f666401ce0 3fc56f5821c3a00c 3fb3c89259fd0574 3f71dd231376f977 41b113fa24ab3d2e c1a8a25cb68e7547 3fa87dee0032c874 4050a6dc0515630f 40768555d2ee0a9e 40057abd727e57f1 c1b1f2fc74ecd1c0
+dsyr2k uplo=L trans=T n=5 k=300 ldc=6 variant=2 seed=108 | c10e23a58bbd814e 40f79c80b2c6bc5c c0d3d60765ccf740 40e641f6f36af701 c0d08fda17ae3410 3f7c41f0afb13454 c0346f3cb9f8311d c11530f858b56140 40fb2e271c45a848 c0f800f67c6cd2b0 40d94231ec096f78 3fd1fbcbf89ce2fe 3fbc8ca0843a2786 3f8ff0d3d4069f8a c11259c1214a0fb1 c0f1ae53ac4e050a 4101fe2fb87450a7 4064a0ce46891f6e c01f491bf28e975f 40093080e61ac96b c03af67319519b9b c0f881ea95a9fe2c 40f30b11fbdd0967 3fa51b43ba15e0a5 bfeadfb212bac06b 3ff1ccc94c67c72a 3f8671d150604902 bf99a7027f3c7f76 40fc0eec6f368d1a c04bbad49b66766f
+dsyr2k uplo=L trans=N n=5 k=520 ldc=6 variant=2 seed=109 | 40d14a8e5c6fa420 c0d15a3dc662d60e 40a20afb8e08e7dc 40e27d0d309dc976 c0d14fcaba3d3e32 bfa0462a0a17ccc9 bfc0e3cb6235b920 40dab2f2d84714a5 40be1993cf68ce84 40df91743b46d6d0 c0d53c20ef0dfa95 c002f257e0de673b 400d3ed6d6be721c 40684682e61a28d6 c0eaf69a8a529274 40e90aaabb568d0e 40ecd512302d7735 c056552e3d0890e2 c037f78343c20679 3fbf3d58046f26b7 3f75c57485b1f60a 40e5176ac1849de4 c0b3e8012de13313 3fa2c77d61611dfa c03fc525126f8584 bf76be171bdeabe7 4034cc0ade03e94b bf96fe7e873db927 c0ece4eb134e2154 c07c7d893d837bf2
+dsyr2k uplo=L trans=T n=5 k=520 ldc=5 variant=0 seed=110 | c106a134406d3278 40e98287859decd1 c0fcbc1a2db37e48 c119c1007c4fbdfc 4100f5ee98e8f898 c052221085e11849 c0ec6910862bfc66 41048ab2ecd07590 c0f544a122be1599 4126a98efd2f5f7d bf9841140174540f bff338112797563f 411f4fe493026067 c11d66a81d0b91ee 411cbd0cb6df5298 bfdfdae14cc57606 4057e82a6af5e262 40112570b4120490 41156b0d8b05f8c2 40fc5258b2085238 407fe4c9be1b74e0 407777bbb792bdef 3fab7700731fb088 40740bddfdcbafdd 410a4a4d71163210
+dsyr2k uplo=L trans=N n=7 k=1 ldc=8 variant=2 seed=111 | h:12a68fe981f8379f
+dsyr2k uplo=L trans=T n=7 k=1 ldc=7 variant=0 seed=112 | h:8a57bb48e8e9ef25
+dsyr2k uplo=L trans=N n=7 k=2 ldc=7 variant=0 seed=113 | h:b4c894c7988fc0f1
+dsyr2k uplo=L trans=T n=7 k=2 ldc=7 variant=1 seed=114 | h:260a7cdd3cf28a7a
+dsyr2k uplo=L trans=N n=7 k=3 ldc=7 variant=1 seed=115 | h:c66f1d46e6e4728b
+dsyr2k uplo=L trans=T n=7 k=3 ldc=8 variant=2 seed=116 | h:dad47ccbf38a8410
+dsyr2k uplo=L trans=N n=7 k=5 ldc=8 variant=2 seed=117 | h:a47db2c12483453c
+dsyr2k uplo=L trans=T n=7 k=5 ldc=7 variant=0 seed=118 | h:5cd480a00fd92a2a
+dsyr2k uplo=L trans=N n=7 k=8 ldc=7 variant=0 seed=119 | h:ebc3ef3aa9614bf0
+dsyr2k uplo=L trans=T n=7 k=8 ldc=7 variant=1 seed=120 | h:3bc3f1341d3d607b
+dsyr2k uplo=L trans=N n=7 k=9 ldc=7 variant=1 seed=121 | h:df08c7893538db84
+dsyr2k uplo=L trans=T n=7 k=9 ldc=8 variant=2 seed=122 | h:198be5da882e00df
+dsyr2k uplo=L trans=N n=7 k=28 ldc=8 variant=2 seed=123 | h:403ad01d3896acdc
+dsyr2k uplo=L trans=T n=7 k=28 ldc=7 variant=0 seed=124 | h:424e592c6c1c19d5
+dsyr2k uplo=L trans=N n=7 k=32 ldc=7 variant=0 seed=125 | h:ca5f1ae3326aa7b2
+dsyr2k uplo=L trans=T n=7 k=32 ldc=7 variant=1 seed=126 | h:8440318460619ce9
+dsyr2k uplo=L trans=N n=7 k=33 ldc=7 variant=1 seed=127 | h:6f5515d341495158
+dsyr2k uplo=L trans=T n=7 k=33 ldc=8 variant=2 seed=128 | h:acd2f74110890102
+dsyr2k uplo=L trans=N n=7 k=300 ldc=8 variant=2 seed=129 | h:4ecf94d93833b142
+dsyr2k uplo=L trans=T n=7 k=300 ldc=7 variant=0 seed=130 | h:2cf8181f5a2398a6
+dsyr2k uplo=L trans=N n=7 k=520 ldc=7 variant=0 seed=131 | h:ca085711008eb325
+dsyr2k uplo=L trans=T n=7 k=520 ldc=7 variant=1 seed=132 | h:0d2d69b342583a86
+dsyr2k uplo=L trans=N n=8 k=1 ldc=8 variant=0 seed=133 | h:832a94fe96882d0e
+dsyr2k uplo=L trans=T n=8 k=1 ldc=8 variant=1 seed=134 | h:e24dee43e3cbb574
+dsyr2k uplo=L trans=N n=8 k=2 ldc=8 variant=1 seed=135 | h:1db5ea81c3c7240d
+dsyr2k uplo=L trans=T n=8 k=2 ldc=9 variant=2 seed=136 | h:9fda5941127611e4
+dsyr2k uplo=L trans=N n=8 k=3 ldc=9 variant=2 seed=137 | h:79033649296f066d
+dsyr2k uplo=L trans=T n=8 k=3 ldc=8 variant=0 seed=138 | h:e26dcd6efd3a334c
+dsyr2k uplo=L trans=N n=8 k=5 ldc=8 variant=0 seed=139 | h:2b82bb9d6eac4e22
+dsyr2k uplo=L trans=T n=8 k=5 ldc=8 variant=1 seed=140 | h:41c471dd85094838
+dsyr2k uplo=L trans=N n=8 k=8 ldc=8 variant=1 seed=141 | h:965cf75699dccd67
+dsyr2k uplo=L trans=T n=8 k=8 ldc=9 variant=2 seed=142 | h:f77c10af09263150
+dsyr2k uplo=L trans=N n=8 k=9 ldc=9 variant=2 seed=143 | h:00b869b172eb5983
+dsyr2k uplo=L trans=T n=8 k=9 ldc=8 variant=0 seed=144 | h:34f1d06a8743b5a5
+dsyr2k uplo=L trans=N n=8 k=28 ldc=8 variant=0 seed=145 | h:ee83b5b2e8e3838c
+dsyr2k uplo=L trans=T n=8 k=28 ldc=8 variant=1 seed=146 | h:327175fb0166f3af
+dsyr2k uplo=L trans=N n=8 k=32 ldc=8 variant=1 seed=147 | h:401e11f333f7b951
+dsyr2k uplo=L trans=T n=8 k=32 ldc=9 variant=2 seed=148 | h:fbe7c71ce226e6ff
+dsyr2k uplo=L trans=N n=8 k=33 ldc=9 variant=2 seed=149 | h:cf1516e2641203cc
+dsyr2k uplo=L trans=T n=8 k=33 ldc=8 variant=0 seed=150 | h:a040153263ddb3e0
+dsyr2k uplo=L trans=N n=8 k=300 ldc=8 variant=0 seed=151 | h:8845fd2666d857de
+dsyr2k uplo=L trans=T n=8 k=300 ldc=8 variant=1 seed=152 | h:326571f3debe2520
+dsyr2k uplo=L trans=N n=8 k=520 ldc=8 variant=1 seed=153 | h:268039088a68bea4
+dsyr2k uplo=L trans=T n=8 k=520 ldc=9 variant=2 seed=154 | h:de0e6f4834e07d5c
+dsyr2k uplo=L trans=N n=9 k=1 ldc=9 variant=1 seed=155 | h:74d7f7b29e130e94
+dsyr2k uplo=L trans=T n=9 k=1 ldc=10 variant=2 seed=156 | h:05e2e1be13d4eee6
+dsyr2k uplo=L trans=N n=9 k=2 ldc=10 variant=2 seed=157 | h:c6fcbe901610f7d4
+dsyr2k uplo=L trans=T n=9 k=2 ldc=9 variant=0 seed=158 | h:08cdc30e7aa4221b
+dsyr2k uplo=L trans=N n=9 k=3 ldc=9 variant=0 seed=159 | h:4edbb03419bf6fab
+dsyr2k uplo=L trans=T n=9 k=3 ldc=9 variant=1 seed=160 | h:838a0cf9fb91496c
+dsyr2k uplo=L trans=N n=9 k=5 ldc=9 variant=1 seed=161 | h:bc23ffb9fcb12f56
+dsyr2k uplo=L trans=T n=9 k=5 ldc=10 variant=2 seed=162 | h:71b160ef98634d26
+dsyr2k uplo=L trans=N n=9 k=8 ldc=10 variant=2 seed=163 | h:f918a7c9cc6882ad
+dsyr2k uplo=L trans=T n=9 k=8 ldc=9 variant=0 seed=164 | h:64615c8ad1bc4252
+dsyr2k uplo=L trans=N n=9 k=9 ldc=9 variant=0 seed=165 | h:20372a614036c243
+dsyr2k uplo=L trans=T n=9 k=9 ldc=9 variant=1 seed=166 | h:5125343d38037051
+dsyr2k uplo=L trans=N n=9 k=28 ldc=9 variant=1 seed=167 | h:df8e1cc8e7e81fa4
+dsyr2k uplo=L trans=T n=9 k=28 ldc=10 variant=2 seed=168 | h:9413ebc3aa70ba2c
+dsyr2k uplo=L trans=N n=9 k=32 ldc=10 variant=2 seed=169 | h:f518cd8e19fe840e
+dsyr2k uplo=L trans=T n=9 k=32 ldc=9 variant=0 seed=170 | h:1e60e1f61b80c750
+dsyr2k uplo=L trans=N n=9 k=33 ldc=9 variant=0 seed=171 | h:e077abac618c10a6
+dsyr2k uplo=L trans=T n=9 k=33 ldc=9 variant=1 seed=172 | h:9a0f8b34a8b1adf1
+dsyr2k uplo=L trans=N n=9 k=300 ldc=9 variant=1 seed=173 | h:6fbc26153c757463
+dsyr2k uplo=L trans=T n=9 k=300 ldc=10 variant=2 seed=174 | h:5322a47c5826eecb
+dsyr2k uplo=L trans=N n=9 k=520 ldc=10 variant=2 seed=175 | h:111ad2ef681bb588
+dsyr2k uplo=L trans=T n=9 k=520 ldc=9 variant=0 seed=176 | h:ce5cce80bc95a75e
+dsyr2k uplo=L trans=N n=15 k=1 ldc=16 variant=2 seed=177 | h:ca2249682d515433
+dsyr2k uplo=L trans=T n=15 k=1 ldc=15 variant=0 seed=178 | h:413ff2df583bac2f
+dsyr2k uplo=L trans=N n=15 k=2 ldc=15 variant=0 seed=179 | h:bc0b9e8863d6608e
+dsyr2k uplo=L trans=T n=15 k=2 ldc=15 variant=1 seed=180 | h:5c5e74e74ad44017
+dsyr2k uplo=L trans=N n=15 k=3 ldc=15 variant=1 seed=181 | h:6d9f8e79435ae3f3
+dsyr2k uplo=L trans=T n=15 k=3 ldc=16 variant=2 seed=182 | h:ffc5738f742e7b63
+dsyr2k uplo=L trans=N n=15 k=5 ldc=16 variant=2 seed=183 | h:bdc7b1519e2d774f
+dsyr2k uplo=L trans=T n=15 k=5 ldc=15 variant=0 seed=184 | h:7fdb2d81667df635
+dsyr2k uplo=L trans=N n=15 k=8 ldc=15 variant=0 seed=185 | h:4c9e28d8e29c445c
+dsyr2k uplo=L trans=T n=15 k=8 ldc=15 variant=1 seed=186 | h:d03b581ca6f3c6c3
+dsyr2k uplo=L trans=N n=15 k=9 ldc=15 variant=1 seed=187 | h:2ffd2f279fcca5cb
+dsyr2k uplo=L trans=T n=15 k=9 ldc=16 variant=2 seed=188 | h:a3d7613e11dcdeb3
+dsyr2k uplo=L trans=N n=15 k=28 ldc=16 variant=2 seed=189 | h:5246c3831212199f
+dsyr2k uplo=L trans=T n=15 k=28 ldc=15 variant=0 seed=190 | h:0aecd9a82be30ae8
+dsyr2k uplo=L trans=N n=15 k=32 ldc=15 variant=0 seed=191 | h:0c094532a0c3de39
+dsyr2k uplo=L trans=T n=15 k=32 ldc=15 variant=1 seed=192 | h:eda45740e3061574
+dsyr2k uplo=L trans=N n=15 k=33 ldc=15 variant=1 seed=193 | h:10275356d679b10c
+dsyr2k uplo=L trans=T n=15 k=33 ldc=16 variant=2 seed=194 | h:b48e9cacdbfac58d
+dsyr2k uplo=L trans=N n=15 k=300 ldc=16 variant=2 seed=195 | h:2127bfca31b3b631
+dsyr2k uplo=L trans=T n=15 k=300 ldc=15 variant=0 seed=196 | h:5fedf31261a1eaa7
+dsyr2k uplo=L trans=N n=15 k=520 ldc=15 variant=0 seed=197 | h:153e3a826464cb48
+dsyr2k uplo=L trans=T n=15 k=520 ldc=15 variant=1 seed=198 | h:c61967c1cc8ce08c
+dsyr2k uplo=L trans=N n=16 k=1 ldc=16 variant=0 seed=199 | h:77718616d2e31e7e
+dsyr2k uplo=L trans=T n=16 k=1 ldc=16 variant=1 seed=200 | h:69fcf39d7e2a4457
+dsyr2k uplo=L trans=N n=16 k=2 ldc=16 variant=1 seed=201 | h:21c746c4aa5f47d8
+dsyr2k uplo=L trans=T n=16 k=2 ldc=17 variant=2 seed=202 | h:9e742f4c69ca5b35
+dsyr2k uplo=L trans=N n=16 k=3 ldc=17 variant=2 seed=203 | h:31c81c1dbd496d4c
+dsyr2k uplo=L trans=T n=16 k=3 ldc=16 variant=0 seed=204 | h:5456860dceed21c5
+dsyr2k uplo=L trans=N n=16 k=5 ldc=16 variant=0 seed=205 | h:5440804333b50ab3
+dsyr2k uplo=L trans=T n=16 k=5 ldc=16 variant=1 seed=206 | h:9efc2d06c55e0c49
+dsyr2k uplo=L trans=N n=16 k=8 ldc=16 variant=1 seed=207 | h:4afa48529d02f066
+dsyr2k uplo=L trans=T n=16 k=8 ldc=17 variant=2 seed=208 | h:f797f15f52db87b6
+dsyr2k uplo=L trans=N n=16 k=9 ldc=17 variant=2 seed=209 | h:9f4d26d479f9246d
+dsyr2k uplo=L trans=T n=16 k=9 ldc=16 variant=0 seed=210 | h:a3783992ee8b4a13
+dsyr2k uplo=L trans=N n=16 k=28 ldc=16 variant=0 seed=211 | h:5df4bbd671f2f905
+dsyr2k uplo=L trans=T n=16 k=28 ldc=16 variant=1 seed=212 | h:3393d0ff0ce332ed
+dsyr2k uplo=L trans=N n=16 k=32 ldc=16 variant=1 seed=213 | h:54cc2b04c24dfc9d
+dsyr2k uplo=L trans=T n=16 k=32 ldc=17 variant=2 seed=214 | h:e76a0a9c85b0d5f5
+dsyr2k uplo=L trans=N n=16 k=33 ldc=17 variant=2 seed=215 | h:040aaa5b6a07460f
+dsyr2k uplo=L trans=T n=16 k=33 ldc=16 variant=0 seed=216 | h:60046aad27167d84
+dsyr2k uplo=L trans=N n=16 k=300 ldc=16 variant=0 seed=217 | h:2c807bc25311f355
+dsyr2k uplo=L trans=T n=16 k=300 ldc=16 variant=1 seed=218 | h:af39b9862236cc83
+dsyr2k uplo=L trans=N n=16 k=520 ldc=16 variant=1 seed=219 | h:925011f569a6eb3d
+dsyr2k uplo=L trans=T n=16 k=520 ldc=17 variant=2 seed=220 | h:6ae87c33e057c0c0
+dsyr2k uplo=L trans=N n=17 k=1 ldc=17 variant=1 seed=221 | h:6462c6b620f75afa
+dsyr2k uplo=L trans=T n=17 k=1 ldc=18 variant=2 seed=222 | h:3e913978953b3690
+dsyr2k uplo=L trans=N n=17 k=2 ldc=18 variant=2 seed=223 | h:43f4ad8d014386d1
+dsyr2k uplo=L trans=T n=17 k=2 ldc=17 variant=0 seed=224 | h:9f73902cc467eb14
+dsyr2k uplo=L trans=N n=17 k=3 ldc=17 variant=0 seed=225 | h:b24e66de15c7c824
+dsyr2k uplo=L trans=T n=17 k=3 ldc=17 variant=1 seed=226 | h:7dcd8eec07b3eb37
+dsyr2k uplo=L trans=N n=17 k=5 ldc=17 variant=1 seed=227 | h:13d0d0e07030b219
+dsyr2k uplo=L trans=T n=17 k=5 ldc=18 variant=2 seed=228 | h:07a8a4b9704b01cf
+dsyr2k uplo=L trans=N n=17 k=8 ldc=18 variant=2 seed=229 | h:43d0aab25cb86d5c
+dsyr2k uplo=L trans=T n=17 k=8 ldc=17 variant=0 seed=230 | h:175e4f322c7f237f
+dsyr2k uplo=L trans=N n=17 k=9 ldc=17 variant=0 seed=231 | h:a6fdda921bbd33d0
+dsyr2k uplo=L trans=T n=17 k=9 ldc=17 variant=1 seed=232 | h:8723eaff14e87e9b
+dsyr2k uplo=L trans=N n=17 k=28 ldc=17 variant=1 seed=233 | h:8b6193e2ee75e130
+dsyr2k uplo=L trans=T n=17 k=28 ldc=18 variant=2 seed=234 | h:49b4791a1f42602f
+dsyr2k uplo=L trans=N n=17 k=32 ldc=18 variant=2 seed=235 | h:71f52915ef9b5b16
+dsyr2k uplo=L trans=T n=17 k=32 ldc=17 variant=0 seed=236 | h:7c53c2c13d46c286
+dsyr2k uplo=L trans=N n=17 k=33 ldc=17 variant=0 seed=237 | h:33cbff7e3464e5b9
+dsyr2k uplo=L trans=T n=17 k=33 ldc=17 variant=1 seed=238 | h:3b530da5f56b0a6e
+dsyr2k uplo=L trans=N n=17 k=300 ldc=17 variant=1 seed=239 | h:2546609c7f53486d
+dsyr2k uplo=L trans=T n=17 k=300 ldc=18 variant=2 seed=240 | h:1794fa6aedf93e99
+dsyr2k uplo=L trans=N n=17 k=520 ldc=18 variant=2 seed=241 | h:61d499043e6052f1
+dsyr2k uplo=L trans=T n=17 k=520 ldc=17 variant=0 seed=242 | h:e3d6f8ac1a15983b
+dsyr2k uplo=L trans=N n=31 k=1 ldc=32 variant=2 seed=243 | h:32e49d93a528c2cd
+dsyr2k uplo=L trans=T n=31 k=1 ldc=31 variant=0 seed=244 | h:c980fff1d104bc8b
+dsyr2k uplo=L trans=N n=31 k=2 ldc=31 variant=0 seed=245 | h:4de29b4e65312611
+dsyr2k uplo=L trans=T n=31 k=2 ldc=31 variant=1 seed=246 | h:579325ed8073d8b9
+dsyr2k uplo=L trans=N n=31 k=3 ldc=31 variant=1 seed=247 | h:57c6c7eaf279f160
+dsyr2k uplo=L trans=T n=31 k=3 ldc=32 variant=2 seed=248 | h:3673abb9a6a487c6
+dsyr2k uplo=L trans=N n=31 k=5 ldc=32 variant=2 seed=249 | h:79f1abedd9e0f0c0
+dsyr2k uplo=L trans=T n=31 k=5 ldc=31 variant=0 seed=250 | h:0f499b462111bb56
+dsyr2k uplo=L trans=N n=31 k=8 ldc=31 variant=0 seed=251 | h:41049026d14cedfc
+dsyr2k uplo=L trans=T n=31 k=8 ldc=31 variant=1 seed=252 | h:78aa2867a5d24801
+dsyr2k uplo=L trans=N n=31 k=9 ldc=31 variant=1 seed=253 | h:c835d2ed4f53fa6b
+dsyr2k uplo=L trans=T n=31 k=9 ldc=32 variant=2 seed=254 | h:34f441f423f3204c
+dsyr2k uplo=L trans=N n=31 k=28 ldc=32 variant=2 seed=255 | h:ccec61e94cc33deb
+dsyr2k uplo=L trans=T n=31 k=28 ldc=31 variant=0 seed=256 | h:9311c2c97c6094b8
+dsyr2k uplo=L trans=N n=31 k=32 ldc=31 variant=0 seed=257 | h:212b1c650b8ea8ff
+dsyr2k uplo=L trans=T n=31 k=32 ldc=31 variant=1 seed=258 | h:7b775619f20b8d0c
+dsyr2k uplo=L trans=N n=31 k=33 ldc=31 variant=1 seed=259 | h:b0f5f08c6c313bc9
+dsyr2k uplo=L trans=T n=31 k=33 ldc=32 variant=2 seed=260 | h:73282348d04aeb47
+dsyr2k uplo=L trans=N n=31 k=300 ldc=32 variant=2 seed=261 | h:f384dd4a33984b48
+dsyr2k uplo=L trans=T n=31 k=300 ldc=31 variant=0 seed=262 | h:218271f271f3b44d
+dsyr2k uplo=L trans=N n=31 k=520 ldc=31 variant=0 seed=263 | h:789fee82ccfdde93
+dsyr2k uplo=L trans=T n=31 k=520 ldc=31 variant=1 seed=264 | h:fc03bb85679caa12
+dsyr2k uplo=L trans=N n=32 k=1 ldc=32 variant=0 seed=265 | h:d69f5b19e54643d7
+dsyr2k uplo=L trans=T n=32 k=1 ldc=32 variant=1 seed=266 | h:3e7dac08a84e0a41
+dsyr2k uplo=L trans=N n=32 k=2 ldc=32 variant=1 seed=267 | h:981993e3318f8cab
+dsyr2k uplo=L trans=T n=32 k=2 ldc=33 variant=2 seed=268 | h:f2aff409503ebc85
+dsyr2k uplo=L trans=N n=32 k=3 ldc=33 variant=2 seed=269 | h:7e2b1692f44f62cd
+dsyr2k uplo=L trans=T n=32 k=3 ldc=32 variant=0 seed=270 | h:29e0b36f0861c41b
+dsyr2k uplo=L trans=N n=32 k=5 ldc=32 variant=0 seed=271 | h:4af55488573d3fe3
+dsyr2k uplo=L trans=T n=32 k=5 ldc=32 variant=1 seed=272 | h:7fed724ddc0bcb1a
+dsyr2k uplo=L trans=N n=32 k=8 ldc=32 variant=1 seed=273 | h:f2f0b65ac1bcc56b
+dsyr2k uplo=L trans=T n=32 k=8 ldc=33 variant=2 seed=274 | h:714ec54a0f523e07
+dsyr2k uplo=L trans=N n=32 k=9 ldc=33 variant=2 seed=275 | h:80515b18514e808c
+dsyr2k uplo=L trans=T n=32 k=9 ldc=32 variant=0 seed=276 | h:8dc42f2eb57ad7f3
+dsyr2k uplo=L trans=N n=32 k=28 ldc=32 variant=0 seed=277 | h:5bd3b9cb8ae7459a
+dsyr2k uplo=L trans=T n=32 k=28 ldc=32 variant=1 seed=278 | h:f74e7a9626c2a008
+dsyr2k uplo=L trans=N n=32 k=32 ldc=32 variant=1 seed=279 | h:933817f3844d14fa
+dsyr2k uplo=L trans=T n=32 k=32 ldc=33 variant=2 seed=280 | h:fa441e08552567a6
+dsyr2k uplo=L trans=N n=32 k=33 ldc=33 variant=2 seed=281 | h:5b999aaf1b5b89c1
+dsyr2k uplo=L trans=T n=32 k=33 ldc=32 variant=0 seed=282 | h:a5a269a968a24377
+dsyr2k uplo=L trans=N n=32 k=300 ldc=32 variant=0 seed=283 | h:5ccd7ddc3fb8f263
+dsyr2k uplo=L trans=T n=32 k=300 ldc=32 variant=1 seed=284 | h:1f2604983b49724c
+dsyr2k uplo=L trans=N n=32 k=520 ldc=32 variant=1 seed=285 | h:d8e61979d51c0123
+dsyr2k uplo=L trans=T n=32 k=520 ldc=33 variant=2 seed=286 | h:f7635551a937a520
+dsyr2k uplo=L trans=N n=33 k=1 ldc=33 variant=1 seed=287 | h:0032af602869607f
+dsyr2k uplo=L trans=T n=33 k=1 ldc=34 variant=2 seed=288 | h:34e7526d1638e8c1
+dsyr2k uplo=L trans=N n=33 k=2 ldc=34 variant=2 seed=289 | h:64c13dc6a1a7cdad
+dsyr2k uplo=L trans=T n=33 k=2 ldc=33 variant=0 seed=290 | h:a98d684ce0f6859d
+dsyr2k uplo=L trans=N n=33 k=3 ldc=33 variant=0 seed=291 | h:03106dd7674ae30d
+dsyr2k uplo=L trans=T n=33 k=3 ldc=33 variant=1 seed=292 | h:04bb187fa86c1b90
+dsyr2k uplo=L trans=N n=33 k=5 ldc=33 variant=1 seed=293 | h:f452ae011aaffdb6
+dsyr2k uplo=L trans=T n=33 k=5 ldc=34 variant=2 seed=294 | h:b031de874e6ba881
+dsyr2k uplo=L trans=N n=33 k=8 ldc=34 variant=2 seed=295 | h:95b6ec1bcf766ed2
+dsyr2k uplo=L trans=T n=33 k=8 ldc=33 variant=0 seed=296 | h:d19c80b4f5fd159d
+dsyr2k uplo=L trans=N n=33 k=9 ldc=33 variant=0 seed=297 | h:ce796ec241023b4b
+dsyr2k uplo=L trans=T n=33 k=9 ldc=33 variant=1 seed=298 | h:c11cd5f1535630a9
+dsyr2k uplo=L trans=N n=33 k=28 ldc=33 variant=1 seed=299 | h:8af0ac5f9019620b
+dsyr2k uplo=L trans=T n=33 k=28 ldc=34 variant=2 seed=300 | h:81bc96e354eb0640
+dsyr2k uplo=L trans=N n=33 k=32 ldc=34 variant=2 seed=301 | h:b140fb4f9a94e4bd
+dsyr2k uplo=L trans=T n=33 k=32 ldc=33 variant=0 seed=302 | h:4753898ba5dd834e
+dsyr2k uplo=L trans=N n=33 k=33 ldc=33 variant=0 seed=303 | h:be3a5dae8252f82d
+dsyr2k uplo=L trans=T n=33 k=33 ldc=33 variant=1 seed=304 | h:e16ab9716dc6eec5
+dsyr2k uplo=L trans=N n=33 k=300 ldc=33 variant=1 seed=305 | h:b84a52b2cdb0651f
+dsyr2k uplo=L trans=T n=33 k=300 ldc=34 variant=2 seed=306 | h:4196e6387de6d9aa
+dsyr2k uplo=L trans=N n=33 k=520 ldc=34 variant=2 seed=307 | h:ec9f999652df9d2b
+dsyr2k uplo=L trans=T n=33 k=520 ldc=33 variant=0 seed=308 | h:8b33588ebba0dc8b
+dsyr2k uplo=L trans=N n=34 k=1 ldc=35 variant=2 seed=309 | h:15d4afbb45902449
+dsyr2k uplo=L trans=T n=34 k=1 ldc=34 variant=0 seed=310 | h:1da54f88e8004da9
+dsyr2k uplo=L trans=N n=34 k=2 ldc=34 variant=0 seed=311 | h:68bd22e1fbecf44f
+dsyr2k uplo=L trans=T n=34 k=2 ldc=34 variant=1 seed=312 | h:deaadbda0d545e84
+dsyr2k uplo=L trans=N n=34 k=3 ldc=34 variant=1 seed=313 | h:68e973f0005b2673
+dsyr2k uplo=L trans=T n=34 k=3 ldc=35 variant=2 seed=314 | h:f9efbb4a1c121f6f
+dsyr2k uplo=L trans=N n=34 k=5 ldc=35 variant=2 seed=315 | h:af734667fd4fdb43
+dsyr2k uplo=L trans=T n=34 k=5 ldc=34 variant=0 seed=316 | h:727e1aba039c15e9
+dsyr2k uplo=L trans=N n=34 k=8 ldc=34 variant=0 seed=317 | h:efeaebd6b3c87a51
+dsyr2k uplo=L trans=T n=34 k=8 ldc=34 variant=1 seed=318 | h:a0ae9077b7872c4d
+dsyr2k uplo=L trans=N n=34 k=9 ldc=34 variant=1 seed=319 | h:6eddf21bb9cd6ed9
+dsyr2k uplo=L trans=T n=34 k=9 ldc=35 variant=2 seed=320 | h:42f1c6ecb33588fa
+dsyr2k uplo=L trans=N n=34 k=28 ldc=35 variant=2 seed=321 | h:7cdf2d85da5ed838
+dsyr2k uplo=L trans=T n=34 k=28 ldc=34 variant=0 seed=322 | h:22250afd602b3d7a
+dsyr2k uplo=L trans=N n=34 k=32 ldc=34 variant=0 seed=323 | h:d85a71e4696aa774
+dsyr2k uplo=L trans=T n=34 k=32 ldc=34 variant=1 seed=324 | h:590a52a37931376e
+dsyr2k uplo=L trans=N n=34 k=33 ldc=34 variant=1 seed=325 | h:4add6802521a108b
+dsyr2k uplo=L trans=T n=34 k=33 ldc=35 variant=2 seed=326 | h:381e303f980315ee
+dsyr2k uplo=L trans=N n=34 k=300 ldc=35 variant=2 seed=327 | h:01d97c85a5ae6236
+dsyr2k uplo=L trans=T n=34 k=300 ldc=34 variant=0 seed=328 | h:de6c8ac1e7785698
+dsyr2k uplo=L trans=N n=34 k=520 ldc=34 variant=0 seed=329 | h:a5d499c0343625e4
+dsyr2k uplo=L trans=T n=34 k=520 ldc=34 variant=1 seed=330 | h:47a30f1bdac5d306
+dsyr2k uplo=L trans=N n=35 k=1 ldc=35 variant=0 seed=331 | h:de368352f902ba58
+dsyr2k uplo=L trans=T n=35 k=1 ldc=35 variant=1 seed=332 | h:4e7ddc738216f1e6
+dsyr2k uplo=L trans=N n=35 k=2 ldc=35 variant=1 seed=333 | h:b708c1cd5d73afe8
+dsyr2k uplo=L trans=T n=35 k=2 ldc=36 variant=2 seed=334 | h:96a778bb5269aed7
+dsyr2k uplo=L trans=N n=35 k=3 ldc=36 variant=2 seed=335 | h:f87f6c93ddd44e86
+dsyr2k uplo=L trans=T n=35 k=3 ldc=35 variant=0 seed=336 | h:367d47dc7306d695
+dsyr2k uplo=L trans=N n=35 k=5 ldc=35 variant=0 seed=337 | h:72973462acffb176
+dsyr2k uplo=L trans=T n=35 k=5 ldc=35 variant=1 seed=338 | h:4671aa5b1fb1717c
+dsyr2k uplo=L trans=N n=35 k=8 ldc=35 variant=1 seed=339 | h:2d3848ee22a542b4
+dsyr2k uplo=L trans=T n=35 k=8 ldc=36 variant=2 seed=340 | h:dfb58afec2107e8d
+dsyr2k uplo=L trans=N n=35 k=9 ldc=36 variant=2 seed=341 | h:a01984423dc6df94
+dsyr2k uplo=L trans=T n=35 k=9 ldc=35 variant=0 seed=342 | h:bba3a6390f143fb3
+dsyr2k uplo=L trans=N n=35 k=28 ldc=35 variant=0 seed=343 | h:f21bfeaadf1fc992
+dsyr2k uplo=L trans=T n=35 k=28 ldc=35 variant=1 seed=344 | h:b144269ec144ff96
+dsyr2k uplo=L trans=N n=35 k=32 ldc=35 variant=1 seed=345 | h:03660a829c1e1cf4
+dsyr2k uplo=L trans=T n=35 k=32 ldc=36 variant=2 seed=346 | h:c4d85c056254b50d
+dsyr2k uplo=L trans=N n=35 k=33 ldc=36 variant=2 seed=347 | h:db454df8ea0c0d0e
+dsyr2k uplo=L trans=T n=35 k=33 ldc=35 variant=0 seed=348 | h:3383726c63502584
+dsyr2k uplo=L trans=N n=35 k=300 ldc=35 variant=0 seed=349 | h:d4876384d09be325
+dsyr2k uplo=L trans=T n=35 k=300 ldc=35 variant=1 seed=350 | h:68e3dc6c7ce309fc
+dsyr2k uplo=L trans=N n=35 k=520 ldc=35 variant=1 seed=351 | h:0d0457638f053d01
+dsyr2k uplo=L trans=T n=35 k=520 ldc=36 variant=2 seed=352 | h:6ca9e76da344407d
+dsyr2k uplo=L trans=N n=47 k=1 ldc=47 variant=1 seed=353 | h:3f01d36bfe3413ac
+dsyr2k uplo=L trans=T n=47 k=1 ldc=48 variant=2 seed=354 | h:7f64db56a39a2480
+dsyr2k uplo=L trans=N n=47 k=2 ldc=48 variant=2 seed=355 | h:56d3cdc2908b4f2d
+dsyr2k uplo=L trans=T n=47 k=2 ldc=47 variant=0 seed=356 | h:cd1506a79d9706de
+dsyr2k uplo=L trans=N n=47 k=3 ldc=47 variant=0 seed=357 | h:02d19ef832757bd7
+dsyr2k uplo=L trans=T n=47 k=3 ldc=47 variant=1 seed=358 | h:142764f000229cc8
+dsyr2k uplo=L trans=N n=47 k=5 ldc=47 variant=1 seed=359 | h:9fc2e429462913c1
+dsyr2k uplo=L trans=T n=47 k=5 ldc=48 variant=2 seed=360 | h:b4a6787a09d988f1
+dsyr2k uplo=L trans=N n=47 k=8 ldc=48 variant=2 seed=361 | h:229927b335327258
+dsyr2k uplo=L trans=T n=47 k=8 ldc=47 variant=0 seed=362 | h:5aab4b98f59bee34
+dsyr2k uplo=L trans=N n=47 k=9 ldc=47 variant=0 seed=363 | h:74745f8aaaf1a348
+dsyr2k uplo=L trans=T n=47 k=9 ldc=47 variant=1 seed=364 | h:0383e90a6fc91f99
+dsyr2k uplo=L trans=N n=47 k=28 ldc=47 variant=1 seed=365 | h:dcdfcd45df08d536
+dsyr2k uplo=L trans=T n=47 k=28 ldc=48 variant=2 seed=366 | h:3392215f92c090a0
+dsyr2k uplo=L trans=N n=47 k=32 ldc=48 variant=2 seed=367 | h:d7352f36faa1848f
+dsyr2k uplo=L trans=T n=47 k=32 ldc=47 variant=0 seed=368 | h:e7ad3cedd256d37f
+dsyr2k uplo=L trans=N n=47 k=33 ldc=47 variant=0 seed=369 | h:4830dffcd509bd77
+dsyr2k uplo=L trans=T n=47 k=33 ldc=47 variant=1 seed=370 | h:8433fb2f4cd4e730
+dsyr2k uplo=L trans=N n=47 k=300 ldc=47 variant=1 seed=371 | h:03bba5a06e017364
+dsyr2k uplo=L trans=T n=47 k=300 ldc=48 variant=2 seed=372 | h:782af4dfb7958eb1
+dsyr2k uplo=L trans=N n=47 k=520 ldc=48 variant=2 seed=373 | h:f698e963ce942e0f
+dsyr2k uplo=L trans=T n=47 k=520 ldc=47 variant=0 seed=374 | h:76c7bd6d78715296
+dsyr2k uplo=L trans=N n=63 k=1 ldc=64 variant=2 seed=375 | h:ac9734dad36f88e9
+dsyr2k uplo=L trans=T n=63 k=1 ldc=63 variant=0 seed=376 | h:3dd3ffbb9a88df63
+dsyr2k uplo=L trans=N n=63 k=2 ldc=63 variant=0 seed=377 | h:dfa968c3a66cbd25
+dsyr2k uplo=L trans=T n=63 k=2 ldc=63 variant=1 seed=378 | h:f1882f73f95e689f
+dsyr2k uplo=L trans=N n=63 k=3 ldc=63 variant=1 seed=379 | h:fb2e6e8ac025ee4c
+dsyr2k uplo=L trans=T n=63 k=3 ldc=64 variant=2 seed=380 | h:98c996b2d6b1e019
+dsyr2k uplo=L trans=N n=63 k=5 ldc=64 variant=2 seed=381 | h:36973514f88dc35f
+dsyr2k uplo=L trans=T n=63 k=5 ldc=63 variant=0 seed=382 | h:2ed21bc12713958e
+dsyr2k uplo=L trans=N n=63 k=8 ldc=63 variant=0 seed=383 | h:5fab334efa69d5c6
+dsyr2k uplo=L trans=T n=63 k=8 ldc=63 variant=1 seed=384 | h:69f4ed26cad09480
+dsyr2k uplo=L trans=N n=63 k=9 ldc=63 variant=1 seed=385 | h:11e241b7748ff58b
+dsyr2k uplo=L trans=T n=63 k=9 ldc=64 variant=2 seed=386 | h:9bbd06aa4f845bde
+dsyr2k uplo=L trans=N n=63 k=28 ldc=64 variant=2 seed=387 | h:0a94475394c09fb3
+dsyr2k uplo=L trans=T n=63 k=28 ldc=63 variant=0 seed=388 | h:9cbbed9abee491e2
+dsyr2k uplo=L trans=N n=63 k=32 ldc=63 variant=0 seed=389 | h:e1f462e19d092048
+dsyr2k uplo=L trans=T n=63 k=32 ldc=63 variant=1 seed=390 | h:94d690f527470637
+dsyr2k uplo=L trans=N n=63 k=33 ldc=63 variant=1 seed=391 | h:511bcb6a61b6738a
+dsyr2k uplo=L trans=T n=63 k=33 ldc=64 variant=2 seed=392 | h:9d5828a47485b571
+dsyr2k uplo=L trans=N n=63 k=300 ldc=64 variant=2 seed=393 | h:aa220edf3ff57cea
+dsyr2k uplo=L trans=T n=63 k=300 ldc=63 variant=0 seed=394 | h:38791ddb2aa2529d
+dsyr2k uplo=L trans=N n=63 k=520 ldc=63 variant=0 seed=395 | h:a59387c50f6d336f
+dsyr2k uplo=L trans=T n=63 k=520 ldc=63 variant=1 seed=396 | h:4929fdd9a3e2e0d5
+dsyr2k uplo=L trans=N n=64 k=1 ldc=64 variant=0 seed=397 | h:f84f0daf15d2a9ee
+dsyr2k uplo=L trans=T n=64 k=1 ldc=64 variant=1 seed=398 | h:465d7ceef8ac2106
+dsyr2k uplo=L trans=N n=64 k=2 ldc=64 variant=1 seed=399 | h:a501106b243236ab
+dsyr2k uplo=L trans=T n=64 k=2 ldc=65 variant=2 seed=400 | h:28caf67181147d45
+dsyr2k uplo=L trans=N n=64 k=3 ldc=65 variant=2 seed=401 | h:f8c8a7a8e1a8fc12
+dsyr2k uplo=L trans=T n=64 k=3 ldc=64 variant=0 seed=402 | h:65bc224cf591e42a
+dsyr2k uplo=L trans=N n=64 k=5 ldc=64 variant=0 seed=403 | h:6c885b7a2e97d747
+dsyr2k uplo=L trans=T n=64 k=5 ldc=64 variant=1 seed=404 | h:9ea900f840939d87
+dsyr2k uplo=L trans=N n=64 k=8 ldc=64 variant=1 seed=405 | h:e0b46d3fdda0ec50
+dsyr2k uplo=L trans=T n=64 k=8 ldc=65 variant=2 seed=406 | h:5956450425d12a82
+dsyr2k uplo=L trans=N n=64 k=9 ldc=65 variant=2 seed=407 | h:f19ab33856accbb8
+dsyr2k uplo=L trans=T n=64 k=9 ldc=64 variant=0 seed=408 | h:ed95d4b64b415016
+dsyr2k uplo=L trans=N n=64 k=28 ldc=64 variant=0 seed=409 | h:2e5a7d7ff20c859a
+dsyr2k uplo=L trans=T n=64 k=28 ldc=64 variant=1 seed=410 | h:115d2d9b049d8120
+dsyr2k uplo=L trans=N n=64 k=32 ldc=64 variant=1 seed=411 | h:8405ecb13abb1337
+dsyr2k uplo=L trans=T n=64 k=32 ldc=65 variant=2 seed=412 | h:44469402a0935c67
+dsyr2k uplo=L trans=N n=64 k=33 ldc=65 variant=2 seed=413 | h:ea243174bc483169
+dsyr2k uplo=L trans=T n=64 k=33 ldc=64 variant=0 seed=414 | h:46b3c5831dc6bd55
+dsyr2k uplo=L trans=N n=64 k=300 ldc=64 variant=0 seed=415 | h:abc373c30ac78810
+dsyr2k uplo=L trans=T n=64 k=300 ldc=64 variant=1 seed=416 | h:f2a5571eed3c32b5
+dsyr2k uplo=L trans=N n=64 k=520 ldc=64 variant=1 seed=417 | h:9c2d20b5caa17fb2
+dsyr2k uplo=L trans=T n=64 k=520 ldc=65 variant=2 seed=418 | h:bbd9e4b987ba9fd9
+dsyr2k uplo=L trans=N n=65 k=1 ldc=65 variant=1 seed=419 | h:32a130e1fd84778e
+dsyr2k uplo=L trans=T n=65 k=1 ldc=66 variant=2 seed=420 | h:2d1002150e3a6086
+dsyr2k uplo=L trans=N n=65 k=2 ldc=66 variant=2 seed=421 | h:d85ea27b6f355a90
+dsyr2k uplo=L trans=T n=65 k=2 ldc=65 variant=0 seed=422 | h:6bbc4b93da206034
+dsyr2k uplo=L trans=N n=65 k=3 ldc=65 variant=0 seed=423 | h:369eda911131c9a4
+dsyr2k uplo=L trans=T n=65 k=3 ldc=65 variant=1 seed=424 | h:cb14f4386d6840af
+dsyr2k uplo=L trans=N n=65 k=5 ldc=65 variant=1 seed=425 | h:188c01592ca36d1a
+dsyr2k uplo=L trans=T n=65 k=5 ldc=66 variant=2 seed=426 | h:b081ab0f7df424fb
+dsyr2k uplo=L trans=N n=65 k=8 ldc=66 variant=2 seed=427 | h:9bd68a09bd856adc
+dsyr2k uplo=L trans=T n=65 k=8 ldc=65 variant=0 seed=428 | h:582aeebaf7f14e45
+dsyr2k uplo=L trans=N n=65 k=9 ldc=65 variant=0 seed=429 | h:e1c56cf6dc90e927
+dsyr2k uplo=L trans=T n=65 k=9 ldc=65 variant=1 seed=430 | h:57c1136ad8500df3
+dsyr2k uplo=L trans=N n=65 k=28 ldc=65 variant=1 seed=431 | h:e601622a758c0dd3
+dsyr2k uplo=L trans=T n=65 k=28 ldc=66 variant=2 seed=432 | h:586f2f3bf5b8ab90
+dsyr2k uplo=L trans=N n=65 k=32 ldc=66 variant=2 seed=433 | h:ad580ec1e86a2cb1
+dsyr2k uplo=L trans=T n=65 k=32 ldc=65 variant=0 seed=434 | h:12b7c352052e2645
+dsyr2k uplo=L trans=N n=65 k=33 ldc=65 variant=0 seed=435 | h:a10c1c482fa35cfa
+dsyr2k uplo=L trans=T n=65 k=33 ldc=65 variant=1 seed=436 | h:4563ada3517a86d2
+dsyr2k uplo=L trans=N n=65 k=300 ldc=65 variant=1 seed=437 | h:606c8ad7fd4d48f9
+dsyr2k uplo=L trans=T n=65 k=300 ldc=66 variant=2 seed=438 | h:539ec91ab79c8ae8
+dsyr2k uplo=L trans=N n=65 k=520 ldc=66 variant=2 seed=439 | h:9bb39f720a3d5da0
+dsyr2k uplo=L trans=T n=65 k=520 ldc=65 variant=0 seed=440 | h:c1dc60d20a0acf0f
+dsyr2k uplo=L trans=N n=66 k=1 ldc=67 variant=2 seed=441 | h:4e5150d690706fe2
+dsyr2k uplo=L trans=T n=66 k=1 ldc=66 variant=0 seed=442 | h:d69a8b107dfca63f
+dsyr2k uplo=L trans=N n=66 k=2 ldc=66 variant=0 seed=443 | h:44f4d386beb4d3c9
+dsyr2k uplo=L trans=T n=66 k=2 ldc=66 variant=1 seed=444 | h:83834d090a2c4e1c
+dsyr2k uplo=L trans=N n=66 k=3 ldc=66 variant=1 seed=445 | h:418149ec3a604514
+dsyr2k uplo=L trans=T n=66 k=3 ldc=67 variant=2 seed=446 | h:2e34b28cdb4deca1
+dsyr2k uplo=L trans=N n=66 k=5 ldc=67 variant=2 seed=447 | h:812d01ab098109f0
+dsyr2k uplo=L trans=T n=66 k=5 ldc=66 variant=0 seed=448 | h:2f50bd6137762ba6
+dsyr2k uplo=L trans=N n=66 k=8 ldc=66 variant=0 seed=449 | h:0df3d77d343b18a7
+dsyr2k uplo=L trans=T n=66 k=8 ldc=66 variant=1 seed=450 | h:a448de1aae5a0534
+dsyr2k uplo=L trans=N n=66 k=9 ldc=66 variant=1 seed=451 | h:c81061c34c34d23d
+dsyr2k uplo=L trans=T n=66 k=9 ldc=67 variant=2 seed=452 | h:c45b421698dceaf4
+dsyr2k uplo=L trans=N n=66 k=28 ldc=67 variant=2 seed=453 | h:16ead7b32d97a014
+dsyr2k uplo=L trans=T n=66 k=28 ldc=66 variant=0 seed=454 | h:287325e5b5f2ea16
+dsyr2k uplo=L trans=N n=66 k=32 ldc=66 variant=0 seed=455 | h:3b18f13ebd1ff306
+dsyr2k uplo=L trans=T n=66 k=32 ldc=66 variant=1 seed=456 | h:4f2bbe58d6e1ee66
+dsyr2k uplo=L trans=N n=66 k=33 ldc=66 variant=1 seed=457 | h:b67e137acc9bc243
+dsyr2k uplo=L trans=T n=66 k=33 ldc=67 variant=2 seed=458 | h:1eaeacd39cfb962f
+dsyr2k uplo=L trans=N n=66 k=300 ldc=67 variant=2 seed=459 | h:6b82a6fb59deb3a3
+dsyr2k uplo=L trans=T n=66 k=300 ldc=66 variant=0 seed=460 | h:ea675f3110823727
+dsyr2k uplo=L trans=N n=66 k=520 ldc=66 variant=0 seed=461 | h:c178cbf2797c9567
+dsyr2k uplo=L trans=T n=66 k=520 ldc=66 variant=1 seed=462 | h:fa2f27af9513d085
+dsyr2k uplo=L trans=N n=67 k=1 ldc=67 variant=0 seed=463 | h:cb9d9733ca8624e5
+dsyr2k uplo=L trans=T n=67 k=1 ldc=67 variant=1 seed=464 | h:7cf61d7d54c75611
+dsyr2k uplo=L trans=N n=67 k=2 ldc=67 variant=1 seed=465 | h:f35da2c2691d14d0
+dsyr2k uplo=L trans=T n=67 k=2 ldc=68 variant=2 seed=466 | h:af26f2191df59c39
+dsyr2k uplo=L trans=N n=67 k=3 ldc=68 variant=2 seed=467 | h:f22a01590e1816ec
+dsyr2k uplo=L trans=T n=67 k=3 ldc=67 variant=0 seed=468 | h:4143a450edd429f9
+dsyr2k uplo=L trans=N n=67 k=5 ldc=67 variant=0 seed=469 | h:7c5d854e397f8217
+dsyr2k uplo=L trans=T n=67 k=5 ldc=67 variant=1 seed=470 | h:e1028cf93038d203
+dsyr2k uplo=L trans=N n=67 k=8 ldc=67 variant=1 seed=471 | h:465514abe1de86cf
+dsyr2k uplo=L trans=T n=67 k=8 ldc=68 variant=2 seed=472 | h:1b11aa4eafd0727a
+dsyr2k uplo=L trans=N n=67 k=9 ldc=68 variant=2 seed=473 | h:4c8115fae67b4f56
+dsyr2k uplo=L trans=T n=67 k=9 ldc=67 variant=0 seed=474 | h:e24e12e4e2276bd0
+dsyr2k uplo=L trans=N n=67 k=28 ldc=67 variant=0 seed=475 | h:54f19d1ad9cc5e79
+dsyr2k uplo=L trans=T n=67 k=28 ldc=67 variant=1 seed=476 | h:6eedb3fae28e9777
+dsyr2k uplo=L trans=N n=67 k=32 ldc=67 variant=1 seed=477 | h:563d5dfb3bc18f01
+dsyr2k uplo=L trans=T n=67 k=32 ldc=68 variant=2 seed=478 | h:eeb69d1da32b6efd
+dsyr2k uplo=L trans=N n=67 k=33 ldc=68 variant=2 seed=479 | h:e39be1aa72f6b377
+dsyr2k uplo=L trans=T n=67 k=33 ldc=67 variant=0 seed=480 | h:9ab08f807140008c
+dsyr2k uplo=L trans=N n=67 k=300 ldc=67 variant=0 seed=481 | h:01b75988a91d4fdb
+dsyr2k uplo=L trans=T n=67 k=300 ldc=67 variant=1 seed=482 | h:60992049815ae8bd
+dsyr2k uplo=L trans=N n=67 k=520 ldc=67 variant=1 seed=483 | h:e21e242fcb352377
+dsyr2k uplo=L trans=T n=67 k=520 ldc=68 variant=2 seed=484 | h:ecf4e1a6b9eca43f
+dsyr2k uplo=L trans=N n=97 k=1 ldc=97 variant=1 seed=485 | h:e189b94e64c929ec
+dsyr2k uplo=L trans=T n=97 k=1 ldc=98 variant=2 seed=486 | h:47e53d3092fc0dfc
+dsyr2k uplo=L trans=N n=97 k=2 ldc=98 variant=2 seed=487 | h:256679a4b1fc1c69
+dsyr2k uplo=L trans=T n=97 k=2 ldc=97 variant=0 seed=488 | h:ab572c73f1509384
+dsyr2k uplo=L trans=N n=97 k=3 ldc=97 variant=0 seed=489 | h:547c788c0355cb86
+dsyr2k uplo=L trans=T n=97 k=3 ldc=97 variant=1 seed=490 | h:ffdedd91eb8dde6e
+dsyr2k uplo=L trans=N n=97 k=5 ldc=97 variant=1 seed=491 | h:f887323244a0ed9c
+dsyr2k uplo=L trans=T n=97 k=5 ldc=98 variant=2 seed=492 | h:662d1859999a01c3
+dsyr2k uplo=L trans=N n=97 k=8 ldc=98 variant=2 seed=493 | h:8584edf3bd27db48
+dsyr2k uplo=L trans=T n=97 k=8 ldc=97 variant=0 seed=494 | h:3a247eb7350c685e
+dsyr2k uplo=L trans=N n=97 k=9 ldc=97 variant=0 seed=495 | h:e53e3c1913a79c02
+dsyr2k uplo=L trans=T n=97 k=9 ldc=97 variant=1 seed=496 | h:4cabd8701dc0ceda
+dsyr2k uplo=L trans=N n=97 k=28 ldc=97 variant=1 seed=497 | h:8de91ebeeec276f1
+dsyr2k uplo=L trans=T n=97 k=28 ldc=98 variant=2 seed=498 | h:f4cb387363e3176b
+dsyr2k uplo=L trans=N n=97 k=32 ldc=98 variant=2 seed=499 | h:97d085a4ae20be2a
+dsyr2k uplo=L trans=T n=97 k=32 ldc=97 variant=0 seed=500 | h:6475f7e4249fd168
+dsyr2k uplo=L trans=N n=97 k=33 ldc=97 variant=0 seed=501 | h:39a8fc95a1e58f62
+dsyr2k uplo=L trans=T n=97 k=33 ldc=97 variant=1 seed=502 | h:5bcfd11ad464e2a9
+dsyr2k uplo=L trans=N n=97 k=300 ldc=97 variant=1 seed=503 | h:9b7806abd1bd6dfa
+dsyr2k uplo=L trans=T n=97 k=300 ldc=98 variant=2 seed=504 | h:22c6bc9ced072ecc
+dsyr2k uplo=L trans=N n=97 k=520 ldc=98 variant=2 seed=505 | h:aa4d8d9f5f110247
+dsyr2k uplo=L trans=T n=97 k=520 ldc=97 variant=0 seed=506 | h:d2219be0ad95bf2d
+dsyr2k uplo=L trans=N n=100 k=1 ldc=101 variant=2 seed=507 | h:a810ac6040c8db3f
+dsyr2k uplo=L trans=T n=100 k=1 ldc=100 variant=0 seed=508 | h:db859ffbd4c89071
+dsyr2k uplo=L trans=N n=100 k=2 ldc=100 variant=0 seed=509 | h:08b9b629c78e0401
+dsyr2k uplo=L trans=T n=100 k=2 ldc=100 variant=1 seed=510 | h:d8a275ede98c3264
+dsyr2k uplo=L trans=N n=100 k=3 ldc=100 variant=1 seed=511 | h:33f7052afe588451
+dsyr2k uplo=L trans=T n=100 k=3 ldc=101 variant=2 seed=512 | h:aa0e395c5531e190
+dsyr2k uplo=L trans=N n=100 k=5 ldc=101 variant=2 seed=513 | h:470ea6c35ceea417
+dsyr2k uplo=L trans=T n=100 k=5 ldc=100 variant=0 seed=514 | h:384cd40f6f877775
+dsyr2k uplo=L trans=N n=100 k=8 ldc=100 variant=0 seed=515 | h:880ae31accd1c527
+dsyr2k uplo=L trans=T n=100 k=8 ldc=100 variant=1 seed=516 | h:5b49c4ccc541a6bb
+dsyr2k uplo=L trans=N n=100 k=9 ldc=100 variant=1 seed=517 | h:dd40211b5939d256
+dsyr2k uplo=L trans=T n=100 k=9 ldc=101 variant=2 seed=518 | h:fa1fab5bf0c74754
+dsyr2k uplo=L trans=N n=100 k=28 ldc=101 variant=2 seed=519 | h:cb95f5363de29214
+dsyr2k uplo=L trans=T n=100 k=28 ldc=100 variant=0 seed=520 | h:f87aa0e79afb9fcd
+dsyr2k uplo=L trans=N n=100 k=32 ldc=100 variant=0 seed=521 | h:ae12132bf6dfae44
+dsyr2k uplo=L trans=T n=100 k=32 ldc=100 variant=1 seed=522 | h:9792fe783ee041d7
+dsyr2k uplo=L trans=N n=100 k=33 ldc=100 variant=1 seed=523 | h:5c4101efc422b6ef
+dsyr2k uplo=L trans=T n=100 k=33 ldc=101 variant=2 seed=524 | h:405550913ab6b23e
+dsyr2k uplo=L trans=N n=100 k=300 ldc=101 variant=2 seed=525 | h:e5fe409de11a9e1f
+dsyr2k uplo=L trans=T n=100 k=300 ldc=100 variant=0 seed=526 | h:a18363897a706364
+dsyr2k uplo=L trans=N n=100 k=520 ldc=100 variant=0 seed=527 | h:58fe6ea4730558e2
+dsyr2k uplo=L trans=T n=100 k=520 ldc=100 variant=1 seed=528 | h:676475d0b21f174d
+dsyr2k uplo=L trans=N n=129 k=1 ldc=129 variant=0 seed=529 | h:85b21b9f00a403ca
+dsyr2k uplo=L trans=T n=129 k=1 ldc=129 variant=1 seed=530 | h:b3c0e61b48ff3fab
+dsyr2k uplo=L trans=N n=129 k=2 ldc=129 variant=1 seed=531 | h:104c5f5aeb340108
+dsyr2k uplo=L trans=T n=129 k=2 ldc=130 variant=2 seed=532 | h:ec89600ec1b22e46
+dsyr2k uplo=L trans=N n=129 k=3 ldc=130 variant=2 seed=533 | h:ae72a33e04de595a
+dsyr2k uplo=L trans=T n=129 k=3 ldc=129 variant=0 seed=534 | h:1c061f655d294f14
+dsyr2k uplo=L trans=N n=129 k=5 ldc=129 variant=0 seed=535 | h:7a427c74b3cd9a38
+dsyr2k uplo=L trans=T n=129 k=5 ldc=129 variant=1 seed=536 | h:7631ad264496f987
+dsyr2k uplo=L trans=N n=129 k=8 ldc=129 variant=1 seed=537 | h:9d7d01ab59266556
+dsyr2k uplo=L trans=T n=129 k=8 ldc=130 variant=2 seed=538 | h:b1f6ef6c8252384b
+dsyr2k uplo=L trans=N n=129 k=9 ldc=130 variant=2 seed=539 | h:b888221786f8ef53
+dsyr2k uplo=L trans=T n=129 k=9 ldc=129 variant=0 seed=540 | h:eb1f3ac58d34361c
+dsyr2k uplo=L trans=N n=129 k=28 ldc=129 variant=0 seed=541 | h:4373d97c47094c2f
+dsyr2k uplo=L trans=T n=129 k=28 ldc=129 variant=1 seed=542 | h:72dafc892cacde58
+dsyr2k uplo=L trans=N n=129 k=32 ldc=129 variant=1 seed=543 | h:5e80afecbbb77285
+dsyr2k uplo=L trans=T n=129 k=32 ldc=130 variant=2 seed=544 | h:1295445eb63afc95
+dsyr2k uplo=L trans=N n=129 k=33 ldc=130 variant=2 seed=545 | h:24a09491a6cf9fcd
+dsyr2k uplo=L trans=T n=129 k=33 ldc=129 variant=0 seed=546 | h:46d1269bddeb2187
+dsyr2k uplo=L trans=N n=129 k=300 ldc=129 variant=0 seed=547 | h:7e75875ac43cf7ba
+dsyr2k uplo=L trans=T n=129 k=300 ldc=129 variant=1 seed=548 | h:387d403ff989491b
+dsyr2k uplo=L trans=N n=129 k=520 ldc=129 variant=1 seed=549 | h:fa647620e43fd481
+dsyr2k uplo=L trans=T n=129 k=520 ldc=130 variant=2 seed=550 | h:075c1b5549a97daa
+dsyr2k uplo=L trans=N n=200 k=1 ldc=200 variant=1 seed=551 | h:cbd01324d5f49e42
+dsyr2k uplo=L trans=T n=200 k=1 ldc=201 variant=2 seed=552 | h:c2aeadc6c8b40489
+dsyr2k uplo=L trans=N n=200 k=2 ldc=201 variant=2 seed=553 | h:056fc61aae45d7f8
+dsyr2k uplo=L trans=T n=200 k=2 ldc=200 variant=0 seed=554 | h:a9fcf64368dacabc
+dsyr2k uplo=L trans=N n=200 k=3 ldc=200 variant=0 seed=555 | h:acb53a3457788f43
+dsyr2k uplo=L trans=T n=200 k=3 ldc=200 variant=1 seed=556 | h:206661d9a31e1a2f
+dsyr2k uplo=L trans=N n=200 k=5 ldc=200 variant=1 seed=557 | h:b7e0b0ba18f33632
+dsyr2k uplo=L trans=T n=200 k=5 ldc=201 variant=2 seed=558 | h:f9418bdaaa98ab96
+dsyr2k uplo=L trans=N n=200 k=8 ldc=201 variant=2 seed=559 | h:8466bffd1c348963
+dsyr2k uplo=L trans=T n=200 k=8 ldc=200 variant=0 seed=560 | h:534239c1ef7a057d
+dsyr2k uplo=L trans=N n=200 k=9 ldc=200 variant=0 seed=561 | h:84ea2c2f1bdb5bc5
+dsyr2k uplo=L trans=T n=200 k=9 ldc=200 variant=1 seed=562 | h:695cb3461a1358d4
+dsyr2k uplo=L trans=N n=200 k=28 ldc=200 variant=1 seed=563 | h:8dfb4b8c26598e86
+dsyr2k uplo=L trans=T n=200 k=28 ldc=201 variant=2 seed=564 | h:899cef8c0f176efc
+dsyr2k uplo=L trans=N n=200 k=32 ldc=201 variant=2 seed=565 | h:d7701e0aadcb9145
+dsyr2k uplo=L trans=T n=200 k=32 ldc=200 variant=0 seed=566 | h:1f0d602f23f12c69
+dsyr2k uplo=L trans=N n=200 k=33 ldc=200 variant=0 seed=567 | h:d87a8266fcfa05f8
+dsyr2k uplo=L trans=T n=200 k=33 ldc=200 variant=1 seed=568 | h:d2713a9db7a48c32
+dsyr2k uplo=L trans=N n=200 k=300 ldc=200 variant=1 seed=569 | h:f20eb99431a1a8a6
+dsyr2k uplo=L trans=T n=200 k=300 ldc=201 variant=2 seed=570 | h:35292675bc1c668c
+dsyr2k uplo=L trans=N n=200 k=520 ldc=201 variant=2 seed=571 | h:8b921d357ba7e39f
+dsyr2k uplo=L trans=T n=200 k=520 ldc=200 variant=0 seed=572 | h:bdcee4eae21230f1
+dsyr2k uplo=L trans=N n=513 k=1 ldc=514 variant=2 seed=573 | h:33ea8e14ee0ac58b
+dsyr2k uplo=L trans=N n=513 k=3 ldc=513 variant=1 seed=574 | h:85ee9e2f84e0b02c
+dsyr2k uplo=L trans=N n=513 k=8 ldc=513 variant=0 seed=575 | h:d8fd9ecb3d35613c
+dsyr2k uplo=L trans=N n=513 k=28 ldc=514 variant=2 seed=576 | h:c4cebe8361cac675
+dsyr2k uplo=L trans=T n=513 k=28 ldc=513 variant=0 seed=577 | h:e60c062a84396408
+dsyr2k uplo=L trans=N n=513 k=32 ldc=513 variant=0 seed=578 | h:2be20b080139a8f0
+dsyr2k uplo=L trans=N n=513 k=33 ldc=513 variant=1 seed=579 | h:3d6a0d8cdea8a623
+dsyr2k uplo=L trans=N n=520 k=1 ldc=520 variant=0 seed=580 | h:4f8fc9e72ebd0da0
+dsyr2k uplo=L trans=N n=520 k=3 ldc=521 variant=2 seed=581 | h:20f0f61fa6488fda
+dsyr2k uplo=L trans=N n=520 k=8 ldc=520 variant=1 seed=582 | h:740e7bbedf8099e4
+dsyr2k uplo=L trans=N n=520 k=28 ldc=520 variant=0 seed=583 | h:c1056e5da20d52a6
+dsyr2k uplo=L trans=T n=520 k=28 ldc=520 variant=1 seed=584 | h:22f6813f9a8bc614
+dsyr2k uplo=L trans=N n=520 k=32 ldc=520 variant=1 seed=585 | h:c79a17423eaf4260
+dsyr2k uplo=L trans=N n=520 k=33 ldc=521 variant=2 seed=586 | h:da0c3539b122f555
+dsyr2k uplo=L trans=N n=600 k=1 ldc=600 variant=1 seed=587 | h:1cfb6afcc7e913de
+dsyr2k uplo=L trans=N n=600 k=3 ldc=600 variant=0 seed=588 | h:6918383699aef70f
+dsyr2k uplo=L trans=N n=600 k=8 ldc=601 variant=2 seed=589 | h:8b454030e7e73212
+dsyr2k uplo=L trans=N n=600 k=28 ldc=600 variant=1 seed=590 | h:b788cf81adb4c393
+dsyr2k uplo=L trans=T n=600 k=28 ldc=601 variant=2 seed=591 | h:590fd56a7ed6e0a0
+dsyr2k uplo=L trans=N n=600 k=32 ldc=601 variant=2 seed=592 | h:ef4893c9e44478e5
+dsyr2k uplo=L trans=N n=600 k=33 ldc=600 variant=0 seed=593 | h:5e3e4c0f5832713f
+dsyr2k uplo=L trans=N n=600 k=300 ldc=600 variant=1 seed=594 | h:857f1d8092a7d999
+dsyr2k uplo=L trans=N n=1023 k=1 ldc=1024 variant=2 seed=595 | h:a470f4e20b9b7c2b
+dsyr2k uplo=L trans=N n=1023 k=3 ldc=1023 variant=1 seed=596 | h:951a1c6431546638
+dsyr2k uplo=L trans=N n=1023 k=8 ldc=1023 variant=0 seed=597 | h:972dde3b9bc8bcfc
+dsyr2k uplo=L trans=N n=1023 k=28 ldc=1024 variant=2 seed=598 | h:d358eef5c20c4b0a
+dsyr2k uplo=L trans=T n=1023 k=28 ldc=1023 variant=0 seed=599 | h:eaf7263bb10218bf
+dsyr2k uplo=L trans=N n=1023 k=32 ldc=1023 variant=0 seed=600 | h:6671616ae414ba14
+dsyr2k uplo=L trans=N n=1023 k=33 ldc=1023 variant=1 seed=601 | h:a1394acfdd12f8f2
+dsyr2k uplo=L trans=N n=1024 k=1 ldc=1024 variant=0 seed=602 | h:32ea3056a22bca05
+dsyr2k uplo=L trans=N n=1024 k=3 ldc=1025 variant=2 seed=603 | h:10e884ea4dfe0646
+dsyr2k uplo=L trans=N n=1024 k=8 ldc=1024 variant=1 seed=604 | h:54e32043412ccca1
+dsyr2k uplo=L trans=N n=1024 k=28 ldc=1024 variant=0 seed=605 | h:20524056bce1fe13
+dsyr2k uplo=L trans=T n=1024 k=28 ldc=1024 variant=1 seed=606 | h:bb1cbe8b750a9a90
+dsyr2k uplo=L trans=N n=1024 k=32 ldc=1024 variant=1 seed=607 | h:da4b7bbb957a3971
+dsyr2k uplo=L trans=N n=1024 k=33 ldc=1025 variant=2 seed=608 | h:33fa84391181fb5c
+dsyr2k uplo=L trans=N n=1100 k=1 ldc=1100 variant=1 seed=609 | h:0fff597f9aa7f97a
+dsyr2k uplo=L trans=N n=1100 k=3 ldc=1100 variant=0 seed=610 | h:279bfb0c2ce4463b
+dsyr2k uplo=L trans=N n=1100 k=8 ldc=1101 variant=2 seed=611 | h:cee2f2dd8dcc8ed9
+dsyr2k uplo=L trans=N n=1100 k=28 ldc=1100 variant=1 seed=612 | h:f31d564e5844a52e
+dsyr2k uplo=L trans=T n=1100 k=28 ldc=1101 variant=2 seed=613 | h:cc83dc300f157292
+dsyr2k uplo=L trans=N n=1100 k=32 ldc=1101 variant=2 seed=614 | h:bcdbfd9ca67fc78a
+dsyr2k uplo=L trans=N n=1100 k=33 ldc=1100 variant=0 seed=615 | h:dd76eb4d850fd0f8
+dsyr2k uplo=L trans=N n=1100 k=520 ldc=1101 variant=2 seed=616 | h:20fdb4d67c0c6f79

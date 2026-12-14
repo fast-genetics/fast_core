@@ -212,6 +212,28 @@ results computed by scipy; the other fixtures hold results computed by R.
 * `crates/superlu/src/v701/colamd.rs`: `SRC/colamd.c`.
 * `validation/superlu/gen_dgssv.c` calls the library to make the answer key.
 
+## Matrix 1.7-6 (GPL-2 or later; Douglas Bates, Martin Maechler, Mikael Jagan and contributors) with the SuiteSparse 7.6.0 it bundles: CHOLMOD 5.2.0 (Timothy A. Davis and, for the Modify and Supernodal parts not used here, William W. Hager and others; the Cholesky and Utility modules LGPL-2.1-or-later, the MatrixOps module GPL-2.0-or-later) and AMD 3.3.1 (BSD-3-Clause; Timothy A. Davis, Patrick R. Amestoy, Iain S. Duff)
+
+* `crates/cholmod/src/v520/amd.rs`: `src/SuiteSparse/AMD/Source/amd_2.c`, `amd_postorder.c`,
+  `amd_post_tree.c` (BSD-3-Clause).
+* `crates/cholmod/src/v520.rs`: of `src/SuiteSparse/CHOLMOD/Cholesky` (LGPL-2.1-or-later)
+  `cholmod_analyze.c`, `cholmod_amd.c`, `cholmod_etree.c`, `cholmod_postorder.c`,
+  `cholmod_rowcolcounts.c` (its result; the counts are made by walking the rows),
+  `cholmod_factorize.c`, `cholmod_rowfac.c` with `t_cholmod_rowfac_worker.c`,
+  `cholmod_solve.c` with `t_cholmod_solve_worker.c`, `t_cholmod_psolve_worker.c`,
+  `t_cholmod_lsolve_template.c`, `t_cholmod_ltsolve_template.c`, `cholmod_spsolve.c` with
+  `t_cholmod_spsolve_worker.c`; of `src/SuiteSparse/CHOLMOD/Utility` (LGPL-2.1-or-later)
+  `t_cholmod_copy.c` with `t_cholmod_copy_worker.c`, `t_cholmod_transpose_sym.c` with its
+  workers, `t_cholmod_ptranspose.c`.
+* `crates/cholmod/src/matrix176.rs`: of Matrix, `R/HBMM.R` (`readMM`), `R/solve.R`,
+  `src/coerce.c` (`tsort`), `src/subscript.c` (`CsparseMatrix_subscript_2ary`, `keep_sy`),
+  `src/sparse.c` (`sparse_diag_set`, `sparse_diag_get`), `src/factor.c` (`dpCMatrix_trf`),
+  `src/solve.c` (`CHMfactor_solve`), `src/cholmod-common.c`, `src/validity.c`;
+  `src/SuiteSparse/CHOLMOD/MatrixOps/cholmod_sdmult.c` with `t_cholmod_sdmult_worker.c`
+  (GPL-2.0-or-later); of R 4.5.2 (GPL-2 or later, the R Core Team), `src/main/arithmetic.c`
+  (`R_strtod5`) and `src/main/scan.c`.
+* `validation/cholmod/make_key.R` calls Matrix to make the answer key.
+
 ## OpenBLAS 0.3.9 (BSD-3-Clause, the OpenBLAS project; parts from GotoBLAS2, the University of Texas at Austin) and the LAPACK 3.9.0 it bundles (modified BSD; University of Tennessee, University of California Berkeley, University of Colorado Denver, NAG Ltd.)
 
 `crates/openblas/src/v039.rs` and `v039/level3.rs` follow the x86-64 Haswell kernels of
@@ -256,3 +278,35 @@ the copies of OpenBLAS 0.3.9, LAPACK 3.9.0, GSL 2.6 and glibc 2.31 it holds.
 `crates/libm/src/v231.rs` follows `sysdeps/ieee754/dbl-64/s_log1p.c` and `e_hypot.c` of glibc
 2.31, as compiled for x86-64 without FMA. The answer key holds results computed by the glibc
 2.31 inside the static binary of GEMMA 0.98.5.
+
+## SKAT 2.2.5 (GPL-2 or later, Seunggeun Lee and contributors; `qfc.cpp` is Robert B. Davies' algorithm AS 155)
+
+* `crates/skat/src/v225/`: `R/SKAT_Meta_Optimal.R` (`Met_SKAT_Get_Pvalue`, `SKAT_META_Optimal*`),
+  `R/SKAT_Optimal.R` (`SKAT_Optimal_Each_Q`, the integrands, `SKAT_Optimal_PValue_Davies`,
+  `SKAT_Optimal_PValue_Liu`), `R/Function.R` (`Get_Lambda`, `Get_PValue.Lambda`, the Liu
+  parameters and p-values, `Get_Davies_PVal`, `Get_Liu_PVal`), `R/SKAT_CompQuadForm.R`
+  (`SKAT_davies`), `src/qfc.cpp`.
+
+## For fast_skat: R 4.5.2, QUADPACK, LAPACK 3.12.0, OpenBLAS 0.3.34, glibc 2.31
+
+* `crates/rstats/src/stats/integrate.rs`: R's `src/library/stats/R/integrate.R`,
+  `src/library/stats/src/integrate.c`, `src/appl/integrate.c` (GPL-2 or later; R's translation
+  of QUADPACK's `dqagse`, `dqagie`, `dqk21`, `dqk15i`, `dqelg`, `dqpsrt`, which is in the public
+  domain: R. Piessens, E. de Doncker-Kapenga, C. Ueberhuber, D. Kahaner).
+* `crates/rlib/src/nmath/r452/`: of R 4.5.2's `src/nmath` (GPL-2 or later) `pnchisq.c`,
+  `qnchisq.c`, `dchisq.c`, `pcauchy.c`, and the files named under R 4.3.3 above in the state
+  of 4.5.2 (`stirlerr.c`, `lgammacor.c`, `gamma.c`, `pgamma.c`, `pnorm.c`, `qgamma.c`,
+  `dpois.c`); `expl` follows glibc 2.31's `sysdeps/x86_64/fpu/e_expl.S` (LGPL-2.1 or later).
+* `crates/r_openblas/src/lib.rs` (`eigen_symmetric_values`, `chol_pivot`): R's
+  `src/modules/lapack/Lapack.c` (`La_rs`, `La_chol`), `src/library/base/R/eigen.R`, `chol.R`.
+* `crates/openblas/src/v0334/lapack.rs`: LAPACK 3.12.0 as OpenBLAS 0.3.34 bundles it (modified
+  BSD) `dsyevr`, `dsytrd`, `dlatrd`, `dpstrf`, `dpstf2`, with the routines of
+  `crates/openblas/src/v039` that give the same bits in this version; of OpenBLAS 0.3.34
+  (BSD-3-Clause) `dsyr2k` and `dgemv` with a step in `y`, whose order of operations was read
+  from the machine code of the library.
+* `crates/libm/src/tan.rs` gives the results of glibc 2.31's `s_tan.c` and `e_atan2.c` (the
+  correctly rounded values) by arithmetic of its own; no code of those files is followed.
+* `crates/libm/src/atan.rs`, `atan_tables.rs`, and `expm1` in `v231.rs`: glibc 2.31's
+  `sysdeps/ieee754/dbl-64/s_atan.c`, `uatan.tbl`, `atnat.h`, `mpatan.c` (IBM Accurate
+  Mathematical Library, LGPL-2.1 or later) and `s_expm1.c` (fdlibm, Sun Microsystems).
+

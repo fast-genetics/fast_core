@@ -5,6 +5,7 @@
 //! that runs the bundled answer key (`tests/golden`).
 pub mod f80;
 pub mod fread;
+pub mod fwrite;
 pub mod golden;
 pub mod ld;
 pub mod table;

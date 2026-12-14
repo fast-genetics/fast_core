@@ -9,8 +9,13 @@
 //! added in double, each product rounded to float first; the two parts are added in double
 //! and the result is rounded to float.
 
-/// `sdot(n, x, 1, y, 1)` with the Haswell kernel.
-pub fn sdot_haswell(x: &[f32], y: &[f32]) -> f32 {
+crate::dispatch! {
+    /// `sdot(n, x, 1, y, 1)` with the Haswell kernel.
+    pub fn sdot_haswell = sdot_haswell_impl(x: &[f32], y: &[f32]) -> f32
+}
+
+#[inline(always)]
+fn sdot_haswell_impl(x: &[f32], y: &[f32]) -> f32 {
     let n = x.len().min(y.len());
     if n == 0 { return 0.0; }
     let n1 = n & !31;

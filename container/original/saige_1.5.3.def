@@ -1,0 +1,26 @@
+# Apptainer / Singularity image of SAIGE 1.5.3, in which the answer key of crates/cholmod is
+# made (validation/cholmod/make_key.R): its R 4.5.2 holds Matrix 1.7-6 with CHOLMOD 5.2.0, and
+# OpenBLAS 0.3.34, from conda-forge. (The same image holds the originals of the keys of
+# crates/skat, crates/r_openblas, crates/superlu and of fast_openblas::v0334.) The recipe is
+# the one of saige_fast (container/original/saige_1.5.3.def there).
+# SAIGE's authors publish no image under the tag 1.5.3. They publish the image their
+# repository built on the day of the release, docker.io/wzhou88/saige:1.5.3-test-noadjCov,
+# from the commit 480370a9, whose R/, src/, extdata/ and DESCRIPTION are those of the tag
+# v1.5.3. It is pinned here by its digest.
+#   apptainer build saige_1.5.3.sif container/original/saige_1.5.3.def     (no root needed)
+#   apptainer exec saige_1.5.3.sif bash -c 'cd /app && OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=Haswell \
+#       pixi run Rscript <repository>/validation/cholmod/make_key.R <output directory>'
+Bootstrap: docker
+From: wzhou88/saige@sha256:0354ffa5953e3869663a7c07ecff77184ed49edc8d992192946c9ac4fe255528
+
+%environment
+    export LC_ALL=C.UTF-8
+    export R_LIBS_USER=/nonexistent
+
+%test
+    cd /app && pixi run Rscript -e 'stopifnot(as.character(packageVersion("SAIGE")) == "1.5.3")'
+    cd /app && pixi run step1_fitNULLGLMM.R --help > /dev/null
+
+%help
+    SAIGE 1.5.3 (Wei Zhou and the SAIGE authors), the image its authors' repository built from
+    the code of the release: the original whose null model and tests saige_fast reproduces.

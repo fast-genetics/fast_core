@@ -1,0 +1,12 @@
+[package]
+name = "fast_boost"
+description = "fast_core: Boost.Math 1.90 (the beta density in long double, the Cauchy distribution) as the R package BH holds it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }
+fast_libm = { path = "../libm" }

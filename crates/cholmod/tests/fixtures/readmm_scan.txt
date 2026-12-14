@@ -1,0 +1,519 @@
+g id=1 n=5 seed=11 sym=1 cut=0 extra=- | W 0 E argument is of length zero
+g id=2 n=5 seed=11 sym=1 cut=1 extra=- | W 0 E file is not a MatrixMarket file
+g id=3 n=5 seed=11 sym=1 cut=2 extra=- | W 0 E file is not a MatrixMarket file
+g id=4 n=5 seed=11 sym=1 cut=3 extra=- | W 0 E file is not a MatrixMarket file
+g id=5 n=5 seed=11 sym=1 cut=4 extra=- | W 0 E file is not a MatrixMarket file
+g id=6 n=5 seed=11 sym=1 cut=5 extra=- | W 0 E file is not a MatrixMarket file
+g id=7 n=5 seed=11 sym=1 cut=6 extra=- | W 0 E file is not a MatrixMarket file
+g id=8 n=5 seed=11 sym=1 cut=7 extra=- | W 0 E file is not a MatrixMarket file
+g id=9 n=5 seed=11 sym=1 cut=8 extra=- | W 0 E file is not a MatrixMarket file
+g id=10 n=5 seed=11 sym=1 cut=9 extra=- | W 0 E file is not a MatrixMarket file
+g id=11 n=5 seed=11 sym=1 cut=10 extra=- | W 0 E file is not a MatrixMarket file
+g id=12 n=5 seed=11 sym=1 cut=11 extra=- | W 0 E file is not a MatrixMarket file
+g id=13 n=5 seed=11 sym=1 cut=12 extra=- | W 0 E file is not a MatrixMarket file
+g id=14 n=5 seed=11 sym=1 cut=13 extra=- | W 0 E file is not a MatrixMarket file
+g id=15 n=5 seed=11 sym=1 cut=14 extra=- | W 0 E argument is of length zero
+g id=16 n=5 seed=11 sym=1 cut=15 extra=- | W 0 E argument is of length zero
+g id=17 n=5 seed=11 sym=1 cut=16 extra=- | W 0 E type 'm' not recognized
+g id=18 n=5 seed=11 sym=1 cut=17 extra=- | W 0 E type 'ma' not recognized
+g id=19 n=5 seed=11 sym=1 cut=18 extra=- | W 0 E type 'mat' not recognized
+g id=20 n=5 seed=11 sym=1 cut=19 extra=- | W 0 E type 'matr' not recognized
+g id=21 n=5 seed=11 sym=1 cut=20 extra=- | W 0 E type 'matri' not recognized
+g id=22 n=5 seed=11 sym=1 cut=21 extra=- | W 0 E argument is of length zero
+g id=23 n=5 seed=11 sym=1 cut=22 extra=- | W 0 E argument is of length zero
+g id=24 n=5 seed=11 sym=1 cut=23 extra=- | W 0 E representation 'c' not recognized
+g id=25 n=5 seed=11 sym=1 cut=24 extra=- | W 0 E representation 'co' not recognized
+g id=26 n=5 seed=11 sym=1 cut=25 extra=- | W 0 E representation 'coo' not recognized
+g id=27 n=5 seed=11 sym=1 cut=26 extra=- | W 0 E representation 'coor' not recognized
+g id=28 n=5 seed=11 sym=1 cut=27 extra=- | W 0 E representation 'coord' not recognized
+g id=29 n=5 seed=11 sym=1 cut=28 extra=- | W 0 E representation 'coordi' not recognized
+g id=30 n=5 seed=11 sym=1 cut=29 extra=- | W 0 E representation 'coordin' not recognized
+g id=31 n=5 seed=11 sym=1 cut=30 extra=- | W 0 E representation 'coordina' not recognized
+g id=32 n=5 seed=11 sym=1 cut=31 extra=- | W 0 E representation 'coordinat' not recognized
+g id=33 n=5 seed=11 sym=1 cut=32 extra=- | W 0 E argument is of length zero
+g id=34 n=5 seed=11 sym=1 cut=33 extra=- | W 0 E argument is of length zero
+g id=35 n=5 seed=11 sym=1 cut=34 extra=- | W 0 E element type 'r' not recognized
+g id=36 n=5 seed=11 sym=1 cut=35 extra=- | W 0 E element type 're' not recognized
+g id=37 n=5 seed=11 sym=1 cut=36 extra=- | W 0 E element type 'rea' not recognized
+g id=38 n=5 seed=11 sym=1 cut=37 extra=- | W 0 E argument is of length zero
+g id=39 n=5 seed=11 sym=1 cut=38 extra=- | W 0 E argument is of length zero
+g id=40 n=5 seed=11 sym=1 cut=39 extra=- | W 0 E symmetry form 's' not recognized
+g id=41 n=5 seed=11 sym=1 cut=40 extra=- | W 0 E symmetry form 'sy' not recognized
+g id=42 n=5 seed=11 sym=1 cut=41 extra=- | W 0 E symmetry form 'sym' not recognized
+g id=43 n=5 seed=11 sym=1 cut=42 extra=- | W 0 E symmetry form 'symm' not recognized
+g id=44 n=5 seed=11 sym=1 cut=43 extra=- | W 0 E symmetry form 'symme' not recognized
+g id=45 n=5 seed=11 sym=1 cut=44 extra=- | W 0 E symmetry form 'symmet' not recognized
+g id=46 n=5 seed=11 sym=1 cut=45 extra=- | W 0 E symmetry form 'symmetr' not recognized
+g id=47 n=5 seed=11 sym=1 cut=46 extra=- | W 0 E symmetry form 'symmetri' not recognized
+g id=48 n=5 seed=11 sym=1 cut=47 extra=- | W 0 E argument is of length zero
+g id=49 n=5 seed=11 sym=1 cut=48 extra=- | W 0 E argument is of length zero
+g id=50 n=5 seed=11 sym=1 cut=49 extra=- | W 0 E argument is of length zero
+g id=51 n=5 seed=11 sym=1 cut=50 extra=- | W 0 E argument is of length zero
+g id=52 n=5 seed=11 sym=1 cut=51 extra=- | W 0 E argument is of length zero
+g id=53 n=5 seed=11 sym=1 cut=52 extra=- | W 0 E argument is of length zero
+g id=54 n=5 seed=11 sym=1 cut=53 extra=- | W 1 readMM():_expected_8_entries_but_found_only_0 dsTMatrixL - - -
+g id=55 n=5 seed=11 sym=1 cut=54 extra=- | W 1 readMM():_expected_8_entries_but_found_only_0 dsTMatrixL - - -
+g id=56 n=5 seed=11 sym=1 cut=55 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=57 n=5 seed=11 sym=1 cut=56 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=58 n=5 seed=11 sym=1 cut=57 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 7ff00000000007a2
+g id=59 n=5 seed=11 sym=1 cut=58 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 7ff00000000007a2
+g id=60 n=5 seed=11 sym=1 cut=59 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+g id=61 n=5 seed=11 sym=1 cut=60 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+g id=62 n=5 seed=11 sym=1 cut=61 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff6666666666666
+g id=63 n=5 seed=11 sym=1 cut=62 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff75c28f5c28f5c
+g id=64 n=5 seed=11 sym=1 cut=63 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff7645a1cac0831
+g id=65 n=5 seed=11 sym=1 cut=64 extra=- | W 1 readMM():_expected_8_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff7645a1cac0831
+g id=66 n=5 seed=11 sym=1 cut=65 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=67 n=5 seed=11 sym=1 cut=66 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=68 n=5 seed=11 sym=1 cut=67 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 7ff00000000007a2
+g id=69 n=5 seed=11 sym=1 cut=68 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 7ff00000000007a2
+g id=70 n=5 seed=11 sym=1 cut=69 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 0000000000000000
+g id=71 n=5 seed=11 sym=1 cut=70 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 0000000000000000
+g id=72 n=5 seed=11 sym=1 cut=71 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fb999999999999a
+g id=73 n=5 seed=11 sym=1 cut=72 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc851eb851eb852
+g id=74 n=5 seed=11 sym=1 cut=73 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc978d4fdf3b646
+g id=75 n=5 seed=11 sym=1 cut=74 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc978d4fdf3b646
+g id=76 n=5 seed=11 sym=1 cut=75 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc97acc4ef88b97
+g id=77 n=5 seed=11 sym=1 cut=76 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03
+g id=78 n=5 seed=11 sym=1 cut=77 extra=- | W 1 readMM():_expected_8_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03
+g id=79 n=5 seed=11 sym=1 cut=78 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=80 n=5 seed=11 sym=1 cut=79 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=81 n=5 seed=11 sym=1 cut=80 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 7ff00000000007a2
+g id=82 n=5 seed=11 sym=1 cut=81 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 7ff00000000007a2
+g id=83 n=5 seed=11 sym=1 cut=82 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff0000000000000
+g id=84 n=5 seed=11 sym=1 cut=83 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff0000000000000
+g id=85 n=5 seed=11 sym=1 cut=84 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff0000000000000
+g id=86 n=5 seed=11 sym=1 cut=85 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff0f5c28f5c28f6
+g id=87 n=5 seed=11 sym=1 cut=86 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0
+g id=88 n=5 seed=11 sym=1 cut=87 extra=- | W 1 readMM():_expected_8_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0
+g id=89 n=5 seed=11 sym=1 cut=88 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_4 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=90 n=5 seed=11 sym=1 cut=89 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_4 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=91 n=5 seed=11 sym=1 cut=90 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 7ff00000000007a2
+g id=92 n=5 seed=11 sym=1 cut=91 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 7ff00000000007a2
+g id=93 n=5 seed=11 sym=1 cut=92 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ff0000000000000
+g id=94 n=5 seed=11 sym=1 cut=93 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ff0000000000000
+g id=95 n=5 seed=11 sym=1 cut=94 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ff999999999999a
+g id=96 n=5 seed=11 sym=1 cut=95 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa147ae147ae14
+g id=97 n=5 seed=11 sym=1 cut=96 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893
+g id=98 n=5 seed=11 sym=1 cut=97 extra=- | W 1 readMM():_expected_8_entries_but_found_only_4 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893
+g id=99 n=5 seed=11 sym=1 cut=98 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_5 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=100 n=5 seed=11 sym=1 cut=99 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_5 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=101 n=5 seed=11 sym=1 cut=100 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 7ff00000000007a2
+g id=102 n=5 seed=11 sym=1 cut=101 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 7ff00000000007a2
+g id=103 n=5 seed=11 sym=1 cut=102 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 0000000000000000
+g id=104 n=5 seed=11 sym=1 cut=103 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 0000000000000000
+g id=105 n=5 seed=11 sym=1 cut=104 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe6666666666666
+g id=106 n=5 seed=11 sym=1 cut=105 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe851eb851eb852
+g id=107 n=5 seed=11 sym=1 cut=106 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87ae147ae147b
+g id=108 n=5 seed=11 sym=1 cut=107 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87d566cf41f21
+g id=109 n=5 seed=11 sym=1 cut=108 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dbf487fcb92
+g id=110 n=5 seed=11 sym=1 cut=109 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0
+g id=111 n=5 seed=11 sym=1 cut=110 extra=- | W 1 readMM():_expected_8_entries_but_found_only_5 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0
+g id=112 n=5 seed=11 sym=1 cut=111 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_6 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=113 n=5 seed=11 sym=1 cut=112 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_6 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=114 n=5 seed=11 sym=1 cut=113 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 7ff00000000007a2
+g id=115 n=5 seed=11 sym=1 cut=114 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 7ff00000000007a2
+g id=116 n=5 seed=11 sym=1 cut=115 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff0000000000000
+g id=117 n=5 seed=11 sym=1 cut=116 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff0000000000000
+g id=118 n=5 seed=11 sym=1 cut=117 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff199999999999a
+g id=119 n=5 seed=11 sym=1 cut=118 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2b851eb851eb8
+g id=120 n=5 seed=11 sym=1 cut=119 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c
+g id=121 n=5 seed=11 sym=1 cut=120 extra=- | W 1 readMM():_expected_8_entries_but_found_only_6 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c
+g id=122 n=5 seed=11 sym=1 cut=121 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_7 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=123 n=5 seed=11 sym=1 cut=122 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_7 E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=124 n=5 seed=11 sym=1 cut=123 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 7ff00000000007a2
+g id=125 n=5 seed=11 sym=1 cut=124 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 7ff00000000007a2
+g id=126 n=5 seed=11 sym=1 cut=125 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 0000000000000000
+g id=127 n=5 seed=11 sym=1 cut=126 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 0000000000000000
+g id=128 n=5 seed=11 sym=1 cut=127 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 0000000000000000
+g id=129 n=5 seed=11 sym=1 cut=128 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb1eb851eb851ec
+g id=130 n=5 seed=11 sym=1 cut=129 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb1eb851eb851ec
+g id=131 n=5 seed=11 sym=1 cut=130 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb212d77318fc50
+g id=132 n=5 seed=11 sym=1 cut=131 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46
+g id=133 n=5 seed=11 sym=1 cut=132 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46
+g id=134 n=5 seed=11 sym=1 cut=133 extra=- | W 1 readMM():_expected_8_entries_but_found_only_7 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46
+g id=135 n=5 seed=11 sym=1 cut=134 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=136 n=5 seed=11 sym=1 cut=135 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=5]
+g id=137 n=5 seed=11 sym=1 cut=136 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 7ff00000000007a2
+g id=138 n=5 seed=11 sym=1 cut=137 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 7ff00000000007a2
+g id=139 n=5 seed=11 sym=1 cut=138 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ff0000000000000
+g id=140 n=5 seed=11 sym=1 cut=139 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ff0000000000000
+g id=141 n=5 seed=11 sym=1 cut=140 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ff999999999999a
+g id=142 n=5 seed=11 sym=1 cut=141 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ffb0a3d70a3d70a
+g id=143 n=5 seed=11 sym=1 cut=142 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ffb0a3d70a3d70a
+g id=144 n=5 seed=11 sym=1 cut=143 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 4010000000000000 4010000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4008000000000000 4008000000000000 4010000000000000 3ff7645a1cac0831 3fc97aeddce7cd03 3ff10624dd2f1aa0 3ffa2d0e56041893 3fe87dc37a3db3c0 3ff2d916872b020c 3fb218bd66277c46 3ffb0a3d70a3d70a
+g id=145 n=4 seed=12 sym=0 cut=0 extra=- | W 0 E argument is of length zero
+g id=146 n=4 seed=12 sym=0 cut=1 extra=- | W 0 E file is not a MatrixMarket file
+g id=147 n=4 seed=12 sym=0 cut=2 extra=- | W 0 E file is not a MatrixMarket file
+g id=148 n=4 seed=12 sym=0 cut=3 extra=- | W 0 E file is not a MatrixMarket file
+g id=149 n=4 seed=12 sym=0 cut=4 extra=- | W 0 E file is not a MatrixMarket file
+g id=150 n=4 seed=12 sym=0 cut=5 extra=- | W 0 E file is not a MatrixMarket file
+g id=151 n=4 seed=12 sym=0 cut=6 extra=- | W 0 E file is not a MatrixMarket file
+g id=152 n=4 seed=12 sym=0 cut=7 extra=- | W 0 E file is not a MatrixMarket file
+g id=153 n=4 seed=12 sym=0 cut=8 extra=- | W 0 E file is not a MatrixMarket file
+g id=154 n=4 seed=12 sym=0 cut=9 extra=- | W 0 E file is not a MatrixMarket file
+g id=155 n=4 seed=12 sym=0 cut=10 extra=- | W 0 E file is not a MatrixMarket file
+g id=156 n=4 seed=12 sym=0 cut=11 extra=- | W 0 E file is not a MatrixMarket file
+g id=157 n=4 seed=12 sym=0 cut=12 extra=- | W 0 E file is not a MatrixMarket file
+g id=158 n=4 seed=12 sym=0 cut=13 extra=- | W 0 E file is not a MatrixMarket file
+g id=159 n=4 seed=12 sym=0 cut=14 extra=- | W 0 E argument is of length zero
+g id=160 n=4 seed=12 sym=0 cut=15 extra=- | W 0 E argument is of length zero
+g id=161 n=4 seed=12 sym=0 cut=16 extra=- | W 0 E type 'm' not recognized
+g id=162 n=4 seed=12 sym=0 cut=17 extra=- | W 0 E type 'ma' not recognized
+g id=163 n=4 seed=12 sym=0 cut=18 extra=- | W 0 E type 'mat' not recognized
+g id=164 n=4 seed=12 sym=0 cut=19 extra=- | W 0 E type 'matr' not recognized
+g id=165 n=4 seed=12 sym=0 cut=20 extra=- | W 0 E type 'matri' not recognized
+g id=166 n=4 seed=12 sym=0 cut=21 extra=- | W 0 E argument is of length zero
+g id=167 n=4 seed=12 sym=0 cut=22 extra=- | W 0 E argument is of length zero
+g id=168 n=4 seed=12 sym=0 cut=23 extra=- | W 0 E representation 'c' not recognized
+g id=169 n=4 seed=12 sym=0 cut=24 extra=- | W 0 E representation 'co' not recognized
+g id=170 n=4 seed=12 sym=0 cut=25 extra=- | W 0 E representation 'coo' not recognized
+g id=171 n=4 seed=12 sym=0 cut=26 extra=- | W 0 E representation 'coor' not recognized
+g id=172 n=4 seed=12 sym=0 cut=27 extra=- | W 0 E representation 'coord' not recognized
+g id=173 n=4 seed=12 sym=0 cut=28 extra=- | W 0 E representation 'coordi' not recognized
+g id=174 n=4 seed=12 sym=0 cut=29 extra=- | W 0 E representation 'coordin' not recognized
+g id=175 n=4 seed=12 sym=0 cut=30 extra=- | W 0 E representation 'coordina' not recognized
+g id=176 n=4 seed=12 sym=0 cut=31 extra=- | W 0 E representation 'coordinat' not recognized
+g id=177 n=4 seed=12 sym=0 cut=32 extra=- | W 0 E argument is of length zero
+g id=178 n=4 seed=12 sym=0 cut=33 extra=- | W 0 E argument is of length zero
+g id=179 n=4 seed=12 sym=0 cut=34 extra=- | W 0 E element type 'r' not recognized
+g id=180 n=4 seed=12 sym=0 cut=35 extra=- | W 0 E element type 're' not recognized
+g id=181 n=4 seed=12 sym=0 cut=36 extra=- | W 0 E element type 'rea' not recognized
+g id=182 n=4 seed=12 sym=0 cut=37 extra=- | W 0 E argument is of length zero
+g id=183 n=4 seed=12 sym=0 cut=38 extra=- | W 0 E argument is of length zero
+g id=184 n=4 seed=12 sym=0 cut=39 extra=- | W 0 E symmetry form 'g' not recognized
+g id=185 n=4 seed=12 sym=0 cut=40 extra=- | W 0 E symmetry form 'ge' not recognized
+g id=186 n=4 seed=12 sym=0 cut=41 extra=- | W 0 E symmetry form 'gen' not recognized
+g id=187 n=4 seed=12 sym=0 cut=42 extra=- | W 0 E symmetry form 'gene' not recognized
+g id=188 n=4 seed=12 sym=0 cut=43 extra=- | W 0 E symmetry form 'gener' not recognized
+g id=189 n=4 seed=12 sym=0 cut=44 extra=- | W 0 E symmetry form 'genera' not recognized
+g id=190 n=4 seed=12 sym=0 cut=45 extra=- | W 0 E argument is of length zero
+g id=191 n=4 seed=12 sym=0 cut=46 extra=- | W 0 E argument is of length zero
+g id=192 n=4 seed=12 sym=0 cut=47 extra=- | W 0 E argument is of length zero
+g id=193 n=4 seed=12 sym=0 cut=48 extra=- | W 0 E argument is of length zero
+g id=194 n=4 seed=12 sym=0 cut=49 extra=- | W 0 E argument is of length zero
+g id=195 n=4 seed=12 sym=0 cut=50 extra=- | W 0 E argument is of length zero
+g id=196 n=4 seed=12 sym=0 cut=51 extra=- | W 1 readMM():_expected_5_entries_but_found_only_0 dgTMatrix - - -
+g id=197 n=4 seed=12 sym=0 cut=52 extra=- | W 1 readMM():_expected_5_entries_but_found_only_0 dgTMatrix - - -
+g id=198 n=4 seed=12 sym=0 cut=53 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=199 n=4 seed=12 sym=0 cut=54 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=200 n=4 seed=12 sym=0 cut=55 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 7ff00000000007a2
+g id=201 n=4 seed=12 sym=0 cut=56 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 7ff00000000007a2
+g id=202 n=4 seed=12 sym=0 cut=57 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff0000000000000
+g id=203 n=4 seed=12 sym=0 cut=58 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff0000000000000
+g id=204 n=4 seed=12 sym=0 cut=59 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff4cccccccccccd
+g id=205 n=4 seed=12 sym=0 cut=60 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff599999999999a
+g id=206 n=4 seed=12 sym=0 cut=61 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff5ae147ae147ae
+g id=207 n=4 seed=12 sym=0 cut=62 extra=- | W 1 readMM():_expected_5_entries_but_found_only_1 dgTMatrix 0000000000000000 0000000000000000 3ff5ae147ae147ae
+g id=208 n=4 seed=12 sym=0 cut=63 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=209 n=4 seed=12 sym=0 cut=64 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=210 n=4 seed=12 sym=0 cut=65 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 7ff00000000007a2
+g id=211 n=4 seed=12 sym=0 cut=66 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 7ff00000000007a2
+g id=212 n=4 seed=12 sym=0 cut=67 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0000000000000
+g id=213 n=4 seed=12 sym=0 cut=68 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0000000000000
+g id=214 n=4 seed=12 sym=0 cut=69 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0000000000000
+g id=215 n=4 seed=12 sym=0 cut=70 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0cccccccccccd
+g id=216 n=4 seed=12 sym=0 cut=71 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0ed916872b021
+g id=217 n=4 seed=12 sym=0 cut=72 extra=- | W 1 readMM():_expected_5_entries_but_found_only_2 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff5ae147ae147ae 3ff0ed916872b021
+g id=218 n=4 seed=12 sym=0 cut=73 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=219 n=4 seed=12 sym=0 cut=74 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=220 n=4 seed=12 sym=0 cut=75 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 7ff00000000007a2
+g id=221 n=4 seed=12 sym=0 cut=76 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 7ff00000000007a2
+g id=222 n=4 seed=12 sym=0 cut=77 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff0000000000000
+g id=223 n=4 seed=12 sym=0 cut=78 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff0000000000000
+g id=224 n=4 seed=12 sym=0 cut=79 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff8000000000000
+g id=225 n=4 seed=12 sym=0 cut=80 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71
+g id=226 n=4 seed=12 sym=0 cut=81 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71
+g id=227 n=4 seed=12 sym=0 cut=82 extra=- | W 1 readMM():_expected_5_entries_but_found_only_3 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71
+g id=228 n=4 seed=12 sym=0 cut=83 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_4 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=229 n=4 seed=12 sym=0 cut=84 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_4 E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=230 n=4 seed=12 sym=0 cut=85 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 7ff00000000007a2
+g id=231 n=4 seed=12 sym=0 cut=86 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 7ff00000000007a2
+g id=232 n=4 seed=12 sym=0 cut=87 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 0000000000000000
+g id=233 n=4 seed=12 sym=0 cut=88 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 0000000000000000
+g id=234 n=4 seed=12 sym=0 cut=89 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fe999999999999a
+g id=235 n=4 seed=12 sym=0 cut=90 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fe9eb851eb851ec
+g id=236 n=4 seed=12 sym=0 cut=91 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea24dd2f1a9fbe
+g id=237 n=4 seed=12 sym=0 cut=92 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28f5c28f5c29
+g id=238 n=4 seed=12 sym=0 cut=93 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28f5c28f5c29
+g id=239 n=4 seed=12 sym=0 cut=94 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84
+g id=240 n=4 seed=12 sym=0 cut=95 extra=- | W 1 readMM():_expected_5_entries_but_found_only_4 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84
+g id=241 n=4 seed=12 sym=0 cut=96 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=242 n=4 seed=12 sym=0 cut=97 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=4]
+g id=243 n=4 seed=12 sym=0 cut=98 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 7ff00000000007a2
+g id=244 n=4 seed=12 sym=0 cut=99 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 7ff00000000007a2
+g id=245 n=4 seed=12 sym=0 cut=100 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff0000000000000
+g id=246 n=4 seed=12 sym=0 cut=101 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff0000000000000
+g id=247 n=4 seed=12 sym=0 cut=102 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff0000000000000
+g id=248 n=4 seed=12 sym=0 cut=103 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff170a3d70a3d71
+g id=249 n=4 seed=12 sym=0 cut=104 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff178d4fdf3b646
+g id=250 n=4 seed=12 sym=0 cut=105 extra=- | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 4008000000000000 4008000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4008000000000000 3ff5ae147ae147ae 3ff0ed916872b021 3ff970a3d70a3d71 3fea28fe260b2c84 3ff178d4fdf3b646
+g id=251 n=3 seed=13 sym=1 cut=0 extra=- | W 0 E argument is of length zero
+g id=252 n=3 seed=13 sym=1 cut=1 extra=- | W 0 E file is not a MatrixMarket file
+g id=253 n=3 seed=13 sym=1 cut=2 extra=- | W 0 E file is not a MatrixMarket file
+g id=254 n=3 seed=13 sym=1 cut=3 extra=- | W 0 E file is not a MatrixMarket file
+g id=255 n=3 seed=13 sym=1 cut=4 extra=- | W 0 E file is not a MatrixMarket file
+g id=256 n=3 seed=13 sym=1 cut=5 extra=- | W 0 E file is not a MatrixMarket file
+g id=257 n=3 seed=13 sym=1 cut=6 extra=- | W 0 E file is not a MatrixMarket file
+g id=258 n=3 seed=13 sym=1 cut=7 extra=- | W 0 E file is not a MatrixMarket file
+g id=259 n=3 seed=13 sym=1 cut=8 extra=- | W 0 E file is not a MatrixMarket file
+g id=260 n=3 seed=13 sym=1 cut=9 extra=- | W 0 E file is not a MatrixMarket file
+g id=261 n=3 seed=13 sym=1 cut=10 extra=- | W 0 E file is not a MatrixMarket file
+g id=262 n=3 seed=13 sym=1 cut=11 extra=- | W 0 E file is not a MatrixMarket file
+g id=263 n=3 seed=13 sym=1 cut=12 extra=- | W 0 E file is not a MatrixMarket file
+g id=264 n=3 seed=13 sym=1 cut=13 extra=- | W 0 E file is not a MatrixMarket file
+g id=265 n=3 seed=13 sym=1 cut=14 extra=- | W 0 E argument is of length zero
+g id=266 n=3 seed=13 sym=1 cut=15 extra=- | W 0 E argument is of length zero
+g id=267 n=3 seed=13 sym=1 cut=16 extra=- | W 0 E type 'm' not recognized
+g id=268 n=3 seed=13 sym=1 cut=17 extra=- | W 0 E type 'ma' not recognized
+g id=269 n=3 seed=13 sym=1 cut=18 extra=- | W 0 E type 'mat' not recognized
+g id=270 n=3 seed=13 sym=1 cut=19 extra=- | W 0 E type 'matr' not recognized
+g id=271 n=3 seed=13 sym=1 cut=20 extra=- | W 0 E type 'matri' not recognized
+g id=272 n=3 seed=13 sym=1 cut=21 extra=- | W 0 E argument is of length zero
+g id=273 n=3 seed=13 sym=1 cut=22 extra=- | W 0 E argument is of length zero
+g id=274 n=3 seed=13 sym=1 cut=23 extra=- | W 0 E representation 'c' not recognized
+g id=275 n=3 seed=13 sym=1 cut=24 extra=- | W 0 E representation 'co' not recognized
+g id=276 n=3 seed=13 sym=1 cut=25 extra=- | W 0 E representation 'coo' not recognized
+g id=277 n=3 seed=13 sym=1 cut=26 extra=- | W 0 E representation 'coor' not recognized
+g id=278 n=3 seed=13 sym=1 cut=27 extra=- | W 0 E representation 'coord' not recognized
+g id=279 n=3 seed=13 sym=1 cut=28 extra=- | W 0 E representation 'coordi' not recognized
+g id=280 n=3 seed=13 sym=1 cut=29 extra=- | W 0 E representation 'coordin' not recognized
+g id=281 n=3 seed=13 sym=1 cut=30 extra=- | W 0 E representation 'coordina' not recognized
+g id=282 n=3 seed=13 sym=1 cut=31 extra=- | W 0 E representation 'coordinat' not recognized
+g id=283 n=3 seed=13 sym=1 cut=32 extra=- | W 0 E argument is of length zero
+g id=284 n=3 seed=13 sym=1 cut=33 extra=- | W 0 E argument is of length zero
+g id=285 n=3 seed=13 sym=1 cut=34 extra=- | W 0 E element type 'r' not recognized
+g id=286 n=3 seed=13 sym=1 cut=35 extra=- | W 0 E element type 're' not recognized
+g id=287 n=3 seed=13 sym=1 cut=36 extra=- | W 0 E element type 'rea' not recognized
+g id=288 n=3 seed=13 sym=1 cut=37 extra=- | W 0 E argument is of length zero
+g id=289 n=3 seed=13 sym=1 cut=38 extra=- | W 0 E argument is of length zero
+g id=290 n=3 seed=13 sym=1 cut=39 extra=- | W 0 E symmetry form 's' not recognized
+g id=291 n=3 seed=13 sym=1 cut=40 extra=- | W 0 E symmetry form 'sy' not recognized
+g id=292 n=3 seed=13 sym=1 cut=41 extra=- | W 0 E symmetry form 'sym' not recognized
+g id=293 n=3 seed=13 sym=1 cut=42 extra=- | W 0 E symmetry form 'symm' not recognized
+g id=294 n=3 seed=13 sym=1 cut=43 extra=- | W 0 E symmetry form 'symme' not recognized
+g id=295 n=3 seed=13 sym=1 cut=44 extra=- | W 0 E symmetry form 'symmet' not recognized
+g id=296 n=3 seed=13 sym=1 cut=45 extra=- | W 0 E symmetry form 'symmetr' not recognized
+g id=297 n=3 seed=13 sym=1 cut=46 extra=- | W 0 E symmetry form 'symmetri' not recognized
+g id=298 n=3 seed=13 sym=1 cut=47 extra=- | W 0 E argument is of length zero
+g id=299 n=3 seed=13 sym=1 cut=48 extra=- | W 0 E argument is of length zero
+g id=300 n=3 seed=13 sym=1 cut=49 extra=- | W 0 E argument is of length zero
+g id=301 n=3 seed=13 sym=1 cut=50 extra=- | W 0 E argument is of length zero
+g id=302 n=3 seed=13 sym=1 cut=51 extra=- | W 0 E argument is of length zero
+g id=303 n=3 seed=13 sym=1 cut=52 extra=- | W 0 E argument is of length zero
+g id=304 n=3 seed=13 sym=1 cut=53 extra=- | W 1 readMM():_expected_4_entries_but_found_only_0 dsTMatrixL - - -
+g id=305 n=3 seed=13 sym=1 cut=54 extra=- | W 1 readMM():_expected_4_entries_but_found_only_0 dsTMatrixL - - -
+g id=306 n=3 seed=13 sym=1 cut=55 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=307 n=3 seed=13 sym=1 cut=56 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_1 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=308 n=3 seed=13 sym=1 cut=57 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 7ff00000000007a2
+g id=309 n=3 seed=13 sym=1 cut=58 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 7ff00000000007a2
+g id=310 n=3 seed=13 sym=1 cut=59 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+g id=311 n=3 seed=13 sym=1 cut=60 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+g id=312 n=3 seed=13 sym=1 cut=61 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff8000000000000
+g id=313 n=3 seed=13 sym=1 cut=62 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff970a3d70a3d71
+g id=314 n=3 seed=13 sym=1 cut=63 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff995810624dd2f
+g id=315 n=3 seed=13 sym=1 cut=64 extra=- | W 1 readMM():_expected_4_entries_but_found_only_1 dsTMatrixL 0000000000000000 0000000000000000 3ff995810624dd2f
+g id=316 n=3 seed=13 sym=1 cut=65 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=317 n=3 seed=13 sym=1 cut=66 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_2 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=318 n=3 seed=13 sym=1 cut=67 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 7ff00000000007a2
+g id=319 n=3 seed=13 sym=1 cut=68 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 7ff00000000007a2
+g id=320 n=3 seed=13 sym=1 cut=69 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 0000000000000000
+g id=321 n=3 seed=13 sym=1 cut=70 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 0000000000000000
+g id=322 n=3 seed=13 sym=1 cut=71 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fb999999999999a
+g id=323 n=3 seed=13 sym=1 cut=72 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc5c28f5c28f5c3
+g id=324 n=3 seed=13 sym=1 cut=73 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc6c8b439581062
+g id=325 n=3 seed=13 sym=1 cut=74 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc6cf41f212d773
+g id=326 n=3 seed=13 sym=1 cut=75 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc6d1394317acc5
+g id=327 n=3 seed=13 sym=1 cut=76 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b
+g id=328 n=3 seed=13 sym=1 cut=77 extra=- | W 1 readMM():_expected_4_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b
+g id=329 n=3 seed=13 sym=1 cut=78 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=330 n=3 seed=13 sym=1 cut=79 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_3 E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=331 n=3 seed=13 sym=1 cut=80 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 7ff00000000007a2
+g id=332 n=3 seed=13 sym=1 cut=81 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 7ff00000000007a2
+g id=333 n=3 seed=13 sym=1 cut=82 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff0000000000000
+g id=334 n=3 seed=13 sym=1 cut=83 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff0000000000000
+g id=335 n=3 seed=13 sym=1 cut=84 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff3333333333333
+g id=336 n=3 seed=13 sym=1 cut=85 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff428f5c28f5c29
+g id=337 n=3 seed=13 sym=1 cut=86 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe
+g id=338 n=3 seed=13 sym=1 cut=87 extra=- | W 1 readMM():_expected_4_entries_but_found_only_3 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 0000000000000000 3ff0000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe
+g id=339 n=3 seed=13 sym=1 cut=88 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=340 n=3 seed=13 sym=1 cut=89 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+g id=341 n=3 seed=13 sym=1 cut=90 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 7ff00000000007a2
+g id=342 n=3 seed=13 sym=1 cut=91 extra=- | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 7ff00000000007a2
+g id=343 n=3 seed=13 sym=1 cut=92 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ff0000000000000
+g id=344 n=3 seed=13 sym=1 cut=93 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ff0000000000000
+g id=345 n=3 seed=13 sym=1 cut=94 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ffccccccccccccd
+g id=346 n=3 seed=13 sym=1 cut=95 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ffe3d70a3d70a3d
+g id=347 n=3 seed=13 sym=1 cut=96 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ffe51eb851eb852
+g id=348 n=3 seed=13 sym=1 cut=97 extra=- | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff995810624dd2f 3fc6d14a0a0f4d7b 3ff43126e978d4fe 3ffe51eb851eb852
+g id=349 n=240 seed=21 sym=1 cut=3359 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_241 dsTMatrixL h:3e6d3b146f505f26 h:08ccc54468773cac h:38bdcd8159a0c64b last 7ff00000000007a2
+g id=350 n=240 seed=21 sym=1 cut=3358 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_241 dsTMatrixL h:3e6d3b146f505f26 h:08ccc54468773cac h:38bdcd8159a0c64b last 7ff00000000007a2
+g id=351 n=240 seed=21 sym=1 cut=3355 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_241 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=352 n=240 seed=21 sym=1 cut=3354 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_241 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=353 n=240 seed=21 sym=1 cut=3351 extra=- | W 1 readMM():_expected_482_entries_but_found_only_240 dsTMatrixL h:724b73fc63565b75 h:2ccd753f5dd1f03b h:69d22bb71746031a last 3ffc5e353f7ced91
+g id=354 n=240 seed=21 sym=1 cut=3365 extra=- | W 1 readMM():_expected_482_entries_but_found_only_241 dsTMatrixL h:3e6d3b146f505f26 h:08ccc54468773cac h:46effeaf118a17e3 last 3fedb3d07c84b5dd
+g id=355 n=240 seed=21 sym=1 cut=3376 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_242 dsTMatrixL h:793780087523dfe2 h:43970a386e4abd68 h:5a099d010a32a4d6 last 7ff00000000007a2
+g id=356 n=240 seed=21 sym=1 cut=3375 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_242 dsTMatrixL h:793780087523dfe2 h:43970a386e4abd68 h:5a099d010a32a4d6 last 7ff00000000007a2
+g id=357 n=240 seed=21 sym=1 cut=3372 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_242 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=358 n=240 seed=21 sym=1 cut=3371 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_482_entries_but_found_only_242 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=359 n=240 seed=21 sym=1 cut=3368 extra=- | W 1 readMM():_expected_482_entries_but_found_only_241 dsTMatrixL h:3e6d3b146f505f26 h:08ccc54468773cac h:491501cd6f304377 last 3fedb3ebbfd71b04
+g id=360 n=240 seed=21 sym=1 cut=3379 extra=- | W 1 readMM():_expected_482_entries_but_found_only_242 dsTMatrixL h:793780087523dfe2 h:43970a386e4abd68 h:2340f5d3427e7e7f last 3ff3333333333333
+g id=361 n=240 seed=21 sym=1 cut=7095 extra=- | W 0 dsTMatrixL h:0fcd2c937c99b75b h:5487d64c58fa79d0 h:7b7eaef6478fe394 last 3ff4fdf3b645a1cb
+g id=362 n=240 seed=21 sym=1 cut=-1 extra=2_1_0.9\n5_5_7\n | W 0 dsTMatrixL h:0fcd2c937c99b75b h:5487d64c58fa79d0 h:7b7eaef6478fe394 last 3ff4fdf3b645a1cb
+g id=363 n=240 seed=21 sym=1 cut=-1 extra=3_1 | W 0 dsTMatrixL h:0fcd2c937c99b75b h:5487d64c58fa79d0 h:7b7eaef6478fe394 last 3ff4fdf3b645a1cb
+g id=364 n=240 seed=21 sym=1 cut=-1 extra=NA_1_1\n | W 0 dsTMatrixL h:0fcd2c937c99b75b h:5487d64c58fa79d0 h:7b7eaef6478fe394 last 3ff4fdf3b645a1cb
+g id=365 n=240 seed=22 sym=0 cut=3263 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_236 dgTMatrix h:276c21c2673ede1b h:6e2f202f655a56c3 h:087ba91373b56683 last 7ff00000000007a2
+g id=366 n=240 seed=22 sym=0 cut=3262 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_236 dgTMatrix h:276c21c2673ede1b h:6e2f202f655a56c3 h:087ba91373b56683 last 7ff00000000007a2
+g id=367 n=240 seed=22 sym=0 cut=3259 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_236 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=368 n=240 seed=22 sym=0 cut=3258 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_236 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=369 n=240 seed=22 sym=0 cut=3255 extra=- | W 1 readMM():_expected_473_entries_but_found_only_235 dgTMatrix h:3984492f6bb83118 h:4356e958704619bc h:5ce48a532b8c5072 last 3ffe4dd2f1a9fbe7
+g id=370 n=240 seed=22 sym=0 cut=3269 extra=- | W 1 readMM():_expected_473_entries_but_found_only_236 dgTMatrix h:276c21c2673ede1b h:6e2f202f655a56c3 h:6d29581b331e51fe last 3fe8bac710cb295f
+g id=371 n=240 seed=22 sym=0 cut=3297 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_238 dgTMatrix h:02e062487e8016f9 h:17d8238018f246c1 h:48cefba531c99434 last 7ff00000000007a2
+g id=372 n=240 seed=22 sym=0 cut=3296 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_238 dgTMatrix h:02e062487e8016f9 h:17d8238018f246c1 h:48cefba531c99434 last 7ff00000000007a2
+g id=373 n=240 seed=22 sym=0 cut=3293 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_238 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=374 n=240 seed=22 sym=0 cut=3292 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_473_entries_but_found_only_238 E readMM(): column indices 'j' are not in 1:ncol[=240]
+g id=375 n=240 seed=22 sym=0 cut=3289 extra=- | W 1 readMM():_expected_473_entries_but_found_only_237 dgTMatrix h:49c0d7b817cbe901 h:5eb898f0323e18b6 h:2eb14b3865bf293c last 3fc3a3c21187e7c0
+g id=376 n=240 seed=22 sym=0 cut=3300 extra=- | W 1 readMM():_expected_473_entries_but_found_only_238 dgTMatrix h:02e062487e8016f9 h:17d8238018f246c1 h:1797e01269d1147b last 3ff6666666666666
+g id=377 n=240 seed=22 sym=0 cut=6931 extra=- | W 0 dgTMatrix h:295bf19a4d32cee7 h:10095dc54972ba2e h:77ed2f4475951699 last 3ffffbe76c8b4396
+g id=378 n=240 seed=22 sym=0 cut=-1 extra=2_1_0.9\n5_5_7\n | W 0 dgTMatrix h:295bf19a4d32cee7 h:10095dc54972ba2e h:77ed2f4475951699 last 3ffffbe76c8b4396
+g id=379 n=240 seed=22 sym=0 cut=-1 extra=3_1 | W 0 dgTMatrix h:295bf19a4d32cee7 h:10095dc54972ba2e h:77ed2f4475951699 last 3ffffbe76c8b4396
+g id=380 n=240 seed=22 sym=0 cut=-1 extra=NA_1_1\n | W 0 dgTMatrix h:295bf19a4d32cee7 h:10095dc54972ba2e h:77ed2f4475951699 last 3ffffbe76c8b4396
+g id=381 n=1000 seed=23 sym=1 cut=15282 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1011 dsTMatrixL h:1d0c215869f7166f h:381d41025d1aecf2 h:2b205a40396cdc43 last 7ff00000000007a2
+g id=382 n=1000 seed=23 sym=1 cut=15281 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1011 dsTMatrixL h:1d0c215869f7166f h:381d41025d1aecf2 h:2b205a40396cdc43 last 7ff00000000007a2
+g id=383 n=1000 seed=23 sym=1 cut=15278 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1011 E readMM(): column indices 'j' are not in 1:ncol[=1000]
+g id=384 n=1000 seed=23 sym=1 cut=15277 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1011 E readMM(): column indices 'j' are not in 1:ncol[=1000]
+g id=385 n=1000 seed=23 sym=1 cut=15274 extra=- | W 1 readMM():_expected_2021_entries_but_found_only_1010 dsTMatrixL h:65a6a24b4e08e36e h:177d4fd03a2ae6dc h:530c37df7e63a7e5 last 3ff28f5c28f5c28f
+g id=386 n=1000 seed=23 sym=1 cut=15288 extra=- | W 1 readMM():_expected_2021_entries_but_found_only_1011 dsTMatrixL h:1d0c215869f7166f h:381d41025d1aecf2 h:3b7b6bbd1280f666 last 3fe1295e9e1b089a
+g id=387 n=1000 seed=23 sym=1 cut=15268 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1010 dsTMatrixL h:65a6a24b4e08e36e h:177d4fd03a2ae6dc h:01a445a7340d502e last 7ff00000000007a2
+g id=388 n=1000 seed=23 sym=1 cut=15267 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1010 dsTMatrixL h:65a6a24b4e08e36e h:177d4fd03a2ae6dc h:01a445a7340d502e last 7ff00000000007a2
+g id=389 n=1000 seed=23 sym=1 cut=15264 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1010 E readMM(): column indices 'j' are not in 1:ncol[=1000]
+g id=390 n=1000 seed=23 sym=1 cut=15263 extra=- | W 2 number_of_items_read_is_not_a_multiple_of_the_number_of_columns readMM():_expected_2021_entries_but_found_only_1010 E readMM(): column indices 'j' are not in 1:ncol[=1000]
+g id=391 n=1000 seed=23 sym=1 cut=15260 extra=- | W 1 readMM():_expected_2021_entries_but_found_only_1009 dsTMatrixL h:3eb63a3425d6204f h:708ce7b811f823bd h:18b583a6124345ad last 3fd108c3f3e0370d
+g id=392 n=1000 seed=23 sym=1 cut=15271 extra=- | W 1 readMM():_expected_2021_entries_but_found_only_1010 dsTMatrixL h:65a6a24b4e08e36e h:177d4fd03a2ae6dc h:4eb815df23347b32 last 3ff199999999999a
+g id=393 n=1000 seed=23 sym=1 cut=30990 extra=- | W 0 dsTMatrixL h:57174a893c919c2f h:478197f609b4ade1 h:2500f5e80c24beee last 3ff1cac083126e98
+g id=394 n=1000 seed=23 sym=1 cut=-1 extra=2_1_0.9\n5_5_7\n | W 0 dsTMatrixL h:57174a893c919c2f h:478197f609b4ade1 h:2500f5e80c24beee last 3ff1cac083126e98
+g id=395 n=1000 seed=23 sym=1 cut=-1 extra=3_1 | W 0 dsTMatrixL h:57174a893c919c2f h:478197f609b4ade1 h:2500f5e80c24beee last 3ff1cac083126e98
+g id=396 n=1000 seed=23 sym=1 cut=-1 extra=NA_1_1\n | W 0 dsTMatrixL h:57174a893c919c2f h:478197f609b4ade1 h:2500f5e80c24beee last 3ff1cac083126e98
+s id=1 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=2 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\nNA_1_1\n2_2_1\n3_3_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=3 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_NA_1\n2_2_1\n3_3_1\n | W 0 E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=4 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_NA\n2_2_1\n3_3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff00000000007a2 3ff0000000000000 3ff0000000000000
+s id=5 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n2_1_NA\n2_2_NA\n3_3_1\n | W 0 dsTMatrixL 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff00000000007a2 7ff00000000007a2 3ff0000000000000
+s id=6 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_NaN\n2_2_Inf\n3_3_-Inf\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff8000000000000 7ff0000000000000 fff0000000000000
+s id=7 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_-NaN\n2_2_+Inf\n3_3_infinity\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff8000000000000 7ff0000000000000 7ff0000000000000
+s id=8 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_nan\n2_2_INF\n3_3_-Infinity\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff8000000000000 7ff0000000000000 fff0000000000000
+s id=9 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_NAN\n2_2_inF\n3_3_+nAn\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 7ff8000000000000 7ff0000000000000 7ff8000000000000
+s id=10 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_-NA\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got '-NA'
+s id=11 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_NaNa\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got 'NaNa'
+s id=12 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_Infinite\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got 'Infinite'
+s id=13 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_NA1\n | W 0 E scan() expected 'a real', got 'NA1'
+s id=14 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n%_c\n2_2_1\n3_3_1\n | W 0 E scan() expected 'an integer', got '%'
+s id=15 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n\n2_2_1\n3_3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=16 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1_2_2_1_3_3_1 | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=17 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 7ff00000000007a2
+s id=18 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=19 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n | W 1 readMM():_expected_3_entries_but_found_only_2 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=20 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1e | W 0 E scan() expected 'a real', got '1e'
+s id=21 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_0x1p-2\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3fd0000000000000
+s id=22 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1.5e+\n | W 0 E scan() expected 'a real', got '1.5e+'
+s id=23 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1%c\n | W 0 E scan() expected 'a real', got '1%c'
+s id=24 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_-0\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 8000000000000000
+s id=25 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n1_3_1\n | W 0 E invalid class “dsTMatrix” object: uplo="L" but there are entries above the diagonal
+s id=26 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n4_3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=27 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n2_3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E invalid class “dsTMatrix” object: uplo="L" but there are entries above the diagonal
+s id=28 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_1_nan\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 7ff8000000000000
+s id=29 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n+1_1_1\n2_2_1\n3_3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=30 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_.\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got '.'
+s id=31 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1.\n2_2_.5\n3_3_1e-2\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3fe0000000000000 3f847ae147ae147b
+s id=32 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1E400\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 7ff0000000000000
+s id=33 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_-1e400\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 fff0000000000000
+s id=34 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1e-400\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000
+s id=35 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n2_1_1\n3_3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=36 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n2147483648_1_1\n | W 0 E scan() expected 'an integer', got '2147483648'
+s id=37 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n-2147483648_1_1\n | W 0 E scan() expected 'an integer', got '-2147483648'
+s id=38 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n0_1_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=39 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n1.0_1_1\n | W 0 E scan() expected 'an integer', got '1.0'
+s id=40 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n0x1_1_1\n | W 0 E scan() expected 'an integer', got '0x1'
+s id=41 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_1\n4_4_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=42 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n\n\n2_2\n1\n3\n3_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=43 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1\t1\t1\r\n2\t2\t1\r\n3\t3\t1\r\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=44 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\r2_2_1\r3_3_1\r | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=45 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_'1'\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got ''1''
+s id=46 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_"1"\n2_2_1\n3_3_1\n | W 0 E scan() expected 'a real', got '"1"'
+s id=47 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_NA_NA\n2_2_1\n3_3_1\n | W 0 E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=48 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\nNA_NA_NA\n2_2_1\n3_3_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=49 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n4_NA_1\n2_2_1\n3_3_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=50 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_4_1\n2_2_1\n3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=51 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_3\n1_1_1\n2_2_1\n3_3_NA | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 3ff0000000000000 7ff00000000007a2
+s id=52 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n%_c\n%\n3_3_1\n1_1_1\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=53 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_NA\n1_1_1\n | W 0 E missing value where TRUE/FALSE needed
+s id=54 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_NA\n | W 0 E missing value where TRUE/FALSE needed
+s id=55 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_NA_1\n1_1_1\n | W 0 E missing value where TRUE/FALSE needed
+s id=56 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_NA_1\nNA_1_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=3]
+s id=57 text=%%MatrixMarket_matrix_coordinate_real_symmetric\nNA_3_1\n1_1_1\n | W 0 E missing value where TRUE/FALSE needed
+s id=58 text=%%MatrixMarket_matrix_coordinate_real_symmetric\nNA_3_1\n1_0_1\n | W 0 E missing value where TRUE/FALSE needed
+s id=59 text=%%MatrixMarket_matrix_coordinate_real_symmetric\nNA_NA_0\n | W 0 E invalid class “dsTMatrix” object: 'Dim' slot contains NA
+s id=60 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_-1\n1_1_1\n2_2_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=61 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_0\n1_1_1\n2_2_1\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=62 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_0\n | W 0 dsTMatrixL - - -
+s id=63 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n-3_-3_1\n1_1_1\n | W 0 E readMM(): row indices 'i' are not in 1:nrow[=-3]
+s id=64 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3\n | W 0 E argument is of length zero
+s id=65 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3\n | W 0 E argument is of length zero
+s id=66 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n | W 0 E argument is of length zero
+s id=67 text=%%MatrixMarket_matrix_coordinate_real_symmetric | W 0 E argument is of length zero
+s id=68 text=%%MatrixMarket_matrix_coordinate_real | W 0 E argument is of length zero
+s id=69 text=%%MatrixMarket | W 0 E argument is of length zero
+s id=70 text= | W 0 E argument is of length zero
+s id=71 text=\n | W 0 E argument is of length zero
+s id=72 text=%%MatrixMarket_matrix_coordinate_real_general\n2_3_2\n1_3_NA\n2 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=73 text=%%MatrixMarket_matrix_coordinate_integer_general\n2_3_2\n1_3_2.5\n2_1_4\n | W 0 dgTMatrix 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 4004000000000000 4010000000000000
+s id=74 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n0_0_0\n | W 0 dsTMatrixL - - -
+s id=75 text=%%MatrixMarket_matrix_coordinate_real_symmetric_3_3_1_1_1_1\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=76 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3%c\n3_1\n1_1_1\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=77 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_%_c\n3_1\n1_1_1\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=78 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3\n%_c\n3_1\n1_1_1\n | W 0 E scan() expected 'an integer', got '%'
+s id=79 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1_%_c\n1_1_1\n | W 0 E scan() expected 'an integer', got '%'
+s id=80 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1.5\n1_1_1\n | W 0 E scan() expected 'an integer', got '1.5'
+s id=81 text=%%MatrixMarket_matrix_coordinate_real_symmetric\nx_3_1\n1_1_1\n | W 0 E scan() expected 'an integer', got 'x'
+s id=82 text=%%matrixmarket_matrix_coordinate_real_symmetric\n1_1_1\n1_1_1\n | W 0 E file is not a MatrixMarket file
+s id=83 text=%%MatrixMarket_MATRIX_COORDINATE_REAL_SYMMETRIC\n1_1_1\n1_1_1\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=84 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n2_3_1\n1_1_1\n | W 0 E invalid class “dsTMatrix” object: Dim[1] != Dim[2] (matrix is not square)
+s id=85 text=%%MatrixMarket_matrix_coordinate_real_general\n2_3_3\n1_3_1\n2_1_NA\n2_2_Inf\n | W 0 dgTMatrix 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 7ff00000000007a2 7ff0000000000000
+s id=86 text=%%MatrixMarket_matrix_coordinate_real_skew-symmetric\n2_2_1\n2_1_1\n | W 0 E symmetry form 'skew-symmetric' not yet implemented for reading
+s id=87 text=%%MatrixMarket_matrix_coordinate_real_hermitian\n2_2_1\n2_1_1\n | W 0 E symmetry form 'hermitian' not yet implemented for reading
+s id=88 text=%%MatrixMarket_matrix_coordinate_complex_general\n1_1_1\n1_1_1_0\n | W 0 E element type 'complex' not yet implemented
+s id=89 text=%%MatrixMarket_matrix_array_real_general\n1_1\n1\n | W 0 E 'readMM()' is not yet implemented for  representation 'array'
+s id=90 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n2_2_1\n2_1\n | W 0 nsTMatrixL 3ff0000000000000 0000000000000000 nox
+s id=91 text=%%MatrixMarket_matrix_coordinate_real_other\n1_1_1\n1_1_1\n | W 0 E symmetry form 'other' not recognized
+s id=92 text=%%MatrixMarket_vector_coordinate_real_general\n1_1_1\n1_1_1\n | W 0 E type 'vector' not recognized
+s id=93 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n1_1_1\n1_1_1\n%_end\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=94 text=%%MatrixMarket_matrix_coordinate_real_general\nNA_NA_0\n | W 0 E invalid class “dgTMatrix” object: 'Dim' slot contains NA
+s id=95 text=%%MatrixMarket_matrix_coordinate_real_symmetric\nNA_3_0\n | W 0 E invalid class “dsTMatrix” object: 'Dim' slot contains NA
+s id=96 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n-3_-3_0\n | W 0 E invalid class “dsTMatrix” object: 'Dim' slot has negative elements
+s id=97 text=%%MatrixMarket_matrix_coordinate_real_general\n-2_3_0\n | W 0 E invalid class “dgTMatrix” object: 'Dim' slot has negative elements
+s id=98 text=%%MatrixMarket_matrix_coordinate_real_general\n3_3_0\n1_2_1\n3_1_NA\n | W 0 dgTMatrix 0000000000000000 4000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 7ff00000000007a2
+s id=99 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_NA\n1_1_1\n2 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E missing value where TRUE/FALSE needed
+s id=100 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_4\n1_1_1\n2_2_1\n3_3_1\n3_1 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000 7ff00000000007a2
+s id=101 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_2\n1_1_1\n2_2_1\n3_1 | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+s id=102 text=%%MatrixMarket_matrix_coordinate_pattern_general\n3_3_2\n1_2\n3_1\n | W 0 ngTMatrix 0000000000000000 4000000000000000 3ff0000000000000 0000000000000000 nox
+s id=103 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_3\n1_1\n2_1\n3 | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=104 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_3\n1_1\n2_1\n | W 1 readMM():_expected_3_entries_but_found_only_2 nsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 0000000000000000 nox
+s id=105 text=%%MatrixMarket_matrix_coordinate_pattern_general\n2_2_2\n1_NA\n2_2\n | W 0 E readMM(): column indices 'j' are not in 1:ncol[=2]
+s id=106 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_1\n1_2\n | W 0 E invalid class “nsTMatrix” object: uplo="L" but there are entries above the diagonal
+s id=107 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_0\n1_1\n2_2\n3_3\n | W 0 nsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 nox
+s id=108 text=%%MatrixMarket_matrix_coordinate_pattern_general\n2_2_2\n1_1.5\n2_2\n | W 0 E scan() expected 'an integer', got '1.5'
+s id=109 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_2\n1_1_2_1_3_3\n | W 0 nsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 0000000000000000 4000000000000000 nox
+s id=110 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_9\n1_1\n2_1\n2_2\n3_1\n3_2\n3_3\n3_3\n2_1\n1_1\n3_3_1\n | W 0 nsTMatrixL h:3debed4630708237 h:4ce78f8b30f61f8e nox
+s id=111 text=%%MatrixMarket_matrix_coordinate_pattern_general\nNA_2_0\n | W 0 E invalid class “ngTMatrix” object: 'Dim' slot contains NA
+s id=112 text=%%MatrixMarket_matrix_coordinate_integer_general\n2_2_2\n1_1_3\n2_2_-4\n | W 0 dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 4008000000000000 c010000000000000
+s id=113 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2_2_2\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000
+s id=114 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2_2\n3_3_3\n | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 7ff00000000007a2
+s id=115 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2\n2_2\n | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]
+s id=116 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_2\n1_1_1\n2_2_2_3_3_3\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 4000000000000000 0000000000000000 3ff0000000000000 4000000000000000 3ff0000000000000 4000000000000000 4008000000000000
+s id=117 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1\n1_1_2_2_2\n3_3_3\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000
+s id=118 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2_2_2_\r\n3_3_3\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000
+s id=119 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2_2_2\r3_3_3\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000
+s id=120 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1_1_1_1_2_2_2\n3_3_3\n | W 0 dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4000000000000000
+s id=121 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n\n1_1_1\n\n2_2_2\n | W 0 dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+s id=122 text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_1\n1_1_1_2_2_x\n | W 0 E scan() expected 'a real', got 'x'
+s id=123 text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n3_3_1\n1_1_2_1_3\n3_3\n | W 1 number_of_items_read_is_not_a_multiple_of_the_number_of_columns E readMM(): column indices 'j' are not in 1:ncol[=3]

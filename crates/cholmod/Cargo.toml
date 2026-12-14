@@ -1,0 +1,11 @@
+[package]
+name = "fast_cholmod"
+description = "fast_core: R's solve() of a sparse symmetric matrix (Matrix 1.7-6 over CHOLMOD 5.2.0 and AMD 3.3.1: ordering, simplicial LDL' factorisation, solve), with every bit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fast_base = { path = "../base" }

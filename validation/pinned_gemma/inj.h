@@ -9,6 +9,20 @@
 // start-up, and their symbols are the resolvers): the ones below are used instead.
 #ifndef INJ_H
 #define INJ_H
+#ifdef INJ_PLAIN
+// The same generator as an ordinary program linked to a shared OpenBLAS (another version of
+// the library: validation/openblas/make_key_v0334_lapack.sh), with the C library's own headers.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+typedef unsigned long long u64;
+typedef unsigned int u32;
+#define fopen64 fopen
+extern char *openblas_get_corename(void);
+extern int openblas_get_num_threads(void);
+void entry(void);
+int main(void) { entry(); return 0; }
+#else
 typedef unsigned long long u64;
 typedef unsigned int u32;
 typedef unsigned long size_t;
@@ -25,6 +39,7 @@ extern int openblas_get_num_threads(void);
 
 void *memcpy(void *d, const void *s, size_t n) { char *a = d; const char *b = s; while (n--) *a++ = *b++; return d; }
 void *memset(void *d, int c, size_t n) { char *a = d; while (n--) *a++ = (char)c; return d; }
+#endif
 static int streq(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return *a == *b; }
 
 static FILE *OUT;

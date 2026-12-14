@@ -14,6 +14,7 @@ pub mod approx;
 pub mod cov;
 pub mod density;
 pub mod fft;
+pub mod integrate;
 pub mod lm;
 pub mod optim;
 pub mod optimize;

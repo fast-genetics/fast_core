@@ -1,0 +1,16 @@
+b name=upper text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_4\n1_1_1\n2_2_1\n3_3_1\n1_2_0.5 | E invalid class “dsTMatrix” object: uplo="L" but there are entries above the diagonal
+b name=range text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_2\n1_1_1\n4_1_1 | E readMM(): row indices 'i' are not in 1:nrow[=3]
+b name=zero text=%%MatrixMarket_matrix_coordinate_real_symmetric\n3_3_2\n1_1_1\n2_0_1 | E readMM(): column indices 'j' are not in 1:ncol[=3]
+b name=banner text=%MatrixMarket_matrix_coordinate_real_symmetric\n1_1_1\n1_1_1 | E file is not a MatrixMarket file
+b name=array text=%%MatrixMarket_matrix_array_real_general\n1_1\n1 | E 'readMM()' is not yet implemented for  representation 'array'
+b name=pattern text=%%MatrixMarket_matrix_coordinate_pattern_symmetric\n1_1_1\n1_1 | nsTMatrixL 0000000000000000 0000000000000000 nox
+b name=skew text=%%MatrixMarket_matrix_coordinate_real_skew-symmetric\n2_2_1\n2_1_1 | E symmetry form 'skew-symmetric' not yet implemented for reading
+b name=word text=%%MatrixMarket_matrix_coordinate_real_symmetric\n1_1_1\n1_1_x | E scan() expected 'a real', got 'x'
+b name=notint text=%%MatrixMarket_matrix_coordinate_real_symmetric\n1_1_1\n1.5_1_1 | E scan() expected 'an integer', got '1.5'
+b name=general text=%%MatrixMarket_matrix_coordinate_real_general\n2_2_2\n1_1_1\n2_2_1 | dgTMatrix 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 3ff0000000000000
+b name=integer text=%%MatrixMarket_matrix_coordinate_integer_symmetric\n2_2_2\n1_1_1\n2_2_3 | dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4008000000000000
+b name=caps text=%%MatrixMarket_MATRIX_Coordinate_Real_Symmetric\n2_2_2\n1_1_1\n2_2_3 | dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4008000000000000
+b name=short text=%%MatrixMarket_matrix_coordinate_real_symmetric\n2_2_3\n1_1_1\n2_2_3 | dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4008000000000000
+b name=long text=%%MatrixMarket_matrix_coordinate_real_symmetric\n2_2_1\n1_1_1\n2_2_3 | dsTMatrixL 0000000000000000 0000000000000000 3ff0000000000000
+b name=oneline text=%%MatrixMarket_matrix_coordinate_real_symmetric\n2_2_2_1_1_1\n2_2\n3 | dsTMatrixL 0000000000000000 3ff0000000000000 0000000000000000 3ff0000000000000 3ff0000000000000 4008000000000000
+b name=rect text=%%MatrixMarket_matrix_coordinate_real_symmetric\n2_3_1\n1_1_1 | E invalid class “dsTMatrix” object: Dim[1] != Dim[2] (matrix is not square)
