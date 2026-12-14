@@ -1,0 +1,10 @@
+[package]
+name = "fast_cxx"
+description = "fast_core: numbers as text and text as numbers as a C++ program on glibc 2.39 and libstdc++ gives them (printf's %g, strtod, std::stod, std::stoi, istream >>), and as fmt 7.0.3 writes them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]

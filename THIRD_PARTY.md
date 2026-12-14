@@ -139,6 +139,9 @@ drivers above them: `kernel/x86_64/*_microk_haswell-2.c` and the assembly kernel
   `dcdflib.cpp` as GCTA 1.95.4 carries it, for the one call GCTA makes (`cdfchi` with one
   degree of freedom). The key was computed by that file.
 
+* `crates/dcdflib/src/lib.rs`, module `o0`: the same functions as PWCoCo 1.1.1 carries them
+  (`src/dcdflib.cpp`), built without optimisation; the key was computed by that file.
+
 ## OpenBLAS 0.3.30 (BSD-3-Clause, the OpenBLAS Project) and Armadillo 15.0 (Apache-2.0, Conrad Sanderson and Ryan Curtin)
 
 * `crates/openblas/src/v0330.rs`: `kernel/x86_64/sdot.c` with its microkernel
@@ -167,6 +170,68 @@ drivers above them: `kernel/x86_64/*_microk_haswell-2.c` and the assembly kernel
   its code to be combined with and distributed under the GNU GPL version 3 or later
   (section 3.3, a "Larger Work" under a Secondary License); the text of the MPL is at
   https://www.mozilla.org/MPL/2.0/.
+
+## Eigen 3.4.0 and 3.3.90 (MPL-2.0, Gael Guennebaud, Benoit Jacob and the Eigen contributors)
+
+* `crates/eigen/src/v340/sparse.rs` and `kernels.rs` (moved unchanged from cojo_fast's
+  `src/sparse.rs` and `src/kernels.rs`, commit `0bdd019`), `v340/dense.rs`, `v340/products.rs`
+  and `v3390.rs` repeat, operation for operation, `Eigen/src/SparseCholesky/SimplicialCholesky.h`,
+  `SimplicialCholesky_impl.h`, `Eigen/src/OrderingMethods/Amd.h`,
+  `Eigen/src/SparseCore/SparseSelfAdjointView.h`, `TriangularSolver.h`, `SparseView.h`,
+  `SparseDenseProduct.h`, `SparseDiagonalProduct.h`, `SparseDot.h`, `ConservativeSparseSparseProduct.h`,
+  `Eigen/src/Core/Redux.h`, `Dot.h` and `arch/SSE/PacketMath.h` of Eigen 3.4.0 and of the
+  Eigen 3.3.90 that PWCoCo 1.1.1 bundles:
+
+      Copyright (C) 2008-2012 Gael Guennebaud <gael.guennebaud@inria.fr>
+      Copyright (C) 2006-2008 Benoit Jacob <jacob.benoit.1@gmail.com>
+
+      This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a
+      copy of the MPL was not distributed with this file, You can obtain one at
+      http://mozilla.org/MPL/2.0/.
+
+  The MPL allows this code to be combined with and distributed under the GNU GPL version 3 or
+  later (section 3.3). `SimplicialCholesky_impl.h` is in turn an adaptation of the LDL package
+  of Timothy A. Davis (LDL Copyright (c) 2005 by Timothy A. Davis, LGPL 2.1 or later).
+* `amd_order` in `crates/eigen/src/v340/sparse.rs` follows Eigen's `Amd.h`, itself a port of
+  `cs_amd` of CSparse (Copyright (c) 2006, Timothy A. Davis, http://www.suitesparse.com), free
+  software under the GNU Lesser General Public License 2.1 or later, which allows the
+  combination with GPL code (https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
+
+## fmt 7.0.3 (MIT, Victor Zverovich and the fmt contributors)
+
+* `crates/cxx/src/fmt703.rs` follows `format.h` and `format-inl.h` of fmt 7.0.3 as spdlog 1.8.1
+  bundles it (`grisu_gen_digits`, `fixed_handler`, `grisu_shortest_handler`, `fallback_format`,
+  `bigint`, `format_float`, the tables of cached powers of ten, and the layout of `{}`,
+  `{:.Nf}`, `{:.Ne}`):
+
+      Copyright (c) 2012 - present, Victor Zverovich
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy of this
+      software and associated documentation files (the "Software"), to deal in the Software
+      without restriction, including without limitation the rights to use, copy, modify, merge,
+      publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+      to whom the Software is furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all copies or
+      substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+      INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+      PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+      FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+      OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+      DEALINGS IN THE SOFTWARE.
+
+## glibc 2.39 (LGPL-2.1-or-later) and libstdc++ of GCC 14 (GPL-3.0-or-later with the GCC Runtime Library Exception)
+
+* `crates/cxx/src/glibc.rs` computes the results that glibc's `strtod`, `strtol`, `atof` and
+  `atoi` give (`stdlib/strtod_l.c`, `strtol_l.c`, the `ERANGE` rules of `round_and_return`),
+  checked against glibc 2.39 itself; `crates/cxx/src/libstdcxx.rs` follows libstdc++'s
+  `std::stod`, `std::stoi` (`ext/string_conversions.h`, `__stoa`), the `istream` sentry and
+  `num_get::_M_extract_float`, `_M_extract_int` and `__convert_to_v` (`bits/locale_facets.tcc`,
+  `config/locale/generic/c_locale.cc`), (C) the Free Software Foundation. Both are free
+  software whose licences allow their logic to be followed in GPL-3.0-or-later code. The
+  `fmtg` module, moved from cojo_fast, reproduces glibc's `printf("%.*g")`.
 
 ## MPFR and Rmpfr
 
