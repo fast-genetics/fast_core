@@ -383,9 +383,58 @@ dispatch! {
 #[inline(always)]
 #[allow(clippy::too_many_arguments)]
 fn dgemv_n_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    // Each row's sum is a chain over the groups of columns in their order; the rows are
+    // independent, so the groups are taken one after the other over a chunk of rows (whose
+    // part of `y` stays in the cache), each over all rows of the chunk, which the compiler
+    // turns into vector code. Every row sees the same operations in the same order. Which of
+    // two NaNs comes out of an operation depends on how the compiler placed its operands:
+    // where a NaN comes out, the rows are computed again by the released code.
     let mb = m & !3;
     let n4 = n & !3;
-    for i in 0..mb {
+    let mut r0 = 0;
+    let mut save = [0.0f64; 512];
+    while r0 < mb {
+        let r1 = (r0 + 512).min(mb);
+        let len = r1 - r0;
+        let yc = &mut y[r0..r1];
+        save[..len].copy_from_slice(yc);
+        let col = |j: usize| &a[r0 + j * lda..r0 + j * lda + len];
+        let mut j = 0;
+        while j < n4 {
+            let (a0, a1, a2, a3) = (col(j), col(j + 1), col(j + 2), col(j + 3));
+            let (x0, x1, x2, x3) = (x[j], x[j + 1], x[j + 2], x[j + 3]);
+            for i in 0..len {
+                let t4 = fma(a2[i], x2, a0[i] * x0);
+                let t5 = fma(a3[i], x3, a1[i] * x1);
+                yc[i] = fma(alpha, t5 + t4, yc[i]);
+            }
+            j += 4;
+        }
+        if n & 2 != 0 {
+            let (a0, a1, x0, x1) = (col(j), col(j + 1), x[j], x[j + 1]);
+            for i in 0..len { yc[i] = fma(alpha, a1[i] * x1 + a0[i] * x0, yc[i]); }
+            j += 2;
+        }
+        if n & 1 != 0 {
+            let (a0, xa) = (col(j), x[j] * alpha);
+            for i in 0..len { yc[i] += a0[i] * xa; }
+        }
+        if yc.iter().any(|v| v.is_nan()) {
+            yc.copy_from_slice(&save[..len]);
+            dgemv_n_rows_released(r0, r1, n, alpha, a, lda, x, y);
+        }
+        r0 = r1;
+    }
+    dtail_n(m, n, alpha, a, lda, x, y);
+}
+
+/// Rows `r0..r1` of [`dgemv_n`] as the released code computed them: each row's chain over
+/// the columns, one row after the other.
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn dgemv_n_rows_released(r0: usize, r1: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    let n4 = n & !3;
+    for i in r0..r1 {
         let at = |j: usize| a[i + j * lda];
         let mut yi = y[i];
         let mut j = 0;
@@ -403,7 +452,6 @@ fn dgemv_n_impl(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64]
         if n & 1 != 0 { yi += at(j) * (x[j] * alpha); }
         y[i] = yi;
     }
-    dtail_n(m, n, alpha, a, lda, x, y);
 }
 
 dispatch! {
@@ -605,29 +653,51 @@ fn dgemm_impl(transa: u8, transb: u8, m: usize, n: usize, k: usize, alpha: f64, 
     if m == 0 || n == 0 { return; }
     beta_step(m, n, beta, c, ldc);
     if k == 0 || alpha == 0.0 { return; }
+    use crate::gemmk::{gemm_acc, View};
     let (ta, tb) = (transa != b'N', transb != b'N');
-    let m4 = m & !3;
+    // A by (row, term) and B by (column, term), from the first term of a chunk on
+    let (ars, acs) = if ta { (lda, 1) } else { (1, lda) };
+    let (brs, bcs) = if tb { (1, ldb) } else { (ldb, 1) };
     for (ls, min_l) in k_chunks(k, 256, 4) {
-        let mut bcol = vec![0.0f64; min_l];
-        let mut arow = vec![0.0f64; min_l];
-        let l8 = min_l & !7;
-        for j in 0..n {
-            for l in 0..min_l { bcol[l] = if tb { b[j + (ls + l) * ldb] } else { b[ls + l + j * ldb] }; }
-            let last_odd = n & 1 == 1 && j == n - 1;
-            for i in 0..m {
-                for l in 0..min_l { arow[l] = if ta { a[ls + l + i * lda] } else { a[i + (ls + l) * lda] }; }
-                let total = if last_odd && i < m4 {
-                    let mut acc = [0.0f64; 4];
-                    for l in 0..l8 { acc[l & 3] = fma(arow[l], bcol[l], acc[l & 3]); }
-                    for l in l8..min_l { acc[0] = fma(arow[l], bcol[l], acc[0]); }
-                    (acc[0] + acc[1]) + (acc[2] + acc[3])
-                } else {
-                    let mut acc = 0.0f64;
-                    for l in 0..min_l { acc = fma(arow[l], bcol[l], acc); }
-                    acc
-                };
-                c[i + j * ldc] += alpha * total;
-            }
+        if m * n * min_l <= 128 {
+            // too small for panels to pay: the released loops (the same operations)
+            dgemm_chunk_released(ta, tb, m, n, ls, min_l, alpha, a, lda, b, ldb, c, ldc, 0..m, 0..n);
+            continue;
+        }
+        let av = View { s: &a[ls * acs..], rs: ars, cs: acs };
+        let bv = View { s: &b[ls * bcs..], rs: brs, cs: bcs };
+        // tiles with a NaN in their result: the released loops over them (see crate::gemmk)
+        for (i0, mr, j0, nr) in gemm_acc(m, n, min_l, alpha, av, bv, c, 0, ldc) {
+            dgemm_chunk_released(ta, tb, m, n, ls, min_l, alpha, a, lda, b, ldb, c, ldc, i0..i0 + mr, j0..j0 + nr);
+        }
+    }
+}
+
+/// The elements `rows` x `cols` of one chunk of [`dgemm`], as the released code (0.23.0 and
+/// before) computed every element: its loops, restricted to the block.
+#[inline(always)]
+#[allow(clippy::too_many_arguments)]
+fn dgemm_chunk_released(ta: bool, tb: bool, m: usize, n: usize, ls: usize, min_l: usize, alpha: f64, a: &[f64], lda: usize, b: &[f64], ldb: usize, c: &mut [f64], ldc: usize, rows: std::ops::Range<usize>, cols: std::ops::Range<usize>) {
+    let m4 = m & !3;
+    let mut bcol = vec![0.0f64; min_l];
+    let mut arow = vec![0.0f64; min_l];
+    let l8 = min_l & !7;
+    for j in cols {
+        for l in 0..min_l { bcol[l] = if tb { b[j + (ls + l) * ldb] } else { b[ls + l + j * ldb] }; }
+        let last_odd = n & 1 == 1 && j == n - 1;
+        for i in rows.clone() {
+            for l in 0..min_l { arow[l] = if ta { a[ls + l + i * lda] } else { a[i + (ls + l) * lda] }; }
+            let total = if last_odd && i < m4 {
+                let mut acc = [0.0f64; 4];
+                for l in 0..l8 { acc[l & 3] = fma(arow[l], bcol[l], acc[l & 3]); }
+                for l in l8..min_l { acc[0] = fma(arow[l], bcol[l], acc[0]); }
+                (acc[0] + acc[1]) + (acc[2] + acc[3])
+            } else {
+                let mut acc = 0.0f64;
+                for l in 0..min_l { acc = fma(arow[l], bcol[l], acc); }
+                acc
+            };
+            c[i + j * ldc] += alpha * total;
         }
     }
 }

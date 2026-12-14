@@ -75,6 +75,7 @@ macro_rules! dispatch {
 }
 pub(crate) use dispatch;
 
+mod gemmk;
 pub mod v0330;
 pub mod v0334;
 pub mod v039;
