@@ -2,8 +2,9 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! The forms of release 0.23.0 of the kernels that 0.24.0 rewrote (`dgemm` and `dgemv`
 //! without transposition of v0334, which v039 shares; `dgemv` with transposition, `dsymv_lower`
-//! and the `gemm` kernel of v039), word for word: the reference of `tests/v039_fast.rs` and
-//! of `examples/bench_v039.rs`.
+//! and the `gemm` kernel of v039), word for word: the old form timed by `examples/bench_v039.rs`, and the
+//! reference of `tests/v039_fast.rs` for the `gemm` kernel (for the routines release 0.23.0
+//! exports, the test runs that release itself).
 #![allow(clippy::all, dead_code)]
 
 #[inline(always)]

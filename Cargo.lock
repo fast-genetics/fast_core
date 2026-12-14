@@ -31,51 +31,75 @@ dependencies = [
 
 [[package]]
 name = "fast_base"
+version = "0.23.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.23.0#b225a18c8697fb5a3820ac98a5923496c8e8f335"
+
+[[package]]
+name = "fast_base"
 version = "0.24.0"
 
 [[package]]
 name = "fast_boost"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
 ]
 
 [[package]]
 name = "fast_cholmod"
 version = "0.24.0"
 dependencies = [
- "fast_base",
+ "fast_base 0.24.0",
 ]
 
 [[package]]
 name = "fast_dcdflib"
 version = "0.24.0"
 dependencies = [
- "fast_libm",
+ "fast_libm 0.24.0",
 ]
 
 [[package]]
 name = "fast_eigen"
 version = "0.24.0"
 dependencies = [
- "fast_libm",
+ "fast_libm 0.24.0",
 ]
 
 [[package]]
 name = "fast_gsl"
 version = "0.24.0"
 dependencies = [
- "fast_libm",
- "fast_openblas",
+ "fast_libm 0.24.0",
+ "fast_openblas 0.24.0",
+]
+
+[[package]]
+name = "fast_libm"
+version = "0.23.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.23.0#b225a18c8697fb5a3820ac98a5923496c8e8f335"
+dependencies = [
+ "fast_base 0.23.0",
+ "fast_mpfr 0.23.0",
 ]
 
 [[package]]
 name = "fast_libm"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_mpfr",
+ "fast_base 0.24.0",
+ "fast_mpfr 0.24.0",
+]
+
+[[package]]
+name = "fast_mpfr"
+version = "0.23.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.23.0#b225a18c8697fb5a3820ac98a5923496c8e8f335"
+dependencies = [
+ "num-bigint",
+ "num-integer",
+ "num-traits",
 ]
 
 [[package]]
@@ -91,15 +115,25 @@ dependencies = [
 name = "fast_numpy"
 version = "0.24.0"
 dependencies = [
- "fast_libm",
+ "fast_libm 0.24.0",
+]
+
+[[package]]
+name = "fast_openblas"
+version = "0.23.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.23.0#b225a18c8697fb5a3820ac98a5923496c8e8f335"
+dependencies = [
+ "fast_base 0.23.0",
+ "fast_libm 0.23.0",
 ]
 
 [[package]]
 name = "fast_openblas"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
+ "fast_openblas 0.23.0",
 ]
 
 [[package]]
@@ -113,9 +147,9 @@ dependencies = [
 name = "fast_r_openblas"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
- "fast_openblas",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
+ "fast_openblas 0.24.0",
  "fast_rstats",
 ]
 
@@ -123,16 +157,16 @@ dependencies = [
 name = "fast_rlib"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
 ]
 
 [[package]]
 name = "fast_rstats"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
  "flate2",
 ]
 
@@ -140,15 +174,15 @@ dependencies = [
 name = "fast_scipy"
 version = "0.24.0"
 dependencies = [
- "fast_libm",
+ "fast_libm 0.24.0",
 ]
 
 [[package]]
 name = "fast_skat"
 version = "0.24.0"
 dependencies = [
- "fast_base",
- "fast_libm",
+ "fast_base 0.24.0",
+ "fast_libm 0.24.0",
  "fast_r_openblas",
  "fast_rlib",
  "fast_rstats",
@@ -158,7 +192,7 @@ dependencies = [
 name = "fast_superlu"
 version = "0.24.0"
 dependencies = [
- "fast_openblas",
+ "fast_openblas 0.24.0",
 ]
 
 [[package]]

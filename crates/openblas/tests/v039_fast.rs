@@ -2,12 +2,20 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! The kernels of fast_openblas that release 0.24.0 rewrote to compute many elements at a
 //! time (`dgemm` of v0334 and v039, the `gemm` kernel of v039's level-3 routines, `dgemv` of
-//! v039 in both forms, `dsymv_lower`), against their forms of release 0.23.0, kept here as the
-//! reference: on fresh random inputs (finite numbers of many sizes, zeros of both signs,
+//! v039 in both forms, `dsymv_lower`), against release 0.23.0: the released crate itself (a
+//! dependency of the tests at its tag) for the routines it exports, run on its own path with
+//! AVX2 and FMA and on its portable one, and the copy in `common/released.rs` for the `gemm`
+//! kernel, which it does not export. A copy compiled here is not enough for the others: which
+//! of two NaNs comes out of an operation depends on where the compiler puts its operands, and
+//! Rust 1.89 placed them otherwise in the copy than in the crate. On fresh random inputs (finite numbers of many sizes, zeros of both signs,
 //! infinities and NaNs; every transposition; steps; alpha and beta of 0, 1 and others), on the
 //! path with AVX2 and FMA and on the portable one, every bit. `FAST_OPENBLAS_SEED` repeats a run.
 #![allow(clippy::all, dead_code)]
 use fast_openblas::{v0334, v039};
+
+/// A call of release 0.23.0, on its path with AVX2 and FMA (where the processor has them) and
+/// on its portable path.
+fn released2<T>(f: impl Fn() -> T) -> (T, T) { (f(), released::with_portable_path(&f)) }
 
 #[path = "common/released.rs"]
 mod old;
@@ -100,10 +108,7 @@ fn dgemm_as_before_on_both_paths() {
         let b = g.v(ldb * bc.max(1), special);
         let c0 = g.v(ldc * n.max(1), special);
         let (alpha, beta) = (g.scalar(), g.scalar());
-        let mut want = c0.clone();
-        old::dgemm(ta, tb, m, n, k, alpha, &a, lda, &b, ldb, beta, &mut want, ldc);
-        let mut want_hw = c0.clone();
-        old::dgemm_hw(ta, tb, m, n, k, alpha, &a, lda, &b, ldb, beta, &mut want_hw, ldc);
+        let (want_hw, want) = released2(|| { let mut c = c0.clone(); released::v0334::dgemm(ta, tb, m, n, k, alpha, &a, lda, &b, ldb, beta, &mut c, ldc); c });
         let what = format!("dgemm {}{} m={m} n={n} k={k} alpha={alpha} beta={beta}", ta as char, tb as char);
         cases += both_paths2(&what, s, &want_hw, &want, || { let mut c = c0.clone(); v0334::dgemm(ta, tb, m, n, k, alpha, &a, lda, &b, ldb, beta, &mut c, ldc); c });
         cases += both_paths2(&what, s, &want_hw, &want, || { let mut c = c0.clone(); v039::dgemm(ta, tb, m, n, k, alpha, &a, lda, &b, ldb, beta, &mut c, ldc); c });
@@ -121,10 +126,7 @@ fn dgemm_wide_as_before() {
             let (ar, ac) = if ta == b'N' { (m, k) } else { (k, m) };
             let (br, bc) = if tb == b'N' { (k, n) } else { (n, k) };
             let (a, b, c0) = (g.v(ar * ac, true), g.v(br * bc, true), g.v(m * n, false));
-            let mut want = c0.clone();
-            old::dgemm(ta, tb, m, n, k, 0.75, &a, ar, &b, br, -2.0, &mut want, m);
-            let mut want_hw = c0.clone();
-            old::dgemm_hw(ta, tb, m, n, k, 0.75, &a, ar, &b, br, -2.0, &mut want_hw, m);
+            let (want_hw, want) = released2(|| { let mut c = c0.clone(); released::v0334::dgemm(ta, tb, m, n, k, 0.75, &a, ar, &b, br, -2.0, &mut c, m); c });
             both_paths2(&format!("dgemm m={m} n={n} k={k}"), s, &want_hw, &want, || { let mut c = c0.clone(); v039::dgemm(ta, tb, m, n, k, 0.75, &a, ar, &b, br, -2.0, &mut c, m); c });
         }
     }
@@ -172,10 +174,7 @@ fn dgemv_as_before_on_both_paths() {
         let x = g.v(lx, special);
         let y0 = g.v(ly, special);
         let (alpha, beta) = (g.scalar(), g.scalar());
-        let mut want = y0.clone();
-        old::dgemv039(trans, m, n, alpha, &a, lda, &x, beta, &mut want);
-        let mut want_hw = y0.clone();
-        old::dgemv_hw(trans, m, n, alpha, &a, lda, &x, beta, &mut want_hw);
+        let (want_hw, want) = released2(|| { let mut y = y0.clone(); released::v039::dgemv(trans, m, n, alpha, &a, lda, &x, beta, &mut y); y });
         let what = format!("dgemv {} m={m} n={n} lda={lda} alpha={alpha} beta={beta}", trans as char);
         cases += both_paths2(&what, s, &want_hw, &want, || { let mut y = y0.clone(); v039::dgemv(trans, m, n, alpha, &a, lda, &x, beta, &mut y); y });
         if trans == b'N' {
@@ -185,8 +184,8 @@ fn dgemv_as_before_on_both_paths() {
             let (ix, iy) = (1 + g.below(3), 1 + g.below(3));
             let xs: Vec<f64> = (0..lx * ix).map(|i| if i % ix == 0 { x[i / ix] } else { f64::NAN }).collect();
             let ys0: Vec<f64> = (0..ly * iy).map(|i| if i % iy == 0 { y0[i / iy] } else { -7.0 }).collect();
-            let wants: Vec<f64> = (0..ly * iy).map(|i| if i % iy == 0 { want[i / iy] } else { -7.0 }).collect();
-            cases += both_paths(&format!("{what} incx={ix} incy={iy}"), s, &wants, || { let mut y = ys0.clone(); v039::dgemv_inc(trans, m, n, alpha, &a, lda, &xs, ix, beta, &mut y, iy); y });
+            let (wants_hw, wants) = released2(|| { let mut y = ys0.clone(); released::v039::dgemv_inc(trans, m, n, alpha, &a, lda, &xs, ix, beta, &mut y, iy); y });
+            cases += both_paths2(&format!("{what} incx={ix} incy={iy}"), s, &wants_hw, &wants, || { let mut y = ys0.clone(); v039::dgemv_inc(trans, m, n, alpha, &a, lda, &xs, ix, beta, &mut y, iy); y });
         }
     }
     eprintln!("dgemv: {cases} comparisons");
@@ -205,9 +204,8 @@ fn dsymv_lower_as_before_on_both_paths() {
         let x = g.v(n, special);
         let y0 = g.v(n, special);
         let (alpha, beta) = (g.scalar(), g.scalar());
-        let mut want = y0.clone();
-        old::dsymv_lower(n, alpha, &a, lda, &x, beta, &mut want);
-        cases += both_paths(&format!("dsymv_lower n={n} lda={lda} alpha={alpha} beta={beta}"), s, &want, || {
+        let (want_hw, want) = released2(|| { let mut y = y0.clone(); released::v039::dsymv_lower(n, alpha, &a, lda, &x, beta, &mut y); y });
+        cases += both_paths2(&format!("dsymv_lower n={n} lda={lda} alpha={alpha} beta={beta}"), s, &want_hw, &want, || {
             let mut y = y0.clone(); v039::dsymv_lower(n, alpha, &a, lda, &x, beta, &mut y); y
         });
     }

@@ -3,7 +3,7 @@
 //! The kernels of `v039` that 0.24.0 rewrote, against their released forms (0.23.0,
 //! `tests/common/released.rs`), on the shapes GEMMA's paths give them through GSL:
 //!
-//!   cargo run --release -p fast_openblas --example bench_v039 [portable]
+//!   cargo run --release --manifest-path crates/openblas/Cargo.toml --example bench_v039 [portable]
 //!
 //! A released form that would run for minutes is timed on a part of the problem (fewer terms
 //! or fewer rows: its time is linear in them) and its time scaled up; the line says so. The
