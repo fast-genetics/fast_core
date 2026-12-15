@@ -3,7 +3,7 @@
 //! Nanoseconds per element of `v0334::ddot`, `daxpy` and `dgemv` on the path chosen at run
 //! time (AVX2 and FMA where the processor has them) and on the portable path, which is what
 //! every call took up to release 0.16.0. A measurement, not a part of the library:
-//!   cargo run --release -p fast_openblas --example bench_level1
+//!   cargo run --release --manifest-path crates/openblas/Cargo.toml --example bench_level1
 use fast_openblas::v0334 as ob;
 use std::hint::black_box;
 use std::time::Instant;

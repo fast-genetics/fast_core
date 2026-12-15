@@ -3,7 +3,7 @@
 //! Milliseconds per call of `v0334::dnrm2` at n = 400,000 on the x87 unit (x86-64, since
 //! 0.23.0) and on the portable path (the 80-bit arithmetic in integers, which every call took
 //! before). A measurement, not a part of the library:
-//!   cargo run --release -p fast_openblas --example bench_dnrm2
+//!   cargo run --release --manifest-path crates/openblas/Cargo.toml --example bench_dnrm2
 use fast_openblas::v0334 as ob;
 use std::hint::black_box;
 use std::time::Instant;

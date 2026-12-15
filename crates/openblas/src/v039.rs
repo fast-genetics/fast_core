@@ -2,7 +2,7 @@
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
 //! OpenBLAS 0.3.9 with the kernels of its Haswell core, one thread, as the static binary of
 //! GEMMA 0.98.5 holds it (built by GCC 7.5.0, with the LAPACK 3.9.0 it bundles): the routines
-//! GEMMA, GSL and LAPACK's `dsyevr` call, each in its order of operations.
+//! GEMMA, GSL and LAPACK's `dsyevr` and `dsyev` call, each in its order of operations.
 //!
 //! The answer key is `tests/fixtures/v039_*.txt`, made from that binary itself by
 //! `validation/openblas/make_key_v039.sh` (through `validation/pinned_gemma/inject.sh`).
@@ -11,6 +11,7 @@
 //! here.
 pub mod dense;
 pub mod level3;
+pub mod syev;
 pub mod syevr;
 
 pub use crate::v0334::{daxpy, ddot, dgemm, dnrm2, dtrsm_left};
@@ -58,6 +59,31 @@ pub fn dgemv(trans: u8, m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x
 /// for one in four. Each times `alpha`, added to `y`, with a product and a sum. The last
 /// `m & 3` rows are added to every `y` as a plain sum of products.
 fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    if n > 0 && m >= 4 { assert!(a.len() >= (m & !3) + (n - 1) * lda && x.len() >= (m & !3) && y.len() >= n, "fast_openblas::v039::dgemv: a vector or the matrix is too short"); }
+    // which of two NaNs comes out of an operation depends on how the compiler placed its
+    // operands: where a NaN comes out, the released code from `y` as it was
+    let save = y[..n].to_vec();
+    #[cfg(target_arch = "x86_64")]
+    if crate::hw_fma() {
+        // SAFETY: the processor has the features; the lengths are checked above
+        unsafe { dgemv_t_avx2(m, n, alpha, a, lda, x, y) };
+    } else {
+        dgemv_t_portable(m, n, alpha, a, lda, x, y);
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    dgemv_t_portable(m, n, alpha, a, lda, x, y);
+    dgemv_t_tail(m, n, alpha, a, lda, x, y);
+    if y[..n].iter().any(|v| v.is_nan()) {
+        y[..n].copy_from_slice(&save);
+        dgemv_t_released(m, n, alpha, a, lda, x, y);
+    }
+}
+
+/// [`dgemv_t`] as released (0.23.0 and before), built as it was (without the features of AVX2
+/// and FMA): the reference the tests hold the new form to, and the form that decides the sign
+/// of a NaN.
+#[inline(never)]
+fn dgemv_t_released(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
     let n4 = n & !3;
     for (r0, nb) in row_blocks(m, 2048) {
         for j in 0..n4 {
@@ -98,6 +124,118 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
     }
 }
 
+/// The first `m & -4` rows of [`dgemv_t`], columns side by side: the lanes of a column's
+/// accumulators are the four accumulators of the kernel.
+fn dgemv_t_portable(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    let n4 = n & !3;
+    for (r0, nb) in row_blocks(m, 2048) {
+        let xb = &x[r0..r0 + nb];
+        let mut j = 0;
+        while j < n4 {
+            let mut acc = [[0.0f64; 4]; 4];
+            for (c, lanes) in acc.iter_mut().enumerate() {
+                let col = &a[r0 + (j + c) * lda..r0 + (j + c) * lda + nb];
+                for (cc, xx) in col.chunks_exact(4).zip(xb.chunks_exact(4)) {
+                    for l in 0..4 { lanes[l] = fma(cc[l], xx[l], lanes[l]); }
+                }
+            }
+            for (c, v) in acc.iter().enumerate() { y[j + c] += ((v[0] + v[2]) + (v[1] + v[3])) * alpha; }
+            j += 4;
+        }
+        if n & 2 != 0 {
+            for jj in j..j + 2 {
+                let col = &a[r0 + jj * lda..r0 + jj * lda + nb];
+                let mut acc = [0.0f64; 2];
+                for (cc, xx) in col.chunks_exact(2).zip(xb.chunks_exact(2)) { acc[0] += cc[0] * xx[0]; acc[1] += cc[1] * xx[1]; }
+                y[jj] += (acc[0] + acc[1]) * alpha;
+            }
+            j += 2;
+        }
+        if n & 1 != 0 {
+            let col = &a[r0 + j * lda..r0 + j * lda + nb];
+            let mut acc = [0.0f64; 4];
+            for (cc, xx) in col.chunks_exact(4).zip(xb.chunks_exact(4)) { for l in 0..4 { acc[l] += cc[l] * xx[l]; } }
+            y[j] += ((acc[0] + acc[2]) + (acc[1] + acc[3])) * alpha;
+        }
+    }
+}
+
+/// [`dgemv_t_portable`] in the registers of AVX2, eight or four columns at a time.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn dgemv_t_avx2(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    use std::arch::x86_64::*;
+    #[inline(always)]
+    unsafe fn fold(v: __m256d) -> f64 {
+        // (0 + 2) + (1 + 3)
+        let s = _mm_add_pd(_mm256_castpd256_pd128(v), _mm256_extractf128_pd(v, 1));
+        _mm_cvtsd_f64(s) + _mm_cvtsd_f64(_mm_unpackhi_pd(s, s))
+    }
+    let n4 = n & !3;
+    let (pa, px) = (a.as_ptr(), x.as_ptr());
+    for (r0, nb) in row_blocks(m, 2048) {
+        let mut j = 0;
+        while j + 8 <= n4 {
+            let mut acc = [_mm256_setzero_pd(); 8];
+            let mut i = 0;
+            while i < nb {
+                let xv = _mm256_loadu_pd(px.add(r0 + i));
+                for (c, v) in acc.iter_mut().enumerate() { *v = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(r0 + i + (j + c) * lda)), xv, *v); }
+                i += 4;
+            }
+            for (c, v) in acc.iter().enumerate() { y[j + c] += fold(*v) * alpha; }
+            j += 8;
+        }
+        if j < n4 {
+            let mut acc = [_mm256_setzero_pd(); 4];
+            let mut i = 0;
+            while i < nb {
+                let xv = _mm256_loadu_pd(px.add(r0 + i));
+                for (c, v) in acc.iter_mut().enumerate() { *v = _mm256_fmadd_pd(_mm256_loadu_pd(pa.add(r0 + i + (j + c) * lda)), xv, *v); }
+                i += 4;
+            }
+            for (c, v) in acc.iter().enumerate() { y[j + c] += fold(*v) * alpha; }
+            j += 4;
+        }
+        if n & 2 != 0 {
+            let mut acc = [_mm_setzero_pd(); 2];
+            let mut i = 0;
+            while i < nb {
+                let xv = _mm_loadu_pd(px.add(r0 + i));
+                for (c, v) in acc.iter_mut().enumerate() { *v = _mm_add_pd(*v, _mm_mul_pd(_mm_loadu_pd(pa.add(r0 + i + (j + c) * lda)), xv)); }
+                i += 2;
+            }
+            for (c, v) in acc.iter().enumerate() { y[j + c] += (_mm_cvtsd_f64(*v) + _mm_cvtsd_f64(_mm_unpackhi_pd(*v, *v))) * alpha; }
+            j += 2;
+        }
+        if n & 1 != 0 {
+            let mut acc = _mm256_setzero_pd();
+            let mut i = 0;
+            while i < nb {
+                acc = _mm256_add_pd(acc, _mm256_mul_pd(_mm256_loadu_pd(pa.add(r0 + i + j * lda)), _mm256_loadu_pd(px.add(r0 + i))));
+                i += 4;
+            }
+            y[j] += fold(acc) * alpha;
+        }
+    }
+}
+
+/// The last `m & 3` rows of [`dgemv_t`]: added to every `y` as a plain sum of products.
+fn dgemv_t_tail(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: &mut [f64]) {
+    let m3 = m & 3;
+    if m3 == 0 { return; }
+    let r0 = m - m3;
+    let xt = [x[r0] * alpha, if m3 > 1 { x[r0 + 1] * alpha } else { 0.0 }, if m3 > 2 { x[r0 + 2] * alpha } else { 0.0 }];
+    for j in 0..n {
+        let c = &a[r0 + j * lda..];
+        match m3 {
+            3 => y[j] += c[0] * xt[0] + c[1] * xt[1] + c[2] * xt[2],
+            2 => y[j] += c[0] * xt[0] + c[1] * xt[1],
+            _ => y[j] += c[0] * xt[0],
+        }
+    }
+}
+
 /// `dsymv('L', n, alpha, A, lda, x, 1, beta, y, 1)`: `y = alpha A x + beta y` from the lower
 /// triangle of `A` (interface/symv.c, kernel/x86_64/dsymv_L.c with
 /// dsymv_L_microk_haswell-2.c). `y` is scaled by `beta` first (set to +0 for `beta == 0`),
@@ -109,6 +247,57 @@ fn dgemv_t(m: usize, n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], y: 
 /// four accumulators by row modulo four, folded as (0 + 2) + (1 + 3); everything else is a
 /// product and a sum. The last `n mod 4` columns are done one at a time, plainly.
 pub fn dsymv_lower(n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], beta: f64, y: &mut [f64]) {
+    if n == 0 { return; }
+    // which of two NaNs comes out of an operation depends on how the compiler placed its
+    // operands: where a NaN comes out, the released code from `y` as it was
+    let save = y[..n].to_vec();
+    dsymv_lower_fast(n, alpha, a, lda, x, beta, y);
+    if y[..n].iter().any(|v| v.is_nan()) {
+        y[..n].copy_from_slice(&save);
+        dsymv_lower_released(n, alpha, a, lda, x, beta, y);
+    }
+}
+
+/// [`dsymv_lower`] with the fused rows of each group of four columns taken four at a time.
+fn dsymv_lower_fast(n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], beta: f64, y: &mut [f64]) {
+    if beta != 1.0 { dscal(n, beta, y, 1); }
+    if alpha == 0.0 { return; }
+    let m = n;
+    let offset1 = n & !3;
+    let mut j = 0;
+    while j < offset1 {
+        let tmp1 = [alpha * x[j], alpha * x[j + 1], alpha * x[j + 2], alpha * x[j + 3]];
+        let mut tmp2 = [0.0f64; 4];
+        let ap = |c: usize, i: usize| a[(j + c) * lda + i];
+        for c in 0..4 { y[j + c] += tmp1[c] * ap(c, j + c); }
+        for c in 0..3 {
+            for i in j + c + 1..j + 4 { y[i] += tmp1[c] * ap(c, i); tmp2[c] += ap(c, i) * x[i]; }
+        }
+        let fused_to = if m - (j + 1) >= 12 { (m & !3).max(j + 4) } else { j + 4 };
+        if fused_to > j + 4 {
+            let acc = symv_fused(j + 4, fused_to, &a[j * lda..], lda, &tmp1, x, y);
+            for c in 0..4 { tmp2[c] += (acc[c][0] + acc[c][2]) + (acc[c][1] + acc[c][3]); }
+        }
+        for i in fused_to..m {
+            for c in 0..4 { y[i] += tmp1[c] * ap(c, i); tmp2[c] += ap(c, i) * x[i]; }
+        }
+        for c in 0..4 { y[j + c] += alpha * tmp2[c]; }
+        j += 4;
+    }
+    for j in offset1..n {
+        let temp1 = alpha * x[j];
+        let mut temp2 = 0.0f64;
+        y[j] += temp1 * a[j * lda + j];
+        for i in j + 1..m { y[i] += temp1 * a[j * lda + i]; temp2 += a[j * lda + i] * x[i]; }
+        y[j] += alpha * temp2;
+    }
+}
+
+/// [`dsymv_lower`] as released (0.23.0 and before), built as it was (without the features of
+/// AVX2 and FMA): the reference the tests hold the new form to, and the form that decides the
+/// sign of a NaN.
+#[inline(never)]
+fn dsymv_lower_released(n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], beta: f64, y: &mut [f64]) {
     if n == 0 { return; }
     if beta != 1.0 { dscal(n, beta, y, 1); }
     if alpha == 0.0 { return; }
@@ -153,6 +342,64 @@ pub fn dsymv_lower(n: usize, alpha: f64, a: &[f64], lda: usize, x: &[f64], beta:
     }
 }
 
+/// The fused rows `lo..hi` of a group of four columns of [`dsymv_lower`] (`hi - lo` a
+/// multiple of four; column `c` of the group is `a[c lda..]`): row `i` gets `tmp1[c]` times
+/// its element of each column added, fused, and the dot product of column `c` with `x` is
+/// gathered in the accumulator `(i - lo) mod 4`, fused. The four rows of a step are the lanes
+/// of a register on x86-64 with AVX2 and FMA.
+fn symv_fused(lo: usize, hi: usize, a: &[f64], lda: usize, tmp1: &[f64; 4], x: &[f64], y: &mut [f64]) -> [[f64; 4]; 4] {
+    assert!(a.len() >= 3 * lda + hi && x.len() >= hi && y.len() >= hi && (hi - lo) % 4 == 0);
+    #[cfg(target_arch = "x86_64")]
+    if crate::hw_fma() {
+        // SAFETY: the processor has the features; the lengths are checked above
+        return unsafe { symv_fused_avx2(lo, hi, a, lda, tmp1, x, y) };
+    }
+    symv_fused_portable(lo, hi, a, lda, tmp1, x, y)
+}
+
+/// [`symv_fused`] with the lanes as arrays.
+fn symv_fused_portable(lo: usize, hi: usize, a: &[f64], lda: usize, tmp1: &[f64; 4], x: &[f64], y: &mut [f64]) -> [[f64; 4]; 4] {
+    let mut acc = [[0.0f64; 4]; 4];
+    let mut i = lo;
+    while i < hi {
+        for l in 0..4 {
+            let mut yi = y[i + l];
+            for c in 0..4 {
+                let v = a[c * lda + i + l];
+                yi = fma(tmp1[c], v, yi);
+                acc[c][l] = fma(x[i + l], v, acc[c][l]);
+            }
+            y[i + l] = yi;
+        }
+        i += 4;
+    }
+    acc
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn symv_fused_avx2(lo: usize, hi: usize, a: &[f64], lda: usize, tmp1: &[f64; 4], x: &[f64], y: &mut [f64]) -> [[f64; 4]; 4] {
+    use std::arch::x86_64::*;
+    let (pa, px, py) = (a.as_ptr(), x.as_ptr(), y.as_mut_ptr());
+    let t = [_mm256_set1_pd(tmp1[0]), _mm256_set1_pd(tmp1[1]), _mm256_set1_pd(tmp1[2]), _mm256_set1_pd(tmp1[3])];
+    let mut acc = [_mm256_setzero_pd(); 4];
+    let mut i = lo;
+    while i < hi {
+        let xv = _mm256_loadu_pd(px.add(i));
+        let mut yv = _mm256_loadu_pd(py.add(i));
+        for c in 0..4 {
+            let v = _mm256_loadu_pd(pa.add(c * lda + i));
+            yv = _mm256_fmadd_pd(t[c], v, yv);
+            acc[c] = _mm256_fmadd_pd(xv, v, acc[c]);
+        }
+        _mm256_storeu_pd(py.add(i), yv);
+        i += 4;
+    }
+    let mut out = [[0.0f64; 4]; 4];
+    for c in 0..4 { _mm256_storeu_pd(out[c].as_mut_ptr(), acc[c]); }
+    out
+}
+
 /// `dsyr2('L', n, alpha, x, 1, y, 1, A, lda)`: `A += alpha x y' + alpha y x'` in the lower
 /// triangle (interface/syr2.c, driver/level2/syr2_k.c): column `i` from the diagonal down
 /// gets `alpha x[i]` times `y` and then `alpha y[i]` times `x`, each as the library's `axpy`
@@ -184,12 +431,67 @@ pub fn dger(m: usize, n: usize, alpha: f64, x: &[f64], y: &[f64], a: &mut [f64],
 /// accumulators (term l of the first `8 * (k / 8)` goes to accumulator l mod 4, the rest to
 /// the first), added as (0 + 1) + (2 + 3).
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
+#[doc(hidden)]
+pub fn gemm_kernel(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) {
+    use crate::gemmk::{gemm_acc, View};
+    if m == 0 || n == 0 { return; }
+    #[cfg(target_arch = "x86_64")]
+    if m * n <= 16 && crate::hw_fma() {
+        // a few elements: one after the other, without panels (a NaN: the released code)
+        // SAFETY: the processor has the features
+        if !unsafe { gemm_kernel_small_avx2(m, n, k, alpha, sa, sb, c, c0, ldc) } { gemm_kernel_released(m, n, k, alpha, sa, sb, c, c0, ldc, 0..m, 0..n); }
+        return;
+    }
+    // tiles with a NaN in their result: the released loops over them (see crate::gemmk)
+    for (i0, mr, j0, nr) in gemm_acc(m, n, k, alpha, View { s: sa, rs: k, cs: 1 }, View { s: sb, rs: k, cs: 1 }, c, c0, ldc) {
+        gemm_kernel_released(m, n, k, alpha, sa, sb, c, c0, ldc, i0..i0 + mr, j0..j0 + nr);
+    }
+}
+
+/// [`gemm_kernel`] of at most sixteen elements, each as the released code computes it, with
+/// the processor's fused multiply-add. Writes nothing and returns `false` where a result is a
+/// NaN.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+#[allow(clippy::too_many_arguments)]
+unsafe fn gemm_kernel_small_avx2(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize) -> bool {
     let (m4, l8) = (m & !3, k & !7);
+    let mut out = [0.0f64; 16];
     for j in 0..n {
         let bcol = &sb[j * k..(j + 1) * k];
         let last_odd = n & 1 == 1 && j == n - 1;
         for i in 0..m {
+            let arow = &sa[i * k..(i + 1) * k];
+            let total = if last_odd && i < m4 {
+                let mut acc = [0.0f64; 4];
+                for l in 0..l8 { acc[l & 3] = fma(arow[l], bcol[l], acc[l & 3]); }
+                for l in l8..k { acc[0] = fma(arow[l], bcol[l], acc[0]); }
+                (acc[0] + acc[1]) + (acc[2] + acc[3])
+            } else {
+                let mut acc = 0.0f64;
+                for l in 0..k { acc = fma(arow[l], bcol[l], acc); }
+                acc
+            };
+            let v = c[c0 + i + j * ldc] + alpha * total;
+            if v.is_nan() { return false; }
+            out[i + j * m] = v;
+        }
+    }
+    for j in 0..n { for i in 0..m { c[c0 + i + j * ldc] = out[i + j * m]; } }
+    true
+}
+
+/// The elements `rows` x `cols` of [`gemm_kernel`] as the released code (0.23.0 and before)
+/// computed every element: its loops, restricted to the block, built as they were (without
+/// the features of AVX2 and FMA, so with the C library's `fma`).
+#[inline(never)]
+#[allow(clippy::too_many_arguments)]
+fn gemm_kernel_released(m: usize, n: usize, k: usize, alpha: f64, sa: &[f64], sb: &[f64], c: &mut [f64], c0: usize, ldc: usize, rows: std::ops::Range<usize>, cols: std::ops::Range<usize>) {
+    let (m4, l8) = (m & !3, k & !7);
+    for j in cols {
+        let bcol = &sb[j * k..(j + 1) * k];
+        let last_odd = n & 1 == 1 && j == n - 1;
+        for i in rows.clone() {
             let arow = &sa[i * k..(i + 1) * k];
             let total = if last_odd && i < m4 {
                 let mut acc = [0.0f64; 4];
