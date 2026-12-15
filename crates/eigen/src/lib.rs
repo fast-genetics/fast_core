@@ -11,6 +11,15 @@
 //! * [`v339`]: Eigen 3.3.9 compiled for x86-64 with SSE2 only (packets of two doubles, no
 //!   fused multiply-add), which is what R's default compiler flags give RcppEigen 0.3.3.9.4.
 //!
-//! Nothing here uses vector instructions: the packets are written out as pairs of doubles, so
-//! every platform gives the same bits.
+//! * [`v340`]: Eigen 3.4.0 with SSE2 only, as GCTA 1.95.4's release build has it: the sparse
+//!   `SimplicialLDLT` with its AMD ordering, `solve(identity)`, the packed-genotype kernels (moved
+//!   from cojo_fast), the reductions of dense vectors and the sparse products of COJO.
+//! * [`v3390`]: Eigen 3.3.90 as PWCoCo 1.1.1 bundles and builds it (no optimisation, SSE2): the
+//!   same as `v340` but for `minCoeff`/`maxCoeff` with a NaN or zeros of both signs.
+//!
+//! The packets are written out as pairs of doubles, so every platform gives the same bits. The
+//! one use of vector instructions, in `v340::kernels` and the inverse of `v340::sparse::Ldlt`, is
+//! an AVX2 path chosen at run time on x86-64 beside a portable one, with the same bits.
 pub mod v339;
+pub mod v340;
+pub mod v3390;

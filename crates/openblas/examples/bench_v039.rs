@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
-//! The kernels of `v039` that 0.24.0 rewrote, against their released forms (0.23.0,
+//! The kernels of `v039` that 0.26.0 rewrote, against their released forms (0.23.0,
 //! `tests/common/released.rs`), on the shapes GEMMA's paths give them through GSL:
 //!
 //!   cargo run --release --manifest-path crates/openblas/Cargo.toml --example bench_v039 [portable]

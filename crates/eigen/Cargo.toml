@@ -1,6 +1,6 @@
 [package]
 name = "fast_eigen"
-description = "fast_core: Eigen's dense kernels in the order of operations that Eigen 3.3.9 has when compiled for x86-64 with SSE2 and no FMA (as RcppEigen 0.3.3.9.4 is by R's default flags)"
+description = "fast_core: Eigen's kernels in the order of operations of Eigen 3.3.9, 3.3.90 and 3.4.0 compiled for x86-64 with SSE2 and no FMA (RcppEigen 0.3.3.9.4 by R's default flags; PWCoCo 1.1.1; GCTA 1.95.4)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

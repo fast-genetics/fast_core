@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
-//! The forms of release 0.23.0 of the kernels that 0.24.0 rewrote (`dgemm` and `dgemv`
+//! The forms of release 0.23.0 of the kernels that 0.26.0 rewrote (`dgemm` and `dgemv`
 //! without transposition of v0334, which v039 shares; `dgemv` with transposition, `dsymv_lower`
 //! and the `gemm` kernel of v039), word for word: the old form timed by `examples/bench_v039.rs`, and the
 //! reference of `tests/v039_fast.rs` for the `gemm` kernel (for the routines release 0.23.0

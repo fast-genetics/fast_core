@@ -9,7 +9,7 @@
 //! last column of an odd number of columns, the rows in whole fours of the call use four
 //! accumulators (term `l` of the first `8 (k / 8)` goes to accumulator `l mod 4`, the rest to
 //! the first), added as `(0 + 1) + (2 + 3)`. `v0334::dgemm` and the level-3 routines of `v039`
-//! describe the element this way, and before release 0.24.0 computed it so, one element after
+//! describe the element this way, and before release 0.26.0 computed it so, one element after
 //! the other.
 //!
 //! Here the operands are copied into panels (eight rows of `A`, six columns of `B`, the terms

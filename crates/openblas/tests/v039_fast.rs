@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of fast_core (https://github.com/fast-genetics/fast_core). See LICENSE.
-//! The kernels of fast_openblas that release 0.24.0 rewrote to compute many elements at a
+//! The kernels of fast_openblas that release 0.26.0 rewrote to compute many elements at a
 //! time (`dgemm` of v0334 and v039, the `gemm` kernel of v039's level-3 routines, `dgemv` of
 //! v039 in both forms, `dsymv_lower`), against release 0.23.0: the released crate itself (a
 //! dependency of the tests at its tag) for the routines it exports, run on its own path with
