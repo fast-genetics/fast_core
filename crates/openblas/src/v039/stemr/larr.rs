@@ -444,8 +444,24 @@ pub fn dlaneg(n: i32, d: &[f64], lld: &[f64], sigma: f64, _pivmin: f64, r: i32) 
 /// numbers and `iwork` `2 * n` integers, indexed by the eigenvalue.
 #[allow(clippy::too_many_arguments)]
 pub fn dlarrb(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f64, rtol2: f64, offset: i32, w: &mut [f64], wgap: &mut [f64], werr: &mut [f64], work: &mut [f64], iwork: &mut [i32], pivmin: f64, spdiam: f64, twist: i32) {
+    dlarrb_g(n, d, lld, ifirst, ilast, rtol1, rtol2, offset, w, wgap, werr, work, iwork, pivmin, spdiam, twist, false);
+}
+
+/// [`dlarrb`], and with `guard` the same routine that ends where the original does not.
+/// Before it bisects, the original moves each end of an interval outwards, by a step that
+/// doubles, until the count of negative pivots there (`dlaneg`) is the one it wants, and has
+/// no limit on the number of steps: where the count never becomes that one (it is the same
+/// for every end when the representation or the interval holds a NaN) the original never
+/// returns. With `guard` the routine returns `false` at the first step that leaves the end
+/// and the step as they were, bit for bit: every later step would repeat it, because the
+/// count is a function of the end alone. The step doubles, so it is an infinity, a zero or a
+/// NaN after at most 2,100 steps, and one or two steps later the end no longer changes: with
+/// `guard` each of these loops ends. The value is `true` where the original returns, and
+/// then everything is as without `guard`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn dlarrb_g(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f64, rtol2: f64, offset: i32, w: &mut [f64], wgap: &mut [f64], werr: &mut [f64], work: &mut [f64], iwork: &mut [i32], pivmin: f64, spdiam: f64, twist: i32, guard: bool) -> bool {
     let (mut w, mut wgap, mut werr, mut work, mut iwork) = (M(w), M(wgap), M(werr), M(work), IM(iwork));
-    if n <= 0 { return; }
+    if n <= 0 { return true; }
     let maxitr = int((log(spdiam + pivmin) - log(pivmin)) / LN2).wrapping_add(2);
     let mnwdth = 2.0 * pivmin;
     let mut r = twist;
@@ -476,8 +492,10 @@ pub fn dlarrb(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f6
         loop {
             negcnt = dlaneg(n, d, lld, left, pivmin, r);
             if negcnt > i - 1 {
+                let was = (left.to_bits(), back.to_bits());
                 left -= back;
                 back *= 2.0;
+                if guard && was == (left.to_bits(), back.to_bits()) { return false; }
             } else {
                 break;
             }
@@ -487,8 +505,10 @@ pub fn dlarrb(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f6
         loop {
             negcnt = dlaneg(n, d, lld, right, pivmin, r);
             if negcnt < i {
+                let was = (right.to_bits(), back.to_bits());
                 right += back;
                 back *= 2.0;
+                if guard && was == (right.to_bits(), back.to_bits()) { return false; }
             } else {
                 break;
             }
@@ -573,6 +593,7 @@ pub fn dlarrb(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f6
         let ii = i - offset;
         wgap[ii - 1] = fmax(0.0, w[ii] - werr[ii] - w[ii - 1] - werr[ii - 1]);
     }
+    true
 }
 
 /// `DLARRJ(N, D, E2, IFIRST, ILAST, RTOL, OFFSET, W, WERR, WORK, IWORK, PIVMIN, SPDIAM,
@@ -581,9 +602,18 @@ pub fn dlarrb(n: i32, d: &[f64], lld: &[f64], ifirst: i32, ilast: i32, rtol1: f6
 /// accuracy `rtol`.
 #[allow(clippy::too_many_arguments)]
 pub fn dlarrj(n: i32, d: &[f64], e2: &[f64], ifirst: i32, ilast: i32, rtol: f64, offset: i32, w: &mut [f64], werr: &mut [f64], work: &mut [f64], iwork: &mut [i32], pivmin: f64, spdiam: f64) {
+    dlarrj_g(n, d, e2, ifirst, ilast, rtol, offset, w, werr, work, iwork, pivmin, spdiam, false);
+}
+
+/// [`dlarrj`], and with `guard` the same routine that ends where the original does not: its
+/// two loops that move an end of an interval outwards have no limit either, and with
+/// `guard` the routine returns `false` at the first step that changes neither the end nor
+/// the factor of the step (see [`dlarrb_g`]).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn dlarrj_g(n: i32, d: &[f64], e2: &[f64], ifirst: i32, ilast: i32, rtol: f64, offset: i32, w: &mut [f64], werr: &mut [f64], work: &mut [f64], iwork: &mut [i32], pivmin: f64, spdiam: f64, guard: bool) -> bool {
     let (d, e2) = (V(d), V(e2));
     let (mut w, mut werr, mut work, mut iwork) = (M(w), M(werr), M(work), IM(iwork));
-    if n <= 0 { return; }
+    if n <= 0 { return true; }
     let maxitr = int((log(spdiam + pivmin) - log(pivmin)) / LN2).wrapping_add(2);
     // the Sturm count of T at s
     let count = |s: f64| -> i32 {
@@ -622,13 +652,15 @@ pub fn dlarrj(n: i32, d: &[f64], e2: &[f64], ifirst: i32, ilast: i32, rtol: f64,
             // unconverged interval found
             prev = i;
             // make sure that [left, right] contains the desired eigenvalue
-            let mut fac = 1.0;
+            let mut fac = 1.0f64;
             let mut cnt;
             loop {
                 cnt = count(left);
                 if cnt > i - 1 {
+                    let was = (left.to_bits(), fac.to_bits());
                     left -= werr[ii] * fac;
                     fac *= 2.0;
+                    if guard && was == (left.to_bits(), fac.to_bits()) { return false; }
                 } else {
                     break;
                 }
@@ -637,8 +669,10 @@ pub fn dlarrj(n: i32, d: &[f64], e2: &[f64], ifirst: i32, ilast: i32, rtol: f64,
             loop {
                 cnt = count(right);
                 if cnt < i {
+                    let was = (right.to_bits(), fac.to_bits());
                     right += werr[ii] * fac;
                     fac *= 2.0;
+                    if guard && was == (right.to_bits(), fac.to_bits()) { return false; }
                 } else {
                     break;
                 }
@@ -700,6 +734,7 @@ pub fn dlarrj(n: i32, d: &[f64], e2: &[f64], ifirst: i32, ilast: i32, rtol: f64,
             werr[ii] = work[k] - w[ii];
         }
     }
+    true
 }
 
 /// `DLARRR(N, D, E, INFO)` (dlarrr.f): tests whether the tridiagonal matrix warrants
@@ -957,6 +992,22 @@ pub struct Lar1v {
 /// support in `isuppz`. `work` needs `4 * n`.
 #[allow(clippy::too_many_arguments)]
 pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &[f64], lld: &[f64], pivmin: f64, gaptol: f64, z: &mut [f64], wantnc: bool, r: &mut i32, isuppz: &mut [i32], work: &mut [f64]) -> Lar1v {
+    dlar1v_g(n, b1, bn, lambda, d, l, ld, lld, pivmin, gaptol, z, wantnc, r, isuppz, work, false)
+}
+
+/// The product `-(a * b)` of the vector's recurrence as the compiled original computes it:
+/// the product, in which the first NaN of the two operands stays, then the change of its
+/// sign. (As Rust compiles `-(a * b)` the sign of a NaN can be changed before the product,
+/// in the other operand, and is then not that of the result.)
+#[inline(always)]
+fn neg_mul(a: f64, b: f64) -> f64 { f64::from_bits(fast_base::x86::mul(a, b).to_bits() ^ (1 << 63)) }
+
+/// [`dlar1v`], and with `any` the same routine with the NaNs of the vector, their signs and
+/// payloads, as the compiled original gives them: the negated products of the recurrence
+/// are written out with the operands in the original's places, which are not the same in
+/// its loop for numbers and in its loop after a NaN was seen.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn dlar1v_g(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &[f64], lld: &[f64], pivmin: f64, gaptol: f64, z: &mut [f64], wantnc: bool, r: &mut i32, isuppz: &mut [i32], work: &mut [f64], any: bool) -> Lar1v {
     let (d, l, ld, lld) = (V(d), V(l), V(ld), V(lld));
     let (mut z, mut work, mut isuppz) = (M(z), M(work), IM(isuppz));
     let eps = EPS;
@@ -1059,7 +1110,7 @@ pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &
     // compute the FP vector upwards from r
     if !sawnan1 && !sawnan2 {
         for i in (b1..=r - 1).rev() {
-            z[i] = -(work[indlpl + i] * z[i + 1]);
+            z[i] = if any { neg_mul(work[indlpl + i], z[i + 1]) } else { -(work[indlpl + i] * z[i + 1]) };
             if (z[i].abs() + z[i + 1].abs()) * ld[i].abs() < gaptol {
                 z[i] = 0.0;
                 isuppz[1] = i + 1;
@@ -1071,9 +1122,10 @@ pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &
         // run slower loop if NaN occurred
         for i in (b1..=r - 1).rev() {
             if z[i + 1] == 0.0 {
-                z[i] = -(ld[i + 1] / ld[i]) * z[i + 2];
+                z[i] = if any { neg_mul(fast_base::x86::div(ld[i + 1], ld[i]), z[i + 2]) } else { -(ld[i + 1] / ld[i]) * z[i + 2] };
             } else {
-                z[i] = -(work[indlpl + i] * z[i + 1]);
+                // the compiled original has the operands the other way round in this loop
+                z[i] = if any { neg_mul(z[i + 1], work[indlpl + i]) } else { -(work[indlpl + i] * z[i + 1]) };
             }
             if (z[i].abs() + z[i + 1].abs()) * ld[i].abs() < gaptol {
                 z[i] = 0.0;
@@ -1086,7 +1138,7 @@ pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &
     // compute the FP vector downwards from r in blocks of size blksiz
     if !sawnan1 && !sawnan2 {
         for i in r..=bn - 1 {
-            z[i + 1] = -(work[indumn + i] * z[i]);
+            z[i + 1] = if any { neg_mul(work[indumn + i], z[i]) } else { -(work[indumn + i] * z[i]) };
             if (z[i].abs() + z[i + 1].abs()) * ld[i].abs() < gaptol {
                 z[i + 1] = 0.0;
                 isuppz[2] = i;
@@ -1098,9 +1150,9 @@ pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &
         // run slower loop if NaN occurred
         for i in r..=bn - 1 {
             if z[i] == 0.0 {
-                z[i + 1] = -(ld[i - 1] / ld[i]) * z[i - 1];
+                z[i + 1] = if any { neg_mul(fast_base::x86::div(ld[i - 1], ld[i]), z[i - 1]) } else { -(ld[i - 1] / ld[i]) * z[i - 1] };
             } else {
-                z[i + 1] = -(work[indumn + i] * z[i]);
+                z[i + 1] = if any { neg_mul(z[i], work[indumn + i]) } else { -(work[indumn + i] * z[i]) };
             }
             if (z[i].abs() + z[i + 1].abs()) * ld[i].abs() < gaptol {
                 z[i + 1] = 0.0;
@@ -1127,6 +1179,19 @@ pub fn dlar1v(n: i32, b1: i32, bn: i32, lambda: f64, d: &[f64], l: &[f64], ld: &
 /// routine are allocated here. Returns `INFO`.
 #[allow(clippy::too_many_arguments)]
 pub fn dlarrv(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f64, isplit: &[i32], m: i32, dol: i32, dou: i32, minrgp: f64, rtol1: &mut f64, rtol2: &mut f64, w: &mut [f64], werr: &mut [f64], wgap: &mut [f64], iblock: &[i32], indexw: &[i32], gers: &[f64], z: &mut [f64], ldz: i32, isuppz: &mut [i32]) -> i32 {
+    dlarrv_g(n, vl, _vu, d, l, pivmin, isplit, m, dol, dou, minrgp, rtol1, rtol2, w, werr, wgap, iblock, indexw, gers, z, ldz, isuppz, false)
+}
+
+/// What [`dlarrv_g`] returns in place of `INFO` where the original never returns.
+pub(crate) const ENDLESS: i32 = i32::MIN;
+
+/// [`dlarrv`], and with `guard` the same routine that ends where the original does not:
+/// the value is [`ENDLESS`] when one of its calls of `dlarrb` meets a loop without an end
+/// ([`dlarrb_g`]). Its own loops are bounded in the original: the tree of representations is
+/// given up at a depth above `m`, and the Rayleigh quotient iteration turns to bisection
+/// after `MAXITR` steps.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn dlarrv_g(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f64, isplit: &[i32], m: i32, dol: i32, dou: i32, minrgp: f64, rtol1: &mut f64, rtol2: &mut f64, w: &mut [f64], werr: &mut [f64], wgap: &mut [f64], iblock: &[i32], indexw: &[i32], gers: &[f64], z: &mut [f64], ldz: i32, isuppz: &mut [i32], guard: bool) -> i32 {
     const MAXITR: i32 = 10;
     let (mut d, mut l, mut w, mut werr, mut wgap, gers) = (M(d), M(l), M(w), M(werr), M(wgap), V(gers));
     let (isplit, iblock, indexw, mut isuppz) = (IV(isplit), IV(iblock), IV(indexw), IM(isuppz));
@@ -1291,7 +1356,7 @@ pub fn dlarrv(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f
                     let offset = indexw[wbegin] - 1;
                     // perform limited bisection (if necessary) to get approximate
                     // eigenvalues to the precision needed
-                    dlarrb(in_, d.s(ibegin), wlld.s(ibegin), p, q, rtol1, rtol2, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, in_);
+                    if !dlarrb_g(in_, d.s(ibegin), wlld.s(ibegin), p, q, rtol1, rtol2, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, in_, guard) { return ENDLESS; }
                     // we also recompute the extremal gaps: w holds all eigenvalues of
                     // the unshifted matrix and must be used for computation of wgap, the
                     // entries of work might stem from RRRs with different shifts; the
@@ -1354,7 +1419,7 @@ pub fn dlarrv(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f
                         for k in 1..=2 {
                             let p = if k == 1 { indexw[wbegin - 1 + newfst] } else { indexw[wbegin - 1 + newlst] };
                             let offset = indexw[wbegin] - 1;
-                            dlarrb(in_, d.s(ibegin), wlld.s(ibegin), p, p, rqtol, rqtol, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, in_);
+                            if !dlarrb_g(in_, d.s(ibegin), wlld.s(ibegin), p, p, rqtol, rqtol, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, in_, guard) { return ENDLESS; }
                         }
                         if wbegin + newlst - 1 < dol || wbegin + newfst - 1 > dou {
                             // if the cluster contains no desired eigenvalues skip the
@@ -1474,14 +1539,14 @@ pub fn dlarrv(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f
                                     usedbs = true;
                                     let itmp1 = iwork[iindr + windex];
                                     let offset = indexw[wbegin] - 1;
-                                    dlarrb(in_, d.s(ibegin), wlld.s(ibegin), indeig, indeig, 0.0, 2.0 * eps, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, itmp1);
+                                    if !dlarrb_g(in_, d.s(ibegin), wlld.s(ibegin), indeig, indeig, 0.0, 2.0 * eps, offset, work.m(wbegin), wgap.m(wbegin), werr.m(wbegin), wrk.0, iwk.0, pivmin, spdiam, itmp1, guard) { return ENDLESS; }
                                     lambda = work[windex];
                                     // reset twist index from inaccurate lambda to force
                                     // computation of true mingma
                                     iwork[iindr + windex] = 0;
                                 }
                                 // given lambda, compute the eigenvector
-                                o = dlar1v(in_, 1, in_, lambda, d.s(ibegin), l.s(ibegin), wld.s(ibegin), wlld.s(ibegin), pivmin, gaptol, z.col(ibegin, windex), !usedbs, &mut iwork[iindr + windex], isuppz.m(2 * windex - 1), wrk.0);
+                                o = dlar1v_g(in_, 1, in_, lambda, d.s(ibegin), l.s(ibegin), wld.s(ibegin), wlld.s(ibegin), pivmin, gaptol, z.col(ibegin, windex), !usedbs, &mut iwork[iindr + windex], isuppz.m(2 * windex - 1), wrk.0, guard);
                                 if iter == 0 {
                                     bstres = o.resid;
                                     bstw = lambda;
@@ -1550,7 +1615,7 @@ pub fn dlarrv(n: i32, vl: f64, _vu: f64, d: &mut [f64], l: &mut [f64], pivmin: f
                                     }
                                     if stp2ii {
                                         // improve error angle by second step
-                                        o = dlar1v(in_, 1, in_, lambda, d.s(ibegin), l.s(ibegin), wld.s(ibegin), wlld.s(ibegin), pivmin, gaptol, z.col(ibegin, windex), !usedbs, &mut iwork[iindr + windex], isuppz.m(2 * windex - 1), wrk.0);
+                                        o = dlar1v_g(in_, 1, in_, lambda, d.s(ibegin), l.s(ibegin), wld.s(ibegin), wlld.s(ibegin), pivmin, gaptol, z.col(ibegin, windex), !usedbs, &mut iwork[iindr + windex], isuppz.m(2 * windex - 1), wrk.0, guard);
                                     }
                                     work[windex] = lambda;
                                     break;

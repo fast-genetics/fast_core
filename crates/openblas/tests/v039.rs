@@ -414,3 +414,21 @@ fn dsyevr() {
         out
     });
 }
+
+/// The successor of `dsyevr_lower` against the key of the released routine (the matrices of
+/// that key hold numbers only).
+#[test]
+fn dsyevr_v2() {
+    replay("dsyevr", 270, |c| {
+        let (n, lda, kind, lwork) = (c.u("n"), c.u("lda"), c.u("kind"), c.u("lwork"));
+        let mut g = c.gen();
+        let mut a = symm(&mut g, n, lda, kind);
+        let (mut w, mut z, mut isuppz) = (vec![0.0; n], vec![0.0; n * n], vec![0i32; 2 * n]);
+        let r = ob::syevr::dsyevr_lower_v2(n, &mut a, lda, 1.0e-7, &mut w, &mut z, n, &mut isuppz, lwork).expect("a matrix of numbers");
+        assert_eq!((r.info, r.m), (c.u("info") as i32, n));
+        let mut out = dw(&w);
+        out.extend(isuppz.iter().map(|&v| (v as f64).to_bits()));
+        out.extend(dw(&z));
+        out
+    });
+}
