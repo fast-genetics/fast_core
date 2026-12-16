@@ -13,4 +13,5 @@ fast_libm = { path = "../libm" }
 
 [dev-dependencies]
 # release 0.23.0 itself, the reference of tests/v039_fast.rs for the routines 0.26.0 rewrote
+# and of tests/v039_syevr_v2.rs for those 0.27.0 rewrote
 released = { package = "fast_openblas", git = "https://github.com/fast-genetics/fast_core", tag = "v0.23.0" }

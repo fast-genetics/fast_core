@@ -38,6 +38,7 @@ pub use larr::{dlaneg, dlar1v, dlarra, dlarrb, dlarrc_t, dlarre_all, dlarrf, dla
 pub use lasq::{dlasq2, dlasq3, dlasq4, dlasq5, dlasq6, Sq};
 pub use stebz::{dlaebz, dstebz, Stebz};
 pub use stein::{dlagtf, dlagts, dstein, idamax};
+pub(crate) use stein::dstein_g;
 pub use sterf::dsterf;
 
 /// `DLAMCH('P')`: the relative machine precision times the base, 2**-52.
@@ -176,6 +177,24 @@ pub struct Stemr {
 /// The workspaces are allocated here.
 #[allow(clippy::too_many_arguments)]
 pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64], z: &mut [f64], ldz: usize, isuppz: &mut [i32], tryrac: bool) -> Stemr {
+    match dstemr_g(wantz, n, d, e, w, z, ldz, isuppz, tryrac, false) { Some(r) => r, None => unreachable!() }
+}
+
+/// [`dstemr`], and with `any` the routine for a matrix of any doubles, NaNs and infinities
+/// too (what [`super::syevr::dsyevr_lower_v2`] calls). With `any`:
+///
+/// * The value is `None` where the original never returns: its bisection (`dlarrb`, and
+///   `dlarrj` with `tryrac`) moves the ends of an interval outwards without a limit on the
+///   steps, which has no end when the matrix holds a NaN that reaches it
+///   ([`larr::dlarrb_g`]). Nothing that was written to the arrays up to there is taken back.
+/// * For `n == 2` with `wantz` the rotation is [`super::syev::dlaev2`], which gives the
+///   compiled original's NaNs, their signs and payloads too, where [`dlaev2`] of this
+///   module gives it only for numbers.
+///
+/// For every input on which `dstemr` returns without a NaN among `d[0]`, `e[0]`, `d[1]` at
+/// `n == 2`, both are the same routine, bit for bit.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn dstemr_g(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64], z: &mut [f64], ldz: usize, isuppz: &mut [i32], tryrac: bool, any: bool) -> Option<Stemr> {
     const MINRGP: f64 = 1.0e-3;
     let nu = n;
     let n = n as i32;
@@ -191,7 +210,7 @@ pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64]
     let rmin = smlnum.sqrt();
     let rmax = fmin(bignum.sqrt(), 1.0 / safmin.sqrt().sqrt());
     let mut m = 0;
-    if n == 0 { return Stemr { m, tryrac, info: 0 }; }
+    if n == 0 { return Some(Stemr { m, tryrac, info: 0 }); }
     if n == 1 {
         m = 1;
         w[1] = d[1];
@@ -200,12 +219,14 @@ pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64]
             isuppz[1] = 1;
             isuppz[2] = 1;
         }
-        return Stemr { m, tryrac, info: 0 };
+        return Some(Stemr { m, tryrac, info: 0 });
     }
     if n == 2 {
         let (r1, r2, cs, sn) = if !wantz {
             let (r1, r2) = dlae2(d[1], e[1], d[2]);
             (r1, r2, 0.0, 0.0)
+        } else if any {
+            super::syev::dlaev2(d[1], e[1], d[2])
         } else {
             dlaev2(d[1], e[1], d[2])
         };
@@ -317,13 +338,14 @@ pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64]
         let (mut wl, mut wu) = (0.0, 0.0);
         let mut pivmin = 0.0;
         let iinfo = dlarre_all(n, &mut wl, &mut wu, d.0, e.0, &mut e2, thresh, &mut nsplit, &mut isplit, &mut m, w.0, &mut werr, &mut wgap, &mut iblock, &mut indexw, &mut gers, &mut pivmin, &mut wrk);
-        if iinfo != 0 { return Stemr { m, tryrac, info: 10 + iinfo.abs() }; }
+        if iinfo != 0 { return Some(Stemr { m, tryrac, info: 10 + iinfo.abs() }); }
         // note that if range != 'V', dlarre computes bounds on the desired part of the
         // spectrum: all desired eigenvalues are contained in (wl, wu]
         if wantz {
             // compute the desired eigenvectors corresponding to the computed eigenvalues
-            let iinfo = dlarrv(n, wl, wu, d.0, e.0, pivmin, &isplit, m, 1, m, MINRGP, &mut rtol1, &mut rtol2, w.0, &mut werr, &mut wgap, &iblock, &indexw, &gers, z.a, ldz as i32, isuppz.0);
-            if iinfo != 0 { return Stemr { m, tryrac, info: 20 + iinfo.abs() }; }
+            let iinfo = larr::dlarrv_g(n, wl, wu, d.0, e.0, pivmin, &isplit, m, 1, m, MINRGP, &mut rtol1, &mut rtol2, w.0, &mut werr, &mut wgap, &iblock, &indexw, &gers, z.a, ldz as i32, isuppz.0, any);
+            if iinfo == larr::ENDLESS { return None; }
+            if iinfo != 0 { return Some(Stemr { m, tryrac, info: 20 + iinfo.abs() }); }
         } else {
             // dlarre computes eigenvalues of the (shifted) root representation, dlarrv
             // returns the eigenvalues of the unshifted matrix; however, if the
@@ -354,7 +376,7 @@ pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64]
                 let ifirst = indexw[(wbegin - 1) as usize];
                 let ilast = indexw[(wend - 1) as usize];
                 rtol2 = 4.0 * eps;
-                dlarrj(in_, &work_d[(ibegin - 1) as usize..], &e2[(ibegin - 1) as usize..], ifirst, ilast, rtol2, offset, w.m(wbegin), &mut werr[(wbegin - 1) as usize..], &mut wrk, &mut iwk, pivmin, tnrm);
+                if !larr::dlarrj_g(in_, &work_d[(ibegin - 1) as usize..], &e2[(ibegin - 1) as usize..], ifirst, ilast, rtol2, offset, w.m(wbegin), &mut werr[(wbegin - 1) as usize..], &mut wrk, &mut iwk, pivmin, tnrm, any) { return None; }
                 ibegin = iend + 1;
                 wbegin = wend + 1;
             }
@@ -393,5 +415,5 @@ pub fn dstemr(wantz: bool, n: usize, d: &mut [f64], e: &mut [f64], w: &mut [f64]
             }
         }
     }
-    Stemr { m, tryrac, info: 0 }
+    Some(Stemr { m, tryrac, info: 0 })
 }
